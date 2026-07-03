@@ -137,22 +137,21 @@ export const tools: Tool[] = [
   tool("hmac-generator", "HMAC Generator", "Generate HMAC hash with secret key", "developer", "hash", "🔐", ["hmac", "generator", "hash", "hmac hash", "message authentication", "hmac sha256", "hmac sha512"], { href: "/hmac-generator" }),
 
   // UUID
-  tool("uuid-v4", "UUID v4 Generator", "Generate random UUID v4 identifiers", "developer", "uuid", "🆔", ["uuid", "v4", "guid", "generator", "unique id"], { popular: true }),
-  tool("uuid-bulk", "Bulk UUID Generator", "Generate multiple UUIDs at once", "developer", "uuid", "🆔", ["uuid", "bulk", "batch", "generator"]),
-  tool("nanoid-generator", "NanoID Generator", "Generate compact unique NanoID strings", "developer", "uuid", "🆔", ["nanoid", "id", "generator", "unique"]),
+  tool("uuid-generator", "UUID Generator", "Generate UUID v4 (Universally Unique Identifier)", "developer", "uuid", "🔢", ["uuid", "generator", "uuid v4", "unique id", "random id", "identifier"], { href: "/uuid-generator", popular: true }),
+  tool("nano-id-generator", "Nano ID Generator", "Generate secure, URL-friendly Nano IDs", "developer", "uuid", "🔢", ["nano id", "nanoid", "generator", "unique id", "random id", "url friendly"], { href: "/nano-id-generator" }),
 
   // Text Utilities
-  tool("case-converter", "Case Converter", "Convert text between upper, lower and title case", "text", "text", "📝", ["case", "uppercase", "lowercase", "title", "convert"]),
-  tool("remove-duplicates", "Remove Duplicate Lines", "Remove duplicate lines from text", "text", "text", "📝", ["duplicate", "lines", "remove", "dedupe"]),
-  tool("sort-lines", "Sort Lines", "Sort lines of text alphabetically", "text", "text", "📝", ["sort", "lines", "alphabetical", "order"]),
-  tool("reverse-text", "Reverse Text", "Reverse characters or words in text", "text", "text", "📝", ["reverse", "text", "backwards"]),
-  tool("text-diff", "Text Diff Checker", "Compare two texts and highlight differences", "text", "text", "📝", ["text", "diff", "compare", "difference"]),
-  tool("word-counter", "Word Counter", "Count words, sentences and paragraphs", "text", "text", "📝", ["word", "count", "counter", "statistics"]),
-  tool("char-counter", "Character Counter", "Count characters with and without spaces", "text", "text", "📝", ["character", "count", "counter", "length"]),
+  tool("case-converter", "Case Converter", "Convert text to different case formats", "text", "text", "🔤", ["case converter", "text converter", "lowercase", "uppercase", "title case", "camel case", "snake case", "kebab case"], { href: "/case-converter", popular: true }),
+  tool("remove-duplicate-lines", "Remove Duplicate Lines", "Remove duplicate lines from text", "text", "text", "🧹", ["remove duplicate lines", "duplicate lines remover", "deduplicate", "unique lines", "text cleanup"], { href: "/remove-duplicate-lines" }),
+  tool("sort-lines", "Sort Lines", "Sort text lines alphabetically, by length, numerically or randomly", "text", "text", "📊", ["sort lines", "line sorter", "alphabetical sort", "sort text", "shuffle lines"], { href: "/sort-lines" }),
+  tool("reverse-text", "Reverse Text", "Reverse text, words, lines or characters", "text", "text", "🔄", ["reverse text", "text reverser", "reverse string", "reverse words", "reverse lines"], { href: "/reverse-text" }),
+  tool("text-diff", "Text Diff", "Compare two texts and see differences", "text", "text", "📊", ["text diff", "compare text", "diff checker", "text comparison", "line diff", "word diff"], { href: "/text-diff" }),
+  tool("word-counter", "Word Counter", "Count words, characters, sentences and paragraphs", "text", "text", "📊", ["word counter", "kelime sayacı", "character counter", "word count", "text statistics"], { href: "/word-counter", popular: true }),
+  tool("character-counter", "Character Counter", "Count characters, letters, digits, spaces and special characters", "text", "text", "🔤", ["character counter", "karakter sayacı", "char counter", "text statistics", "character count"], { href: "/character-counter", popular: true }),
 
   // Date & Time
-  tool("unix-timestamp", "Unix Timestamp Converter", "Convert Unix timestamps to readable dates", "developer", "datetime", "🕐", ["unix", "timestamp", "epoch", "date", "time", "convert"]),
-  tool("timestamp-generator", "Timestamp Generator", "Generate current or custom Unix timestamps", "developer", "datetime", "🕐", ["timestamp", "generator", "unix", "epoch"]),
+  tool("unix-timestamp-converter", "Unix Timestamp Converter", "Convert Unix timestamps to readable dates", "developer", "datetime", "⏱️", ["unix timestamp", "timestamp converter", "epoch converter", "timestamp to date", "unix time"], { href: "/unix-timestamp-converter", popular: true }),
+  tool("timestamp-generator", "Timestamp Generator", "Generate timestamps in various formats", "developer", "datetime", "⏱️", ["timestamp generator", "time generator", "unix timestamp", "iso timestamp", "date generator"], { href: "/timestamp-generator" }),
   tool("timezone-converter", "Timezone Converter", "Convert dates between time zones", "developer", "datetime", "🕐", ["timezone", "convert", "date", "time", "utc"]),
   tool("date-difference", "Date Difference Calculator", "Calculate the difference between two dates", "developer", "datetime", "🕐", ["date", "difference", "duration", "calculator"]),
   tool("cron-parser", "Cron Expression Parser", "Parse cron expressions into human-readable text", "developer", "datetime", "🕐", ["cron", "parser", "schedule", "expression"]),
