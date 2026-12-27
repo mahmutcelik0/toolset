@@ -277,7 +277,7 @@
   },
   "qr-generator": {
     "name": "QR Code Generator",
-    "description": "Generate QR codes from text or URLs"
+    "description": "Create QR codes from links, text, Wi-Fi and contacts"
   },
   "qr-reader": {
     "name": "QR Code Reader",
@@ -334,5 +334,9 @@
   "ai-code-explainer": {
     "name": "AI Code Explainer",
     "description": "Explain code snippets with AI"
+  },
+  "pdf-editor": {
+    "name": "PDF Editor",
+    "description": "Add text, signatures and images to a PDF"
   }
 }

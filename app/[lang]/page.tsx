@@ -7,7 +7,7 @@ import WhyToolset from "@/components/home/WhyToolset"
 import { alternates } from "@/lib/i18n/config"
 import { getLocale, type LangProps } from "@/lib/i18n/metadata"
 import { getDictionary } from "@/lib/i18n/dictionary"
-import { popularTools, newTools } from "@/lib/tools"
+import { popularTools, newTools, specialTools } from "@/lib/tools"
 
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
   const lang = await getLocale(params)
@@ -23,6 +23,7 @@ export default async function Home({ params }: LangProps) {
   return (
     <main className="flex-1">
       <HeroSearch lang={lang} dict={dict} />
+      <ToolSection lang={lang} dict={dict} title={t.specialTools} tools={specialTools} />
       <MyFavorites />
       <ToolSection lang={lang} dict={dict} title={t.popularTools} tools={popularTools} />
       <CategoryGrid lang={lang} dict={dict} />

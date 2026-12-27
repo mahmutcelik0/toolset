@@ -6,24 +6,32 @@ import { Textarea } from "@/components/ui/textarea"
 import type { Dictionary } from "@/lib/i18n/dictionary"
 import { Panel, copyText, outputArea } from "@/components/common/shared"
 
-// Büyük fotoğraflar küçültülür; çözümleme hızlanır ve bellek taşmaz
-const MAX_SIDE = 1600
+// jsQR bazı boyutlarda (özellikle çok büyük karelerde) kodu kaçırır; sırayla küçültülerek denenir.
+// İlk boyut büyük fotoğrafları da sınırlar.
+const SIZES = [1600, 1000, 600, 300]
 
 async function decode(file: Blob): Promise<string | null> {
   const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
-  const canvas = document.createElement("canvas")
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale))
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale))
-  const context = canvas.getContext("2d")!
-  // Saydam PNG'lerde kodun okunabilmesi için beyaz zemin
-  context.fillStyle = "#fff"
-  context.fillRect(0, 0, canvas.width, canvas.height)
-  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  bitmap.close()
   const jsQR = (await import("jsqr")).default
-  const image = context.getImageData(0, 0, canvas.width, canvas.height)
-  return jsQR(image.data, image.width, image.height)?.data ?? null
+  const canvas = document.createElement("canvas")
+  const context = canvas.getContext("2d", { willReadFrequently: true })!
+  const longest = Math.max(bitmap.width, bitmap.height)
+  try {
+    for (const side of new Set(SIZES.map((size) => Math.min(size, longest)))) {
+      canvas.width = Math.max(1, Math.round((bitmap.width * side) / longest))
+      canvas.height = Math.max(1, Math.round((bitmap.height * side) / longest))
+      // Saydam PNG'lerde kodun okunabilmesi için beyaz zemin
+      context.fillStyle = "#fff"
+      context.fillRect(0, 0, canvas.width, canvas.height)
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      const image = context.getImageData(0, 0, canvas.width, canvas.height)
+      const found = jsQR(image.data, image.width, image.height)
+      if (found) return found.data
+    }
+    return null
+  } finally {
+    bitmap.close()
+  }
 }
 
 export default function QrReader({ t }: { t: Dictionary["components"]["productivity"] }) {

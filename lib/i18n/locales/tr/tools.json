@@ -277,7 +277,7 @@
   },
   "qr-generator": {
     "name": "QR Kod Üretici",
-    "description": "Metin veya URL'den QR kod üret"
+    "description": "Bağlantı, metin, Wi-Fi ve kişi bilgisinden QR kod oluştur"
   },
   "qr-reader": {
     "name": "QR Kod Okuyucu",
@@ -334,5 +334,9 @@
   "ai-code-explainer": {
     "name": "Yapay Zekâ Kod Açıklayıcı",
     "description": "Kod parçalarını yapay zekâ ile açıkla"
+  },
+  "pdf-editor": {
+    "name": "PDF Düzenleyici",
+    "description": "PDF'e metin, imza ve görsel ekle"
   }
 }

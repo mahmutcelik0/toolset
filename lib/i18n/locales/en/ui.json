@@ -94,5 +94,6 @@
   "myFavorites": "My Favorites",
   "favoritesEmpty": "Tap the star on any tool to pin it here. Saved in this browser.",
   "addFavorite": "Add to favorites",
-  "removeFavorite": "Remove from favorites"
+  "removeFavorite": "Remove from favorites",
+  "specialTools": "Special Tools"
 }

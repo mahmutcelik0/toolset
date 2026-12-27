@@ -223,3 +223,17 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - Sonradan eklendi: PDF sıkıştırma ve PDF'den Word'e (yalnızca metin). `pdfjs-dist` ve `docx` kullanır; `scripts/copy-pdfjs.mjs` pdfjs dosyalarını `public/pdfjs` altına kopyalar (`predev`/`prebuild`).
 - Karar: ücretli araç olmayacak; AI araçları `lib/tools.ts` içinde yorum satırında. Sayfası olmayan araç kalmadı.
 - Canlıya alınmadı; `yeni-araclar` dalında.
+
+## 12. QR üretici ve Özel Araçlar (27.12.2026)
+
+- QR üretici artık içerik türü seçtiriyor: bağlantı, metin, Wi-Fi, e-posta, telefon, SMS, kişi kartı. Mantık `lib/qr.ts`, test `tests/qr.test.mjs`.
+- Ana sayfada "Özel Araçlar" bölümü var. Yeni araç öne çıkarmak için `lib/tools.ts` içindeki `specialTools` listesine kimliğini ekle.
+- ESLint `public/pdfjs` klasörünü yok sayıyor.
+- QR kod PDF olarak da indirilir (`lib/qrPdf.ts`: A4 ortasında 10 cm, vektörel).
+- QR okuyucu hatası düzeltildi: büyük görsellerde kod bulunamıyordu; artık birkaç boyutta deneniyor.
+
+## 13. PDF düzenleyici (27.12.2026)
+
+- `/pdf-editor`: metin, imza, görsel ekleme; sayfa döndürme ve silme. Özel Araçlar bölümünde.
+- Mevcut yazı değiştirilmez (kullanıcı kararı: basit olsun, üstünü kapatıp yazma da olmasın).
+- Eklenen metin görsel olarak gömülür (her dil çalışır, ama seçilemez). Sayfa sıralama yok. Mantık `lib/pdfEdit.ts`.
