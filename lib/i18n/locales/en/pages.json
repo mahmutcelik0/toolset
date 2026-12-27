@@ -263,6 +263,12 @@
     "title": "PDF Compressor Online Free",
     "description": "Reduce PDF file size in your browser without uploading it. Free, no registration required."
   },
+  "pdf-editor": {
+    "heading": "PDF Editor",
+    "intro": "Add text, a signature or images to a PDF, rotate and delete pages. Your file stays in your browser. Free, no registration required.",
+    "title": "PDF Editor Online Free",
+    "description": "Add text, a signature or images to a PDF, rotate and delete pages. Your file stays in your browser."
+  },
   "pdf-merger": {
     "heading": "Merge PDF",
     "intro": "Combine multiple PDF files into one without uploading them. Free, no registration required.",
@@ -289,9 +295,9 @@
   },
   "qr-generator": {
     "heading": "QR Code Generator",
-    "intro": "Turn text or a link into a QR code, as PNG or SVG. Free, no registration required.",
+    "intro": "Create QR codes from links, text, Wi-Fi, email, phone, SMS or contact details and download them as PNG, SVG or PDF. Free, no registration required.",
     "title": "QR Code Generator - Free Online Tool",
-    "description": "Turn text or a link into a QR code, as PNG or SVG. Free online tool, no registration required."
+    "description": "Create QR codes from links, text, Wi-Fi, email, phone, SMS or contact details and download them as PNG, SVG or PDF."
   },
   "qr-reader": {
     "heading": "QR Code Reader",

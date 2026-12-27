@@ -263,6 +263,12 @@
     "title": "PDF Sıkıştırma - Ücretsiz Online",
     "description": "PDF dosya boyutunu yüklemeden, tarayıcınızda küçültün. Ücretsiz, kayıt gerektirmez."
   },
+  "pdf-editor": {
+    "heading": "PDF Düzenleyici",
+    "intro": "PDF'e metin, imza veya görsel ekleyin, sayfaları döndürün ve silin. Dosyanız tarayıcınızda kalır. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF Düzenleyici - Ücretsiz Online",
+    "description": "PDF'e metin, imza veya görsel ekleyin, sayfaları döndürün ve silin. Dosyanız tarayıcınızda kalır."
+  },
   "pdf-merger": {
     "heading": "PDF Birleştirme",
     "intro": "Birden fazla PDF dosyasını yüklemeden tek dosyada birleştirin. Ücretsiz, kayıt gerektirmez.",
@@ -289,9 +295,9 @@
   },
   "qr-generator": {
     "heading": "QR Kod Üretici",
-    "intro": "Metni veya bağlantıyı PNG ya da SVG QR koda dönüştürün. Ücretsiz, kayıt gerekmez.",
+    "intro": "Bağlantı, metin, Wi-Fi, e-posta, telefon, SMS veya kişi bilgisinden QR kod oluşturup PNG, SVG ya da PDF indirin. Ücretsiz, kayıt gerekmez.",
     "title": "QR Kod Üretici - Ücretsiz Online Araç",
-    "description": "Metni veya bağlantıyı PNG ya da SVG QR koda dönüştürün. Ücretsiz online araç, kayıt gerekmez."
+    "description": "Bağlantı, metin, Wi-Fi, e-posta, telefon, SMS veya kişi bilgisinden QR kod oluşturup PNG, SVG ya da PDF indirin."
   },
   "qr-reader": {
     "heading": "QR Kod Okuyucu",

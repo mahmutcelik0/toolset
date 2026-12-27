@@ -43,6 +43,7 @@ export const pageToolIds = {
   "nano-id-generator": "nano-id-generator",
   "password-generator": "password-generator",
   "pdf-compressor": "pdf-compressor",
+  "pdf-editor": "pdf-editor",
   "pdf-merger": "pdf-merger",
   "pdf-splitter": "pdf-splitter",
   "pdf-to-word": "pdf-to-word",

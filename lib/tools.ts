@@ -182,11 +182,12 @@ export const tools: Tool[] = [
   tool("fake-data", "developer", "productivity", "⚡", ["fake", "data", "mock", "test", "generator"], { href: "/fake-data", isNew: true }),
   tool("random-string", "developer", "productivity", "⚡", ["random", "string", "generator", "password"], { href: "/random-string", isNew: true }),
   tool("password-generator", "developer", "productivity", "⚡", ["password", "generator", "secure", "strong"], { href: "/password-generator", isNew: true }),
-  tool("qr-generator", "developer", "productivity", "⚡", ["qr", "code", "generator", "barcode"], { href: "/qr-generator", isNew: true }),
+  tool("qr-generator", "developer", "productivity", "⚡", ["qr", "code", "generator", "barcode", "url", "wifi", "vcard", "karekod"], { href: "/qr-generator", isNew: true }),
   tool("qr-reader", "developer", "productivity", "⚡", ["qr", "code", "reader", "decode", "scan"], { href: "/qr-reader", isNew: true }),
 
   // PDF Tools
   tool("pdf-to-word", "pdf", null, "📄", ["pdf", "word", "docx", "convert"], { href: "/pdf-to-word", isNew: true, popular: true }),
+  tool("pdf-editor", "pdf", null, "📄", ["pdf", "editor", "edit", "sign", "signature", "imza", "düzenle"], { href: "/pdf-editor", popular: true, isNew: true }),
   tool("pdf-merger", "pdf", null, "📄", ["pdf", "merge", "combine", "join"], { href: "/pdf-merger", isNew: true, popular: true }),
   tool("pdf-splitter", "pdf", null, "📄", ["pdf", "split", "extract", "pages"], { href: "/pdf-splitter", isNew: true }),
   tool("pdf-compressor", "pdf", null, "📄", ["pdf", "compress", "reduce", "size"], { href: "/pdf-compressor", isNew: true }),
@@ -221,6 +222,9 @@ export const activeCategories = categories.filter((c) => c.toolCount > 0)
 
 export const popularTools = availableTools.filter((t) => t.popular)
 export const newTools = availableTools.filter((t) => t.isNew)
+
+// Ana sayfada "Özel Araçlar" bölümünde öne çıkarılır
+export const specialTools = availableTools.filter((t) => t.id === "qr-generator" || t.id === "pdf-editor")
 
 export const heroPopularIds = ["json-formatter", "regex-tester", "word-counter", "uuid-generator"] as const
 
