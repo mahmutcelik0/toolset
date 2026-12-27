@@ -287,3 +287,14 @@ Gizlilik metni şunlara dayanıyor; bunlar değişirse metin güncellenmeli: Ver
 - Ana sayfada kategoriler küçük kartlar, geliştirici grupları üçer araç bağlantısıyla ayrı kartlar.
 - Her geliştirici grubunun sayfası var: `/category/developer/<grup>` (`app/[lang]/category/[id]/[group]/page.tsx`), site haritasında ve araç kırıntısında. Başlık ve açıklamalar `ui.json > groupPages`.
 - Grup listesi `developerGroups` (`lib/tools.ts`); yeni grup eklenince `ui.json` içinde `groups` ve `groupPages` girdisi gerekir.
+
+## 20. Ana sayfada 3D dosyalar (27 Aralık 2026)
+
+Arama alanının iki yanında süzülen 3D dosyalar: dönünce hedef biçimi gösteren kartlar (PDF→DOCX, XML→JSON, HEIC→JPG, JPG→PNG, CSV→XLSX), makasla kesilen PDF, açılan ZIP destesi, dönen QR ve JSON küpleri. Her biri ilgili araca gider.
+
+- Dosyalar: `components/home/FloatingFiles.tsx` ve `FloatingFiles.module.css`
+- Kendi tasarımımız; yalnızca CSS, ek kütüphane ve dış görsel yok
+- 1024 px altında görünmez; 1280 px altında küpler ve ZIP gizlenir
+- "Hareketi azalt" ayarında sabit durur; ekran okuyucudan ve Tab sırasından gizli
+
+**Düzeltme:** Geliştirici menüsü, imleç panele inerken kapanıyordu. Düğme ile panel arasındaki boşluk kaldırıldı ve kapanışa 0,3 saniye gecikme eklendi (`components/CategoryNav.tsx`).

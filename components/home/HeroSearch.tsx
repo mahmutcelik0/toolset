@@ -1,4 +1,5 @@
 import Link from "next/link"
+import FloatingFiles from "@/components/home/FloatingFiles"
 import SmartDrop from "@/components/home/SmartDrop"
 import ToolSearch from "@/components/ToolSearch"
 import { Badge } from "@/components/ui/badge"
@@ -16,8 +17,9 @@ export default function HeroSearch({ lang, dict }: { lang: Locale; dict: Diction
   return (
     <section className="relative border-b px-6 pt-20 pb-16 text-center">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_50%_0%,color-mix(in_srgb,var(--secondary)_55%,transparent),transparent_70%)]" />
+      <FloatingFiles lang={lang} />
 
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-6">
+      <div className="pointer-events-none relative mx-auto flex max-w-3xl flex-col items-center gap-6 *:pointer-events-auto">
         <Badge>{format(t.footerCount, { count: TOTAL_TOOL_COUNT })}</Badge>
         <h1 className="font-heading text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">{t.heroTitle}</h1>
         <p className="text-base text-foreground/75 sm:text-lg">{t.heroSubtitle}</p>
