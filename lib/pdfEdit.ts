@@ -57,3 +57,24 @@ export async function savePdf(source: ArrayBuffer, pages: PageState[], items: It
   }
   return new Blob([new Uint8Array(await output.save())], { type: "application/pdf" })
 }
+
+/** Kâğıt zeminini saydam yapar (RGBA dizisini yerinde değiştirir). Fotoğrafta beyaz çoğu zaman gridir. */
+export function removeBackground(data: Uint8ClampedArray) {
+  const brightness = (i: number) => 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
+  const histogram = new Array<number>(256).fill(0)
+  let total = 0
+  for (let i = 0; i < data.length; i += 4) {
+    if (!data[i + 3]) continue
+    histogram[Math.round(brightness(i))]++
+    total++
+  }
+  // Zemin parlaklığı: imza küçük yer kapladığı için piksellerin ortancası
+  let paper = 0
+  for (let seen = 0; paper < 255 && (seen += histogram[paper]) < total / 2; paper++);
+  const clear = paper * 0.85
+  const solid = paper * 0.6
+  for (let i = 0; i < data.length; i += 4) {
+    const alpha = Math.min(1, Math.max(0, (clear - brightness(i)) / (clear - solid || 1)))
+    data[i + 3] = Math.round(data[i + 3] * alpha)
+  }
+}

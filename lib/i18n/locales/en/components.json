@@ -1806,7 +1806,7 @@
     "color": "Color",
     "addText": "Add text",
     "signature": "Signature",
-    "signatureHint": "Draw your signature in the box",
+    "signatureHint": "Draw your signature in the box or upload a picture of it",
     "addSignature": "Add to page",
     "clear": "Clear",
     "addImage": "Add image",
@@ -1819,6 +1819,9 @@
     "invalidFile": "{name} is not a readable PDF",
     "renderFailed": "This page could not be displayed",
     "saveFailed": "The PDF could not be saved",
-    "notImage": "This file could not be read as an image"
+    "notImage": "This file could not be read as an image",
+    "signatureUpload": "Upload from image",
+    "signatureClean": "Remove paper background",
+    "signatureEmpty": "No signature found in the image. Try turning off background removal."
   }
 }
