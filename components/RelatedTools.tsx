@@ -1,23 +1,19 @@
-import ToolCard from "@/components/ToolCard"
+import ToolGrid from "@/components/ToolGrid"
+import { Separator } from "@/components/ui/separator"
+import type { Locale } from "@/lib/i18n/config"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { getRelatedTools } from "@/lib/tools"
 
-interface RelatedToolsProps {
-  toolId: string
-}
-
-export default function RelatedTools({ toolId }: RelatedToolsProps) {
+export default function RelatedTools({ toolId, lang, dict }: { toolId: string; lang: Locale; dict: Dictionary }) {
   const related = getRelatedTools(toolId)
 
   if (related.length === 0) return null
 
   return (
-    <section className="mt-8 pt-8 border-t border-white/8">
-      <h2 className="text-lg font-semibold text-white mb-4">Related Tools</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {related.map((tool) => (
-          <ToolCard key={tool.id} tool={tool} compact />
-        ))}
-      </div>
+    <section className="mt-8 flex flex-col gap-6">
+      <Separator />
+      <h2 className="font-heading text-xl font-bold">{dict.ui.relatedTools}</h2>
+      <ToolGrid tools={related} lang={lang} dict={dict} />
     </section>
   )
 }

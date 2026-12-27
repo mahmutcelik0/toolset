@@ -1,20 +1,26 @@
 "use client"
 
+import { format as fill } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_TEXT = `Merhaba Dünya! 🌍
-Hello World! 🚀
+const SAMPLE_TEXT = `Hello World! 🌍
+Café déjà vu 🚀
 日本語 こんにちは
 中文 你好
 한국어 안녕하세요
 Emoji: 😊 🎉 ❤️ 🔥 💻`
 
-const SAMPLE_UNICODE = `Merhaba D\\u00fcnya! \\uD83C\\uDF0D
-Hello World! \\uD83D\\uDE80
-\\u65E5\\u672C\\u8A9E \\u3053\\u3093\\u306B\\u3061\\u306F
-\\u4E2D\\u6587 \\u4F60\\u597D
-\\uD55C\\uAD6D\\uC5B4 \\uC548\\uB155\\uD558\\uC138\\uC694
-Emoji: \\uD83D\\uDE0A \\uD83C\\uDF89 \\u2764\\uFE0F \\uD83D\\uDD25 \\uD83D\\uDCBB`
+const SAMPLE_UNICODE = `Hello World! \\ud83c\\udf0d
+Caf\\u00e9 d\\u00e9j\\u00e0 vu \\ud83d\\ude80
+\\u65e5\\u672c\\u8a9e \\u3053\\u3093\\u306b\\u3061\\u306f
+\\u4e2d\\u6587 \\u4f60\\u597d
+\\ud55c\\uad6d\\uc5b4 \\uc548\\ub155\\ud558\\uc138\\uc694
+Emoji: \\ud83d\\ude0a \\ud83c\\udf89 \\u2764\\ufe0f \\ud83d\\udd25 \\ud83d\\udcbb`
 
 type Mode = "encode" | "decode"
 type Format = "unicode" | "hex" | "decimal" | "html"
@@ -26,19 +32,20 @@ type Status = {
 }
 
 interface UnicodeToolProps {
+    t: Dictionary["components"]["encode"]
     defaultMode?: Mode
 }
 
-export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps) {
+export default function UnicodeTool({ defaultMode = "encode", t }: UnicodeToolProps) {
     const [input, setInput] = useState<string>(defaultMode === "encode" ? SAMPLE_TEXT : SAMPLE_UNICODE)
     const [output, setOutput] = useState<string>("")
     const [mode, setMode] = useState<Mode>(defaultMode)
     const [format, setFormat] = useState<Format>("unicode")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: defaultMode === "encode" ? "Metin girip Encode'a tıklayın" : "Unicode girip Decode'a tıklayın"
+        msg: defaultMode === "encode" ? t.textEncodeHint : t.unicodeDecodeHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [stats, setStats] = useState<{ inputSize: number; outputSize: number; charCount: number }>({
         inputSize: 0,
         outputSize: 0,
@@ -117,7 +124,7 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
             setStats({ inputSize: 0, outputSize: 0, charCount: 0 })
             setStatus({
                 type: "idle",
-                msg: m === "encode" ? "Metin girin" : "Unicode girin"
+                msg: m === "encode" ? t.enterText : t.enterUnicode
             })
             return
         }
@@ -134,8 +141,8 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ Unicode encoded successfully",
-                    meta: `${charCount} characters → ${encoded.length} characters`
+                    msg: t.unicodeEncoded,
+                    meta: fill(t.sizeChange, { from: charCount, to: encoded.length })
                 })
             } else {
                 const decoded = decodeUnicode(val)
@@ -148,8 +155,8 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ Unicode decoded successfully",
-                    meta: `${charCount} characters → ${decoded.length} characters`
+                    msg: t.unicodeDecoded,
+                    meta: fill(t.sizeChange, { from: charCount, to: decoded.length })
                 })
             }
         } catch (e) {
@@ -158,10 +165,10 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
             setStats({ inputSize: 0, outputSize: 0, charCount: 0 })
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -178,9 +185,9 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
         setStats({ inputSize: 0, outputSize: 0, charCount: 0 })
         setStatus({
             type: "idle",
-            msg: newMode === "encode" ? "Metin girip Encode'a tıklayın" : "Unicode girip Decode'a tıklayın"
+            msg: newMode === "encode" ? t.textEncodeHint : t.unicodeDecodeHint
         })
-    }, [])
+    }, [t])
 
     // Format değişikliği
     const onFormatChange = useCallback((newFormat: Format) => {
@@ -207,7 +214,7 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
         setStats({ inputSize: 0, outputSize: 0, charCount: 0 })
         setStatus({
             type: "idle",
-            msg: mode === "encode" ? "Metin girip Encode'a tıklayın" : "Unicode girip Decode'a tıklayın"
+            msg: mode === "encode" ? t.textEncodeHint : t.unicodeDecodeHint
         })
     }
 
@@ -225,7 +232,7 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
     // Yer değiştir
     const doSwap = () => {
         if (!output) {
-            showToast("Değiştirilecek çıktı yok")
+            showToast(t.nothingToSwap)
             return
         }
         const temp = input
@@ -237,18 +244,15 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -258,21 +262,21 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
             setInput(text)
             processUnicode(text, mode, format)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Output'u highlight et
@@ -316,96 +320,84 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
         <div className="space-y-4">
             {/* Mode selector */}
             <div className="flex flex-wrap gap-2">
-                <button
+                <Button variant={mode === "encode" ? "default" : "outline"}
                     onClick={() => onModeChange("encode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "encode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="encode"
                 >
-                    🔐 Encode
-                </button>
-                <button
+                    {t.encodeButton}
+                </Button>
+                <Button variant={mode === "decode" ? "default" : "outline"}
                     onClick={() => onModeChange("decode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "decode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="decode"
                 >
-                    🔓 Decode
-                </button>
-                <div className="w-px h-8 bg-white/10 mx-1" />
+                    {t.decodeButton}
+                </Button>
+                <div className="w-px h-8 bg-foreground/10 mx-1" />
                 <div className="flex items-center gap-2">
-                    <span className="text-xs text-white/40">Format:</span>
+                    <span className="text-xs text-muted-foreground">{t.formatLabel}</span>
                     {formatOptions.map(({ value, label }) => (
-                        <button
+                        <Button variant={format === value ? "secondary" : "outline"} size="xs"
                             key={value}
                             onClick={() => onFormatChange(value)}
-                            className={`px-2 py-1 rounded-lg text-xs font-mono transition-colors ${
-                                format === value
-                                    ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                    : "bg-white/5 hover:bg-white/10 text-white/40"
-                            }`}
+                            className="font-mono"
                         >
                             {label}
-                        </button>
+                        </Button>
                     ))}
                 </div>
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => processUnicode(input, mode, format)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {mode === "encode" ? "Encode" : "Decode"}
-                </button>
-                <button
+                    {mode === "encode" ? t.encode : t.decode}
+                </Button>
+                <Button variant="outline"
                     onClick={doSwap}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    ↔ Swap
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.swap}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Stats */}
             {stats.inputSize > 0 && stats.outputSize > 0 && (
-                <div className="flex gap-4 text-xs font-mono bg-[#1a1d27] p-3 rounded-lg border border-white/5">
-                    <span className="text-white/40">Characters: <span className="text-white">{stats.charCount}</span></span>
-                    <span className="text-white/40">Input: <span className="text-white">{stats.inputSize} chars</span></span>
-                    <span className="text-white/40">Output: <span className="text-white">{stats.outputSize} chars</span></span>
+                <div className="flex gap-4 text-xs font-mono bg-card p-3 rounded-lg border border-border">
+                    <span className="text-muted-foreground">{t.charactersLabel}{" "}<span className="text-foreground">{stats.charCount}</span></span>
+                    <span className="text-muted-foreground">{t.inputLabel}{" "}<span className="text-foreground">{stats.inputSize}{" "}{t.charsUnit}</span></span>
+                    <span className="text-muted-foreground">{t.outputLabel}{" "}<span className="text-foreground">{stats.outputSize}{" "}{t.charsUnit}</span></span>
                     {mode === "encode" && stats.outputSize > stats.inputSize && (
-                        <span className="text-yellow-400">
-              +{stats.outputSize - stats.inputSize} chars
+                        <span className="text-warning">
+              +{stats.outputSize - stats.inputSize}{" "}{t.charsUnit}
             </span>
                     )}
                 </div>
@@ -414,68 +406,62 @@ export default function UnicodeTool({ defaultMode = "encode" }: UnicodeToolProps
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "Metin" : "Unicode"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? t.text : "Unicode"}
             </span>
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={handlePaste}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <textarea
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder={mode === "encode" ? "Metin girin..." : "Unicode girin..."}
+                        placeholder={mode === "encode" ? t.enterTextPlaceholder : t.enterUnicodePlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "Unicode" : "Metin"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? "Unicode" : t.text}
             </span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div
                         className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed overflow-auto whitespace-pre-wrap break-all select-text"
                         dangerouslySetInnerHTML={{ __html: highlightOutput(output) }}
                     />
-                </div>
+                </Card>
             </div>
 
             {/* Unicode Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Unicode Bilgisi</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.unicodeInfo}</span>
                 </div>
                 <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                    <div className="text-white/40">📝 Unicode: Tüm karakterleri kapsar</div>
-                    <div className="text-white/40">🌍 Emoji: Surrogate pair ile</div>
-                    <div className="text-white/40">🔤 UTF-8, UTF-16, UTF-32</div>
-                    <div className="text-white/40">📏 Her karakter 1-4 byte</div>
+                    <div className="text-muted-foreground">{t.unicodeCovers}</div>
+                    <div className="text-muted-foreground">{t.unicodeEmoji}</div>
+                    <div className="text-muted-foreground">🔤 UTF-8, UTF-16, UTF-32</div>
+                    <div className="text-muted-foreground">{t.unicodeBytes}</div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

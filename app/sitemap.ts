@@ -1,0 +1,21 @@
+import type { MetadataRoute } from "next"
+import { alternates, localePath, locales } from "@/lib/i18n/config"
+import { SITE_URL } from "@/lib/site"
+import { activeCategories, availableTools } from "@/lib/tools"
+
+export const dynamic = "force-static"
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = new Set([
+    "",
+    ...activeCategories.map((c) => `/category/${c.id}`),
+    ...availableTools.map((t) => t.href!),
+  ])
+
+  return [...paths].flatMap((path) => {
+    const languages = Object.fromEntries(
+      Object.entries(alternates("en", path).languages).map(([l, url]) => [l, `${SITE_URL}${url}`])
+    )
+    return locales.map((lang) => ({ url: `${SITE_URL}${localePath(lang, path)}`, alternates: { languages } }))
+  })
+}

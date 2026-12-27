@@ -1,9 +1,16 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_TEXT = `Merhaba Dünya! Bu bir SHA-1 test metnidir.
-Hello World! This is an SHA-1 test text.
+const SAMPLE_TEXT = `The quick brown fox jumps over the lazy dog.
+Hello World! This is a SHA-1 test text.
 1234567890 !@#$%^&*()`
 
 type Status = {
@@ -12,14 +19,14 @@ type Status = {
     meta?: string
 }
 
-export default function Sha1Generator() {
+export default function Sha1Generator({ t }: { t: Dictionary["components"]["hash"] }) {
     const [input, setInput] = useState<string>(SAMPLE_TEXT)
     const [output, setOutput] = useState<string>("")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Metin girip SHA-1 oluştur'a tıklayın"
+        msg: t.sha1Hint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [isUpperCase, setIsUpperCase] = useState<boolean>(false)
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
@@ -45,7 +52,7 @@ export default function Sha1Generator() {
             setOutput("")
             setStatus({
                 type: "idle",
-                msg: "Metin girin"
+                msg: t.enterText
             })
             return
         }
@@ -57,18 +64,18 @@ export default function Sha1Generator() {
 
             setStatus({
                 type: "ok",
-                msg: "✅ SHA-1 hash oluşturuldu",
-                meta: `${hash.length} karakter · ${text.length} karakter girdi`
+                msg: t.sha1Done,
+                meta: format(t.hashMeta, { count: hash.length, input: text.length })
             })
         } catch (e) {
             const error = e as Error
             setOutput("")
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [generateSha1])
+    }, [generateSha1, t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -97,7 +104,7 @@ export default function Sha1Generator() {
         setOutput("")
         setStatus({
             type: "idle",
-            msg: "Metin girip SHA-1 oluştur'a tıklayın"
+            msg: t.sha1Hint
         })
     }
 
@@ -108,18 +115,15 @@ export default function Sha1Generator() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak hash yok")
+            showToast(t.noHash)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -129,149 +133,143 @@ export default function Sha1Generator() {
             setInput(text)
             processHash(text, isUpperCase)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     return (
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => processHash(input, isUpperCase)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    SHA-1 Oluştur
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.generateSha1}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Options */}
-            <div className="flex flex-wrap gap-4 p-3 bg-[#1a1d27] border border-white/8 rounded-lg">
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+            <div className="flex flex-wrap gap-4 p-3 bg-card border border-border rounded-lg">
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={isUpperCase}
-                        onChange={(e) => onUpperCaseChange(e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onUpperCaseChange(checked)}
+                        
                     />
-                    Büyük Harf (Uppercase)
+                    {t.uppercase}
                 </label>
-                <span className="text-xs text-white/30 ml-2">SHA-1: 160-bit (40 karakter)</span>
+                <span className="text-xs text-muted-foreground/80 ml-2">{t.sha1Size}</span>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Metin Girişi</span>
-                        <button
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.textInput}</span>
+                        <Button variant="outline" size="xs"
                             onClick={handlePaste}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <textarea
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder="Metin girin..."
+                        placeholder={t.enterTextPlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-48 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-48 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">SHA-1 Hash</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">SHA-1 Hash</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="flex-1 min-h-48 p-4 font-mono text-sm leading-relaxed overflow-auto">
-            <span className="text-yellow-300 break-all">
-              {output || "Hash oluşturmak için metin girin..."}
+            <span className="text-warning break-all">
+              {output || t.hashPlaceholder}
             </span>
                     </div>
-                </div>
+                </Card>
             </div>
 
             {/* SHA-1 Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">SHA-1 Bilgisi</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.sha1Info}</span>
                 </div>
                 <div className="p-4 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Algoritma</span>
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.algorithmTitle}</span>
                         <br />SHA-1 (Secure Hash Algorithm 1)
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Bit Uzunluğu</span>
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.bitLength}</span>
                         <br />160-bit
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Karakter</span>
-                        <br />40 hex karakter
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.characterTitle}</span>
+                        <br />{t.hex40}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">⚠️ Uyarı</span>
-                        <br />Kriptografik olarak güvenli değil
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.warning}</span>
+                        <br />{t.notSecure}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,6 +1,14 @@
 "use client"
 
-import { useState, useCallback, useRef, useEffect } from "react"
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { useState, useMemo, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Textarea } from "@/components/ui/textarea"
 
 type Status = {
     type: "idle" | "ok" | "error"
@@ -15,17 +23,40 @@ interface GeneratorOption {
     generate: (input: string, options: Record<string, boolean>) => string
 }
 
-export default function RegexGenerator() {
+function findMatches(regex: string, text: string, opts: Record<string, boolean>): string[] {
+    if (!regex.trim() || !text.trim()) return []
+    try {
+        let flags = ""
+        if (opts.global) flags += "g"
+        if (!opts.caseSensitive) flags += "i"
+        if (opts.multiline) flags += "m"
+        if (opts.dotAll) flags += "s"
+        if (opts.unicode) flags += "u"
+
+        const reg = new RegExp(regex, flags)
+        const matchList: string[] = []
+        let match: RegExpExecArray | null
+        while ((match = reg.exec(text)) !== null) {
+            matchList.push(match[0])
+            if (match[0] === "") reg.lastIndex++
+            if (!flags.includes('g')) break
+        }
+        return matchList
+    } catch {
+        return []
+    }
+}
+
+export default function RegexGenerator({ t }: { t: Dictionary["components"]["regex"] }) {
     const [input, setInput] = useState<string>("")
     const [generatedRegex, setGeneratedRegex] = useState<string>("")
     const [testText, setTestText] = useState<string>("")
-    const [matches, setMatches] = useState<string[]>([])
     const [selectedGenerator, setSelectedGenerator] = useState<string>("email")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Metin girin ve regex oluşturun"
+        msg: t.generatorHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [options, setOptions] = useState<Record<string, boolean>>({
         caseSensitive: false,
         global: true,
@@ -35,11 +66,13 @@ export default function RegexGenerator() {
     })
 
     // Generator'lar
+    const matches = useMemo(() => findMatches(generatedRegex, testText, options), [generatedRegex, testText, options])
+
     const generators: GeneratorOption[] = [
         {
             id: "email",
             label: "Email",
-            description: "Email adresleri için regex",
+            description: t.emailDesc,
             generate: () => {
                 return `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}`
             }
@@ -47,23 +80,23 @@ export default function RegexGenerator() {
         {
             id: "url",
             label: "URL",
-            description: "URL'ler için regex",
+            description: t.urlDesc,
             generate: () => {
                 return `(https?:\\/\\/)?([\\da-z.-]+)\\.([a-z.]{2,6})([\\/\\w .-]*)*\\/?`
             }
         },
         {
             id: "phone",
-            label: "Telefon",
-            description: "Telefon numaraları için regex",
+            label: t.phone,
+            description: t.phoneDesc,
             generate: () => {
                 return `\\+?[0-9]{1,3}?[-. ]?\\(?[0-9]{1,4}\\)?[-. ]?[0-9]{1,4}[-. ]?[0-9]{1,9}`
             }
         },
         {
             id: "date",
-            label: "Tarih (YYYY-MM-DD)",
-            description: "Tarih formatı için regex",
+            label: t.dateYmd,
+            description: t.dateDesc,
             generate: () => {
                 return `\\d{4}-\\d{2}-\\d{2}`
             }
@@ -71,15 +104,15 @@ export default function RegexGenerator() {
         {
             id: "ipv4",
             label: "IPv4",
-            description: "IPv4 adresleri için regex",
+            description: t.ipv4Desc,
             generate: () => {
                 return `\\b\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b`
             }
         },
         {
             id: "username",
-            label: "Kullanıcı Adı",
-            description: "Kullanıcı adları için regex (harf, rakam, alt çizgi)",
+            label: t.username,
+            description: t.usernameDesc,
             generate: (input: string, opts: Record<string, boolean>) => {
                 const min = opts.minLength || 3
                 const max = opts.maxLength || 20
@@ -88,8 +121,8 @@ export default function RegexGenerator() {
         },
         {
             id: "password",
-            label: "Şifre",
-            description: "Güçlü şifre için regex (harf, rakam, özel karakter)",
+            label: t.password,
+            description: t.passwordDesc,
             generate: (input: string, opts: Record<string, boolean>) => {
                 const min = opts.minLength || 8
                 return `^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{${min},}$`
@@ -97,8 +130,8 @@ export default function RegexGenerator() {
         },
         {
             id: "hex-color",
-            label: "Hex Renk Kodu",
-            description: "Hex renk kodları için regex",
+            label: t.hexColor,
+            description: t.hexColorDesc,
             generate: () => {
                 return `^#?([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$`
             }
@@ -106,15 +139,15 @@ export default function RegexGenerator() {
         {
             id: "slug",
             label: "Slug",
-            description: "URL dostu slug için regex",
+            description: t.slugDesc,
             generate: () => {
                 return `^[a-z0-9]+(?:-[a-z0-9]+)*$`
             }
         },
         {
             id: "custom",
-            label: "Özel",
-            description: "Kendi regex'inizi oluşturun",
+            label: t.custom,
+            description: t.customDesc,
             generate: (input: string) => {
                 return input
             }
@@ -128,12 +161,12 @@ export default function RegexGenerator() {
             if (inputText.trim()) {
                 setStatus({
                     type: "ok",
-                    msg: "✅ Özel regex oluşturuldu"
+                    msg: t.customDone
                 })
             } else {
                 setStatus({
                     type: "idle",
-                    msg: "Regex desenini girin"
+                    msg: t.enterRegex
                 })
             }
             return
@@ -143,7 +176,7 @@ export default function RegexGenerator() {
         if (!generator) {
             setStatus({
                 type: "error",
-                msg: "❌ Geçersiz generator"
+                msg: t.badGenerator
             })
             return
         }
@@ -153,77 +186,43 @@ export default function RegexGenerator() {
             setGeneratedRegex(regex)
             setStatus({
                 type: "ok",
-                msg: `✅ ${generator.label} regex oluşturuldu`,
+                msg: format(t.regexCreated, { label: generator.label }),
                 meta: `/${regex}/`
             })
         } catch (e) {
             const error = e as Error
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [generators])
-
-    // Regex test et
-    const testRegex = useCallback((regex: string, text: string, opts: Record<string, boolean>) => {
-        if (!regex.trim() || !text.trim()) {
-            setMatches([])
-            return
-        }
-
-        try {
-            let flags = ""
-            if (opts.global) flags += "g"
-            if (!opts.caseSensitive) flags += "i"
-            if (opts.multiline) flags += "m"
-            if (opts.dotAll) flags += "s"
-            if (opts.unicode) flags += "u"
-
-            const reg = new RegExp(regex, flags)
-            const matchList: string[] = []
-            let match: RegExpExecArray | null
-
-            while ((match = reg.exec(text)) !== null) {
-                matchList.push(match[0])
-                if (!flags.includes('g')) break
-            }
-
-            setMatches(matchList)
-        } catch (e) {
-            setMatches([])
-        }
-    }, [])
+    }, [generators, t])
 
     // Input değişikliği
     const onInputChange = useCallback((val: string) => {
         setInput(val)
         generateRegex(val, selectedGenerator, options)
-        testRegex(generatedRegex, testText, options)
-    }, [selectedGenerator, options, generateRegex, generatedRegex, testText])
+    }, [selectedGenerator, options, generateRegex])
 
     // Generator değişikliği
     const onGeneratorChange = useCallback((id: string) => {
         setSelectedGenerator(id)
         generateRegex(input, id, options)
-        testRegex(generatedRegex, testText, options)
-    }, [input, options, generateRegex, generatedRegex, testText])
+    }, [input, options, generateRegex])
 
     // Option değişikliği
     const onOptionChange = useCallback((key: string, value: boolean) => {
         setOptions(prev => {
             const newOpts = { ...prev, [key]: value }
             generateRegex(input, selectedGenerator, newOpts)
-            testRegex(generatedRegex, testText, newOpts)
             return newOpts
         })
-    }, [input, selectedGenerator, generateRegex, generatedRegex, testText])
+    }, [input, selectedGenerator, generateRegex])
 
     // Test metni değişikliği
     const onTestTextChange = useCallback((val: string) => {
         setTestText(val)
-        testRegex(generatedRegex, val, options)
-    }, [generatedRegex, options, testRegex])
+    }, [])
 
     // İlk yükleme
     const isFirstRender = useRef(true)
@@ -235,27 +234,24 @@ export default function RegexGenerator() {
     }, [generateRegex, options])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyRegex = () => {
         if (!generatedRegex) {
-            showToast("Kopyalanacak regex yok")
+            showToast(t.noRegex)
             return
         }
-        navigator.clipboard.writeText(generatedRegex).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(generatedRegex).then(() => showToast(t.copied))
     }
 
     // Kopyala - Test sonucu
     const copyMatches = () => {
         if (matches.length === 0) {
-            showToast("Kopyalanacak eşleşme yok")
+            showToast(t.noMatchCopy)
             return
         }
-        navigator.clipboard.writeText(matches.join('\n')).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(matches.join('\n')).then(() => showToast(t.copied))
     }
 
     // Temizle
@@ -263,24 +259,23 @@ export default function RegexGenerator() {
         setInput("")
         setGeneratedRegex("")
         setTestText("")
-        setMatches([])
         setStatus({
             type: "idle",
-            msg: "Metin girin ve regex oluşturun"
+            msg: t.generatorHint
         })
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Flag display
@@ -298,43 +293,38 @@ export default function RegexGenerator() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => {
                         generateRegex(input, selectedGenerator, options)
-                        testRegex(generatedRegex, testText, options)
                     }}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Oluştur
-                </button>
-                <button
+                    {t.generate}
+                </Button>
+                <Button variant="outline"
                     onClick={copyRegex}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
-                <button
+                    {t.copy}
+                </Button>
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
+                    {t.clear}
+                </Button>
             </div>
 
             {/* Generator Select */}
             <div className="flex flex-wrap gap-2">
                 {generators.map(gen => (
-                    <button
+                    <Button variant={selectedGenerator === gen.id ? "secondary" : "outline"} size="xs"
                         key={gen.id}
                         onClick={() => onGeneratorChange(gen.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                            selectedGenerator === gen.id
-                                ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/40"
-                        }`}
+                        
                     >
                         {gen.label}
-                    </button>
+                    </Button>
                 ))}
             </div>
 
@@ -342,83 +332,83 @@ export default function RegexGenerator() {
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Generated Regex Display */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Oluşturulan Regex</span>
-                    <span className="text-xs text-white/30">Flags: {getFlags()}</span>
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.generatedRegex}</span>
+                    <span className="text-xs text-muted-foreground/80">{t.flagsLabel}{" "}{getFlags()}</span>
+                </CardHeader>
+                <div className="p-4 font-mono text-sm text-warning break-all">
+                    {generatedRegex || t.generatorPlaceholder}
                 </div>
-                <div className="p-4 font-mono text-sm text-yellow-200 break-all">
-                    {generatedRegex || "Regex oluşturmak için metin girin..."}
-                </div>
-            </div>
+            </Card>
 
             {/* Input */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-          <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-            {selectedGenerator === "custom" ? "Regex Deseni" : "Metin Girişi"}
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+          <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+            {selectedGenerator === "custom" ? t.regexPattern : t.textInput}
           </span>
-                    <span className="text-xs text-white/30">
-            {selectedGenerator === "custom" ? "Kendi regex'ini yaz" : "Regex oluşturmak için metin gir"}
+                    <span className="text-xs text-muted-foreground/80">
+            {selectedGenerator === "custom" ? t.writeOwn : t.enterToGenerate}
           </span>
-                </div>
-                <input
+                </CardHeader>
+                <Input
                     type="text"
                     value={input}
                     onChange={(e) => onInputChange(e.target.value)}
-                    placeholder={selectedGenerator === "custom" ? "/[a-z]+/g" : "Metin girin..."}
-                    className="w-full p-4 font-mono text-sm bg-transparent text-white outline-none placeholder:text-white/20"
+                    placeholder={selectedGenerator === "custom" ? "/[a-z]+/g" : t.enterTextPlaceholder}
+                    className="w-full p-4 font-mono text-sm rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Options */}
-            <div className="flex flex-wrap gap-4 p-3 bg-[#1a1d27] border border-white/8 rounded-lg">
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+            <div className="flex flex-wrap gap-4 p-3 bg-card border border-border rounded-lg">
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={options.global}
-                        onChange={(e) => onOptionChange("global", e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onOptionChange("global", checked)}
+                        
                     />
                     Global (g)
                 </label>
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={!options.caseSensitive}
-                        onChange={(e) => onOptionChange("caseSensitive", !e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onOptionChange("caseSensitive", !checked)}
+                        
                     />
                     Case Insensitive (i)
                 </label>
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={options.multiline}
-                        onChange={(e) => onOptionChange("multiline", e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onOptionChange("multiline", checked)}
+                        
                     />
                     Multiline (m)
                 </label>
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={options.dotAll}
-                        onChange={(e) => onOptionChange("dotAll", e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onOptionChange("dotAll", checked)}
+                        
                     />
                     DotAll (s)
                 </label>
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={options.unicode}
-                        onChange={(e) => onOptionChange("unicode", e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onOptionChange("unicode", checked)}
+                        
                     />
                     Unicode (u)
                 </label>
@@ -427,55 +417,49 @@ export default function RegexGenerator() {
             {/* Test Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Test Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Test Metni</span>
-                        <span className="text-xs text-white/30">{matches.length} eşleşme</span>
-                    </div>
-                    <textarea
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.testText}</span>
+                        <span className="text-xs text-muted-foreground/80">{matches.length}{" "}{t.matchWord}</span>
+                    </CardHeader>
+                    <Textarea
                         value={testText}
                         onChange={(e) => onTestTextChange(e.target.value)}
-                        placeholder="Regex'i test etmek için metin yapıştırın..."
+                        placeholder={t.pasteToTest}
                         spellCheck={false}
-                        className="min-h-32 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="min-h-32 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Matches */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Eşleşmeler</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.matchesTitle}</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyMatches}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="min-h-32 p-4 overflow-auto">
                         {matches.length > 0 ? (
                             <div className="space-y-1">
                                 {matches.map((match, i) => (
-                                    <div key={i} className="text-sm font-mono text-yellow-200">
+                                    <div key={i} className="text-sm font-mono text-warning">
                                         #{i + 1}: {match}
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-sm text-white/30">Eşleşme bulunamadı</div>
+                            <div className="text-sm text-muted-foreground/80">{t.noMatches}</div>
                         )}
                     </div>
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,8 +1,16 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { Input } from "@/components/ui/input"
 
-const SAMPLE_TEXT = "Merhaba Dünya! Bu bir HMAC test metnidir."
+const SAMPLE_TEXT = "Hello World! This is an HMAC test message."
 const SAMPLE_SECRET = "my-secret-key-123"
 
 type Status = {
@@ -13,16 +21,16 @@ type Status = {
 
 type HashAlgorithm = "SHA-1" | "SHA-256" | "SHA-384" | "SHA-512"
 
-export default function HmacGenerator() {
+export default function HmacGenerator({ t }: { t: Dictionary["components"]["hash"] }) {
     const [input, setInput] = useState<string>(SAMPLE_TEXT)
     const [secret, setSecret] = useState<string>(SAMPLE_SECRET)
     const [output, setOutput] = useState<string>("")
     const [algorithm, setAlgorithm] = useState<HashAlgorithm>("SHA-256")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Metin, secret ve algoritma seçip HMAC oluştur'a tıklayın"
+        msg: t.hmacHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [isUpperCase, setIsUpperCase] = useState<boolean>(false)
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -64,7 +72,7 @@ export default function HmacGenerator() {
             setOutput("")
             setStatus({
                 type: "idle",
-                msg: !text.trim() && !key.trim() ? "Metin ve secret girin" : !text.trim() ? "Metin girin" : "Secret girin"
+                msg: !text.trim() && !key.trim() ? t.enterTextSecret : !text.trim() ? t.enterText : t.enterSecret
             })
             return
         }
@@ -79,20 +87,20 @@ export default function HmacGenerator() {
             const algoName = algo.replace('SHA-', '')
             setStatus({
                 type: "ok",
-                msg: `✅ HMAC-${algoName} oluşturuldu`,
-                meta: `${hash.length} karakter · ${algo}`
+                msg: format(t.hmacDone, { bits: algoName }),
+                meta: format(t.hashAlgo, { count: hash.length, algo })
             })
         } catch (e) {
             const error = e as Error
             setOutput("")
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         } finally {
             setIsLoading(false)
         }
-    }, [generateHmac])
+    }, [generateHmac, t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -140,7 +148,7 @@ export default function HmacGenerator() {
         setOutput("")
         setStatus({
             type: "idle",
-            msg: "Metin, secret ve algoritma seçip HMAC oluştur'a tıklayın"
+            msg: t.hmacHint
         })
     }
 
@@ -152,18 +160,15 @@ export default function HmacGenerator() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak HMAC yok")
+            showToast(t.noHmac)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -173,7 +178,7 @@ export default function HmacGenerator() {
             setInput(text)
             processHash(text, secret, algorithm, isUpperCase)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
@@ -184,21 +189,21 @@ export default function HmacGenerator() {
             setSecret(text)
             processHash(input, text, algorithm, isUpperCase)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Algoritma seçenekleri
@@ -221,68 +226,64 @@ export default function HmacGenerator() {
         <div className="space-y-4">
             {/* Algorithm Selector */}
             <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-white/40">Algorithm:</span>
+                <span className="text-xs text-muted-foreground">{t.algorithm}</span>
                 {algorithms.map((algo) => (
-                    <button
+                    <Button variant={algorithm === algo ? "secondary" : "outline"} size="xs"
                         key={algo}
                         onClick={() => onAlgorithmChange(algo)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                            algorithm === algo
-                                ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/40"
-                        }`}
+                        className="font-mono"
                     >
                         {algo}
-                        <span className="text-[10px] ml-1 text-white/30">
+                        <span className="text-[10px] ml-1 text-muted-foreground/80">
               ({getAlgorithmInfo(algo).bit}-bit)
             </span>
-                    </button>
+                    </Button>
                 ))}
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => processHash(input, secret, algorithm, isUpperCase)}
                     disabled={isLoading}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 disabled:bg-indigo-500/50 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {isLoading ? "⏳ Oluşturuluyor..." : "HMAC Oluştur"}
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {isLoading ? t.generating : t.generateHmac}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Options */}
-            <div className="flex flex-wrap gap-4 p-3 bg-[#1a1d27] border border-white/8 rounded-lg">
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+            <div className="flex flex-wrap gap-4 p-3 bg-card border border-border rounded-lg">
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={isUpperCase}
-                        onChange={(e) => onUpperCaseChange(e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => onUpperCaseChange(checked)}
+                        
                     />
-                    Büyük Harf (Uppercase)
+                    {t.uppercase}
                 </label>
-                <span className="text-xs text-white/30 ml-2">
-          {algorithm}: {algoInfo.bit}-bit ({algoInfo.char} karakter) {algoInfo.security}
+                <span className="text-xs text-muted-foreground/80 ml-2">
+          {algorithm}: {algoInfo.bit}-bit ({algoInfo.char}{" "}{t.charsClose}{" "}{algoInfo.security}
         </span>
             </div>
 
@@ -290,107 +291,101 @@ export default function HmacGenerator() {
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input - Message */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Metin</span>
-                        <button
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.text}</span>
+                        <Button variant="outline" size="xs"
                             onClick={handlePaste}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <textarea
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder="Metin girin..."
+                        placeholder={t.enterTextPlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Input - Secret */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Secret Key</span>
-                        <button
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Secret Key</span>
+                        <Button variant="outline" size="xs"
                             onClick={handlePasteSecret}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <input
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Input
                         type="text"
                         value={secret}
                         onChange={(e) => onSecretChange(e.target.value)}
-                        placeholder="Secret key girin..."
-                        className="w-full p-4 font-mono text-sm bg-transparent text-white outline-none placeholder:text-white/20"
+                        placeholder={t.enterSecretKey}
+                        className="w-full p-4 font-mono text-sm rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
             </div>
 
             {/* Output */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-          <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+          <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
             HMAC-{algorithm.replace('SHA-', '')} Hash
           </span>
                     <div className="flex gap-1">
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={copyOutput}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Kopyala
-                        </button>
+                            {t.copy}
+                        </Button>
                     </div>
-                </div>
+                </CardHeader>
                 <div className="min-h-24 p-4 font-mono text-sm leading-relaxed overflow-auto">
-          <span className="text-yellow-300 break-all">
-            {output || "HMAC oluşturmak için metin ve secret girin..."}
+          <span className="text-warning break-all">
+            {output || t.hmacPlaceholder}
           </span>
                 </div>
-            </div>
+            </Card>
 
             {/* HMAC Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">HMAC Nedir?</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.whatIsHmac}</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
-                        <div>🔐 HMAC = Hash-based Message Authentication Code</div>
-                        <div>📝 Mesaj doğrulama ve bütünlük kontrolü</div>
-                        <div>🔑 Secret key ile hash oluşturur</div>
-                        <div>🛡️ API authentication, JWT, OAuth kullanılır</div>
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
+                        <div>{t.hmacMeaning}</div>
+                        <div>{t.hmacIntegrity}</div>
+                        <div>{t.hmacKey}</div>
+                        <div>{t.hmacUsedIn}</div>
                     </div>
-                </div>
+                </Card>
 
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Kullanım Alanları</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.useCases}</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
-                        <div>🔑 API authentication (AWS, Stripe)</div>
-                        <div>📦 JWT token doğrulama</div>
-                        <div>🔒 OAuth signature oluşturma</div>
-                        <div>📨 Mesaj bütünlüğü kontrolü</div>
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
+                        <div>{t.useApi}</div>
+                        <div>{t.useJwt}</div>
+                        <div>{t.useOauth}</div>
+                        <div>{t.useIntegrity}</div>
                     </div>
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

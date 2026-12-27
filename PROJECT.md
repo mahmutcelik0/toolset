@@ -1,0 +1,177 @@
+# toolsetapp — Proje İnceleme ve Yol Haritası
+
+Son güncelleme: 2026-12-26
+
+**Hedef:** Yarım kalan online araç sitesini tamamlayıp reklam geliri elde etmek.
+
+## 1. Genel bakış
+
+| Konu | Durum |
+|---|---|
+| Alan adı | toolsetapp.com (Cloudflare'den alındı; `www` adresine 308 ile yönleniyor) |
+| Barındırma | Şu an Vercel; reklam açılmadan önce Cloudflare'e taşınacak |
+| Teknoloji | Next.js 16.2.9, React 19, TypeScript, Tailwind 4, shadcn/ui (Base UI) |
+| Ölçüm | Vercel Analytics, Speed Insights |
+| Backend | Yok; tüm sayfalar statik, araçlar tarayıcıda çalışıyor |
+| Build | ✅ Başarılı (68 statik sayfa), TypeScript hatasız |
+| Lint | ⚠️ 18 hata, 33 uyarı |
+
+### Klasör yapısı
+
+```
+app/[lang]/<arac>/page.tsx   Her aracın sayfası (tüm diller için tek dosya)
+app/[lang]/category/[id]     Kategori sayfaları
+components/<grup>/           Araçların asıl kodu
+components/ToolLayout        Ortak araç sayfası (reklam alanları + ilgili araçlar)
+lib/tools.ts                 Araç kayıt defteri (metin içermez)
+lib/pages.ts                 Sayfa adresi -> araç kimliği
+lib/i18n/config.ts           Dil listesi
+lib/i18n/locales/<dil>/      Tüm metinler: ui, tools, pages, components (.json)
+```
+
+### Yeni dil ekleme
+
+1. `lib/i18n/locales/en` klasörünü `locales/<kod>` olarak kopyala ve değerleri çevir (anahtarları değiştirme).
+2. `lib/i18n/config.ts` içine bir satır ekle (ad + `ltr`/`rtl`).
+3. `npm run i18n:check` ile eksikleri gör. Eksik anahtar İngilizce görünür.
+
+Menü, sitemap, hreflang ve sayfalar otomatik oluşur.
+
+### Yeni araç ekleme
+
+1. `components/<grup>/AracAdi.tsx` yaz; metinleri `t` prop'uyla al.
+2. Metinleri her dilin `components.json`, `pages.json` dosyasına ekle.
+3. `lib/pages.ts` ve `app/[lang]/<arac>/page.tsx` ekle (örnek: `json-formatter`).
+4. `lib/tools.ts` kaydına `href` ekle; ad ve açıklama `tools.json` dosyasında.
+
+> Not: `AGENTS.md` uyarınca kod yazmadan önce `node_modules/next/dist/docs/` okunmalı.
+
+## 2. Araç durumu
+
+`lib/tools.ts` içinde 84 kayıt var: **57 çalışıyor, 27 "Coming Soon"**.
+(Base64 Encode ve Decode aynı sayfayı kullandığı için 56 araç sayfası var.)
+
+| Kategori | Hazır | Bekleyen |
+|---|---|---|
+| Developer | 50 | 14 |
+| Text | 7 | 0 |
+| PDF | 0 | 4 |
+| Image | 0 | 3 |
+| Converters | 0 | 2 |
+| SEO | 0 | 2 |
+| AI | 0 | 2 |
+
+- **Developer bekleyenler:** SQL formatter/minifier/beautifier, HTML/CSS/JS formatter, JS/HTML minifier, Lorem Ipsum, Fake Data, Random String, Password, QR üretici, QR okuyucu
+- **PDF:** PDF to Word, Merge, Split, Compress
+- **Image:** Compressor, WebP Converter, Resizer
+- **Converters:** CSV↔JSON
+- **SEO:** Meta Tag, Sitemap üretici
+- **AI:** Özetleyici, Kod açıklayıcı (API maliyeti doğurur)
+
+## 3. Tespit edilen sorunlar
+
+`[x]` = kodda düzeltildi (henüz deploy edilmedi). Maddeler ilk incelemedeki durumu anlatır.
+
+### 🔴 Kritik — yayın ve reklam onayını engelliyor
+
+- [ ] **Canlı site eski.** `/` 200 dönüyor, `/cidr-calculator` 404. Yerelde son eklenen network/API/time dosyaları commit edilmemiş.
+- [ ] **Yasal sayfalar yok.** Footer'daki `/about`, `/contact`, `/privacy`, `/terms` 404. AdSense için gizlilik politikası zorunlu.
+- [x] **Sitemap yok.** `/sitemap.xml` 404; `public/robots.txt` hâlâ `yourdomain.com` yazıyor.
+- [x] **Canonical adresleri yanlış.**
+  - Hepsi `www`'siz; site `www`'ye yönleniyor.
+  - `json-formatter` canonical'ı ana sayfayı gösteriyor (sayfa indekslenmeyebilir).
+  - `base64`, `css-minifier`, `regex-tester` sayfalarında canonical yok.
+- [ ] **AdSense entegrasyonu eksik.**
+  - AdSense script'i hiç yüklenmiyor, `adsbygoogle.push` çağrısı yok.
+  - `NEXT_PUBLIC_ADSENSE_ID` boş.
+  - `public/ads.txt` yok.
+  - Canlıya çıkarsa ziyaretçi "ADVERTISEMENT 2" yer tutucusu görür.
+  - Slot numaraları uydurma (`1234567890`, `0987654321`).
+- [ ] **Güvenlik açıkları.** `npm audit`: 22 açık (2 kritik). `next` 16.2.9 kritik (16.5.3'e güncellenebilir); `js-yaml` ve `fast-xml-parser` yüksek.
+
+### 🟠 Önemli — bozuk veya yanıltıcı
+
+- [ ] **IP Address Lookup kapatıldı (27.12.2026).** Geri açmak için: `lib/tools.ts` içindeki yorum satırları, `lib/pages.ts` kaydı, sayfa dosyası; `next.config.ts` yönlendirmesi silinecek. Neden: `http://ip-api.com` HTTPS sitede engellenir. Ayrıca ücretsiz planı ticari kullanıma kapalı; reklamlı sitede başka servis veya ücretli plan gerekir.
+- [ ] **HTTP Header Viewer ve REST Request Builder** tarayıcıdan istek atıyor. CORS yüzünden çoğu adres başarısız olur, başlıkların da yalnızca bir kısmı okunabilir. Çözüm: sunucu tarafı proxy (SSRF koruması ve hız sınırı şart).
+- [x] **Abartılı sayılar.** "500+ araç" yazıyor, gerçekte 57. Kategori kartlarındaki sayılar da uydurma (ör. PDF: 40, gerçekte 0).
+- [ ] **Boş kategoriler.** PDF, Image, Converters, SEO, AI sayfalarında tek çalışan araç yok.
+- [ ] **"Files stay in your browser" iddiası** IP/DNS sorgularında tam doğru değil (dış servise gidiyor).
+- [x] **UUID üretici** `Math.random` kullanıyor; `crypto.randomUUID()` olmalı.
+
+### 🟡 İyileştirme
+
+- [x] **Araç içleri çevrildi** (27.12.2026, 52 araç). Metinler `lib/i18n/locales/<dil>/components.json` içinde.
+- [ ] **İçerik zayıf.** Araç sayfalarında açıklama metni, kullanım örneği, SSS yok. SEO ve AdSense onayı için gerekli.
+- [ ] Lint hataları (`react-hooks/immutability` 7, `no-unescaped-entities` 7, diğer 4).
+- [ ] Mobilde header'da arama gizli.
+- [ ] Open Graph görseli, JSON-LD yapılandırılmış veri yok.
+- [ ] `README.md` varsayılan Next.js şablonu.
+- [ ] `.idea/` `.gitignore`'a eklenmeli.
+
+## 4. Yol haritası
+
+### Faz 1 — Yayına hazır hale getir
+1. Commit edilmemiş işi commit'le.
+2. Bağımlılıkları güncelle.
+3. Dil kararını ver (bkz. bölüm 5).
+4. Canonical, sitemap (`app/sitemap.ts`), robots (`app/robots.ts`) düzelt.
+5. Privacy, Terms, About, Contact sayfalarını ekle.
+6. Araç sayılarını gerçek veriden hesapla; boş kategorileri gizle.
+7. IP Lookup, Header Viewer, REST Builder'ı düzelt.
+8. Deploy et.
+
+### Faz 2 — SEO ve içerik
+1. Her araca özgün açıklama, örnek ve SSS ekle.
+2. Google Search Console'a sitemap gönder (doğrulama dosyası mevcut).
+3. Open Graph ve JSON-LD ekle.
+
+### Faz 3 — Cloudflare'e taşıma ve reklam
+Taşıma, site nihai hale geldiğinde ve reklam açılmadan **önce** yapılacak (Vercel Hobby planı reklama izin vermiyor).
+1. `next.config.ts` içine `output: "export"` ekle, build'i dene.
+2. Vercel Analytics ve Speed Insights'ı kaldır (istenirse Cloudflare Web Analytics).
+3. Repoyu Cloudflare'e bağla, alan adını yeni siteye yönlendir (`www` tercihi korunacak; `lib/site.ts`).
+4. Vercel projesini kapat.
+5. AdSense başvurusu yap.
+6. Script, `ads.txt`, gerçek slot ID'leri ekle.
+7. AB/İngiltere ziyaretçileri için Google onaylı çerez izni (CMP) kur.
+8. Reklam alanlarına sabit yükseklik ver (layout kayması olmasın).
+
+### Faz 4 — Büyüme
+Arama hacmi yüksek araçlar: Password Generator, QR üretici/okuyucu, Image Compressor/Resizer, PDF Merge/Split/Compress, CSV↔JSON. Hepsi tarayıcıda yapılabilir, sunucu maliyeti yok.
+
+**Beklenti:** Reklam geliri trafiğe bağlı. Geliştirici araçlarında rekabet yüksek ve reklam engelleyici kullanımı yaygın; ilk aylarda gelir çok düşük olur.
+
+## 5. Açık kararlar
+
+- [x] Site çok dilli olacak (şimdilik en + tr, ileride 10–20 dil).
+- [ ] Sırada hangi diller eklenecek? (Araç içleri çevrildikten sonra)
+- [x] Tema: gece siyahı `#04050A`, kobalt `#0245CA`, neon yeşil `#D3F51D` (yalnızca koyu).
+- [ ] AI araçları yapılacak mı? (API maliyeti)
+- [x] Barındırma: Cloudflare (ücretsiz plan).
+
+## 6. Çalışma günlüğü
+
+- **2026-12-26:** İlk repo incelemesi yapıldı, bu dosya oluşturuldu.
+- **2026-12-26:** Canonical adresleri, `sitemap.ts`, `robots.ts`, gerçek araç sayıları, boş kategorilerin gizlenmesi ve UUID üretimi düzeltildi. Build ve TypeScript başarılı; lint hataları duruyor. Commit/deploy yapılmadı.
+- **2026-12-26:** Çok dilli yapı kuruldu (`/en`, `/tr`; eski adresler `/en/...` adresine yönleniyor). Yerel sunucuda doğrulandı, görsel kontrol yapılmadı. Cloudflare'e statik export sırasında `next.config.ts` yönlendirmeleri `public/_redirects` dosyasına taşınmalı.
+- **2026-12-26:** `shadcn/ui` skill'leri eklendi (`.claude/skills/`). Arayüz işlerinde bu skill kullanılacak. Projede henüz `shadcn init` çalıştırılmadı (`components.json` yok).
+- **2026-12-26:** Yeni tema ve tasarım. Ortak arayüz shadcn bileşenleriyle yeniden yazıldı; araç içleri yalnızca yeni renk değişkenlerine taşındı (hâlâ kendi `<button>`/`<textarea>` öğelerini kullanıyor, çeviri sırasında shadcn'e geçirilecek). Reklam alanları yayıncı kimliği yokken artık gizli. Chrome'da arama, ⌘K, dil menüsü ve 59 İngilizce sayfa konsol hatasız denendi.
+
+## 7. Tasarım kuralları
+
+- Renkler yalnızca `app/globals.css` değişkenlerinden (`bg-card`, `text-primary` vb.); sabit renk yazma.
+- Neon yeşil: ana eylem (üstünde siyah yazı). Kobalt: vurgu yüzeyi (üstünde beyaz yazı); siyah zeminde yazı rengi yapma.
+- Başlıklar `font-heading` (Bricolage Grotesque), gövde Geist.
+- **2026-12-26:** Araçların içi shadcn bileşenlerine geçirildi (buton, panel, alanlar, onay ve seçim kutusu, bildirim). Özel 404 sayfası eklendi, yasal sayfalar yazılana kadar footer bağlantıları kaldırıldı. "Favorilerim" bölümü eklendi (`lib/favorites.ts`, tarayıcıda `localStorage`). Gizlilik politikasında bu yerel saklamadan söz edilmeli.
+
+## 8. Geliştirici araçları incelemesi (27.12.2026)
+
+Bulgular ve uygulama durumu [ROADMAP.md](ROADMAP.md) dosyasında tutulur.
+
+- Düzeltilen hesaplama mantığı `lib/` altında (`jwt`, `escape`, `date`, `cron`, `ip`, `diff`, `text`, `css`); testler `npm test`.
+- Araç metni kuralı: örnek veriler her dilde İngilizce; arayüz ve durum mesajları `lib/i18n/locales/*/components.json` içinden,
+  sayfadan `t` prop'u ile gelir (örnek: `components/json/`).
+- **27.12.2026:** IP Lookup kapatıldı; Encode, JWT ve Hash araçlarının metinleri `components.json`'a taşındı, örnekler İngilizce oldu.
+- **27.12.2026:** Regex ve Metin araçları da çeviri dosyasına taşındı (34/52). Kalan: Tarih/saat, API, Ağ, Diğer.
+- **27.12.2026:** Tarih/saat ve API araçları çevrildi (45/52). Ay/gün adları, göreli süre ve süre birimleri `Intl` ile üretiliyor (`lib/date.ts`; her dil dosyasında `time.dateLocale` anahtarı gerekir).
+- **27.12.2026:** Ağ ve kalan araçlar da çevrildi; çeviri aşaması bitti (52/52). Henüz commit yapılmadı.

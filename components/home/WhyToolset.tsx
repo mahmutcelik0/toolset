@@ -1,32 +1,29 @@
-const features = [
-  { icon: "⚡", title: "Fast", description: "All tools run instantly" },
-  { icon: "🔒", title: "Private", description: "Files stay in your browser" },
-  { icon: "💯", title: "Free", description: "No registration required" },
-  { icon: "🌎", title: "No Registration", description: "Start using tools immediately" },
-]
+import { Gift, Lock, UserRoundX, Zap } from "lucide-react"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 
-export default function WhyToolset() {
+export default function WhyToolset({ dict }: { dict: Dictionary }) {
+  const t = dict.ui
+  const features = [
+    { icon: Zap, title: t.fastTitle, description: t.fastText },
+    { icon: Lock, title: t.privateTitle, description: t.privateText },
+    { icon: Gift, title: t.freeTitle, description: t.freeText },
+    { icon: UserRoundX, title: t.signupTitle, description: t.signupText },
+  ]
+
   return (
-    <section className="px-6 py-16 border-t border-white/5">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-2xl font-semibold text-white mb-10 text-center">
-          Why toolsetapp?
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="text-center p-6 rounded-2xl bg-[#1e293b]/50 border border-white/5"
-            >
-              <span className="text-3xl" role="img" aria-hidden="true">
-                {f.icon}
-              </span>
-              <h3 className="mt-4 text-lg font-semibold text-white">{f.title}</h3>
-              <p className="mt-2 text-sm text-white/40">{f.description}</p>
-            </div>
-          ))}
-        </div>
+    <section className="mx-auto w-full max-w-6xl px-6 py-16">
+      <h2 className="mb-8 font-heading text-2xl font-bold tracking-tight">{t.whyTitle}</h2>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(({ icon: Icon, title, description }) => (
+          <Card key={title}>
+            <CardHeader className="gap-2">
+              <Icon className="mb-3 size-6 text-primary" aria-hidden="true" />
+              <CardTitle>{title}</CardTitle>
+              <CardDescription>{description}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
       </div>
     </section>
   )

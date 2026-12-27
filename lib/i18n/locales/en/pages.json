@@ -1,0 +1,338 @@
+{
+  "base64": {
+    "heading": "Base64 Encoder / Decoder",
+    "intro": "Encode text to Base64 or decode it back. Free, no registration required.",
+    "title": "Base64 Encoder & Decoder",
+    "description": "Encode text to Base64 or decode it back. Free online tool, no registration required."
+  },
+  "bcrypt-generator": {
+    "heading": "BCrypt Generator",
+    "intro": "Generate BCrypt hash from text. Free, no registration required.",
+    "title": "BCrypt Generator - Generate BCrypt Hash Online Free",
+    "description": "Generate BCrypt hash from text. Free online tool, no registration required."
+  },
+  "case-converter": {
+    "heading": "Case Converter",
+    "intro": "Convert text to different case formats. Free, no registration required.",
+    "title": "Case Converter - Convert Text Case Online Free",
+    "description": "Convert text to different case formats. Free online tool, no registration required."
+  },
+  "character-counter": {
+    "heading": "Character Counter",
+    "intro": "Count characters, letters, digits, spaces and special characters. Free, no registration required.",
+    "title": "Character Counter - Count Characters Online Free",
+    "description": "Count characters, letters, digits, spaces and special characters. Free online tool, no registration required."
+  },
+  "cidr-calculator": {
+    "heading": "CIDR Calculator",
+    "intro": "Calculate CIDR subnet information. Free, no registration required.",
+    "title": "CIDR Calculator - Calculate CIDR Subnet Information Online Free",
+    "description": "Calculate CIDR subnet information. Free online tool, no registration required."
+  },
+  "cron-expression-parser": {
+    "heading": "Cron Expression Parser",
+    "intro": "Parse cron expressions to human readable format. Free, no registration required.",
+    "title": "Cron Expression Parser - Parse Cron Expressions Online Free",
+    "description": "Parse cron expressions to human readable format. Free online tool, no registration required."
+  },
+  "cron-generator": {
+    "heading": "Cron Generator",
+    "intro": "Generate cron expressions with an easy interface. Free, no registration required.",
+    "title": "Cron Generator - Generate Cron Expressions Online Free",
+    "description": "Generate cron expressions with an easy interface. Free online tool, no registration required."
+  },
+  "css-minifier": {
+    "heading": "CSS Minifier & Beautifier",
+    "intro": "Minify CSS by removing whitespace. Free, no registration required.",
+    "title": "CSS Minifier & Beautifier",
+    "description": "Minify CSS by removing whitespace. Free online tool, no registration required."
+  },
+  "curl-generator": {
+    "heading": "CURL Generator",
+    "intro": "Generate CURL commands with an easy interface. Free, no registration required.",
+    "title": "CURL Generator - Generate CURL Commands Online Free",
+    "description": "Generate CURL commands with an easy interface. Free online tool, no registration required."
+  },
+  "date-difference-calculator": {
+    "heading": "Date Difference Calculator",
+    "intro": "Calculate difference between two dates. Free, no registration required.",
+    "title": "Date Difference Calculator - Calculate Date Difference Online Free",
+    "description": "Calculate difference between two dates. Free online tool, no registration required."
+  },
+  "dns-lookup": {
+    "heading": "DNS Lookup",
+    "intro": "Look up DNS records for any domain. Free, no registration required.",
+    "title": "DNS Lookup - DNS Lookup Tool Online Free",
+    "description": "Look up DNS records for any domain. Free online tool, no registration required."
+  },
+  "hmac-generator": {
+    "heading": "HMAC Generator",
+    "intro": "Generate HMAC hash with secret key. Free, no registration required.",
+    "title": "HMAC Generator - Generate HMAC Hash Online Free",
+    "description": "Generate HMAC hash with secret key. Free online tool, no registration required."
+  },
+  "html-decode": {
+    "heading": "HTML Decode",
+    "intro": "Decode HTML entities. Free, no registration required.",
+    "title": "HTML Decode - Decode HTML Entities Online Free",
+    "description": "Decode HTML entities. Free online tool, no registration required."
+  },
+  "html-encode": {
+    "heading": "HTML Encode",
+    "intro": "Encode HTML special characters. Free, no registration required.",
+    "title": "HTML Encode - Encode HTML Entities Online Free",
+    "description": "Encode HTML special characters. Free online tool, no registration required."
+  },
+  "http-header-viewer": {
+    "heading": "HTTP Header Viewer",
+    "intro": "View HTTP headers of any URL. Free, no registration required.",
+    "title": "HTTP Header Viewer - View HTTP Headers Online Free",
+    "description": "View HTTP headers of any URL. Free online tool, no registration required."
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTP Status Code Lookup",
+    "intro": "Look up HTTP status codes and their meanings. Free, no registration required.",
+    "title": "HTTP Status Code Lookup - HTTP Status Codes Reference Online Free",
+    "description": "Look up HTTP status codes and their meanings. Free online tool, no registration required."
+  },
+  "ip-address-lookup": {
+    "heading": "IP Address Lookup",
+    "intro": "Look up IP address information. Free, no registration required.",
+    "title": "IP Address Lookup - IP Address Information Online Free",
+    "description": "Look up IP address information. Free online tool, no registration required."
+  },
+  "json-diff-viewer": {
+    "heading": "JSON Diff Viewer",
+    "intro": "Compare two JSON objects side by side. Free, no registration required.",
+    "title": "JSON Diff Viewer - Compare JSON Online Free",
+    "description": "Compare two JSON objects side by side. Free online tool, no registration required."
+  },
+  "json-escape": {
+    "heading": "JSON Escape / Unescape",
+    "intro": "Escape or unescape JSON strings. Free, no registration required.",
+    "title": "JSON Escape / Unescape - Free Online Tool",
+    "description": "Escape or unescape JSON strings. Free online tool, no registration required."
+  },
+  "json-formatter": {
+    "heading": "JSON Formatter & Validator",
+    "intro": "Format, validate and beautify JSON. Free, no registration required.",
+    "title": "JSON Formatter & Validator",
+    "description": "Format, validate and beautify JSON. Free online tool, no registration required."
+  },
+  "json-minifier": {
+    "heading": "JSON Minifier",
+    "intro": "Compress JSON by removing whitespace. Free, no registration required.",
+    "title": "JSON Minifier - Compress & Minify JSON Online Free",
+    "description": "Compress JSON by removing whitespace. Free online tool, no registration required."
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schema Validator",
+    "intro": "Validate JSON against a JSON Schema. Free, no registration required.",
+    "title": "JSON Schema Validator - Validate JSON Online Free",
+    "description": "Validate JSON against a JSON Schema. Free online tool, no registration required."
+  },
+  "json-to-xml": {
+    "heading": "JSON to XML Converter",
+    "intro": "Convert JSON data to XML format. Free, no registration required.",
+    "title": "JSON to XML Converter - Free Online Tool",
+    "description": "Convert JSON data to XML format. Free online tool, no registration required."
+  },
+  "json-to-yaml": {
+    "heading": "JSON to YAML Converter",
+    "intro": "Convert JSON data to YAML format. Free, no registration required.",
+    "title": "JSON to YAML Converter - Free Online Tool",
+    "description": "Convert JSON data to YAML format. Free online tool, no registration required."
+  },
+  "json-validator": {
+    "heading": "JSON Validator",
+    "intro": "Check if JSON syntax is valid. Free, no registration required.",
+    "title": "JSON Validator - Check JSON Syntax Online Free",
+    "description": "Check if JSON syntax is valid. Free online tool, no registration required."
+  },
+  "jwt-decoder": {
+    "heading": "JWT Decoder",
+    "intro": "Decode JWT tokens and view header and payload. Free, no registration required.",
+    "title": "JWT Decoder - Decode JWT Tokens Online Free",
+    "description": "Decode JWT tokens and view header and payload. Free online tool, no registration required."
+  },
+  "jwt-encoder": {
+    "heading": "JWT Encoder",
+    "intro": "Generate JWT tokens from header and payload. Free, no registration required.",
+    "title": "JWT Encoder - Generate JWT Tokens Online Free",
+    "description": "Generate JWT tokens from header and payload. Free online tool, no registration required."
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWT Expiry Checker",
+    "intro": "Check JWT token expiration and remaining time. Free, no registration required.",
+    "title": "JWT Expiry Checker - Check JWT Token Expiration Online Free",
+    "description": "Check JWT token expiration and remaining time. Free online tool, no registration required."
+  },
+  "md5-generator": {
+    "heading": "MD5 Generator",
+    "intro": "Generate MD5 hash from text. Free, no registration required.",
+    "title": "MD5 Generator - Generate MD5 Hash Online Free",
+    "description": "Generate MD5 hash from text. Free online tool, no registration required."
+  },
+  "nano-id-generator": {
+    "heading": "Nano ID Generator",
+    "intro": "Generate secure, URL-friendly Nano IDs. Free, no registration required.",
+    "title": "Nano ID Generator - Generate Nano IDs Online Free",
+    "description": "Generate secure, URL-friendly Nano IDs. Free online tool, no registration required."
+  },
+  "port-number-reference": {
+    "heading": "Port Number Reference",
+    "intro": "Reference for TCP and UDP port numbers. Free, no registration required.",
+    "title": "Port Number Reference - Common Port Numbers Reference Online Free",
+    "description": "Reference for TCP and UDP port numbers. Free online tool, no registration required."
+  },
+  "regex-cheat-sheet": {
+    "heading": "Regex Cheat Sheet",
+    "intro": "Quick reference for regex syntax. Free, no registration required.",
+    "title": "Regex Cheat Sheet - Quick Reference for Regular Expressions",
+    "description": "Quick reference for regex syntax. Free online tool, no registration required."
+  },
+  "regex-generator": {
+    "heading": "Regex Generator",
+    "intro": "Generate regular expressions from text. Free, no registration required.",
+    "title": "Regex Generator - Create Regular Expressions Online Free",
+    "description": "Generate regular expressions from text. Free online tool, no registration required."
+  },
+  "regex-replace-tester": {
+    "heading": "Regex Replace Tester",
+    "intro": "Test regular expression replacements. Free, no registration required.",
+    "title": "Regex Replace Tester - Test Regular Expression Replacements",
+    "description": "Test regular expression replacements. Free online tool, no registration required."
+  },
+  "regex-tester": {
+    "heading": "Regex Tester",
+    "intro": "Test regular expressions with live matching. Free, no registration required.",
+    "title": "Regex Tester",
+    "description": "Test regular expressions with live matching. Free online tool, no registration required."
+  },
+  "remove-duplicate-lines": {
+    "heading": "Remove Duplicate Lines",
+    "intro": "Remove duplicate lines from text. Free, no registration required.",
+    "title": "Remove Duplicate Lines - Remove Duplicate Lines Online Free",
+    "description": "Remove duplicate lines from text. Free online tool, no registration required."
+  },
+  "rest-request-builder": {
+    "heading": "REST Request Builder",
+    "intro": "Build and test REST API requests. Free, no registration required.",
+    "title": "REST Request Builder - Build and Test REST API Requests Online Free",
+    "description": "Build and test REST API requests. Free online tool, no registration required."
+  },
+  "reverse-text": {
+    "heading": "Reverse Text",
+    "intro": "Reverse text, words, lines or characters. Free, no registration required.",
+    "title": "Reverse Text - Reverse Text Online Free",
+    "description": "Reverse text, words, lines or characters. Free online tool, no registration required."
+  },
+  "sha1-generator": {
+    "heading": "SHA-1 Generator",
+    "intro": "Generate SHA-1 hash from text. Free, no registration required.",
+    "title": "SHA-1 Generator - Generate SHA-1 Hash Online Free",
+    "description": "Generate SHA-1 hash from text. Free online tool, no registration required."
+  },
+  "sha256-generator": {
+    "heading": "SHA-256 Generator",
+    "intro": "Generate SHA-256 hash from text. Free, no registration required.",
+    "title": "SHA-256 Generator - Generate SHA-256 Hash Online Free",
+    "description": "Generate SHA-256 hash from text. Free online tool, no registration required."
+  },
+  "sha512-generator": {
+    "heading": "SHA-512 Generator",
+    "intro": "Generate SHA-512 hash from text. Free, no registration required.",
+    "title": "SHA-512 Generator - Generate SHA-512 Hash Online Free",
+    "description": "Generate SHA-512 hash from text. Free online tool, no registration required."
+  },
+  "sort-lines": {
+    "heading": "Sort Lines",
+    "intro": "Sort text lines alphabetically, by length, numerically or randomly. Free, no registration required.",
+    "title": "Sort Lines - Sort Text Lines Online Free",
+    "description": "Sort text lines alphabetically, by length, numerically or randomly. Free online tool, no registration required."
+  },
+  "subnet-calculator": {
+    "heading": "Subnet Calculator",
+    "intro": "Calculate subnet information. Free, no registration required.",
+    "title": "Subnet Calculator - Calculate Subnet Information Online Free",
+    "description": "Calculate subnet information. Free online tool, no registration required."
+  },
+  "text-diff": {
+    "heading": "Text Diff",
+    "intro": "Compare two texts and see differences. Free, no registration required.",
+    "title": "Text Diff - Compare Text Online Free",
+    "description": "Compare two texts and see differences. Free online tool, no registration required."
+  },
+  "timestamp-generator": {
+    "heading": "Timestamp Generator",
+    "intro": "Generate timestamps in various formats. Free, no registration required.",
+    "title": "Timestamp Generator - Generate Timestamps Online Free",
+    "description": "Generate timestamps in various formats. Free online tool, no registration required."
+  },
+  "timezone-converter": {
+    "heading": "Timezone Converter",
+    "intro": "Convert time between different timezones. Free, no registration required.",
+    "title": "Timezone Converter - Convert Time Between Timezones Online Free",
+    "description": "Convert time between different timezones. Free online tool, no registration required."
+  },
+  "unicode-decode": {
+    "heading": "Unicode Decode",
+    "intro": "Decode Unicode to text. Free, no registration required.",
+    "title": "Unicode Decode - Decode Unicode to Text Online Free",
+    "description": "Decode Unicode to text. Free online tool, no registration required."
+  },
+  "unicode-encode": {
+    "heading": "Unicode Encode",
+    "intro": "Encode text to Unicode format. Free, no registration required.",
+    "title": "Unicode Encode - Encode Text to Unicode Online Free",
+    "description": "Encode text to Unicode format. Free online tool, no registration required."
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unix Timestamp Converter",
+    "intro": "Convert Unix timestamps to readable dates. Free, no registration required.",
+    "title": "Unix Timestamp Converter - Convert Unix Timestamps Online Free",
+    "description": "Convert Unix timestamps to readable dates. Free online tool, no registration required."
+  },
+  "url-decode": {
+    "heading": "URL Decoder",
+    "intro": "Decode encoded URLs. Free, no registration required.",
+    "title": "URL Decoder - Decode URLs Online Free",
+    "description": "Decode encoded URLs. Free online tool, no registration required."
+  },
+  "url-encode": {
+    "heading": "URL Encode",
+    "intro": "Encode URLs. Free, no registration required.",
+    "title": "URL Encode - Encode URLs Online Free",
+    "description": "Encode URLs. Free online tool, no registration required."
+  },
+  "user-agent-parser": {
+    "heading": "User Agent Parser",
+    "intro": "Parse user agent strings to detect browser, OS and device. Free, no registration required.",
+    "title": "User Agent Parser - Parse User Agent Strings Online Free",
+    "description": "Parse user agent strings to detect browser, OS and device. Free online tool, no registration required."
+  },
+  "uuid-generator": {
+    "heading": "UUID Generator",
+    "intro": "Generate UUID v4 (Universally Unique Identifier). Free, no registration required.",
+    "title": "UUID Generator - Generate UUID v4 Online Free",
+    "description": "Generate UUID v4 (Universally Unique Identifier). Free online tool, no registration required."
+  },
+  "word-counter": {
+    "heading": "Word Counter",
+    "intro": "Count words, characters, sentences and paragraphs. Free, no registration required.",
+    "title": "Word Counter - Count Words, Characters, Sentences Online Free",
+    "description": "Count words, characters, sentences and paragraphs. Free online tool, no registration required."
+  },
+  "xml-to-json": {
+    "heading": "XML to JSON Converter",
+    "intro": "Convert XML data to JSON format. Free, no registration required.",
+    "title": "XML to JSON Converter - Free Online Tool",
+    "description": "Convert XML data to JSON format. Free online tool, no registration required."
+  },
+  "yaml-to-json": {
+    "heading": "YAML to JSON Converter",
+    "intro": "Convert YAML data to JSON format. Free, no registration required.",
+    "title": "YAML to JSON Converter - Free Online Tool",
+    "description": "Convert YAML data to JSON format. Free online tool, no registration required."
+  }
+}

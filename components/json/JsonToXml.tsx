@@ -1,24 +1,31 @@
 "use client"
 
+import { format as fill } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
 import { XMLBuilder } from "fast-xml-parser"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
 const SAMPLE = `{
-  "kullanici": {
+  "user": {
     "id": 1,
-    "ad": "Ahmet Yılmaz",
-    "email": "ahmet@ornek.com",
-    "aktif": true,
-    "roller": {
-      "rol": ["admin", "editor"]
+    "name": "John Smith",
+    "email": "john@example.com",
+    "active": true,
+    "roles": {
+      "role": ["admin", "editor"]
     },
-    "adres": {
-      "sehir": "İstanbul",
-      "posta": "34000"
+    "address": {
+      "city": "London",
+      "zip": "34000"
     }
   },
-  "toplam": 42,
-  "zaman_damgasi": null
+  "total": 42,
+  "timestamp": null
 }`
 
 type Status = {
@@ -27,16 +34,16 @@ type Status = {
     meta?: string
 }
 
-export default function JsonToXml() {
+export default function JsonToXml({ t }: { t: Dictionary["components"]["json"] }) {
     const [input, setInput] = useState<string>(SAMPLE)
     const [output, setOutput] = useState<string>("")
     const [rootName, setRootName] = useState<string>("root")
     const [format, setFormat] = useState<boolean>(true)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "JSON girip Dönüştür butonuna tıklayın"
+        msg: t.jsonHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
@@ -46,7 +53,7 @@ export default function JsonToXml() {
             setOutput("")
             setStatus({
                 type: "idle",
-                msg: "JSON girin veya yapıştırın"
+                msg: t.pasteJson
             })
             return
         }
@@ -56,7 +63,13 @@ export default function JsonToXml() {
 
             // Önce XML için wrapper oluşturalım
             const wrappedData: Record<string, unknown> = {}
-            wrappedData[root || "root"] = parsed
+            // XML tek kök ister: kök dizi <item> öğelerine sarılır; anahtarlar geçerli etiket adına çevrilir
+            const tagName = (key: string) => key.replace(/[^\p{L}\p{N}_.\-@]/gu, "_").replace(/^(?![\p{L}_@])/u, "_")
+            const safe = (value: unknown): unknown =>
+                Array.isArray(value) ? value.map(safe)
+                    : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [tagName(k), safe(v)]))
+                        : value
+            wrappedData[tagName(root || "root")] = Array.isArray(parsed) ? { item: safe(parsed) } : safe(parsed)
 
             // XML Builder oluştur
             const builder = new XMLBuilder({
@@ -74,18 +87,18 @@ export default function JsonToXml() {
 
             setStatus({
                 type: "ok",
-                msg: "✅ JSON başarıyla XML'e dönüştürüldü",
-                meta: `${byteSize} byte · ${lineCount} satır`
+                msg: t.jsonToXml,
+                meta: fill(t.bytesLines, { bytes: byteSize, lines: lineCount })
             })
         } catch (e) {
             const error = e as Error
             setOutput("")
             setStatus({
                 type: "error",
-                msg: `❌ Geçersiz JSON: ${error.message}`
+                msg: fill(t.invalidJsonError, { error: error.message })
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -120,7 +133,7 @@ export default function JsonToXml() {
         setOutput("")
         setStatus({
             type: "idle",
-            msg: "JSON girin veya yapıştırın"
+            msg: t.pasteJson
         })
     }
 
@@ -131,33 +144,30 @@ export default function JsonToXml() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         const text = document.getElementById("xml-output")?.innerText ?? ""
         if (!text) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // İndir
     const downloadOutput = () => {
         const text = document.getElementById("xml-output")?.innerText ?? ""
         if (!text) {
-            showToast("İndirilecek çıktı yok")
+            showToast(t.nothingToDownload)
             return
         }
         const a = document.createElement("a")
         a.href = URL.createObjectURL(new Blob([text], { type: "application/xml" }))
         a.download = "output.xml"
         a.click()
-        showToast("İndiriliyor…")
+        showToast(t.downloading)
     }
 
     // Yapıştır
@@ -167,21 +177,21 @@ export default function JsonToXml() {
             setInput(text)
             convert(text, rootName, format)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // XML output'u highlight et (basit highlight)
@@ -218,125 +228,103 @@ export default function JsonToXml() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => convert(input, rootName, format)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Dönüştür
-                </button>
-                <div className="w-px h-5 bg-white/10" />
+                    {t.convert}{" "}</Button>
+                <div className="w-px h-5 bg-foreground/10" />
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Root Element:</label>
-                    <input
+                    <label className="text-xs text-muted-foreground">{t.rootElement}</label>
+                    <Input
                         type="text"
                         value={rootName}
                         onChange={(e) => onRootNameChange(e.target.value)}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400 w-24"
+                        className="text-sm w-24"
                         placeholder="root"
                     />
                 </div>
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Format:</label>
-                    <button
+                    <label className="text-xs text-muted-foreground">{t.formatLabel}</label>
+                    <Button variant={format ? "default" : "outline"}
                         onClick={() => onFormatChange(true)}
-                        className={`h-8 px-3 rounded-lg text-sm transition-colors ${
-                            format
-                                ? "bg-indigo-500 text-white"
-                                : "bg-white/5 hover:bg-white/10 text-white/60"
-                        }`}
+                        
                     >
-                        Pretty
-                    </button>
-                    <button
+                        {t.pretty}{" "}</Button>
+                    <Button variant={!format ? "default" : "outline"}
                         onClick={() => onFormatChange(false)}
-                        className={`h-8 px-3 rounded-lg text-sm transition-colors ${
-                            !format
-                                ? "bg-indigo-500 text-white"
-                                : "bg-white/5 hover:bg-white/10 text-white/60"
-                        }`}
+                        
                     >
-                        Minify
-                    </button>
+                        {t.minify}{" "}</Button>
                 </div>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}{" "}</Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
+                    {t.sample}{" "}</Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input - JSON */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JSON</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JSON</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={handlePaste}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Yapıştır
-                            </button>
+                                {t.paste}{" "}</Button>
                         </div>
-                    </div>
-                    <textarea
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
                         placeholder='{ "key": "value" }'
                         spellCheck={false}
-                        className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output - XML */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">XML</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">XML</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
-                            <button
+                                {t.copy}{" "}</Button>
+                            <Button variant="outline" size="xs"
                                 onClick={downloadOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                İndir
-                            </button>
+                                {t.download}{" "}</Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div
                         id="xml-output"
                         className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed overflow-auto whitespace-pre select-text"
                         dangerouslySetInnerHTML={{ __html: highlightXml(output) }}
                     />
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

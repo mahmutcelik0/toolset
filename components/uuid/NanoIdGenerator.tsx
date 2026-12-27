@@ -1,7 +1,15 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useEffect, useRef } from "react"
 import { nanoid, customAlphabet } from "nanoid"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Input } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Card, CardHeader } from "@/components/ui/card"
 
 type Status = {
     type: "idle" | "ok" | "error"
@@ -11,7 +19,7 @@ type Status = {
 
 type AlphabetType = "default" | "numbers" | "letters" | "alphanumeric" | "hex" | "custom"
 
-export default function NanoIdGenerator() {
+export default function NanoIdGenerator({ t }: { t: Dictionary["components"]["other"] }) {
     const [nanoId, setNanoId] = useState<string>("")
     const [count, setCount] = useState<number>(1)
     const [ids, setIds] = useState<string[]>([])
@@ -20,9 +28,9 @@ export default function NanoIdGenerator() {
     const [customAlphabetStr, setCustomAlphabetStr] = useState<string>("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Nano ID oluşturmak için butona tıklayın"
+        msg: t.clickTheButtonToGenerate
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [isUpperCase, setIsUpperCase] = useState<boolean>(false)
     const [autoGenerate, setAutoGenerate] = useState<boolean>(false)
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
@@ -51,7 +59,7 @@ export default function NanoIdGenerator() {
         if (!alphabet || alphabet.length === 0) {
             setStatus({
                 type: "error",
-                msg: "❌ Geçersiz alfabe"
+                msg: t.invalidAlphabet
             })
             return ""
         }
@@ -64,19 +72,19 @@ export default function NanoIdGenerator() {
             setNanoId(id)
             setStatus({
                 type: "ok",
-                msg: "✅ Nano ID oluşturuldu",
-                meta: `${id.length} karakter · ${alphabetType}`
+                msg: t.nanoIdGenerated,
+                meta: format(t.charsAlphabet, { count: id.length, alphabet: alphabetType })
             })
             return id
         } catch (e) {
             const error = e as Error
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
             return ""
         }
-    }, [generateNanoId, alphabets])
+    }, [generateNanoId, alphabets, t])
 
     // Çoklu Nano ID oluştur
     const generateMultipleIds = useCallback((size: number, alphabetType: AlphabetType, upperCase: boolean, count: number) => {
@@ -84,7 +92,7 @@ export default function NanoIdGenerator() {
         if (!alphabet || alphabet.length === 0) {
             setStatus({
                 type: "error",
-                msg: "❌ Geçersiz alfabe"
+                msg: t.invalidAlphabet
             })
             return []
         }
@@ -101,19 +109,19 @@ export default function NanoIdGenerator() {
             setIds(ids)
             setStatus({
                 type: "ok",
-                msg: `✅ ${count} Nano ID oluşturuldu`,
-                meta: `${size} karakter · ${alphabetType}`
+                msg: format(t.nanoGenerated, { count }),
+                meta: format(t.charsAlphabet, { count: size, alphabet: alphabetType })
             })
             return ids
         } catch (e) {
             const error = e as Error
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
             return []
         }
-    }, [generateNanoId, alphabets])
+    }, [generateNanoId, alphabets, t])
 
     // Ana oluşturma fonksiyonu
     const generate = useCallback(() => {
@@ -121,17 +129,18 @@ export default function NanoIdGenerator() {
         if (!currentAlphabet || currentAlphabet.length === 0) {
             setStatus({
                 type: "error",
-                msg: "❌ Geçersiz alfabe"
+                msg: t.invalidAlphabet
             })
             return
         }
+
 
         if (count === 1) {
             generateSingleId(length, alphabetType, isUpperCase)
         } else {
             generateMultipleIds(length, alphabetType, isUpperCase, count)
         }
-    }, [length, alphabetType, isUpperCase, count, customAlphabetStr, alphabets, generateSingleId, generateMultipleIds])
+    }, [length, alphabetType, isUpperCase, count, customAlphabetStr, alphabets, generateSingleId, generateMultipleIds, t])
 
     // İlk yükleme - sadece bir kere çalışsın
     useEffect(() => {
@@ -164,25 +173,22 @@ export default function NanoIdGenerator() {
     }, [autoGenerate, generate])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala - Tek
     const copySingle = () => {
         if (!nanoId) {
-            showToast("Kopyalanacak ID yok")
+            showToast(t.noIdToCopy)
             return
         }
-        navigator.clipboard.writeText(nanoId).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(nanoId).then(() => showToast(t.copied))
     }
 
     // Kopyala - Çoklu
     const copyMultiple = (id: string, index: number) => {
         navigator.clipboard.writeText(id).then(() => {
             setCopiedIndex(index)
-            showToast(`#${index + 1} kopyalandı ✓`)
+            showToast(format(t.itemCopied, { number: index + 1 }))
             setTimeout(() => setCopiedIndex(null), 1500)
         })
     }
@@ -190,17 +196,17 @@ export default function NanoIdGenerator() {
     // Hepsini kopyala
     const copyAll = () => {
         if (ids.length === 0) {
-            showToast("Kopyalanacak ID yok")
+            showToast(t.noIdToCopy)
             return
         }
         const text = ids.join('\n')
-        navigator.clipboard.writeText(text).then(() => showToast(`${ids.length} ID kopyalandı ✓`))
+        navigator.clipboard.writeText(text).then(() => showToast(format(t.idsCopied, { count: ids.length })))
     }
 
     // ID'leri indir
     const downloadIds = () => {
         if (ids.length === 0 && !nanoId) {
-            showToast("İndirilecek ID yok")
+            showToast(t.noIdToDownload)
             return
         }
         const text = ids.length > 0 ? ids.join('\n') : nanoId
@@ -208,7 +214,7 @@ export default function NanoIdGenerator() {
         a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
         a.download = `nanoids_${Date.now()}.txt`
         a.click()
-        showToast("İndiriliyor…")
+        showToast(t.downloading)
     }
 
     // Temizle
@@ -217,28 +223,34 @@ export default function NanoIdGenerator() {
         setIds([])
         setStatus({
             type: "idle",
-            msg: "Nano ID oluşturmak için butona tıklayın"
+            msg: t.clickTheButtonToGenerate
         })
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
+
+    // Zamanlayıcı, alfabe güncellendikten sonraki fonksiyonu çağırmalı
+    const latestGenerate = useRef(generate)
+    useEffect(() => {
+        latestGenerate.current = generate
+    })
 
     // Alfabe değişikliği
     const onAlphabetChange = (type: AlphabetType) => {
         setAlphabetType(type)
         if (type !== "custom") {
-            setTimeout(() => generate(), 100)
+            setTimeout(() => latestGenerate.current(), 100)
         }
     }
 
@@ -246,114 +258,114 @@ export default function NanoIdGenerator() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={generate}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {count === 1 ? "Oluştur" : `${count} Adet Oluştur`}
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {count === 1 ? t.generate : format(t.generateMany, { count })}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={downloadIds}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    İndir
-                </button>
+                    {t.download}
+                </Button>
             </div>
 
             {/* Options */}
-            <div className="flex flex-wrap items-center gap-4 p-3 bg-[#1a1d27] border border-white/8 rounded-lg">
+            <div className="flex flex-wrap items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Adet:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.count}</label>
+                    <NativeSelect
                         value={count}
                         onChange={(e) => setCount(parseInt(e.target.value))}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400"
+                        
                     >
                         {[1, 5, 10, 25, 50, 100].map((num) => (
-                            <option key={num} value={num}>{num}</option>
+                            <NativeSelectOption key={num} value={num}>{num}</NativeSelectOption>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Uzunluk:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.length}</label>
+                    <NativeSelect
                         value={length}
                         onChange={(e) => setLength(parseInt(e.target.value))}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400"
+                        
                     >
                         {[6, 8, 10, 12, 16, 21, 32, 64].map((num) => (
-                            <option key={num} value={num}>{num}</option>
+                            <NativeSelectOption key={num} value={num}>{num}</NativeSelectOption>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Alfabe:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.alphabet}</label>
+                    <NativeSelect
                         value={alphabetType}
                         onChange={(e) => onAlphabetChange(e.target.value as AlphabetType)}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400"
+                        
                     >
-                        <option value="default">Varsayılan</option>
-                        <option value="alphanumeric">Alfanümerik</option>
-                        <option value="letters">Harf</option>
-                        <option value="numbers">Sayı</option>
-                        <option value="hex">Hex</option>
-                        <option value="custom">Özel</option>
-                    </select>
+                        <NativeSelectOption value="default">{t.default}</NativeSelectOption>
+                        <NativeSelectOption value="alphanumeric">{t.alphanumeric}</NativeSelectOption>
+                        <NativeSelectOption value="letters">{t.letters}</NativeSelectOption>
+                        <NativeSelectOption value="numbers">{t.numbers}</NativeSelectOption>
+                        <NativeSelectOption value="hex">Hex</NativeSelectOption>
+                        <NativeSelectOption value="custom">{t.custom}</NativeSelectOption>
+                    </NativeSelect>
                 </div>
 
                 {alphabetType === "custom" && (
                     <div className="flex items-center gap-2">
-                        <label className="text-xs text-white/40">Karakterler:</label>
-                        <input
+                        <label className="text-xs text-muted-foreground">{t.characters}</label>
+                        <Input
                             type="text"
                             value={customAlphabetStr}
                             onChange={(e) => setCustomAlphabetStr(e.target.value)}
-                            className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400 w-48"
+                            className="text-sm w-48"
                             placeholder="ABCDEFGH..."
                         />
                     </div>
                 )}
 
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={isUpperCase}
-                        onChange={(e) => {
-                            setIsUpperCase(e.target.checked)
+                        onCheckedChange={(checked) => {
+                            setIsUpperCase(checked)
                             if (nanoId) {
-                                setNanoId(e.target.checked ? nanoId.toUpperCase() : nanoId.toLowerCase())
+                                setNanoId(checked ? nanoId.toUpperCase() : nanoId.toLowerCase())
                             }
                             if (ids.length > 0) {
-                                setIds(ids.map(id => e.target.checked ? id.toUpperCase() : id.toLowerCase()))
+                                setIds(ids.map(id => checked ? id.toUpperCase() : id.toLowerCase()))
                             }
                         }}
-                        className="accent-indigo-500"
+                        
                     />
-                    Büyük Harf
+                    {t.uppercase}
                 </label>
 
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={autoGenerate}
-                        onChange={(e) => setAutoGenerate(e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => setAutoGenerate(checked)}
+                        
                     />
-                    Auto-Generate
+                    {t.autoGenerate}
                 </label>
 
-                <span className="text-xs text-white/30 ml-auto">
-          Nano ID · {length} karakter
+                <span className="text-xs text-muted-foreground/80 ml-auto">
+          Nano ID · {length} {t.charsWord}
         </span>
             </div>
 
@@ -361,105 +373,99 @@ export default function NanoIdGenerator() {
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Single ID */}
             {count === 1 && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Nano ID</span>
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Nano ID</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copySingle}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="p-4 font-mono text-sm">
-            <span className="text-yellow-300 break-all">
-              {nanoId || "Nano ID oluşturmak için butona tıklayın..."}
+            <span className="text-warning break-all">
+              {nanoId || t.clickTheButtonToGenerate2}
             </span>
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* Multiple IDs */}
             {count > 1 && ids.length > 0 && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
               {ids.length} Nano ID
             </span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyAll}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Hepsini Kopyala
-                            </button>
+                                {t.copyAll3}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="p-4 max-h-64 overflow-auto space-y-1">
                         {ids.map((id, index) => (
                             <div
                                 key={index}
                                 className={`flex items-center justify-between p-2 rounded-lg transition-colors ${
-                                    copiedIndex === index ? 'bg-emerald-500/20' : 'hover:bg-white/5'
+                                    copiedIndex === index ? 'bg-success/20' : 'hover:bg-foreground/5'
                                 }`}
                             >
-                <span className="font-mono text-sm text-white/80 break-all">
+                <span className="font-mono text-sm text-foreground/80 break-all">
                   #{index + 1} {id}
                 </span>
-                                <button
+                                <Button variant="outline" size="xs"
                                     onClick={() => copyMultiple(id, index)}
-                                    className="ml-2 text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors shrink-0"
+                                    className="ml-2 shrink-0"
                                 >
                                     {copiedIndex === index ? '✅' : '📋'}
-                                </button>
+                                </Button>
                             </div>
                         ))}
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Nano ID Nedir?</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.whatIsNanoId}</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
-                        <div>📌 Nano ID = Küçük, güvenli, URL dostu ID</div>
-                        <div>🔢 Varsayılan: 21 karakter (126-bit)</div>
-                        <div>📋 Alfabe: A-Z, a-z, 0-9, _, -</div>
-                        <div>🎲 Kriptografik olarak güvenli</div>
-                        <div>⚡ UUID'den daha hızlı</div>
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
+                        <div>{t.nanoIdASmallSecure}</div>
+                        <div>{t.default21Characters126Bit}</div>
+                        <div>{t.alphabetAZAZ}</div>
+                        <div>{t.cryptographicallySecure}</div>
+                        <div>{t.fasterThanUuid}</div>
                     </div>
-                </div>
+                </Card>
 
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Nano ID vs UUID</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Nano ID vs UUID</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
-                        <div>🔹 Nano ID: 21 karakter (126-bit)</div>
-                        <div>🔹 UUID v4: 36 karakter (128-bit)</div>
-                        <div>🔹 Nano ID %40 daha kısa</div>
-                        <div>🔹 Nano ID URL dostu (_ ve -)</div>
-                        <div>🔹 Nano ID daha hızlı</div>
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
+                        <div>{t.nanoLength}</div>
+                        <div>{t.uuidLengthInfo}</div>
+                        <div>{t.nanoIdIs40Shorter}</div>
+                        <div>{t.nanoIdIsUrlFriendly}</div>
+                        <div>{t.nanoIdIsFaster}</div>
                     </div>
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,6 +1,14 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { signHmacJwt } from "@/lib/jwt"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { Input } from "@/components/ui/input"
 
 const SAMPLE_HEADER = `{
   "alg": "HS256",
@@ -9,10 +17,10 @@ const SAMPLE_HEADER = `{
 
 const SAMPLE_PAYLOAD = `{
   "sub": "1234567890",
-  "name": "Ahmet Yılmaz",
+  "name": "John Smith",
   "iat": 1516239022,
-  "exp": 1748765422,
-  "email": "ahmet@ornek.com",
+  "exp": 1893456000,
+  "email": "john@example.com",
   "roles": ["user", "admin"]
 }`
 
@@ -31,7 +39,7 @@ interface JwtResult {
     signature: string
 }
 
-export default function JwtEncoder() {
+export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }) {
     const [header, setHeader] = useState<string>(SAMPLE_HEADER)
     const [payload, setPayload] = useState<string>(SAMPLE_PAYLOAD)
     const [secret, setSecret] = useState<string>(SAMPLE_SECRET)
@@ -39,9 +47,9 @@ export default function JwtEncoder() {
     const [result, setResult] = useState<JwtResult | null>(null)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Header, payload ve secret girip Encode'a tıklayın"
+        msg: t.jwtEncodeHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [showRaw, setShowRaw] = useState<boolean>(false)
 
     // UTF-8 string'i ArrayBuffer'a çevir (btoa için)
@@ -78,40 +86,13 @@ export default function JwtEncoder() {
         return decoder.decode(bytes)
     }
 
-    // HMAC SHA-256 signature
-    const signJWT = async (headerB64: string, payloadB64: string, secretKey: string): Promise<string> => {
-        const data = `${headerB64}.${payloadB64}`
-        const encoder = new TextEncoder()
-        const keyData = encoder.encode(secretKey)
-        const messageData = encoder.encode(data)
-
-        const cryptoKey = await crypto.subtle.importKey(
-            'raw',
-            keyData,
-            { name: 'HMAC', hash: { name: 'SHA-256' } },
-            false,
-            ['sign']
-        )
-
-        const signature = await crypto.subtle.sign(
-            'HMAC',
-            cryptoKey,
-            messageData
-        )
-
-        const uint8Array = new Uint8Array(signature)
-        const binaryString = utf8ToBinary(String.fromCharCode(...uint8Array))
-        const base64 = btoa(binaryString)
-        return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-    }
-
     // JWT Encode
     const encodeJwt = useCallback(async (hdr: string, pld: string, sec: string, alg: string) => {
         if (!hdr.trim() || !pld.trim() || !sec.trim()) {
             setResult(null)
             setStatus({
                 type: "idle",
-                msg: "Header, payload ve secret girin"
+                msg: t.jwtMissing
             })
             return
         }
@@ -130,7 +111,7 @@ export default function JwtEncoder() {
             const headerB64 = base64UrlEncode(headerStr)
             const payloadB64 = base64UrlEncode(payloadStr)
 
-            const signature = await signJWT(headerB64, payloadB64, sec)
+            const signature = await signHmacJwt(`${headerB64}.${payloadB64}`, sec, alg)
             const token = `${headerB64}.${payloadB64}.${signature}`
 
             setResult({
@@ -142,18 +123,18 @@ export default function JwtEncoder() {
 
             setStatus({
                 type: "ok",
-                msg: "✅ JWT encoded successfully",
-                meta: `${token.length} characters`
+                msg: t.jwtEncoded,
+                meta: format(t.chars, { count: token.length })
             })
         } catch (e) {
             const error = e as Error
             setResult(null)
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     const onHeaderChange = useCallback((val: string) => {
         setHeader(val)
@@ -182,7 +163,7 @@ export default function JwtEncoder() {
         setResult(null)
         setStatus({
             type: "idle",
-            msg: "Header, payload ve secret girin"
+            msg: t.jwtMissing
         })
     }
 
@@ -193,14 +174,11 @@ export default function JwtEncoder() {
         encodeJwt(SAMPLE_HEADER, SAMPLE_PAYLOAD, SAMPLE_SECRET, algorithm)
     }
 
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     const copyOutput = (type: "token" | "header" | "payload" | "full") => {
         if (!result) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
 
@@ -215,23 +193,24 @@ export default function JwtEncoder() {
             text = JSON.stringify(result, null, 2)
         }
 
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     const onAlgorithmChange = useCallback((alg: string) => {
         setAlgorithm(alg)
-    }, [])
+        encodeJwt(header, payload, secret, alg)
+    }, [header, payload, secret, encodeJwt])
 
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     const highlightJson = (text: string) => {
@@ -263,204 +242,190 @@ export default function JwtEncoder() {
         <div className="space-y-4">
             {/* Algorithm Selector */}
             <div className="flex flex-wrap gap-2 items-center">
-                <span className="text-xs text-white/40">Algorithm:</span>
+                <span className="text-xs text-muted-foreground">{t.algorithm}</span>
                 {algorithms.map((alg) => (
-                    <button
+                    <Button variant={algorithm === alg ? "secondary" : "outline"} size="xs"
                         key={alg}
                         onClick={() => onAlgorithmChange(alg)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                            algorithm === alg
-                                ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/40"
-                        }`}
+                        className="font-mono"
                     >
                         {alg}
-                    </button>
+                    </Button>
                 ))}
-                <span className="text-xs text-white/30 ml-2">(HMAC with SHA)</span>
+                <span className="text-xs text-muted-foreground/80 ml-2">(HMAC with SHA)</span>
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => encodeJwt(header, payload, secret, algorithm)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Encode
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.encode}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant={showRaw ? "secondary" : "outline"}
                     onClick={() => setShowRaw(!showRaw)}
-                    className={`h-8 px-4 border text-sm rounded-lg transition-colors ${
-                        showRaw
-                            ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                            : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60"
-                    }`}
+                    
                 >
-                    {showRaw ? "📊 Görsel" : "📄 Ham"}
-                </button>
+                    {showRaw ? t.visual : t.raw}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Header</span>
-                        <span className="text-xs text-white/30">alg, typ</span>
-                    </div>
-                    <textarea
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
+                        <span className="text-xs text-muted-foreground/80">alg, typ</span>
+                    </CardHeader>
+                    <Textarea
                         value={header}
                         onChange={(e) => onHeaderChange(e.target.value)}
                         placeholder='{ "alg": "HS256", "typ": "JWT" }'
                         spellCheck={false}
-                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Payload</span>
-                        <span className="text-xs text-white/30">claims</span>
-                    </div>
-                    <textarea
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
+                        <span className="text-xs text-muted-foreground/80">claims</span>
+                    </CardHeader>
+                    <Textarea
                         value={payload}
                         onChange={(e) => onPayloadChange(e.target.value)}
                         placeholder='{ "sub": "123", "name": "John" }'
                         spellCheck={false}
-                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-32 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
             </div>
 
             {/* Secret */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Secret Key</span>
-                    <span className="text-xs text-white/30">HMAC secret</span>
-                </div>
-                <input
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Secret Key</span>
+                    <span className="text-xs text-muted-foreground/80">HMAC secret</span>
+                </CardHeader>
+                <Input
                     type="text"
                     value={secret}
                     onChange={(e) => onSecretChange(e.target.value)}
                     placeholder="my-secret-key"
-                    className="w-full p-4 font-mono text-sm bg-transparent text-white outline-none placeholder:text-white/20"
+                    className="w-full p-4 font-mono text-sm rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Output */}
             {result && (
                 <>
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Generated JWT</span>
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.generatedJwt}</span>
                             <div className="flex gap-1">
-                                <button
+                                <Button variant="outline" size="xs"
                                     onClick={() => copyOutput("token")}
-                                    className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                    
                                 >
-                                    Kopyala
-                                </button>
+                                    {t.copy}
+                                </Button>
                             </div>
-                        </div>
-                        <div className="p-4 font-mono text-sm text-white/80 break-all overflow-auto max-h-32">
+                        </CardHeader>
+                        <div className="p-4 font-mono text-sm text-foreground/80 break-all overflow-auto max-h-32">
                             {result.token}
                         </div>
-                    </div>
+                    </Card>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Header</span>
+                        <Card className="gap-0 py-0">
+                            <div className="px-3 py-2 bg-muted border-b border-border">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
                             </div>
-                            <div className="p-3 font-mono text-xs text-white/50 break-all max-h-16 overflow-auto">
+                            <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[0]}
                             </div>
-                        </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Payload</span>
+                        </Card>
+                        <Card className="gap-0 py-0">
+                            <div className="px-3 py-2 bg-muted border-b border-border">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
                             </div>
-                            <div className="p-3 font-mono text-xs text-white/50 break-all max-h-16 overflow-auto">
+                            <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[1]}
                             </div>
-                        </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Signature</span>
+                        </Card>
+                        <Card className="gap-0 py-0">
+                            <div className="px-3 py-2 bg-muted border-b border-border">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Signature</span>
                             </div>
-                            <div className="p-3 font-mono text-xs text-white/50 break-all max-h-16 overflow-auto">
+                            <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[2]}
                             </div>
-                        </div>
+                        </Card>
                     </div>
 
                     {showRaw && (
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Full Token</span>
+                        <Card className="gap-0 py-0">
+                            <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.fullToken}</span>
                                 <div className="flex gap-1">
-                                    <button
+                                    <Button variant="outline" size="xs"
                                         onClick={() => copyOutput("full")}
-                                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                        
                                     >
-                                        Kopyala
-                                    </button>
+                                        {t.copy}
+                                    </Button>
                                 </div>
-                            </div>
-                            <div className="p-4 font-mono text-xs text-white/40 break-all overflow-auto max-h-32">
+                            </CardHeader>
+                            <div className="p-4 font-mono text-xs text-muted-foreground break-all overflow-auto max-h-32">
                                 {result.token}
                             </div>
-                        </div>
+                        </Card>
                     )}
                 </>
             )}
 
             {/* JWT Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JWT Yapısı</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.jwtStructure}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Header</span>
-                        <br />Algoritma ve token tipi
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Header</span>
+                        <br />{t.headerDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Payload</span>
-                        <br />Veriler (claims)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Payload</span>
+                        <br />{t.payloadDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Signature</span>
-                        <br />Doğrulama için imza
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Signature</span>
+                        <br />{t.signatureDesc}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

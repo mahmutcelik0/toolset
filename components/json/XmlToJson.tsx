@@ -1,26 +1,33 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
-import { XMLParser } from "fast-xml-parser"
+import { XMLParser, XMLValidator } from "fast-xml-parser"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 <root>
-  <kullanici>
+  <user>
     <id>1</id>
-    <ad>Ahmet Yılmaz</ad>
-    <email>ahmet@ornek.com</email>
-    <aktif>true</aktif>
-    <roller>
-      <rol>admin</rol>
-      <rol>editor</rol>
-    </roller>
-    <adres>
-      <sehir>İstanbul</sehir>
-      <posta>34000</posta>
-    </adres>
-  </kullanici>
-  <toplam>42</toplam>
-  <zaman_damgasi></zaman_damgasi>
+    <name>John Smith</name>
+    <email>john@example.com</email>
+    <active>true</active>
+    <roles>
+      <role>admin</role>
+      <role>editor</role>
+    </roles>
+    <address>
+      <city>London</city>
+      <zip>34000</zip>
+    </address>
+  </user>
+  <total>42</total>
+  <timestamp></timestamp>
 </root>`
 
 type Status = {
@@ -29,15 +36,15 @@ type Status = {
     meta?: string
 }
 
-export default function XmlToJson() {
+export default function XmlToJson({ t }: { t: Dictionary["components"]["json"] }) {
     const [input, setInput] = useState<string>(SAMPLE)
     const [output, setOutput] = useState<string>("")
     const [indent, setIndent] = useState<number>(2)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "XML girip Dönüştür butonuna tıklayın"
+        msg: t.xmlHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
@@ -47,7 +54,7 @@ export default function XmlToJson() {
             setOutput("")
             setStatus({
                 type: "idle",
-                msg: "XML girin veya yapıştırın"
+                msg: t.pasteXml
             })
             return
         }
@@ -56,15 +63,11 @@ export default function XmlToJson() {
             const parser = new XMLParser({
                 ignoreAttributes: false,
                 parseAttributeValue: true,
-                trimValues: true,
-                isArray: (tagName: string, jPath: string | any, isLeafNode: boolean, isAttribute: boolean) => {
-                    // 'rol' tag'ını dizi olarak döndür
-                    // jPath artık string veya MatcherView olabilir
-                    if (tagName === 'rol') return true
-                    return false
-                }
+                trimValues: true
             })
 
+            const check = XMLValidator.validate(val)
+            if (check !== true) throw new Error(`${check.err.msg} (line ${check.err.line})`)
             const parsed = parser.parse(val)
             const jsonStr = JSON.stringify(parsed, null, ind)
             setOutput(jsonStr)
@@ -74,18 +77,18 @@ export default function XmlToJson() {
 
             setStatus({
                 type: "ok",
-                msg: "✅ XML başarıyla JSON'a dönüştürüldü",
-                meta: `${byteSize} byte · ${lineCount} satır`
+                msg: t.xmlToJson,
+                meta: format(t.bytesLines, { bytes: byteSize, lines: lineCount })
             })
         } catch (e) {
             const error = e as Error
             setOutput("")
             setStatus({
                 type: "error",
-                msg: `❌ Geçersiz XML: ${error.message}`
+                msg: format(t.invalidXmlError, { error: error.message })
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -114,7 +117,7 @@ export default function XmlToJson() {
         setOutput("")
         setStatus({
             type: "idle",
-            msg: "XML girin veya yapıştırın"
+            msg: t.pasteXml
         })
     }
 
@@ -125,33 +128,30 @@ export default function XmlToJson() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         const text = document.getElementById("json-output")?.innerText ?? ""
         if (!text) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // İndir
     const downloadOutput = () => {
         const text = document.getElementById("json-output")?.innerText ?? ""
         if (!text) {
-            showToast("İndirilecek çıktı yok")
+            showToast(t.nothingToDownload)
             return
         }
         const a = document.createElement("a")
         a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }))
         a.download = "output.json"
         a.click()
-        showToast("İndiriliyor…")
+        showToast(t.downloading)
     }
 
     // Yapıştır
@@ -161,21 +161,21 @@ export default function XmlToJson() {
             setInput(text)
             convert(text, indent)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // JSON output'u highlight et
@@ -206,104 +206,92 @@ export default function XmlToJson() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => convert(input, indent)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Dönüştür
-                </button>
-                <div className="w-px h-5 bg-white/10" />
+                    {t.convert}{" "}</Button>
+                <div className="w-px h-5 bg-foreground/10" />
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Indent:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.indent}</label>
+                    <NativeSelect
                         value={indent}
                         onChange={(e) => onIndentChange(parseInt(e.target.value))}
-                        className="h-8 px-3 bg-white/5 border border-white/10 text-sm text-white rounded-lg outline-none focus:border-indigo-400"
+                        
                     >
-                        <option value={2}>2 spaces</option>
-                        <option value={4}>4 spaces</option>
-                        <option value={0}>Minify</option>
-                    </select>
+                        <NativeSelectOption value={2}>{t.spaces2}</NativeSelectOption>
+                        <NativeSelectOption value={4}>{t.spaces4}</NativeSelectOption>
+                        <NativeSelectOption value={0}>{t.minify}</NativeSelectOption>
+                    </NativeSelect>
                 </div>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}{" "}</Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
+                    {t.sample}{" "}</Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input - XML */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">XML</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">XML</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={handlePaste}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Yapıştır
-                            </button>
+                                {t.paste}{" "}</Button>
                         </div>
-                    </div>
-                    <textarea
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
                         placeholder="<root><key>value</key></root>"
                         spellCheck={false}
-                        className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output - JSON */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JSON</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JSON</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
-                            <button
+                                {t.copy}{" "}</Button>
+                            <Button variant="outline" size="xs"
                                 onClick={downloadOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                İndir
-                            </button>
+                                {t.download}{" "}</Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div
                         id="json-output"
                         className="flex-1 min-h-96 p-4 font-mono text-sm leading-relaxed overflow-auto whitespace-pre select-text"
                         dangerouslySetInnerHTML={{ __html: highlightJson(output) }}
                     />
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

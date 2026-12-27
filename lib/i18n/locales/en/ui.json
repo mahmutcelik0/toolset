@@ -1,0 +1,98 @@
+{
+  "siteTitle": "toolsetapp — Free Online Tools",
+  "siteDescription": "Free online tools for developers. JSON formatter, regex tester, hash generators, text utilities and more. No registration required.",
+  "homeTitle": "Free Online Developer Tools",
+  "heroTitle": "Free Online Tools",
+  "heroSubtitle": "For Developers and Everyday Text Tasks",
+  "popular": "Popular:",
+  "press": "Press",
+  "toSearch": "to search {count} tools",
+  "popularTools": "Popular Tools",
+  "recentlyAdded": "Recently Added",
+  "newBadge": "New",
+  "whyTitle": "Why toolsetapp?",
+  "fastTitle": "Fast",
+  "fastText": "All tools run instantly",
+  "privateTitle": "Private",
+  "privateText": "Most tools run entirely in your browser",
+  "freeTitle": "Free",
+  "freeText": "No payment, no limits",
+  "signupTitle": "No Registration",
+  "signupText": "Start using tools immediately",
+  "toolsHeading": "Tools",
+  "companyHeading": "Company",
+  "about": "About",
+  "contact": "Contact",
+  "privacy": "Privacy Policy",
+  "terms": "Terms",
+  "footerCount": "{count} Free Online Tools",
+  "searchTools": "Search tools...",
+  "searchCount": "Search {count} tools...",
+  "search": "Search",
+  "soon": "Soon",
+  "comingSoon": "Coming Soon",
+  "noResults": "No tools found for “{query}”",
+  "navigate": "navigate",
+  "open": "open",
+  "close": "close",
+  "relatedTools": "Related Tools",
+  "toolsCount": "{count} tools",
+  "toolsAvailable": "{count} tools available",
+  "advertisement": "ADVERTISEMENT",
+  "language": "Language",
+  "categoryDescription": "Free {name}. {description}",
+  "categories": {
+    "developer": {
+      "name": "Developer Tools",
+      "description": "JSON, Regex, API & more"
+    },
+    "pdf": {
+      "name": "PDF Tools",
+      "description": "Convert, merge, split & compress"
+    },
+    "image": {
+      "name": "Image Tools",
+      "description": "Compress, resize & convert"
+    },
+    "convert": {
+      "name": "Converters",
+      "description": "File & data format conversion"
+    },
+    "seo": {
+      "name": "SEO Tools",
+      "description": "Meta tags, sitemap & analysis"
+    },
+    "security": {
+      "name": "Security Tools",
+      "description": "Hash, encrypt & decode"
+    },
+    "text": {
+      "name": "Text Tools",
+      "description": "Convert, count & transform text"
+    },
+    "ai": {
+      "name": "AI Tools",
+      "description": "AI-powered utilities"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Encoding & Decoding",
+    "jwt": "JWT",
+    "hash": "Hash & Crypto",
+    "uuid": "UUID & IDs",
+    "text": "Text Utilities",
+    "datetime": "Date & Time",
+    "api": "API Tools",
+    "network": "Network",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Developer Productivity",
+    "yaml": "YAML"
+  },
+  "myFavorites": "My Favorites",
+  "favoritesEmpty": "Tap the star on any tool to pin it here. Saved in this browser.",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites"
+}

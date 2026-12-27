@@ -1,6 +1,11 @@
 "use client"
 
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Card, CardHeader } from "@/components/ui/card"
 
 type TimestampFormat = "unix" | "milliseconds" | "iso" | "utc" | "local" | "rfc3339" | "rfc2822"
 
@@ -21,33 +26,37 @@ interface TimestampResult {
     date: Date
 }
 
-export default function TimestampGenerator() {
+export default function TimestampGenerator({ t }: { t: Dictionary["components"]["time"] }) {
     const [currentTime, setCurrentTime] = useState<Date>(new Date())
     const [result, setResult] = useState<TimestampResult | null>(null)
     const [selectedFormat, setSelectedFormat] = useState<TimestampFormat>("unix")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Zaman damgası oluşturmak için Oluştur butonuna tıklayın"
+        msg: t.clickGenerateToCreateTimestamps
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [isLive, setIsLive] = useState<boolean>(true)
     const [timezoneOffset, setTimezoneOffset] = useState<number>(0)
     const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
     // Tüm timestamp formatlarını oluştur
-    const generateTimestamps = useCallback((date: Date): TimestampResult => {
+    const generateTimestamps = useCallback((date: Date, offset: number): TimestampResult => {
+        // Unix değeri saat diliminden bağımsızdır; yalnızca metin gösterimleri kayar
+        const two = (n: number) => String(Math.floor(n)).padStart(2, "0")
+        const suffix = (sep: string) => `${offset < 0 ? "-" : "+"}${two(Math.abs(offset) / 60)}${sep}${two(Math.abs(offset) % 60)}`
+        const shifted = new Date(date.getTime() + offset * 60_000)
         const unix = Math.floor(date.getTime() / 1000)
         const milliseconds = date.getTime()
-        const iso = date.toISOString()
+        const iso = offset === 0 ? date.toISOString() : shifted.toISOString().replace('Z', suffix(":"))
         const utc = date.toUTCString()
         const local = date.toLocaleString()
 
         // RFC 3339 (ISO 8601 with timezone)
-        const rfc3339 = date.toISOString().replace('Z', '+00:00')
+        const rfc3339 = shifted.toISOString().replace('Z', suffix(":"))
 
         // RFC 2822
-        const rfc2822 = date.toUTCString().replace('GMT', '+0000')
+        const rfc2822 = shifted.toUTCString().replace('GMT', suffix(""))
 
         return {
             unix,
@@ -64,19 +73,15 @@ export default function TimestampGenerator() {
     // Ana oluşturma fonksiyonu
     const generate = useCallback(() => {
         const now = new Date()
-        // Timezone offset uygula
-        if (timezoneOffset !== 0) {
-            now.setMinutes(now.getMinutes() + timezoneOffset)
-        }
         setCurrentTime(now)
-        const timestamps = generateTimestamps(now)
+        const timestamps = generateTimestamps(now, timezoneOffset)
         setResult(timestamps)
         setStatus({
             type: "ok",
-            msg: "✅ Zaman damgaları oluşturuldu",
+            msg: t.timestampsGenerated,
             meta: `Unix: ${timestamps.unix}`
         })
-    }, [timezoneOffset, generateTimestamps])
+    }, [timezoneOffset, generateTimestamps, t])
 
     // İlk yükleme
     useEffect(() => {
@@ -108,20 +113,17 @@ export default function TimestampGenerator() {
     }, [isLive, generate])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyResult = (text: string | number) => {
-        navigator.clipboard.writeText(String(text)).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(String(text)).then(() => showToast(t.copied))
     }
 
     // Tümünü kopyala
     const copyAll = () => {
         if (!result) {
-            showToast("Kopyalanacak veri yok")
+            showToast(t.nothingToCopy)
             return
         }
         const text = `
@@ -133,29 +135,29 @@ Local: ${result.local}
 RFC 3339: ${result.rfc3339}
 RFC 2822: ${result.rfc2822}
     `.trim()
-        navigator.clipboard.writeText(text).then(() => showToast("Tümü kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.allCopied))
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Format display
     const formatDisplay: Record<TimestampFormat, { label: string; description: string; icon: string }> = {
-        unix: { label: "Unix", description: "Saniye cinsinden", icon: "⏱️" },
-        milliseconds: { label: "Milliseconds", description: "Milisecond cinsinden", icon: "⏱️" },
+        unix: { label: "Unix", description: t.inSeconds, icon: "⏱️" },
+        milliseconds: { label: "Milliseconds", description: t.inMilliseconds, icon: "⏱️" },
         iso: { label: "ISO 8601", description: "YYYY-MM-DDTHH:mm:ss.sssZ", icon: "📅" },
-        utc: { label: "UTC", description: "GMT zamanı", icon: "🌍" },
-        local: { label: "Local", description: "Yerel saat", icon: "🏠" },
+        utc: { label: "UTC", description: t.gmtTime, icon: "🌍" },
+        local: { label: "Local", description: t.localTime, icon: "🏠" },
         rfc3339: { label: "RFC 3339", description: "YYYY-MM-DDTHH:mm:ss+00:00", icon: "📄" },
         rfc2822: { label: "RFC 2822", description: "Day, DD Mon YYYY HH:mm:ss +0000", icon: "📧" },
     }
@@ -220,60 +222,52 @@ RFC 2822: ${result.rfc2822}
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={generate}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Oluştur
-                </button>
-                <button
+                    {t.generate}
+                </Button>
+                <Button variant={isLive ? "secondary" : "outline"}
                     onClick={() => setIsLive(!isLive)}
-                    className={`h-8 px-4 border text-sm rounded-lg transition-colors ${
-                        isLive
-                            ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-300"
-                            : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60"
-                    }`}
+                    
                 >
-                    {isLive ? "⏸️ Canlı" : "▶️ Canlı"}
-                </button>
-                <button
+                    {isLive ? t.live : t.live2}
+                </Button>
+                <Button variant="outline"
                     onClick={copyAll}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Tümünü Kopyala
-                </button>
-                <div className="w-px h-5 bg-white/10" />
+                    {t.copyAll}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
 
                 {/* Timezone Selector */}
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Saat Dilimi:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.timeZone}</label>
+                    <NativeSelect
                         value={timezoneOffset}
                         onChange={(e) => setTimezoneOffset(parseInt(e.target.value))}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400"
+                        
                     >
                         {timezoneOptions.map((tz) => (
-                            <option key={tz.value} value={tz.value}>{tz.label}</option>
+                            <NativeSelectOption key={tz.value} value={tz.value}>{tz.label}</NativeSelectOption>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
             </div>
 
             {/* Format Selector */}
             <div className="flex flex-wrap gap-1.5">
                 {formatOptions.map((opt) => (
-                    <button
+                    <Button variant={selectedFormat === opt.value ? "secondary" : "outline"} size="xs"
                         key={opt.value}
                         onClick={() => setSelectedFormat(opt.value)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                            selectedFormat === opt.value
-                                ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/40 hover:text-white/60"
-                        }`}
+                        
                     >
                         <span className="mr-1">{opt.icon}</span>
                         {opt.label}
-                    </button>
+                    </Button>
                 ))}
             </div>
 
@@ -281,122 +275,116 @@ RFC 2822: ${result.rfc2822}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Main Result Card */}
             {result && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
               {formatDisplay[selectedFormat].icon} {formatDisplay[selectedFormat].label}
             </span>
                         <div className="flex gap-1">
-                            <span className="text-xs text-white/30">{formatDisplay[selectedFormat].description}</span>
-                            <button
+                            <span className="text-xs text-muted-foreground/80">{formatDisplay[selectedFormat].description}</span>
+                            <Button variant="outline" size="xs"
                                 onClick={() => copyResult(getFormatValue(selectedFormat))}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
-                    <div className="p-4 font-mono text-lg text-yellow-300 break-all">
+                    </CardHeader>
+                    <div className="p-4 font-mono text-lg text-warning break-all">
                         {String(getFormatValue(selectedFormat))}
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* All Formats */}
             {result && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Tüm Formatlar</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.allFormats}</span>
                     </div>
                     <div className="p-4 space-y-2 text-sm">
                         {formatOptions.map((opt) => {
                             const value = getFormatValue(opt.value)
                             const displayValue = typeof value === 'number' ? value.toString() : value
                             return (
-                                <div key={opt.value} className="flex items-center justify-between py-1 border-b border-white/5 last:border-0">
+                                <div key={opt.value} className="flex items-center justify-between py-1 border-b border-border last:border-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-white/40">{opt.icon}</span>
-                                        <span className="text-white/50 font-medium">{opt.label}</span>
+                                        <span className="text-muted-foreground">{opt.icon}</span>
+                                        <span className="text-muted-foreground font-medium">{opt.label}</span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                    <span className="text-white/70 font-mono text-xs truncate max-w-[200px] md:max-w-xs">
+                    <span className="text-foreground/70 font-mono text-xs truncate max-w-[200px] md:max-w-xs">
                       {displayValue || "-"}
                     </span>
-                                        <button
+                                        <Button variant="outline" size="xs"
                                             onClick={() => copyResult(value)}
-                                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors shrink-0"
+                                            className="shrink-0"
                                         >
                                             📋
-                                        </button>
+                                        </Button>
                                     </div>
                                 </div>
                             )
                         })}
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* Current Time Display */}
             {result && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Geçerli Zaman</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.currentTime}</span>
                     </div>
                     <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm">
-                        <div className="flex justify-between py-1 border-b border-white/5">
-                            <span className="text-white/40">Tarih</span>
-                            <span className="text-white/70 font-mono">{result.date.toLocaleDateString()}</span>
+                        <div className="flex justify-between py-1 border-b border-border">
+                            <span className="text-muted-foreground">{t.date}</span>
+                            <span className="text-foreground/70 font-mono">{result.date.toLocaleDateString()}</span>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-white/5">
-                            <span className="text-white/40">Saat</span>
-                            <span className="text-white/70 font-mono">{result.date.toLocaleTimeString()}</span>
+                        <div className="flex justify-between py-1 border-b border-border">
+                            <span className="text-muted-foreground">{t.hour}</span>
+                            <span className="text-foreground/70 font-mono">{result.date.toLocaleTimeString()}</span>
                         </div>
-                        <div className="flex justify-between py-1 border-b border-white/5">
-                            <span className="text-white/40">Zaman Dilimi</span>
-                            <span className="text-white/70 font-mono">
+                        <div className="flex justify-between py-1 border-b border-border">
+                            <span className="text-muted-foreground">{t.timeZone2}</span>
+                            <span className="text-foreground/70 font-mono">
                 {timezoneOffset === 0 ? 'UTC' : `UTC${timezoneOffset > 0 ? '+' : ''}${timezoneOffset / 60}`}
               </span>
                         </div>
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Timestamp Formatları</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.timestampFormats}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">⏱️ Unix</span>
-                        <br />1 Ocak 1970'ten bu yana geçen saniye
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">⏱️ Unix</span>
+                        <br />{t.secondsSinceJanuary11970}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">⏱️ Milliseconds</span>
-                        <br />1 Ocak 1970'ten bu yana geçen milisaniye
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">⏱️ Milliseconds</span>
+                        <br />{t.millisecondsSinceJanuary11970}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📅 ISO 8601</span>
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">📅 ISO 8601</span>
                         <br />YYYY-MM-DDTHH:mm:ss.sssZ
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">🌍 UTC / Local</span>
-                        <br />Koordineli evrensel zaman / Yerel saat
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">🌍 UTC / Local</span>
+                        <br />{t.coordinatedUniversalTimeLocalTime}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

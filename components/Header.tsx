@@ -1,14 +1,15 @@
 import BrandLogo from "@/components/BrandLogo"
 import HeaderSearch from "@/components/HeaderSearch"
+import LanguageSwitcher from "@/components/LanguageSwitcher"
+import { localePath, type Locale } from "@/lib/i18n/config"
 
-export default function Header() {
+export default function Header({ lang }: { lang: Locale }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/8 bg-[#0f172a]/90 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center gap-4">
-        <BrandLogo />
-        <div className="flex-1 max-w-md ml-auto hidden sm:block">
-          <HeaderSearch />
-        </div>
+    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-6">
+        <BrandLogo href={localePath(lang)} />
+        <HeaderSearch />
+        <LanguageSwitcher />
       </div>
     </header>
   )

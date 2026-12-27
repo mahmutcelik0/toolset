@@ -1,0 +1,338 @@
+{
+  "json-formatter": {
+    "name": "JSON Biçimlendirici",
+    "description": "JSON'u biçimlendir, doğrula ve güzelleştir"
+  },
+  "json-minifier": {
+    "name": "JSON Sıkıştırıcı",
+    "description": "Boşlukları kaldırarak JSON'u küçült"
+  },
+  "json-validator": {
+    "name": "JSON Doğrulayıcı",
+    "description": "JSON sözdiziminin geçerli olup olmadığını kontrol et"
+  },
+  "json-escape": {
+    "name": "JSON Escape / Unescape",
+    "description": "JSON metinlerinde özel karakterleri kaçır veya geri al"
+  },
+  "json-to-yaml": {
+    "name": "JSON'dan YAML'a",
+    "description": "JSON verisini YAML biçimine dönüştür"
+  },
+  "yaml-to-json": {
+    "name": "YAML'dan JSON'a",
+    "description": "YAML verisini JSON biçimine dönüştür"
+  },
+  "json-to-xml": {
+    "name": "JSON'dan XML'e",
+    "description": "JSON verisini XML biçimine dönüştür"
+  },
+  "xml-to-json": {
+    "name": "XML'den JSON'a",
+    "description": "XML verisini JSON biçimine dönüştür"
+  },
+  "json-diff-viewer": {
+    "name": "JSON Karşılaştırıcı",
+    "description": "İki JSON nesnesini yan yana karşılaştır"
+  },
+  "json-schema-validator": {
+    "name": "JSON Schema Doğrulayıcı",
+    "description": "JSON'u bir JSON Schema'ya göre doğrula"
+  },
+  "regex-tester": {
+    "name": "Regex Test Aracı",
+    "description": "Düzenli ifadeleri anlık eşleştirmeyle test et"
+  },
+  "regex-cheat-sheet": {
+    "name": "Regex Kopya Kâğıdı",
+    "description": "Regex sözdizimi için hızlı başvuru"
+  },
+  "regex-generator": {
+    "name": "Regex Üretici",
+    "description": "Metinden düzenli ifade üret"
+  },
+  "regex-replace-tester": {
+    "name": "Regex Değiştirme Testi",
+    "description": "Düzenli ifadeyle değiştirme işlemlerini test et"
+  },
+  "base64-encode": {
+    "name": "Base64 Kodlama",
+    "description": "Metni Base64'e kodla"
+  },
+  "base64-decode": {
+    "name": "Base64 Çözme",
+    "description": "Base64 metnini düz metne çöz"
+  },
+  "url-encode": {
+    "name": "URL Kodlama",
+    "description": "URL'leri kodla"
+  },
+  "url-decode": {
+    "name": "URL Çözme",
+    "description": "Kodlanmış URL'leri çöz"
+  },
+  "html-encode": {
+    "name": "HTML Kodlama",
+    "description": "HTML özel karakterlerini kodla"
+  },
+  "html-decode": {
+    "name": "HTML Çözme",
+    "description": "HTML varlıklarını çöz"
+  },
+  "unicode-encode": {
+    "name": "Unicode Kodlama",
+    "description": "Metni Unicode biçimine kodla"
+  },
+  "unicode-decode": {
+    "name": "Unicode Çözme",
+    "description": "Unicode kodlarını metne çöz"
+  },
+  "jwt-decoder": {
+    "name": "JWT Çözücü",
+    "description": "JWT token'ının başlık ve içeriğini görüntüle"
+  },
+  "jwt-encoder": {
+    "name": "JWT Üretici",
+    "description": "Başlık ve içerikten JWT token'ı üret"
+  },
+  "jwt-expiry-checker": {
+    "name": "JWT Süre Kontrolü",
+    "description": "JWT token'ının geçerlilik süresini kontrol et"
+  },
+  "md5-generator": {
+    "name": "MD5 Üretici",
+    "description": "Metinden MD5 özeti üret"
+  },
+  "sha1-generator": {
+    "name": "SHA-1 Üretici",
+    "description": "Metinden SHA-1 özeti üret"
+  },
+  "sha256-generator": {
+    "name": "SHA-256 Üretici",
+    "description": "Metinden SHA-256 özeti üret"
+  },
+  "sha512-generator": {
+    "name": "SHA-512 Üretici",
+    "description": "Metinden SHA-512 özeti üret"
+  },
+  "bcrypt-generator": {
+    "name": "BCrypt Üretici",
+    "description": "Metinden BCrypt özeti üret"
+  },
+  "hmac-generator": {
+    "name": "HMAC Üretici",
+    "description": "Gizli anahtarla HMAC özeti üret"
+  },
+  "uuid-generator": {
+    "name": "UUID Üretici",
+    "description": "UUID v4 (evrensel benzersiz kimlik) üret"
+  },
+  "nano-id-generator": {
+    "name": "Nano ID Üretici",
+    "description": "Güvenli ve URL dostu Nano ID üret"
+  },
+  "case-converter": {
+    "name": "Harf Dönüştürücü",
+    "description": "Metni farklı harf biçimlerine dönüştür"
+  },
+  "remove-duplicate-lines": {
+    "name": "Yinelenen Satırları Sil",
+    "description": "Metindeki tekrar eden satırları kaldır"
+  },
+  "sort-lines": {
+    "name": "Satır Sıralama",
+    "description": "Satırları alfabetik, uzunluk, sayı veya rastgele sırala"
+  },
+  "reverse-text": {
+    "name": "Metni Ters Çevir",
+    "description": "Metni, kelimeleri, satırları veya karakterleri ters çevir"
+  },
+  "text-diff": {
+    "name": "Metin Karşılaştırma",
+    "description": "İki metni karşılaştır ve farkları gör"
+  },
+  "word-counter": {
+    "name": "Kelime Sayacı",
+    "description": "Kelime, karakter, cümle ve paragraf say"
+  },
+  "character-counter": {
+    "name": "Karakter Sayacı",
+    "description": "Harf, rakam, boşluk ve özel karakterleri say"
+  },
+  "unix-timestamp-converter": {
+    "name": "Unix Zaman Damgası Dönüştürücü",
+    "description": "Unix zaman damgasını okunabilir tarihe dönüştür"
+  },
+  "timestamp-generator": {
+    "name": "Zaman Damgası Üretici",
+    "description": "Farklı biçimlerde zaman damgası üret"
+  },
+  "timezone-converter": {
+    "name": "Saat Dilimi Dönüştürücü",
+    "description": "Saati farklı saat dilimleri arasında dönüştür"
+  },
+  "date-difference-calculator": {
+    "name": "Tarih Farkı Hesaplama",
+    "description": "İki tarih arasındaki farkı hesapla"
+  },
+  "cron-expression-parser": {
+    "name": "Cron İfadesi Çözümleyici",
+    "description": "Cron ifadesini okunabilir biçimde açıkla"
+  },
+  "cron-generator": {
+    "name": "Cron Üretici",
+    "description": "Kolay arayüzle cron ifadesi üret"
+  },
+  "http-header-viewer": {
+    "name": "HTTP Başlık Görüntüleyici",
+    "description": "Bir URL'nin HTTP başlıklarını görüntüle"
+  },
+  "user-agent-parser": {
+    "name": "User Agent Çözümleyici",
+    "description": "Tarayıcı, işletim sistemi ve cihazı tespit et"
+  },
+  "curl-generator": {
+    "name": "cURL Üretici",
+    "description": "Kolay arayüzle cURL komutu üret"
+  },
+  "rest-request-builder": {
+    "name": "REST İstek Oluşturucu",
+    "description": "REST API isteklerini oluştur ve test et"
+  },
+  "http-status-code-lookup": {
+    "name": "HTTP Durum Kodları",
+    "description": "HTTP durum kodlarını ve anlamlarını ara"
+  },
+  "ip-address-lookup": {
+    "name": "IP Adresi Sorgulama",
+    "description": "IP adresi hakkında bilgi al"
+  },
+  "cidr-calculator": {
+    "name": "CIDR Hesaplayıcı",
+    "description": "CIDR alt ağ bilgilerini hesapla"
+  },
+  "subnet-calculator": {
+    "name": "Alt Ağ Hesaplayıcı",
+    "description": "Alt ağ bilgilerini hesapla"
+  },
+  "dns-lookup": {
+    "name": "DNS Sorgulama",
+    "description": "Herhangi bir alan adının DNS kayıtlarını sorgula"
+  },
+  "port-number-reference": {
+    "name": "Port Numaraları",
+    "description": "TCP ve UDP port numaraları başvurusu"
+  },
+  "sql-formatter": {
+    "name": "SQL Biçimlendirici",
+    "description": "SQL sorgularını biçimlendir"
+  },
+  "sql-minifier": {
+    "name": "SQL Sıkıştırıcı",
+    "description": "SQL'deki boşlukları kaldır"
+  },
+  "sql-beautifier": {
+    "name": "SQL Güzelleştirici",
+    "description": "SQL'i düzgün girintilerle yaz"
+  },
+  "html-formatter": {
+    "name": "HTML Biçimlendirici",
+    "description": "HTML kodunu biçimlendir"
+  },
+  "css-formatter": {
+    "name": "CSS Biçimlendirici",
+    "description": "CSS kodunu biçimlendir"
+  },
+  "js-formatter": {
+    "name": "JS Biçimlendirici",
+    "description": "JavaScript kodunu biçimlendir"
+  },
+  "css-minifier": {
+    "name": "CSS Sıkıştırıcı",
+    "description": "Boşlukları kaldırarak CSS'i küçült"
+  },
+  "js-minifier": {
+    "name": "JS Sıkıştırıcı",
+    "description": "JavaScript kodunu küçült"
+  },
+  "html-minifier": {
+    "name": "HTML Sıkıştırıcı",
+    "description": "Boşlukları kaldırarak HTML'i küçült"
+  },
+  "lorem-ipsum": {
+    "name": "Lorem Ipsum Üretici",
+    "description": "Yer tutucu Lorem Ipsum metni üret"
+  },
+  "fake-data": {
+    "name": "Sahte Veri Üretici",
+    "description": "Gerçekçi test verisi üret"
+  },
+  "random-string": {
+    "name": "Rastgele Metin Üretici",
+    "description": "İstenen uzunlukta rastgele metin üret"
+  },
+  "password-generator": {
+    "name": "Şifre Üretici",
+    "description": "Güçlü ve güvenli şifre üret"
+  },
+  "qr-generator": {
+    "name": "QR Kod Üretici",
+    "description": "Metin veya URL'den QR kod üret"
+  },
+  "qr-reader": {
+    "name": "QR Kod Okuyucu",
+    "description": "Yüklenen görselden QR kodu çöz"
+  },
+  "pdf-to-word": {
+    "name": "PDF'den Word'e",
+    "description": "PDF belgelerini düzenlenebilir Word dosyasına dönüştür"
+  },
+  "pdf-merger": {
+    "name": "PDF Birleştirme",
+    "description": "Birden fazla PDF'i tek dosyada birleştir"
+  },
+  "pdf-splitter": {
+    "name": "PDF Bölme",
+    "description": "PDF dosyasını sayfalara ayır"
+  },
+  "pdf-compressor": {
+    "name": "PDF Sıkıştırma",
+    "description": "PDF dosya boyutunu küçült"
+  },
+  "image-compressor": {
+    "name": "Görsel Sıkıştırma",
+    "description": "Kaliteyi koruyarak görsel boyutunu küçült"
+  },
+  "webp-converter": {
+    "name": "WebP Dönüştürücü",
+    "description": "Görselleri WebP biçimine veya biçiminden dönüştür"
+  },
+  "image-resizer": {
+    "name": "Görsel Boyutlandırma",
+    "description": "Görselleri istenen boyuta getir"
+  },
+  "csv-to-json": {
+    "name": "CSV'den JSON'a",
+    "description": "CSV verisini JSON'a dönüştür"
+  },
+  "json-to-csv": {
+    "name": "JSON'dan CSV'ye",
+    "description": "JSON verisini CSV'ye dönüştür"
+  },
+  "meta-tag-generator": {
+    "name": "Meta Etiket Üretici",
+    "description": "SEO için HTML meta etiketleri üret"
+  },
+  "sitemap-generator": {
+    "name": "Sitemap Üretici",
+    "description": "Web siteniz için XML site haritası üret"
+  },
+  "ai-text-summarizer": {
+    "name": "Yapay Zekâ Metin Özetleyici",
+    "description": "Uzun metinleri yapay zekâ ile özetle"
+  },
+  "ai-code-explainer": {
+    "name": "Yapay Zekâ Kod Açıklayıcı",
+    "description": "Kod parçalarını yapay zekâ ile açıkla"
+  }
+}
