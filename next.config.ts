@@ -6,6 +6,12 @@ const oldSlugs = ["base64", "bcrypt-generator", "case-converter", "character-cou
 
 const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
+  // qpdf paketi yalnızca Node'da kullandığı modülleri içe aktarıyor
+  turbopack: { resolveAlias: { fs: { browser: "./lib/empty.js" }, path: { browser: "./lib/empty.js" }, module: { browser: "./lib/empty.js" } } },
+  async headers() {
+    // Servis çalışanının yeni sürümü hemen alınsın
+    return [{ source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] }];
+  },
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: false },

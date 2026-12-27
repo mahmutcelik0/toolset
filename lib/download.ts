@@ -7,7 +7,11 @@ export function downloadText(content: string, filename: string, type = "text/pla
   URL.revokeObjectURL(url)
 }
 
+/** Sonraki adım önerisi bu olayı dinler (components/NextStep.tsx) */
+export const DOWNLOAD_EVENT = "toolset:download"
+
 export function downloadBlob(blob: Blob, filename: string) {
+  window.dispatchEvent(new CustomEvent(DOWNLOAD_EVENT, { detail: { blob, name: filename } }))
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url

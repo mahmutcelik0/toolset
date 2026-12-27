@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Check, FileDrop, NumberField, formatBytes, toolbar } from "@/components/common/shared"
 import { Button } from "@/components/ui/button"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { EXTENSION, renderImage } from "@/lib/canvas"
 import { downloadBlob } from "@/lib/download"
 import type { Dictionary } from "@/lib/i18n/dictionary"
 import { format } from "@/lib/i18n/format"
@@ -25,27 +26,7 @@ interface Result {
   name: string
 }
 
-const EXTENSION: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }
 const MAX_SIDE = 10_000
-
-async function render(source: Source, width: number, height: number, type: string, quality: number): Promise<Blob | null> {
-  const bitmap = await createImageBitmap(source.file)
-  const canvas = document.createElement("canvas")
-  canvas.width = width
-  canvas.height = height
-  const context = canvas.getContext("2d")!
-  // JPEG saydamlık tutmaz; siyah yerine beyaz zemin
-  if (type === "image/jpeg") {
-    context.fillStyle = "#fff"
-    context.fillRect(0, 0, width, height)
-  }
-  context.imageSmoothingQuality = "high"
-  context.drawImage(bitmap, 0, 0, width, height)
-  bitmap.close()
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality))
-  // Desteklenmeyen biçimde tarayıcı sessizce PNG döndürür
-  return blob?.type === type ? blob : null
-}
 
 export default function ImageTool({ mode, t }: { mode: ImageMode; t: Dictionary["components"]["image"] }) {
   const [source, setSource] = useState<Source | null>(null)
@@ -85,8 +66,9 @@ export default function ImageTool({ mode, t }: { mode: ImageMode; t: Dictionary[
     const target = mode === "webp" ? "image/webp" : mode === "resize" ? (EXTENSION[source.file.type] ? source.file.type : "image/png") : type
     const { width, height } = mode === "resize" ? size : source
     try {
-      const blob = await render(source, width, height, target, quality / 100)
-      if (!blob) return setError(t.unsupported)
+      const output = await renderImage(source.file, target, quality / 100, { width, height })
+      if (!output) return setError(t.unsupported)
+      const { blob } = output
       const base = source.file.name.replace(/\.[^.]+$/, "")
       const suffix = mode === "resize" ? `-${width}x${height}` : mode === "compress" ? "-min" : ""
       setResult({ blob, url: URL.createObjectURL(blob), width, height, name: `${base}${suffix}.${EXTENSION[target]}` })

@@ -13,7 +13,7 @@ Son güncelleme: 2026-12-27
 | Teknoloji | Next.js 16.2.9, React 19, TypeScript, Tailwind 4, shadcn/ui (Base UI) |
 | Ölçüm | Vercel Analytics, Speed Insights |
 | Backend | Yok; tüm sayfalar statik, araçlar tarayıcıda çalışıyor |
-| Build | ✅ Başarılı (159 statik sayfa, en + tr), TypeScript hatasız |
+| Build | ✅ Başarılı (80 araç sayfası, en + tr), TypeScript hatasız |
 | Lint | ⚠️ 11 hata, 25 uyarı |
 
 ### Klasör yapısı
@@ -48,25 +48,7 @@ Menü, sitemap, hreflang ve sayfalar otomatik oluşur.
 
 ## 2. Araç durumu
 
-`lib/tools.ts` içinde 84 kayıt var: **57 çalışıyor, 27 "Coming Soon"**.
-(Base64 Encode ve Decode aynı sayfayı kullandığı için 56 araç sayfası var.)
-
-| Kategori | Hazır | Bekleyen |
-|---|---|---|
-| Developer | 50 | 14 |
-| Text | 7 | 0 |
-| PDF | 0 | 4 |
-| Image | 0 | 3 |
-| Converters | 0 | 2 |
-| SEO | 0 | 2 |
-| AI | 0 | 2 |
-
-- **Developer bekleyenler:** SQL formatter/minifier/beautifier, HTML/CSS/JS formatter, JS/HTML minifier, Lorem Ipsum, Fake Data, Random String, Password, QR üretici, QR okuyucu
-- **PDF:** PDF to Word, Merge, Split, Compress
-- **Image:** Compressor, WebP Converter, Resizer
-- **Converters:** CSV↔JSON
-- **SEO:** Meta Tag, Sitemap üretici
-- **AI:** Özetleyici, Kod açıklayıcı (API maliyeti doğurur)
+80 araç sayfası yayında, "Coming Soon" araç kalmadı. IP Lookup kapalı; AI araçları listeden çıkarıldı (ücretli API istenmiyor). Liste: `lib/pages.ts`.
 
 ## 3. Tespit edilen sorunlar
 
@@ -213,7 +195,7 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - Kütüphaneler: `sql-formatter`, `js-beautify`, `terser`, `qrcode`, `jsqr` (hepsi dinamik `import()` ile).
 - Mantık: `lib/code.ts`, `lib/random.ts`, `lib/lorem.ts`, `lib/fake.ts`; testler `tests/newtools.test.mjs`.
 - Ortak bileşen: `components/format/CodeTransform.tsx` (7 araç).
-- Canlıya alınmadı; `yeni-araclar` dalında.
+- `main` dalına birleştirildi, canlıda.
 
 ## 11. PDF, görsel, dönüştürücü ve SEO araçları (27.12.2026)
 
@@ -222,7 +204,7 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - Ortak parçalar `components/common/shared.tsx` içine taşındı (`FileDrop` eklendi).
 - Sonradan eklendi: PDF sıkıştırma ve PDF'den Word'e (yalnızca metin). `pdfjs-dist` ve `docx` kullanır; `scripts/copy-pdfjs.mjs` pdfjs dosyalarını `public/pdfjs` altına kopyalar (`predev`/`prebuild`).
 - Karar: ücretli araç olmayacak; AI araçları `lib/tools.ts` içinde yorum satırında. Sayfası olmayan araç kalmadı.
-- Canlıya alınmadı; `yeni-araclar` dalında.
+- `main` dalına birleştirildi, canlıda.
 
 ## 12. QR üretici ve Özel Araçlar (27.12.2026)
 
@@ -239,3 +221,56 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - Eklenen metin görsel olarak gömülür (her dil çalışır, ama seçilemez). Sayfa sıralama yok. Mantık `lib/pdfEdit.ts`.
 - İmza görselden de yüklenebilir; kâğıt zemini isteğe bağlı temizlenir (`removeBackground`).
 - PDF birleştirmede sayfa önizlemeleri var; sayfalar sürüklenerek veya oklarla sıralanır, tek tek çıkarılabilir (`components/pdf/PdfMerge.tsx`, `lib/pdfMerge.ts`). Ayırma aracı `PdfSplit.tsx`.
+
+## 14. SEO incelemesi (27.12.2026)
+
+Aksiyon listesi ve durumları `ROADMAP.md` bölüm 8'de. Özet: teknik temel sağlam; eksik olanlar araç sayfası içerikleri, paylaşım görseli, yapılandırılmış veri ve yasal sayfalar.
+Bölüm 3'teki "canlı site eski", "boş kategoriler" ve "abartılı sayılar" maddeleri artık geçerli değil.
+
+Uygulanan (`seo-iyilestirme` dalı): A1–A7 teknik düzeltmeler ve 80 aracın tamamına iki dilde "nasıl kullanılır" + sık sorulan sorular (`locales/<dil>/content.json`, `components/ToolContent.tsx`). Araç davranışı değişirse bu metinler de güncellenmeli.
+
+## 15. Akıllı bırakma alanı ve yeni dosya araçları (27.12.2026)
+
+Dal: `seo-iyilestirme` (commit edilmedi). Rakip incelemesi `FIKIRLER.md` dosyasında.
+
+- Ana sayfada akıllı bırakma alanı (`components/home/SmartDrop.tsx`): dosya veya metne uyan araçları önerir (`lib/detect.ts`), seçilen araca içeriği taşır (`lib/handoff.ts`, yalnızca tarayıcı belleği).
+- Aktarım: dosyalar `FileDrop` / `useHandoffFiles` ile, metin `components/HandoffText.tsx` ile ilk giriş alanına yazılır. İlk alan hedef değilse `data-handoff` işareti konur (zaman damgası aracı).
+- Yeni araçlar: Görselden PDF, PDF'ten Görsel, Görsel Dönüştürücü (iki dil, SEO metinleri ve SSS dahil). ZIP için kütüphane eklenmedi (`lib/zip.ts`).
+- Yeni bir dosya/metin aracı eklenince `lib/detect.ts` güncellenmeli.
+
+Doğrulama (bölüm 16 öncesi): 28 birim testi, çeviri denetimi, derleme; headless Chrome'da aktarım ve yeni araç senaryoları, eski 29 senaryo ve 83 sayfalık tarama hatasız. Safari ve gerçek telefonda denenmedi.
+
+## 16. Rakiplerdeki araçlar, hazır boyut sayfaları ve internetsiz kullanım (27.12.2026)
+
+Dal: `seo-iyilestirme` (commit edilmedi). Araç sayısı 83 → 123. Kod ve metinler bize ait; rakiplerden yalnızca hangi işlerin sunulduğu alındı.
+
+- Yeni 40 araç tek rotadan sunulur: `app/[lang]/[tool]/page.tsx`, liste `lib/extra.ts`.
+  - Geliştirici (17): slug, ikili, NATO, Roma rakamı, sayı tabanı, renk, URL çözümleyici, chmod, Basic Auth, metin şifreleme, Markdown→HTML (`marked` eklendi), OTP, ULID, token, MAC, port, RSA.
+  - Dosya (3): dosya özeti, ZIP oluşturma, ZIP açma.
+  - Görsel (14): kırpma, döndürme, filigran, birleştirme, Base64, renk seçici, favicon, 100/200/500 KB sıkıştırma, PNG↔JPG, WebP→JPG/PNG.
+  - PDF (6): döndürme, sayfa silme, sayfa numarası, filigran, metin çıkarma, imzalama (PDF düzenleyiciyi kullanır).
+- Yeni araç eklemek: `lib/extra.ts`, `lib/tools.ts`, `lib/pages.ts` ve dil dosyaları (`components`, `tools`, `pages`, `content`).
+- İnternetsiz kullanım: `public/sw.js`, `components/OfflineSupport.tsx`; dil başına kurulum bilgisi `app/[lang]/manifest.webmanifest`. Yalnızca **daha önce açılmış** sayfalar çalışır; PDF gibi sonradan yüklenen kütüphaneler için araç bir kez internet varken kullanılmalı. Sorun çıkarsa `sw.js` içindeki `CACHE` adı artırılır. Cloudflare'e geçerken `sw.js` için önbellek başlığı `_headers` dosyasına taşınmalı.
+- Ana sayfada "Yeni eklenenler" sekiz araçlık seçkidir (`latestIds`, `lib/tools.ts`).
+
+Alınmayanlar: yapay zekâ araçları, sunucu/ücretli motor isteyenler (yüksek sadakatli Office dönüşümleri, web sayfasından PDF), video ve ses (ffmpeg yaklaşık 30 MB), OCR, PDF parola, HEIC, bcrypt dışı ağır kripto araçları.
+
+Doğrulama: 33 birim testi, çeviri denetimi, derleme; headless Chrome'da 40 aracın işlevi, aktarım ve eski senaryolar, 123 sayfalık tarama, internetsiz kullanım. Safari, gerçek telefon ve uygulama olarak kurulum denenmedi.
+
+## 17. Güvenlik güncellemesi, sonraki adım önerisi ve on araç (27.12.2026)
+
+Dal: `seo-iyilestirme` (commit edilmedi). Araç sayısı 123 → 133.
+
+Güvenlik:
+- `next` ve `eslint-config-next` 16.5.3 (kritik açık kapandı).
+- `pdfjs-dist` 5.5.207'ye sabitlendi (6.x daha yeni Node istiyor; 5.6–6.1 arası sürümlerde kötü niyetli PDF ile kod çalıştırma açığı var). Sürümü yükseltirken `npm audit` denetlenmeli.
+- `npm audit fix` uygulandı. Kalan 4 orta seviye uyarı `js-beautify` alt bağımlılıklarında; düzeltmesi sürüm düşürmeyi gerektiriyor.
+- `package.json` içinde `overrides.magic-string`: yerel Node 22.8 yeni ESM sürümünü yükleyemiyor. Node 22.12+ kullanılınca kaldırılabilir.
+
+Yeni:
+- Sonraki adım önerisi: bir araç dosya indirince, o dosyayla açılabilecek araçlar listelenir (`components/NextStep.tsx`, `lib/download.ts`).
+- Araçlar: birim dönüştürücü, HEIC→JPG, Excel→CSV, CSV→Excel, GIF yapıcı, PDF'ten görsel çıkarma, PDF karşılaştırma, PDF parola koyma/kaldırma, OCR (Türkçe ve İngilizce).
+- Motorlar kendi sitemizden sunulur: `scripts/copy-vendor.mjs` → `public/vendor` (~17 MB, git dışında). OCR dili eklemek için `@tesseract.js-data/<dil>` kurulup betiğe yazılır.
+- `heic-to` kütüphanesi LGPL-3.0 lisanslı (diğerleri MIT, Apache veya ISC).
+
+Doğrulama: 34 birim testi, çeviri denetimi, derleme; headless Chrome'da on aracın senaryoları, önceki testler ve 133 sayfalık tarama. OCR yalnızca düz, net test görselleriyle denendi; HEIC, Mac'te üretilen bir örnekle denendi (gerçek iPhone fotoğrafıyla değil). Safari ve telefon denenmedi.

@@ -126,7 +126,6 @@ export default function RegexCheatSheet({ t }: { t: Dictionary["components"]["re
         <div className="space-y-6">
             {/* Header */}
             <div className="text-center space-y-2">
-                <h1 className="text-3xl font-bold text-foreground">Regex Cheat Sheet</h1>
                 <p className="text-muted-foreground">{t.quickRef}</p>
             </div>
 

@@ -1,5 +1,7 @@
+import { useEffect } from "react"
 import { Card, CardHeader } from "@/components/ui/card"
 import { toast } from "@/components/ui/toast"
+import { takeFiles } from "@/lib/handoff"
 
 export function copyText(text: string, t: { copied: string; nothingToCopy: string }) {
   if (!text) return void toast.add({ title: t.nothingToCopy })
@@ -46,7 +48,17 @@ export function Check({ label, checked, onChange }: { label: string; checked: bo
 export const toolbar = "flex flex-wrap items-center gap-3"
 export const outputArea = "min-h-72 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
 
+/** Ana sayfadan seçilen dosyayla açıldıysa onu araca verir */
+export function useHandoffFiles(accept: string, onFiles: (files: File[]) => void) {
+  useEffect(() => {
+    const files = takeFiles(accept)
+    if (files.length) onFiles(files)
+    // Yalnızca ilk açılışta
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 export function FileDrop({ label, accept, multiple, onFiles }: { label: string; accept: string; multiple?: boolean; onFiles: (files: File[]) => void }) {
+  useHandoffFiles(accept, onFiles)
   return (
     <label
       onDragOver={(e) => e.preventDefault()}

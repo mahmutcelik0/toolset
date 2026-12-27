@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import type { Dictionary } from "@/lib/i18n/dictionary"
-import { Panel, copyText, outputArea } from "@/components/common/shared"
+import { Panel, copyText, outputArea, useHandoffFiles } from "@/components/common/shared"
 
 // jsQR bazı boyutlarda (özellikle çok büyük karelerde) kodu kaçırır; sırayla küçültülerek denenir.
 // İlk boyut büyük fotoğrafları da sınırlar.
@@ -63,6 +63,8 @@ export default function QrReader({ t }: { t: Dictionary["components"]["productiv
   })
 
   const isLink = /^https?:\/\/\S+$/i.test(text)
+
+  useHandoffFiles("image/*", ([file]) => read(file))
 
   return (
     <>

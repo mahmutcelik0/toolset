@@ -4,7 +4,7 @@ import ToolGrid from "@/components/ToolGrid"
 import { categoryIcons } from "@/components/ToolIcon"
 import { Badge } from "@/components/ui/badge"
 import {
-  categories,
+  activeCategories,
   groups,
   getCategory,
   getToolsByCategory,
@@ -13,7 +13,7 @@ import {
   type ToolGroupId,
 } from "@/lib/tools"
 import { alternates } from "@/lib/i18n/config"
-import { getLocale } from "@/lib/i18n/metadata"
+import { getLocale, social } from "@/lib/i18n/metadata"
 import { getDictionary } from "@/lib/i18n/dictionary"
 import { format } from "@/lib/i18n/format"
 
@@ -22,7 +22,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return categories.map((c) => ({ id: c.id }))
+  // Aracı olmayan kategorinin sayfası üretilmez (404)
+  return activeCategories.map((c) => ({ id: c.id }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -33,12 +34,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { ui } = await getDictionary(lang)
   const { name, description } = ui.categories[category.id]
+  const summary = format(ui.categoryDescription, { name, description })
   return {
     title: name,
-    description: format(ui.categoryDescription, { name: name.toLocaleLowerCase(lang), description }),
+    description: summary,
     alternates: alternates(lang, `/category/${id}`),
-    // Henüz aracı olmayan kategoriler indekslenmesin
-    robots: category.toolCount === 0 ? { index: false } : undefined,
+    ...social(lang, `/category/${id}`, name, summary),
   }
 }
 

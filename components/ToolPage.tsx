@@ -1,3 +1,4 @@
+import type { Content } from "@/components/ToolContent"
 import ToolLayout from "@/components/ToolLayout"
 import { getDictionary } from "@/lib/i18n/dictionary"
 import { getLocale } from "@/lib/i18n/metadata"
@@ -22,6 +23,7 @@ export default async function ToolPage({
       title={dict.pages[slug].heading}
       description={dict.pages[slug].intro}
       toolId={pageToolIds[slug]}
+      content={(dict.content as Partial<Record<PageSlug, Content>>)[slug]}
     >
       {children}
     </ToolLayout>

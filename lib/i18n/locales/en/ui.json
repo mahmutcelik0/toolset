@@ -1,7 +1,7 @@
 {
   "siteTitle": "toolsetapp — Free Online Tools",
-  "siteDescription": "Free online tools for developers. JSON formatter, regex tester, hash generators, text utilities and more. No registration required.",
-  "homeTitle": "Free Online Developer Tools",
+  "siteDescription": "Free online tools: PDF editor and merger, image compressor, QR code generator, JSON formatter and more developer and text utilities. No sign-up.",
+  "homeTitle": "Free Online Developer, PDF and Image Tools",
   "heroTitle": "Free Online Tools",
   "heroSubtitle": "For developer, text, PDF and image tasks",
   "popular": "Popular:",
@@ -40,7 +40,7 @@
   "toolsAvailable": "{count} tools available",
   "advertisement": "ADVERTISEMENT",
   "language": "Language",
-  "categoryDescription": "Free {name}. {description}",
+  "categoryDescription": "{name}: {description}. Free online tools, no registration required.",
   "categories": {
     "developer": {
       "name": "Developer Tools",
@@ -95,5 +95,17 @@
   "favoritesEmpty": "Tap the star on any tool to pin it here. Saved in this browser.",
   "addFavorite": "Add to favorites",
   "removeFavorite": "Remove from favorites",
-  "specialTools": "Special Tools"
+  "specialTools": "Special Tools",
+  "howTo": "How to use",
+  "faq": "Frequently asked questions",
+  "smartDrop": {
+    "drop": "Drop a file here or choose one, we show what you can do with it",
+    "paste": "…or paste text, JSON, a link, a token",
+    "textDetected": "Tools for this text",
+    "files": "{count} files",
+    "unknown": "There is no tool for this file type yet.",
+    "clear": "Clear",
+    "privacy": "Nothing is uploaded. Files stay in your browser."
+  },
+  "nextStep": "Continue with this file"
 }

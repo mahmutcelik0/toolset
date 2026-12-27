@@ -338,5 +338,217 @@
   "pdf-editor": {
     "name": "PDF Editor",
     "description": "Add text, signatures and images to a PDF"
+  },
+  "image-converter": {
+    "name": "Image Converter",
+    "description": "Convert images between JPG, PNG and WebP"
+  },
+  "image-to-pdf": {
+    "name": "Image to PDF",
+    "description": "Turn JPG, PNG and other images into one PDF"
+  },
+  "pdf-to-image": {
+    "name": "PDF to Image",
+    "description": "Save PDF pages as JPG or PNG"
+  },
+  "slugify": {
+    "name": "Slug Generator",
+    "description": "Turn titles into clean URL slugs"
+  },
+  "text-to-binary": {
+    "name": "Text to Binary",
+    "description": "Convert text to binary and back"
+  },
+  "nato-alphabet": {
+    "name": "NATO Alphabet",
+    "description": "Spell text with the NATO phonetic alphabet"
+  },
+  "roman-numeral-converter": {
+    "name": "Roman Numeral Converter",
+    "description": "Convert numbers to Roman numerals and back"
+  },
+  "number-base-converter": {
+    "name": "Number Base Converter",
+    "description": "Convert between decimal, hex, octal and binary"
+  },
+  "color-converter": {
+    "name": "Color Converter",
+    "description": "Convert HEX, RGB and HSL colors"
+  },
+  "url-parser": {
+    "name": "URL Parser",
+    "description": "Split a URL into its parts"
+  },
+  "chmod-calculator": {
+    "name": "Chmod Calculator",
+    "description": "Convert Unix permissions between numbers and letters"
+  },
+  "basic-auth-generator": {
+    "name": "Basic Auth Generator",
+    "description": "Build an HTTP Basic Authorization header"
+  },
+  "text-encryption": {
+    "name": "Text Encryption",
+    "description": "Encrypt and decrypt text with a password"
+  },
+  "markdown-to-html": {
+    "name": "Markdown to HTML",
+    "description": "Convert Markdown into HTML code"
+  },
+  "otp-generator": {
+    "name": "OTP Code Generator",
+    "description": "Generate 6-digit TOTP codes from a secret"
+  },
+  "ulid-generator": {
+    "name": "ULID Generator",
+    "description": "Generate sortable unique identifiers"
+  },
+  "token-generator": {
+    "name": "Token Generator",
+    "description": "Generate random secret tokens"
+  },
+  "mac-address-generator": {
+    "name": "MAC Address Generator",
+    "description": "Generate random MAC addresses"
+  },
+  "random-port-generator": {
+    "name": "Random Port Generator",
+    "description": "Pick random port numbers"
+  },
+  "rsa-key-generator": {
+    "name": "RSA Key Generator",
+    "description": "Create an RSA key pair in PEM format"
+  },
+  "file-hash-checker": {
+    "name": "File Hash Checker",
+    "description": "Get MD5 and SHA checksums of a file"
+  },
+  "zip-creator": {
+    "name": "ZIP Creator",
+    "description": "Put several files into one ZIP"
+  },
+  "zip-extractor": {
+    "name": "ZIP Extractor",
+    "description": "Open a ZIP and download its files"
+  },
+  "crop-image": {
+    "name": "Crop Image",
+    "description": "Cut out part of a picture"
+  },
+  "rotate-image": {
+    "name": "Rotate Image",
+    "description": "Rotate and flip pictures"
+  },
+  "watermark-image": {
+    "name": "Watermark Image",
+    "description": "Add a text watermark to a picture"
+  },
+  "combine-images": {
+    "name": "Combine Images",
+    "description": "Join pictures side by side or stacked"
+  },
+  "image-to-base64": {
+    "name": "Image to Base64",
+    "description": "Get the data URL of a picture"
+  },
+  "image-color-picker": {
+    "name": "Image Color Picker",
+    "description": "Read colors from a picture"
+  },
+  "favicon-generator": {
+    "name": "Favicon Generator",
+    "description": "Create website icons from a picture"
+  },
+  "compress-image-to-100kb": {
+    "name": "Compress Image to 100 KB",
+    "description": "Shrink a photo below 100 KB"
+  },
+  "compress-image-to-200kb": {
+    "name": "Compress Image to 200 KB",
+    "description": "Shrink a photo below 200 KB"
+  },
+  "compress-image-to-500kb": {
+    "name": "Compress Image to 500 KB",
+    "description": "Shrink a photo below 500 KB"
+  },
+  "png-to-jpg": {
+    "name": "PNG to JPG",
+    "description": "Convert PNG images to JPG"
+  },
+  "jpg-to-png": {
+    "name": "JPG to PNG",
+    "description": "Convert JPG images to PNG"
+  },
+  "webp-to-jpg": {
+    "name": "WebP to JPG",
+    "description": "Convert WebP images to JPG"
+  },
+  "webp-to-png": {
+    "name": "WebP to PNG",
+    "description": "Convert WebP images to PNG"
+  },
+  "rotate-pdf": {
+    "name": "Rotate PDF",
+    "description": "Turn PDF pages the right way"
+  },
+  "delete-pdf-pages": {
+    "name": "Delete PDF Pages",
+    "description": "Remove pages from a PDF"
+  },
+  "pdf-page-numbers": {
+    "name": "Add Page Numbers to PDF",
+    "description": "Number the pages of a PDF"
+  },
+  "watermark-pdf": {
+    "name": "Watermark PDF",
+    "description": "Stamp text across PDF pages"
+  },
+  "pdf-to-text": {
+    "name": "PDF to Text",
+    "description": "Extract the text of a PDF"
+  },
+  "sign-pdf": {
+    "name": "Sign PDF",
+    "description": "Add your signature to a PDF"
+  },
+  "unit-converter": {
+    "name": "Unit Converter",
+    "description": "Convert length, weight, temperature and more"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC to JPG",
+    "description": "Convert iPhone HEIC photos to JPG"
+  },
+  "excel-to-csv": {
+    "name": "Excel to CSV",
+    "description": "Turn an XLSX sheet into CSV"
+  },
+  "csv-to-excel": {
+    "name": "CSV to Excel",
+    "description": "Create an XLSX file from CSV"
+  },
+  "gif-maker": {
+    "name": "GIF Maker",
+    "description": "Create an animated GIF from pictures"
+  },
+  "extract-pdf-images": {
+    "name": "Extract Images from PDF",
+    "description": "Save the pictures inside a PDF"
+  },
+  "compare-pdf": {
+    "name": "Compare PDF",
+    "description": "Find text differences between two PDFs"
+  },
+  "protect-pdf": {
+    "name": "Protect PDF",
+    "description": "Add a password to a PDF"
+  },
+  "unlock-pdf": {
+    "name": "Unlock PDF",
+    "description": "Remove the password from a PDF"
+  },
+  "image-to-text": {
+    "name": "Image to Text (OCR)",
+    "description": "Read the text in pictures and scanned PDFs"
   }
 }

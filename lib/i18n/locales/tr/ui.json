@@ -1,7 +1,7 @@
 {
   "siteTitle": "toolsetapp — Ücretsiz Online Araçlar",
-  "siteDescription": "Geliştiriciler için ücretsiz online araçlar. JSON biçimlendirici, regex test aracı, hash üreticiler, metin araçları ve daha fazlası. Kayıt gerekmez.",
-  "homeTitle": "Ücretsiz Online Geliştirici Araçları",
+  "siteDescription": "Ücretsiz online araçlar: PDF düzenleme ve birleştirme, görsel sıkıştırma, QR kod üretici, JSON biçimlendirici ve daha fazlası. Kayıt gerekmez.",
+  "homeTitle": "Ücretsiz PDF, Görsel ve Geliştirici Araçları",
   "heroTitle": "Ücretsiz Online Araçlar",
   "heroSubtitle": "Geliştirici, metin, PDF ve görsel işleri için",
   "popular": "Popüler:",
@@ -40,7 +40,7 @@
   "toolsAvailable": "{count} araç mevcut",
   "advertisement": "REKLAM",
   "language": "Dil",
-  "categoryDescription": "Ücretsiz {name}. {description}",
+  "categoryDescription": "{name}: {description}. Ücretsiz online araçlar, kayıt gerektirmez.",
   "categories": {
     "developer": {
       "name": "Geliştirici Araçları",
@@ -95,5 +95,17 @@
   "favoritesEmpty": "Bir aracın yıldızına dokunun, burada görünsün. Bu tarayıcıda saklanır.",
   "addFavorite": "Favorilere ekle",
   "removeFavorite": "Favorilerden çıkar",
-  "specialTools": "Özel Araçlar"
+  "specialTools": "Özel Araçlar",
+  "howTo": "Nasıl kullanılır",
+  "faq": "Sık sorulan sorular",
+  "smartDrop": {
+    "drop": "Bir dosya bırakın ya da seçin, neler yapabileceğinizi gösterelim",
+    "paste": "…ya da metin, JSON, bağlantı, token yapıştırın",
+    "textDetected": "Bu metin için araçlar",
+    "files": "{count} dosya",
+    "unknown": "Bu dosya türü için henüz araç yok.",
+    "clear": "Temizle",
+    "privacy": "Hiçbir şey yüklenmez. Dosyalar tarayıcınızda kalır."
+  },
+  "nextStep": "Bu dosyayla devam edin"
 }
