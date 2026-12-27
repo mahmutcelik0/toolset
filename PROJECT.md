@@ -274,3 +274,16 @@ Yeni:
 - `heic-to` kütüphanesi LGPL-3.0 lisanslı (diğerleri MIT, Apache veya ISC).
 
 Doğrulama: 34 birim testi, çeviri denetimi, derleme; headless Chrome'da on aracın senaryoları, önceki testler ve 133 sayfalık tarama. OCR yalnızca düz, net test görselleriyle denendi; HEIC, Mac'te üretilen bir örnekle denendi (gerçek iPhone fotoğrafıyla değil). Safari ve telefon denenmedi.
+
+## 18. Yasal ve kurumsal sayfalar (27.12.2026)
+
+`/about`, `/contact`, `/privacy`, `/terms` (iki dil); metinler `locales/<dil>/legal.json`, bileşen `components/InfoPage.tsx`, adres `lib/site.ts` içinde (`toolsetappcom@gmail.com`). Alt bilgide ve site haritasında bağlantıları var.
+
+Gizlilik metni şunlara dayanıyor; bunlar değişirse metin güncellenmeli: Vercel Analytics ve Speed Insights, favoriler (localStorage), servis çalışanı önbelleği, DNS sorgulama (Google DNS), HTTP başlık görüntüleyici ve REST aracı. Reklam açılmadan önce reklam bölümü güncellenmeli ve AEA/İngiltere ziyaretçileri için onay ekranı eklenmeli. Cloudflare'e geçişte barındırma ve istatistik bölümü değişecek. Metinler hukuki danışmanlık alınmadan yazıldı.
+
+## 19. Kategori menüsü ve grup sayfaları (27.12.2026)
+
+- Her sayfada üstte kategori çubuğu (`components/CategoryNav.tsx`); Geliştirici üzerine gelince grup paneli açılır, telefonda çubuk yana kayar. Sol menü eklenmedi (araçların genişliğini yememek için).
+- Ana sayfada kategoriler küçük kartlar, geliştirici grupları üçer araç bağlantısıyla ayrı kartlar.
+- Her geliştirici grubunun sayfası var: `/category/developer/<grup>` (`app/[lang]/category/[id]/[group]/page.tsx`), site haritasında ve araç kırıntısında. Başlık ve açıklamalar `ui.json > groupPages`.
+- Grup listesi `developerGroups` (`lib/tools.ts`); yeni grup eklenince `ui.json` içinde `groups` ve `groupPages` girdisi gerekir.

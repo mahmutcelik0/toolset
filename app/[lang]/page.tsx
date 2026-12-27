@@ -30,8 +30,8 @@ export default async function Home({ params }: LangProps) {
       <HeroSearch lang={lang} dict={dict} />
       <ToolSection lang={lang} dict={dict} title={t.specialTools} tools={specialTools} />
       <MyFavorites />
-      <ToolSection lang={lang} dict={dict} title={t.popularTools} tools={popularTools} />
       <CategoryGrid lang={lang} dict={dict} />
+      <ToolSection lang={lang} dict={dict} title={t.popularTools} tools={popularTools} />
       <ToolSection lang={lang} dict={dict} title={t.recentlyAdded} badge={t.newBadge} tools={newTools} />
       <WhyToolset dict={dict} />
     </main>

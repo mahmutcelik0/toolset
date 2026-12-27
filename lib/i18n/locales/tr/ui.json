@@ -107,5 +107,72 @@
     "clear": "Temizle",
     "privacy": "Hiçbir şey yüklenmez. Dosyalar tarayıcınızda kalır."
   },
-  "nextStep": "Bu dosyayla devam edin"
+  "nextStep": "Bu dosyayla devam edin",
+  "navNames": {
+    "developer": "Geliştirici",
+    "pdf": "PDF",
+    "image": "Görsel",
+    "convert": "Dönüştürücü",
+    "seo": "SEO",
+    "text": "Metin"
+  },
+  "categoriesHeading": "Kategoriler",
+  "groupPages": {
+    "json": {
+      "title": "JSON Araçları",
+      "description": "JSON biçimlendirme, doğrulama, karşılaştırma ve dönüştürme araçları. Tarayıcınızda çalışır, ücretsiz ve üyeliksiz."
+    },
+    "regex": {
+      "title": "Regex Araçları",
+      "description": "Düzenli ifadeleri test edin, oluşturun ve değiştirme yapın; yanında kopya kâğıdı. Ücretsiz, tarayıcınızda."
+    },
+    "encoding": {
+      "title": "Kodlama ve Kod Çözme Araçları",
+      "description": "Base64, URL, HTML, Unicode ve ikili kodlama ile kod çözme araçları. Ücretsiz, gizli ve üyeliksiz."
+    },
+    "jwt": {
+      "title": "JWT Araçları",
+      "description": "JSON Web Token çözme, oluşturma ve süre kontrolü araçları. Token tarayıcınızdan dışarı çıkmaz."
+    },
+    "hash": {
+      "title": "Hash ve Şifreleme Araçları",
+      "description": "MD5, SHA, bcrypt ve HMAC özetleri üretin, metin şifreleyin ve anahtar oluşturun; hepsi tarayıcınızda."
+    },
+    "uuid": {
+      "title": "UUID ve Kimlik Üreticileri",
+      "description": "Veritabanı ve uygulamalar için UUID, Nano ID ve ULID üretin. Ücretsiz, anında ve üyeliksiz."
+    },
+    "text": {
+      "title": "Geliştirici Metin Araçları",
+      "description": "Geliştiriciler için küçük metin araçları: slug, Markdown'dan HTML'e ve NATO alfabesi. Tarayıcınızda, ücretsiz."
+    },
+    "datetime": {
+      "title": "Tarih ve Saat Araçları",
+      "description": "Unix zaman damgası ve saat dilimi çevirin, tarihler arası gün sayın, cron ifadesi oluşturun."
+    },
+    "api": {
+      "title": "API Araçları",
+      "description": "cURL komutu ve REST isteği oluşturun, URL çözümleyin, HTTP durum kodlarına bakın. Ücretsiz."
+    },
+    "network": {
+      "title": "Ağ Araçları",
+      "description": "CIDR ve alt ağ hesaplayıcı, DNS sorgulama, port listesi ve MAC adresi üretici. Ücretsiz, online."
+    },
+    "sql": {
+      "title": "SQL Araçları",
+      "description": "SQL sorgularını tarayıcınızda biçimlendirin, düzenleyin ve sıkıştırın. Sorgularınız hiçbir yere yüklenmez."
+    },
+    "web": {
+      "title": "HTML, CSS ve JavaScript Araçları",
+      "description": "HTML, CSS ve JavaScript kodunu biçimlendirin ve küçültün. Ücretsiz, hızlı ve tarayıcınızda işlenir."
+    },
+    "productivity": {
+      "title": "Geliştirici Verimlilik Araçları",
+      "description": "Parola, QR kod, test verisi ve token üretin; renk ve Roma rakamı çevirin. Ücretsiz, online."
+    },
+    "yaml": {
+      "title": "YAML Araçları",
+      "description": "YAML dönüştürme ve kontrol araçları. Ücretsiz, tarayıcınızda ve üyeliksiz çalışır."
+    }
+  }
 }

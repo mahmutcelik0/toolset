@@ -107,5 +107,72 @@
     "clear": "Clear",
     "privacy": "Nothing is uploaded. Files stay in your browser."
   },
-  "nextStep": "Continue with this file"
+  "nextStep": "Continue with this file",
+  "navNames": {
+    "developer": "Developer",
+    "pdf": "PDF",
+    "image": "Image",
+    "convert": "Converters",
+    "seo": "SEO",
+    "text": "Text"
+  },
+  "categoriesHeading": "Categories",
+  "groupPages": {
+    "json": {
+      "title": "JSON Tools",
+      "description": "Format, validate, compare and convert JSON online. All tools run in your browser, free and without sign-up."
+    },
+    "regex": {
+      "title": "Regex Tools",
+      "description": "Test, build and replace with regular expressions, with a cheat sheet at hand. Free and in your browser."
+    },
+    "encoding": {
+      "title": "Encoding and Decoding Tools",
+      "description": "Encode and decode Base64, URL, HTML, Unicode and binary text online. Free, private and without sign-up."
+    },
+    "jwt": {
+      "title": "JWT Tools",
+      "description": "Decode, create and check the expiry of JSON Web Tokens in your browser, without sending them anywhere."
+    },
+    "hash": {
+      "title": "Hash and Encryption Tools",
+      "description": "Generate MD5, SHA, bcrypt and HMAC hashes, encrypt text and create keys, all inside your browser."
+    },
+    "uuid": {
+      "title": "UUID and ID Generators",
+      "description": "Create UUIDs, Nano IDs and ULIDs for databases and applications. Free, instant and without sign-up."
+    },
+    "text": {
+      "title": "Developer Text Tools",
+      "description": "Small text utilities for developers: slugs, Markdown to HTML and the NATO alphabet, free in your browser."
+    },
+    "datetime": {
+      "title": "Date and Time Tools",
+      "description": "Convert Unix timestamps and time zones, count days between dates and build cron expressions online."
+    },
+    "api": {
+      "title": "API Tools",
+      "description": "Build cURL commands and REST requests, parse URLs and look up HTTP status codes. Free online."
+    },
+    "network": {
+      "title": "Network Tools",
+      "description": "CIDR and subnet calculators, DNS lookup, port reference and MAC address generator, free online."
+    },
+    "sql": {
+      "title": "SQL Tools",
+      "description": "Format, beautify and minify SQL queries in your browser. Your queries are not uploaded anywhere."
+    },
+    "web": {
+      "title": "HTML, CSS and JavaScript Tools",
+      "description": "Format and minify HTML, CSS and JavaScript code online. Free, fast and processed in your browser."
+    },
+    "productivity": {
+      "title": "Developer Productivity Tools",
+      "description": "Generate passwords, QR codes, test data and tokens, and convert colors and Roman numerals. Free online."
+    },
+    "yaml": {
+      "title": "YAML Tools",
+      "description": "Convert and check YAML online. Free and processed in your browser, without sign-up."
+    }
+  }
 }

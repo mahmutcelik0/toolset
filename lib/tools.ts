@@ -275,6 +275,11 @@ export const categories: ToolCategory[] = categoryList.map((c) => ({
 }))
 export const activeCategories = categories.filter((c) => c.toolCount > 0)
 
+/** Aracı olan geliştirici grupları; ana sayfa, menü ve grup sayfaları bunu kullanır */
+export const developerGroups = groups
+  .map(({ id }) => ({ id, tools: availableTools.filter((t) => t.category === "developer" && t.group === id) }))
+  .filter(({ tools }) => tools.length > 0)
+
 export const popularTools = availableTools.filter((t) => t.popular)
 // Ana sayfada yalnızca son eklenenlerden bir seçki gösterilir
 const latestIds = ["image-to-pdf", "crop-image", "sign-pdf", "compress-image-to-100kb", "zip-creator", "pdf-to-text", "favicon-generator", "text-encryption"]

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import ToolGrid from "@/components/ToolGrid"
 import { categoryIcons } from "@/components/ToolIcon"
@@ -12,7 +13,7 @@ import {
   type ToolCategoryId,
   type ToolGroupId,
 } from "@/lib/tools"
-import { alternates } from "@/lib/i18n/config"
+import { alternates, localePath } from "@/lib/i18n/config"
 import { getLocale, social } from "@/lib/i18n/metadata"
 import { getDictionary } from "@/lib/i18n/dictionary"
 import { format } from "@/lib/i18n/format"
@@ -85,7 +86,9 @@ export default async function CategoryPage({ params }: PageProps) {
           {groupedTools.map(({ group, tools: groupToolsList }) => (
             <section key={group.id} className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <h2 className="font-heading text-xl font-bold">{dict.ui.groups[group.id]}</h2>
+                <h2 className="font-heading text-xl font-bold">
+                  <Link href={localePath(lang, `/category/developer/${group.id}`)} className="hover:text-primary">{dict.ui.groups[group.id]}</Link>
+                </h2>
                 <Badge variant="secondary">{format(dict.ui.toolsCount, { count: groupToolsList.length })}</Badge>
               </div>
               <ToolGrid tools={groupToolsList} lang={lang} dict={dict} />
