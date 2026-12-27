@@ -1734,7 +1734,7 @@
     "dropMany": "Choose PDF files or drop them here",
     "dropOne": "Choose a PDF file or drop it here",
     "privacy": "Your files are processed in your browser and never uploaded.",
-    "mergeHint": "Add at least two files. They are merged in the order shown.",
+    "mergeHint": "Add your files, arrange the pages, then merge.",
     "splitHint": "Add a file, then enter the pages to extract, for example 1-3, 5.",
     "encrypted": "{name} is password-protected and cannot be processed",
     "invalidFile": "{name} is not a readable PDF",
@@ -1767,7 +1767,11 @@
     "toWord": "Convert to Word",
     "wordReady": "✓ Word file ready ({pages} pages)",
     "noText": "No text found. This looks like a scanned PDF, which needs OCR.",
-    "processFailed": "This file could not be processed completely, so no output was created"
+    "processFailed": "This file could not be processed completely, so no output was created",
+    "orderHint": "Drag pages to reorder them, or use the arrows. × leaves a page out.",
+    "pageLabel": "File {file}, page {page}",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later"
   },
   "seo": {
     "clear": "Clear",
