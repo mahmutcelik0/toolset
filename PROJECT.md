@@ -238,3 +238,4 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - Mevcut yazı değiştirilmez (kullanıcı kararı: basit olsun, üstünü kapatıp yazma da olmasın).
 - Eklenen metin görsel olarak gömülür (her dil çalışır, ama seçilemez). Sayfa sıralama yok. Mantık `lib/pdfEdit.ts`.
 - İmza görselden de yüklenebilir; kâğıt zemini isteğe bağlı temizlenir (`removeBackground`).
+- PDF birleştirmede sayfa önizlemeleri var; sayfalar sürüklenerek veya oklarla sıralanır, tek tek çıkarılabilir (`components/pdf/PdfMerge.tsx`, `lib/pdfMerge.ts`). Ayırma aracı `PdfSplit.tsx`.

@@ -1734,7 +1734,7 @@
     "dropMany": "PDF dosyalarını seçin veya buraya bırakın",
     "dropOne": "Bir PDF dosyası seçin veya buraya bırakın",
     "privacy": "Dosyalarınız tarayıcınızda işlenir, hiçbir yere yüklenmez.",
-    "mergeHint": "En az iki dosya ekleyin. Listedeki sırayla birleştirilir.",
+    "mergeHint": "Dosyaları ekleyin, sayfaları sıralayın, sonra birleştirin.",
     "splitHint": "Bir dosya ekleyip ayırmak istediğiniz sayfaları yazın, örneğin 1-3, 5.",
     "encrypted": "{name} parola korumalı, işlenemiyor",
     "invalidFile": "{name} okunabilir bir PDF değil",
@@ -1767,7 +1767,11 @@
     "toWord": "Word'e çevir",
     "wordReady": "✓ Word dosyası hazır ({pages} sayfa)",
     "noText": "Metin bulunamadı. Taranmış bir PDF gibi görünüyor; bunun için OCR gerekir.",
-    "processFailed": "Bu dosya eksiksiz işlenemediği için çıktı oluşturulmadı"
+    "processFailed": "Bu dosya eksiksiz işlenemediği için çıktı oluşturulmadı",
+    "orderHint": "Sıralamak için sayfaları sürükleyin veya okları kullanın. × sayfayı dışarıda bırakır.",
+    "pageLabel": "Dosya {file}, sayfa {page}",
+    "moveEarlier": "Öne al",
+    "moveLater": "Arkaya al"
   },
   "seo": {
     "clear": "Temizle",
