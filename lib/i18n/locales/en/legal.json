@@ -1,0 +1,124 @@
+{
+  "updated": "Last updated: 27 December 2026",
+  "email": "Email",
+  "about": {
+    "title": "About",
+    "description": "What toolsetapp is, how its tools work and why your files stay on your device.",
+    "sections": [
+      {
+        "heading": "What we do",
+        "body": [
+          "toolsetapp is a collection of free online tools for PDFs, images, text and developers. No account is needed."
+        ]
+      },
+      {
+        "heading": "How it works",
+        "body": [
+          "Most tools run entirely in your browser. Your files and text are processed on your own device and are not uploaded to us."
+        ]
+      },
+      {
+        "heading": "A few exceptions",
+        "body": [
+          "Tools that look something up on the internet, such as DNS lookup, the HTTP header viewer and the REST request builder, send what you enter to the service or address needed to answer."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Report a broken tool, suggest a new one or ask a question about privacy. Contact the toolsetapp team by email.",
+    "sections": [
+      {
+        "heading": "Write to us",
+        "body": [
+          "Report a broken tool, suggest a new one or ask about privacy by email."
+        ]
+      },
+      {
+        "heading": "When reporting a problem",
+        "body": [
+          "Tell us which tool you used, your browser and device, and what happened. Please do not send files that contain personal or confidential information."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "What toolsetapp collects, what stays in your browser and which outside services are involved.",
+    "sections": [
+      {
+        "heading": "Your files and text",
+        "body": [
+          "The files you choose and the text you type are processed in your browser. We do not receive or store them."
+        ]
+      },
+      {
+        "heading": "Kept on your device",
+        "body": [
+          "Your favourite tools are saved in your browser's local storage. To work offline, the site also keeps the pages and program files you have opened in your browser's cache. Clearing the site data removes both."
+        ]
+      },
+      {
+        "heading": "Visit statistics",
+        "body": [
+          "The site is hosted on Vercel and uses Vercel Web Analytics and Speed Insights to measure page views and loading speed. These do not use cookies. Like any host, Vercel processes technical data such as your IP address and browser type to deliver the site and keep it secure."
+        ]
+      },
+      {
+        "heading": "Tools that contact other services",
+        "body": [
+          "DNS lookup sends the domain name to Google Public DNS. The HTTP header viewer and the REST request builder send your request directly from your browser to the address you enter. Those services apply their own privacy rules."
+        ]
+      },
+      {
+        "heading": "Advertising",
+        "body": [
+          "We show no ads at the moment. We plan to use Google AdSense. When ads are active, Google and its partners may use cookies to show and measure ads, including ads based on your earlier visits to this and other sites. You will be able to manage this at https://adssettings.google.com, and we will update this page and ask for consent where the law requires it."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "body": [
+          "If you write to us, we use your email address only to reply. You can ask us to access, correct or delete personal data we hold about you, under laws such as the GDPR and Türkiye's KVKK."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "description": "The terms for using the free online tools on toolsetapp: your responsibility, warranty and liability.",
+    "sections": [
+      {
+        "heading": "The service",
+        "body": [
+          "The tools are offered free of charge and may be changed or removed at any time."
+        ]
+      },
+      {
+        "heading": "Your responsibility",
+        "body": [
+          "Use the tools only with files and data you have the right to process, and only for lawful purposes. Send requests only to systems you are allowed to access."
+        ]
+      },
+      {
+        "heading": "No warranty",
+        "body": [
+          "The tools are provided as they are. Results can contain errors, so check them before relying on them and keep a copy of your original files."
+        ]
+      },
+      {
+        "heading": "Liability",
+        "body": [
+          "As far as the law allows, toolsetapp is not liable for loss or damage arising from the use of the tools."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "body": [
+          "These terms may be updated. The date on this page shows the latest version."
+        ]
+      }
+    ]
+  }
+}

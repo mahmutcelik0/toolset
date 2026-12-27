@@ -2,6 +2,7 @@ import Link from "next/link"
 import { activeCategories, TOTAL_TOOL_COUNT } from "@/lib/tools"
 import BrandLogo from "@/components/BrandLogo"
 import { localePath, type Locale } from "@/lib/i18n/config"
+import { INFO_PAGES } from "@/lib/site"
 import type { Dictionary } from "@/lib/i18n/dictionary"
 import { format } from "@/lib/i18n/format"
 
@@ -29,6 +30,14 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary 
           </div>
 
         </div>
+
+        <nav className="mb-6 flex flex-wrap gap-x-6 gap-y-2">
+          {INFO_PAGES.map((slug) => (
+            <Link key={slug} href={localePath(lang, `/${slug}`)} className="text-sm text-muted-foreground hover:text-primary no-underline">
+              {dict.legal[slug].title}
+            </Link>
+          ))}
+        </nav>
 
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandLogo linked={false} size="md" />

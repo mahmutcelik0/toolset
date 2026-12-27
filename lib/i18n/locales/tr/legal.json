@@ -1,0 +1,124 @@
+{
+  "updated": "Son güncelleme: 27 Aralık 2026",
+  "email": "E-posta",
+  "about": {
+    "title": "Hakkımızda",
+    "description": "toolsetapp nedir, araçlar nasıl çalışır ve dosyalarınız neden cihazınızda kalır.",
+    "sections": [
+      {
+        "heading": "Ne yapıyoruz",
+        "body": [
+          "toolsetapp; PDF, görsel, metin ve geliştirici işleri için ücretsiz online araçlar sunar. Üyelik gerekmez."
+        ]
+      },
+      {
+        "heading": "Nasıl çalışır",
+        "body": [
+          "Araçların çoğu tamamen tarayıcınızda çalışır. Dosyalarınız ve metinleriniz kendi cihazınızda işlenir, bize yüklenmez."
+        ]
+      },
+      {
+        "heading": "Birkaç istisna",
+        "body": [
+          "DNS sorgulama, HTTP başlık görüntüleyici ve REST isteği oluşturucu gibi internetten bilgi alan araçlar, yazdığınızı yanıt için gereken servise ya da adrese gönderir."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "İletişim",
+    "description": "Çalışmayan bir aracı bildirin, yeni araç önerin ya da gizlilik hakkında soru sorun. toolsetapp'e e-postayla ulaşın.",
+    "sections": [
+      {
+        "heading": "Bize yazın",
+        "body": [
+          "Çalışmayan bir aracı bildirmek, yeni araç önermek ya da gizlilik hakkında soru sormak için e-posta gönderin."
+        ]
+      },
+      {
+        "heading": "Sorun bildirirken",
+        "body": [
+          "Hangi aracı kullandığınızı, tarayıcınızı, cihazınızı ve ne olduğunu yazın. Lütfen kişisel ya da gizli bilgi içeren dosya göndermeyin."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Gizlilik Politikası",
+    "description": "toolsetapp ne toplar, neler tarayıcınızda kalır ve hangi dış servisler kullanılır.",
+    "sections": [
+      {
+        "heading": "Dosyalarınız ve metinleriniz",
+        "body": [
+          "Seçtiğiniz dosyalar ve yazdığınız metinler tarayıcınızda işlenir. Bunları almıyor ve saklamıyoruz."
+        ]
+      },
+      {
+        "heading": "Cihazınızda tutulanlar",
+        "body": [
+          "Favori araçlarınız tarayıcınızın yerel deposuna kaydedilir. Site internetsiz çalışabilsin diye açtığınız sayfalar ve program dosyaları da tarayıcı önbelleğinde tutulur. Site verilerini temizlediğinizde ikisi de silinir."
+        ]
+      },
+      {
+        "heading": "Ziyaret istatistikleri",
+        "body": [
+          "Site Vercel üzerinde barındırılır ve sayfa görüntüleme ile yüklenme hızını ölçmek için Vercel Web Analytics ve Speed Insights kullanır. Bunlar çerez kullanmaz. Her barındırma hizmeti gibi Vercel de siteyi sunmak ve güvenliğini sağlamak için IP adresi ve tarayıcı türü gibi teknik verileri işler."
+        ]
+      },
+      {
+        "heading": "Dış servise bağlanan araçlar",
+        "body": [
+          "DNS sorgulama, alan adını Google Public DNS'e gönderir. HTTP başlık görüntüleyici ve REST isteği oluşturucu, isteğinizi tarayıcınızdan doğrudan yazdığınız adrese gönderir. Bu servislerin kendi gizlilik kuralları geçerlidir."
+        ]
+      },
+      {
+        "heading": "Reklamlar",
+        "body": [
+          "Şu anda reklam göstermiyoruz. Google AdSense kullanmayı planlıyoruz. Reklamlar etkinleştiğinde Google ve ortakları, bu ve başka sitelere önceki ziyaretlerinize dayalı reklamlar da dahil, reklam göstermek ve ölçmek için çerez kullanabilir. Bunu https://adssettings.google.com adresinden yönetebileceksiniz; bu sayfayı güncelleyecek ve yasanın gerektirdiği yerlerde onayınızı isteyeceğiz."
+        ]
+      },
+      {
+        "heading": "Haklarınız",
+        "body": [
+          "Bize yazarsanız e-posta adresinizi yalnızca yanıt vermek için kullanırız. KVKK ve GDPR gibi yasalar kapsamında, hakkınızda tuttuğumuz kişisel verilere erişme, düzeltme ve silme talebinde bulunabilirsiniz."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Kullanım Koşulları",
+    "description": "toolsetapp üzerindeki ücretsiz online araçların kullanım koşulları: sorumluluklarınız ve garanti sınırları.",
+    "sections": [
+      {
+        "heading": "Hizmet",
+        "body": [
+          "Araçlar ücretsiz sunulur; herhangi bir zamanda değiştirilebilir ya da kaldırılabilir."
+        ]
+      },
+      {
+        "heading": "Sorumluluğunuz",
+        "body": [
+          "Araçları yalnızca işleme hakkına sahip olduğunuz dosya ve verilerle, yasal amaçlarla kullanın. Yalnızca erişim izniniz olan sistemlere istek gönderin."
+        ]
+      },
+      {
+        "heading": "Garanti yoktur",
+        "body": [
+          "Araçlar olduğu gibi sunulur. Sonuçlarda hata olabilir; güvenmeden önce kontrol edin ve özgün dosyalarınızın bir kopyasını saklayın."
+        ]
+      },
+      {
+        "heading": "Sorumluluk sınırı",
+        "body": [
+          "Yasanın izin verdiği ölçüde toolsetapp, araçların kullanımından doğan kayıp ve zarardan sorumlu değildir."
+        ]
+      },
+      {
+        "heading": "Değişiklikler",
+        "body": [
+          "Bu koşullar güncellenebilir. Sayfadaki tarih en son sürümü gösterir."
+        ]
+      }
+    ]
+  }
+}

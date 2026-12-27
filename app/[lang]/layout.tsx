@@ -51,7 +51,7 @@ export default async function RootLayout({ children, params }: LangProps & { chi
         className="flex min-h-screen flex-col antialiased"
       >
         <I18nProvider lang={lang} ui={dict.ui} tools={dict.tools}>
-          <Header lang={lang} />
+          <Header lang={lang} ui={dict.ui} />
           {children}
           <Footer lang={lang} dict={dict} />
           <CommandPalette />

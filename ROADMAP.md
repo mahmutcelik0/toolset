@@ -13,7 +13,7 @@ Tamamladıkça kutuyu işaretleyin.
 - [ ] Araç sayfalarındaki yeni metinlere göz atın (`lib/i18n/locales/tr/content.json` ve `en/content.json`), özellikle PDF, görsel ve QR araçları.
 
 ### Bilgi ve karar bekleyenler
-- [ ] İletişim sayfasında yayınlanacak e-posta adresi (Privacy, Terms, About, Contact sayfaları buna bağlı; AdSense için gerekli).
+- [x] İletişim adresi verildi; About, Contact, Privacy, Terms sayfaları eklendi (PROJECT.md bölüm 18). Metinleri okuyup onaylayın.
 - [x] Güvenlik güncellemeleri yapıldı (PROJECT.md bölüm 17). Yayına alınması için commit ve birleştirme gerekiyor.
 - [ ] HTTP Header Viewer ve REST Request Builder birçok sitede çalışmıyor (CORS). Sunucu tarafı bir ara katman mı yapılsın, böyle mi kalsın, yoksa kaldırılsın mı?
 - [ ] IP Address Lookup kapalı: yeniden açılsın mı? (Ücretsiz servisin ticari kullanım koşulu uygun olmalı.)

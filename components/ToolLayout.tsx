@@ -21,9 +21,10 @@ export default function ToolLayout({ lang, dict, title, description, toolId, con
   content?: Content
   children: React.ReactNode
 }) {
-  const { category, href } = getToolById(toolId)!
+  const { category, href, group } = getToolById(toolId)!
+  const groupPath = category === "developer" && group ? `/category/developer/${group}` : null
   const url = (path: string) => `${SITE_URL}${localePath(lang, path)}`
-  const crumbs = [["toolsetapp", url("")], [dict.ui.categories[category].name, url(`/category/${category}`)], [title, url(href!)]]
+  const crumbs = [["toolsetapp", url("")], [dict.ui.categories[category].name, url(`/category/${category}`)], ...(groupPath ? [[dict.ui.groups[group!], url(groupPath)]] : []), [title, url(href!)]]
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-6 py-6">
@@ -57,6 +58,14 @@ export default function ToolLayout({ lang, dict, title, description, toolId, con
               {dict.ui.categories[category].name}
             </BreadcrumbLink>
           </BreadcrumbItem>
+          {groupPath && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink render={<Link href={localePath(lang, groupPath)} />}>{dict.ui.groups[group!]}</BreadcrumbLink>
+              </BreadcrumbItem>
+            </>
+          )}
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbPage>{title}</BreadcrumbPage>

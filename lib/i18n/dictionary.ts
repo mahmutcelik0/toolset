@@ -6,6 +6,7 @@ import type tools from "./locales/en/tools.json"
 import type pages from "./locales/en/pages.json"
 import type components from "./locales/en/components.json"
 import type content from "./locales/en/content.json"
+import type legal from "./locales/en/legal.json"
 
 export interface Dictionary {
   ui: typeof ui
@@ -13,6 +14,7 @@ export interface Dictionary {
   pages: typeof pages
   components: typeof components
   content: typeof content
+  legal: typeof legal
 }
 
 /** Çevrilmemiş anahtarlar İngilizce kalır, böylece yarım çeviri siteyi bozmaz. */
@@ -26,12 +28,12 @@ function withFallback<T>(base: T, override: unknown): T {
 }
 
 async function load(lang: Locale): Promise<Dictionary> {
-  const [ui, tools, pages, components, content] = await Promise.all(
-    ["ui", "tools", "pages", "components", "content"].map(
+  const [ui, tools, pages, components, content, legal] = await Promise.all(
+    ["ui", "tools", "pages", "components", "content", "legal"].map(
       async (name) => (await import(`./locales/${lang}/${name}.json`)).default
     )
   )
-  return { ui, tools, pages, components, content }
+  return { ui, tools, pages, components, content, legal }
 }
 
 export const getDictionary = cache(async (lang: Locale): Promise<Dictionary> => {
