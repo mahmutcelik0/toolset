@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Claude Code skills (skills-lock.json ile yeniden kurulabilir)
 .claude/skills/
+
+# scripts/copy-pdfjs.mjs üretir
+public/pdfjs/
