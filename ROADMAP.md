@@ -9,7 +9,7 @@ Son güncelleme: 27.12.2026 · İşaretler: ✅ uygulandı · ⬜ uygulanmadı �
 |---|---|---|
 | 1 | Araçlardaki çalışma hataları | ✅ (dış servis / karar gerektiren 3 madde hariç) |
 | 2 | Araçların çok dilli hale getirilmesi, İngilizce örnekler | ✅ 52 / 52 araç (IP Lookup kapalı, kapsam dışı) |
-| 3 | Eksik 14 geliştirici aracı | ⬜ |
+| 3 | Eksik 14 geliştirici aracı | ✅ (13 sayfa; SQL Beautifier, Formatter ile aynı sayfa) |
 | 4 | Yasal sayfalar (Privacy, Terms, About, Contact) | ⬜ |
 | 5 | Güvenlik güncellemeleri ve lint temizliği | ⬜ |
 | 6 | SEO ve içerik | ⬜ |
@@ -106,10 +106,43 @@ Son güncelleme: 27.12.2026 · İşaretler: ✅ uygulandı · ⬜ uygulanmadı �
 
 Tamamlandı (27.12.2026). Yeni araç eklerken metinler `components.json` içine yazılmalı.
 
-## 3. Eksik geliştirici araçları (hepsi ⬜)
+## 3. Geliştirici araçları (tamamlandı, 27.12.2026)
 
-SQL Formatter, SQL Minifier, SQL Beautifier, HTML Formatter, CSS Formatter, JS Formatter, JS Minifier,
-HTML Minifier, Lorem Ipsum, Fake Data, Random String, Password Generator, QR Generator, QR Reader.
+| Araç | Adres | Durum |
+|---|---|---|
+| SQL Formatter / Beautifier | `/sql-formatter` | ✅ |
+| SQL Minifier | `/sql-minifier` | ✅ |
+| HTML Formatter | `/html-formatter` | ✅ |
+| CSS Formatter | `/css-formatter` | ✅ |
+| JS Formatter | `/js-formatter` | ✅ |
+| JS Minifier | `/js-minifier` | ✅ |
+| HTML Minifier | `/html-minifier` | ✅ |
+| Lorem Ipsum | `/lorem-ipsum` | ✅ |
+| Fake Data | `/fake-data` | ✅ |
+| Random String | `/random-string` | ✅ |
+| Password Generator | `/password-generator` | ✅ |
+| QR Generator | `/qr-generator` | ✅ |
+| QR Reader | `/qr-reader` (görselden; kamera ile tarama yok) | ✅ |
+
+Hepsi iki dilli, tarayıcıda çalışır. Ağır kütüphaneler yalnızca kullanılınca indirilir.
+
+## 3b. PDF, görsel, dönüştürücü ve SEO araçları (tamamlandı, 27.12.2026)
+
+| Araç | Adres | Durum |
+|---|---|---|
+| CSV → JSON | `/csv-to-json` | ✅ |
+| JSON → CSV | `/json-to-csv` | ✅ |
+| Görsel sıkıştırma | `/image-compressor` | ✅ |
+| WebP dönüştürücü | `/webp-converter` | ✅ |
+| Görsel boyutlandırma | `/image-resizer` | ✅ |
+| PDF birleştirme | `/pdf-merger` | ✅ |
+| PDF ayırma | `/pdf-splitter` | ✅ |
+| Meta etiket üretici | `/meta-tag-generator` | ✅ |
+| Sitemap üretici | `/sitemap-generator` | ✅ |
+| PDF sıkıştırma | `/pdf-compressor` | ✅ (metni koru / görsele çevir) |
+| PDF'den Word'e | `/pdf-to-word` | ✅ (yalnızca metin; düzen ve görsel yok, taranmış PDF okunmaz) |
+
+Listeden çıkarılanlar: yapay zekâ araçları (ücretli API gerektiriyor, ücretli araç istenmiyor).
 
 ## 4–7. Proje genelindeki diğer işler
 

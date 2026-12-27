@@ -13,7 +13,7 @@ Son güncelleme: 2026-12-27
 | Teknoloji | Next.js 16.2.9, React 19, TypeScript, Tailwind 4, shadcn/ui (Base UI) |
 | Ölçüm | Vercel Analytics, Speed Insights |
 | Backend | Yok; tüm sayfalar statik, araçlar tarayıcıda çalışıyor |
-| Build | ✅ Başarılı (133 statik sayfa, en + tr), TypeScript hatasız |
+| Build | ✅ Başarılı (159 statik sayfa, en + tr), TypeScript hatasız |
 | Lint | ⚠️ 11 hata, 25 uyarı |
 
 ### Klasör yapısı
@@ -205,4 +205,21 @@ Dal: `i18n-ve-tasarim`. `main` değişmedi, hiçbir şey deploy edilmedi.
 - IP Address Lookup (geçici; bkz. bölüm 3).
 
 ### Kalan işler
-14 eksik geliştirici aracı, yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Builder için proxy, SEO metinleri, Cloudflare'e taşıma ve reklam.
+Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Builder için proxy, SEO metinleri, Cloudflare'e taşıma ve reklam.
+
+## 10. Yeni geliştirici araçları (27.12.2026)
+
+- 13 yeni sayfa: SQL biçimlendirici/küçültücü, HTML-CSS-JS biçimlendiriciler, JS ve HTML küçültücü, Lorem Ipsum, sahte veri, rastgele metin, şifre, QR üretici ve okuyucu. Geliştirici kategorisinde bekleyen araç kalmadı.
+- Kütüphaneler: `sql-formatter`, `js-beautify`, `terser`, `qrcode`, `jsqr` (hepsi dinamik `import()` ile).
+- Mantık: `lib/code.ts`, `lib/random.ts`, `lib/lorem.ts`, `lib/fake.ts`; testler `tests/newtools.test.mjs`.
+- Ortak bileşen: `components/format/CodeTransform.tsx` (7 araç).
+- Canlıya alınmadı; `yeni-araclar` dalında.
+
+## 11. PDF, görsel, dönüştürücü ve SEO araçları (27.12.2026)
+
+- 9 yeni sayfa: CSV↔JSON, görsel sıkıştırma, WebP çevirme, boyutlandırma, PDF birleştirme ve ayırma, meta etiket ve sitemap üretici. Dosyalar sunucuya yüklenmez.
+- Mantık: `lib/csv.ts`, `lib/range.ts`, `lib/seo.ts`; testler `tests/convert.test.mjs`. Yeni kütüphane: `pdf-lib` (dinamik `import()`).
+- Ortak parçalar `components/common/shared.tsx` içine taşındı (`FileDrop` eklendi).
+- Sonradan eklendi: PDF sıkıştırma ve PDF'den Word'e (yalnızca metin). `pdfjs-dist` ve `docx` kullanır; `scripts/copy-pdfjs.mjs` pdfjs dosyalarını `public/pdfjs` altına kopyalar (`predev`/`prebuild`).
+- Karar: ücretli araç olmayacak; AI araçları `lib/tools.ts` içinde yorum satırında. Sayfası olmayan araç kalmadı.
+- Canlıya alınmadı; `yeni-araclar` dalında.

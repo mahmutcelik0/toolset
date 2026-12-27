@@ -165,48 +165,48 @@ export const tools: Tool[] = [
   tool("port-number-reference", "developer", "network", "🔌", ["port number reference", "port numbers", "tcp ports", "udp ports", "well-known ports"], { href: "/port-number-reference" }),
 
   // SQL
-  tool("sql-formatter", "developer", "sql", "🗄", ["sql", "formatter", "beautify", "query"], { favorite: true }),
-  tool("sql-minifier", "developer", "sql", "🗄", ["sql", "minify", "compress"]),
-  tool("sql-beautifier", "developer", "sql", "🗄", ["sql", "beautifier", "format", "indent"]),
+  tool("sql-formatter", "developer", "sql", "🗄", ["sql", "formatter", "beautify", "query"], { href: "/sql-formatter", favorite: true, isNew: true }),
+  tool("sql-minifier", "developer", "sql", "🗄", ["sql", "minify", "compress"], { href: "/sql-minifier", isNew: true }),
+  tool("sql-beautifier", "developer", "sql", "🗄", ["sql", "beautifier", "format", "indent"], { href: "/sql-formatter" }),
 
   // HTML/CSS/JS
-  tool("html-formatter", "developer", "web", "</>", ["html", "formatter", "beautify"], { isNew: true }),
-  tool("css-formatter", "developer", "web", "</>", ["css", "formatter", "beautify"]),
-  tool("js-formatter", "developer", "web", "</>", ["javascript", "js", "formatter", "beautify"]),
+  tool("html-formatter", "developer", "web", "</>", ["html", "formatter", "beautify"], { href: "/html-formatter", isNew: true }),
+  tool("css-formatter", "developer", "web", "</>", ["css", "formatter", "beautify"], { href: "/css-formatter", isNew: true }),
+  tool("js-formatter", "developer", "web", "</>", ["javascript", "js", "formatter", "beautify"], { href: "/js-formatter", isNew: true }),
   tool("css-minifier", "developer", "web", "</>", ["css", "minify", "compress"], { href: "/css-minifier" }),
-  tool("js-minifier", "developer", "web", "</>", ["javascript", "js", "minify", "compress", "uglify"]),
-  tool("html-minifier", "developer", "web", "</>", ["html", "minify", "compress"]),
+  tool("js-minifier", "developer", "web", "</>", ["javascript", "js", "minify", "compress", "uglify"], { href: "/js-minifier", isNew: true }),
+  tool("html-minifier", "developer", "web", "</>", ["html", "minify", "compress"], { href: "/html-minifier", isNew: true }),
 
   // Developer Productivity
-  tool("lorem-ipsum", "developer", "productivity", "⚡", ["lorem", "ipsum", "placeholder", "text", "generator"]),
-  tool("fake-data", "developer", "productivity", "⚡", ["fake", "data", "mock", "test", "generator"]),
-  tool("random-string", "developer", "productivity", "⚡", ["random", "string", "generator", "password"]),
-  tool("password-generator", "developer", "productivity", "⚡", ["password", "generator", "secure", "strong"]),
-  tool("qr-generator", "developer", "productivity", "⚡", ["qr", "code", "generator", "barcode"]),
-  tool("qr-reader", "developer", "productivity", "⚡", ["qr", "code", "reader", "decode", "scan"]),
+  tool("lorem-ipsum", "developer", "productivity", "⚡", ["lorem", "ipsum", "placeholder", "text", "generator"], { href: "/lorem-ipsum", isNew: true }),
+  tool("fake-data", "developer", "productivity", "⚡", ["fake", "data", "mock", "test", "generator"], { href: "/fake-data", isNew: true }),
+  tool("random-string", "developer", "productivity", "⚡", ["random", "string", "generator", "password"], { href: "/random-string", isNew: true }),
+  tool("password-generator", "developer", "productivity", "⚡", ["password", "generator", "secure", "strong"], { href: "/password-generator", isNew: true }),
+  tool("qr-generator", "developer", "productivity", "⚡", ["qr", "code", "generator", "barcode"], { href: "/qr-generator", isNew: true }),
+  tool("qr-reader", "developer", "productivity", "⚡", ["qr", "code", "reader", "decode", "scan"], { href: "/qr-reader", isNew: true }),
 
-  // PDF Tools (placeholders)
-  tool("pdf-to-word", "pdf", null, "📄", ["pdf", "word", "docx", "convert"], { popular: true }),
-  tool("pdf-merger", "pdf", null, "📄", ["pdf", "merge", "combine", "join"], { popular: true }),
-  tool("pdf-splitter", "pdf", null, "📄", ["pdf", "split", "extract", "pages"]),
-  tool("pdf-compressor", "pdf", null, "📄", ["pdf", "compress", "reduce", "size"]),
+  // PDF Tools
+  tool("pdf-to-word", "pdf", null, "📄", ["pdf", "word", "docx", "convert"], { href: "/pdf-to-word", isNew: true, popular: true }),
+  tool("pdf-merger", "pdf", null, "📄", ["pdf", "merge", "combine", "join"], { href: "/pdf-merger", isNew: true, popular: true }),
+  tool("pdf-splitter", "pdf", null, "📄", ["pdf", "split", "extract", "pages"], { href: "/pdf-splitter", isNew: true }),
+  tool("pdf-compressor", "pdf", null, "📄", ["pdf", "compress", "reduce", "size"], { href: "/pdf-compressor", isNew: true }),
 
-  // Image Tools (placeholders)
-  tool("image-compressor", "image", null, "🖼", ["image", "compress", "optimize", "reduce"], { popular: true }),
-  tool("webp-converter", "image", null, "🖼", ["webp", "convert", "image", "png", "jpg"]),
-  tool("image-resizer", "image", null, "🖼", ["image", "resize", "scale", "dimensions"]),
+  // Image Tools
+  tool("image-compressor", "image", null, "🖼", ["image", "compress", "optimize", "reduce"], { href: "/image-compressor", isNew: true, popular: true }),
+  tool("webp-converter", "image", null, "🖼", ["webp", "convert", "image", "png", "jpg"], { href: "/webp-converter", isNew: true }),
+  tool("image-resizer", "image", null, "🖼", ["image", "resize", "scale", "dimensions"], { href: "/image-resizer", isNew: true }),
 
-  // Converters (placeholders)
-  tool("csv-to-json", "convert", null, "🔄", ["csv", "json", "convert"]),
-  tool("json-to-csv", "convert", null, "🔄", ["json", "csv", "convert"]),
+  // Converters
+  tool("csv-to-json", "convert", null, "🔄", ["csv", "json", "convert"], { href: "/csv-to-json", isNew: true }),
+  tool("json-to-csv", "convert", null, "🔄", ["json", "csv", "convert"], { href: "/json-to-csv", isNew: true }),
 
-  // SEO (placeholders)
-  tool("meta-tag-generator", "seo", null, "📈", ["meta", "tag", "seo", "generator"]),
-  tool("sitemap-generator", "seo", null, "📈", ["sitemap", "xml", "seo", "generator"]),
+  // SEO Tools
+  tool("meta-tag-generator", "seo", null, "📈", ["meta", "tag", "seo", "generator"], { href: "/meta-tag-generator", isNew: true }),
+  tool("sitemap-generator", "seo", null, "📈", ["sitemap", "xml", "seo", "generator"], { href: "/sitemap-generator", isNew: true }),
 
-  // AI (placeholders)
-  tool("ai-text-summarizer", "ai", null, "✨", ["ai", "summarize", "text", "summary"]),
-  tool("ai-code-explainer", "ai", null, "✨", ["ai", "code", "explain", "assistant"]),
+  // AI: ücretli API gerektirdiği için listelenmiyor
+  // tool("ai-text-summarizer", "ai", null, "✨", ["ai", "summarize", "text", "summary"]),
+  // tool("ai-code-explainer", "ai", null, "✨", ["ai", "code", "explain", "assistant"]),
 ]
 
 // Yalnızca çalışan (href'i olan) araçlar sayılır ve öne çıkarılır
@@ -281,5 +281,9 @@ export function getRelatedTools(toolId: string, limit = 4): Tool[] {
     ? tools.filter((t) => t.group === current.group && t.id !== toolId)
     : tools.filter((t) => t.category === current.category && t.id !== toolId)
 
-  return sameGroup.slice(0, limit)
+  // Aynı sayfayı paylaşan kayıtlar (Base64, SQL) kendine veya iki kez bağlantı vermesin
+  const seen = new Set([current.href])
+  return sameGroup
+    .filter((t) => !t.href || (!seen.has(t.href) && seen.add(t.href)))
+    .slice(0, limit)
 }

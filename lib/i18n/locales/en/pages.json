@@ -41,11 +41,23 @@
     "title": "Cron Generator - Generate Cron Expressions Online Free",
     "description": "Generate cron expressions with an easy interface. Free online tool, no registration required."
   },
+  "css-formatter": {
+    "heading": "CSS Formatter",
+    "intro": "Indent and tidy up CSS stylesheets. Free, no registration required.",
+    "title": "CSS Formatter - Free Online Tool",
+    "description": "Indent and tidy up CSS stylesheets. Free online tool, no registration required."
+  },
   "css-minifier": {
     "heading": "CSS Minifier & Beautifier",
     "intro": "Minify CSS by removing whitespace. Free, no registration required.",
     "title": "CSS Minifier & Beautifier",
     "description": "Minify CSS by removing whitespace. Free online tool, no registration required."
+  },
+  "csv-to-json": {
+    "heading": "CSV to JSON Converter",
+    "intro": "Convert CSV data to JSON with delimiter and type detection. Free, no registration required.",
+    "title": "CSV to JSON Converter Online Free",
+    "description": "Convert CSV data to JSON with delimiter and type detection. Free online tool, no registration required."
   },
   "curl-generator": {
     "heading": "CURL Generator",
@@ -65,6 +77,12 @@
     "title": "DNS Lookup - DNS Lookup Tool Online Free",
     "description": "Look up DNS records for any domain. Free online tool, no registration required."
   },
+  "fake-data": {
+    "heading": "Fake Data Generator",
+    "intro": "Generate made-up test records as JSON or CSV. Free, no registration required.",
+    "title": "Fake Data Generator - Free Online Tool",
+    "description": "Generate made-up test records as JSON or CSV. Free online tool, no registration required."
+  },
   "hmac-generator": {
     "heading": "HMAC Generator",
     "intro": "Generate HMAC hash with secret key. Free, no registration required.",
@@ -83,6 +101,18 @@
     "title": "HTML Encode - Encode HTML Entities Online Free",
     "description": "Encode HTML special characters. Free online tool, no registration required."
   },
+  "html-formatter": {
+    "heading": "HTML Formatter",
+    "intro": "Indent and clean up messy HTML. Free, no registration required.",
+    "title": "HTML Formatter - Free Online Tool",
+    "description": "Indent and clean up messy HTML. Free online tool, no registration required."
+  },
+  "html-minifier": {
+    "heading": "HTML Minifier",
+    "intro": "Shrink HTML without changing how the page renders. Free, no registration required.",
+    "title": "HTML Minifier - Free Online Tool",
+    "description": "Shrink HTML without changing how the page renders. Free online tool, no registration required."
+  },
   "http-header-viewer": {
     "heading": "HTTP Header Viewer",
     "intro": "View HTTP headers of any URL. Free, no registration required.",
@@ -95,11 +125,35 @@
     "title": "HTTP Status Code Lookup - HTTP Status Codes Reference Online Free",
     "description": "Look up HTTP status codes and their meanings. Free online tool, no registration required."
   },
+  "image-compressor": {
+    "heading": "Image Compressor",
+    "intro": "Reduce image file size in your browser without uploading it. Free, no registration required.",
+    "title": "Image Compressor Online Free",
+    "description": "Reduce image file size in your browser without uploading it. Free online tool, no registration required."
+  },
+  "image-resizer": {
+    "heading": "Image Resizer",
+    "intro": "Change image width and height while keeping the aspect ratio. Free, no registration required.",
+    "title": "Image Resizer Online Free",
+    "description": "Change image width and height while keeping the aspect ratio. Free online tool, no registration required."
+  },
   "ip-address-lookup": {
     "heading": "IP Address Lookup",
     "intro": "Look up IP address information. Free, no registration required.",
     "title": "IP Address Lookup - IP Address Information Online Free",
     "description": "Look up IP address information. Free online tool, no registration required."
+  },
+  "js-formatter": {
+    "heading": "JavaScript Formatter",
+    "intro": "Beautify minified or messy JavaScript. Free, no registration required.",
+    "title": "JavaScript Formatter - Free Online Tool",
+    "description": "Beautify minified or messy JavaScript. Free online tool, no registration required."
+  },
+  "js-minifier": {
+    "heading": "JavaScript Minifier",
+    "intro": "Compress JavaScript with Terser to reduce file size. Free, no registration required.",
+    "title": "JavaScript Minifier - Free Online Tool",
+    "description": "Compress JavaScript with Terser to reduce file size. Free online tool, no registration required."
   },
   "json-diff-viewer": {
     "heading": "JSON Diff Viewer",
@@ -130,6 +184,12 @@
     "intro": "Validate JSON against a JSON Schema. Free, no registration required.",
     "title": "JSON Schema Validator - Validate JSON Online Free",
     "description": "Validate JSON against a JSON Schema. Free online tool, no registration required."
+  },
+  "json-to-csv": {
+    "heading": "JSON to CSV Converter",
+    "intro": "Convert JSON arrays to CSV, including nested objects. Free, no registration required.",
+    "title": "JSON to CSV Converter Online Free",
+    "description": "Convert JSON arrays to CSV, including nested objects. Free online tool, no registration required."
   },
   "json-to-xml": {
     "heading": "JSON to XML Converter",
@@ -167,11 +227,23 @@
     "title": "JWT Expiry Checker - Check JWT Token Expiration Online Free",
     "description": "Check JWT token expiration and remaining time. Free online tool, no registration required."
   },
+  "lorem-ipsum": {
+    "heading": "Lorem Ipsum Generator",
+    "intro": "Create placeholder paragraphs, sentences or words. Free, no registration required.",
+    "title": "Lorem Ipsum Generator - Free Online Tool",
+    "description": "Create placeholder paragraphs, sentences or words. Free online tool, no registration required."
+  },
   "md5-generator": {
     "heading": "MD5 Generator",
     "intro": "Generate MD5 hash from text. Free, no registration required.",
     "title": "MD5 Generator - Generate MD5 Hash Online Free",
     "description": "Generate MD5 hash from text. Free online tool, no registration required."
+  },
+  "meta-tag-generator": {
+    "heading": "Meta Tag Generator",
+    "intro": "Generate SEO, Open Graph and Twitter Card meta tags. Free, no registration required.",
+    "title": "Meta Tag Generator Online Free",
+    "description": "Generate SEO, Open Graph and Twitter Card meta tags. Free online tool, no registration required."
   },
   "nano-id-generator": {
     "heading": "Nano ID Generator",
@@ -179,11 +251,59 @@
     "title": "Nano ID Generator - Generate Nano IDs Online Free",
     "description": "Generate secure, URL-friendly Nano IDs. Free online tool, no registration required."
   },
+  "password-generator": {
+    "heading": "Password Generator",
+    "intro": "Create strong, random passwords in your browser. Free, no registration required.",
+    "title": "Password Generator - Free Online Tool",
+    "description": "Create strong, random passwords in your browser. Free online tool, no registration required."
+  },
+  "pdf-compressor": {
+    "heading": "PDF Compressor",
+    "intro": "Reduce PDF file size in your browser without uploading it. Free, no registration required.",
+    "title": "PDF Compressor Online Free",
+    "description": "Reduce PDF file size in your browser without uploading it. Free, no registration required."
+  },
+  "pdf-merger": {
+    "heading": "Merge PDF",
+    "intro": "Combine multiple PDF files into one without uploading them. Free, no registration required.",
+    "title": "Merge PDF Online Free",
+    "description": "Combine multiple PDF files into one without uploading them. Free online tool, no registration required."
+  },
+  "pdf-splitter": {
+    "heading": "Split PDF",
+    "intro": "Extract the pages you need from a PDF into a new file. Free, no registration required.",
+    "title": "Split PDF Online Free",
+    "description": "Extract the pages you need from a PDF into a new file. Free online tool, no registration required."
+  },
+  "pdf-to-word": {
+    "heading": "PDF to Word (Text)",
+    "intro": "Extract the text of a PDF into an editable Word file. Layout and images are not kept. Free, no registration required.",
+    "title": "PDF to Word (Text) Online Free",
+    "description": "Extract the text of a PDF into an editable Word file. Layout and images are not kept. Free, no registration required."
+  },
   "port-number-reference": {
     "heading": "Port Number Reference",
     "intro": "Reference for TCP and UDP port numbers. Free, no registration required.",
     "title": "Port Number Reference - Common Port Numbers Reference Online Free",
     "description": "Reference for TCP and UDP port numbers. Free online tool, no registration required."
+  },
+  "qr-generator": {
+    "heading": "QR Code Generator",
+    "intro": "Turn text or a link into a QR code, as PNG or SVG. Free, no registration required.",
+    "title": "QR Code Generator - Free Online Tool",
+    "description": "Turn text or a link into a QR code, as PNG or SVG. Free online tool, no registration required."
+  },
+  "qr-reader": {
+    "heading": "QR Code Reader",
+    "intro": "Read a QR code from an image file or screenshot. Free, no registration required.",
+    "title": "QR Code Reader - Free Online Tool",
+    "description": "Read a QR code from an image file or screenshot. Free online tool, no registration required."
+  },
+  "random-string": {
+    "heading": "Random String Generator",
+    "intro": "Create cryptographically secure random strings. Free, no registration required.",
+    "title": "Random String Generator - Free Online Tool",
+    "description": "Create cryptographically secure random strings. Free online tool, no registration required."
   },
   "regex-cheat-sheet": {
     "heading": "Regex Cheat Sheet",
@@ -245,11 +365,29 @@
     "title": "SHA-512 Generator - Generate SHA-512 Hash Online Free",
     "description": "Generate SHA-512 hash from text. Free online tool, no registration required."
   },
+  "sitemap-generator": {
+    "heading": "Sitemap Generator",
+    "intro": "Turn a list of URLs into a valid sitemap.xml file. Free, no registration required.",
+    "title": "Sitemap Generator Online Free",
+    "description": "Turn a list of URLs into a valid sitemap.xml file. Free online tool, no registration required."
+  },
   "sort-lines": {
     "heading": "Sort Lines",
     "intro": "Sort text lines alphabetically, by length, numerically or randomly. Free, no registration required.",
     "title": "Sort Lines - Sort Text Lines Online Free",
     "description": "Sort text lines alphabetically, by length, numerically or randomly. Free online tool, no registration required."
+  },
+  "sql-formatter": {
+    "heading": "SQL Formatter & Beautifier",
+    "intro": "Format and indent SQL queries for PostgreSQL, MySQL, SQL Server and more. Free, no registration required.",
+    "title": "SQL Formatter & Beautifier - Free Online Tool",
+    "description": "Format and indent SQL queries for PostgreSQL, MySQL, SQL Server and more. Free online tool, no registration required."
+  },
+  "sql-minifier": {
+    "heading": "SQL Minifier",
+    "intro": "Remove comments and extra whitespace from SQL queries. Free, no registration required.",
+    "title": "SQL Minifier - Free Online Tool",
+    "description": "Remove comments and extra whitespace from SQL queries. Free online tool, no registration required."
   },
   "subnet-calculator": {
     "heading": "Subnet Calculator",
@@ -316,6 +454,12 @@
     "intro": "Generate UUID v4 (Universally Unique Identifier). Free, no registration required.",
     "title": "UUID Generator - Generate UUID v4 Online Free",
     "description": "Generate UUID v4 (Universally Unique Identifier). Free online tool, no registration required."
+  },
+  "webp-converter": {
+    "heading": "WebP Converter",
+    "intro": "Convert PNG, JPG and other images to WebP in your browser. Free, no registration required.",
+    "title": "WebP Converter Online Free",
+    "description": "Convert PNG, JPG and other images to WebP in your browser. Free online tool, no registration required."
   },
   "word-counter": {
     "heading": "Word Counter",

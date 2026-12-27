@@ -41,11 +41,23 @@
     "title": "Cron Üretici - Ücretsiz Online Araç",
     "description": "Kolay arayüz ile cron ifadeleri oluşturun. Görsel cron generator ile scheduling ifadeleri üretin. Ücretsiz online cron generator."
   },
+  "css-formatter": {
+    "heading": "CSS Biçimlendirici",
+    "intro": "CSS dosyalarını girintileyip düzenleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "CSS Biçimlendirici - Ücretsiz Online Araç",
+    "description": "CSS dosyalarını girintileyip düzenleyin. Ücretsiz online araç, kayıt gerekmez."
+  },
   "css-minifier": {
     "heading": "CSS Sıkıştırıcı",
     "intro": "CSS'i minify et, boyutunu küçült veya güzel formatla.",
     "title": "CSS Sıkıştırıcı - Ücretsiz Online Araç",
     "description": "CSS kodunu minify et veya formatla. Ücretsiz online araç."
+  },
+  "csv-to-json": {
+    "heading": "CSV'den JSON'a Dönüştürücü",
+    "intro": "Ayraç ve veri tipi algılamayla CSV verisini JSON'a çevirin. Ücretsiz, kayıt gerektirmez.",
+    "title": "CSV'den JSON'a Dönüştürücü - Ücretsiz Online",
+    "description": "Ayraç ve veri tipi algılamayla CSV verisini JSON'a çevirin. Ücretsiz, kayıt gerektirmez."
   },
   "curl-generator": {
     "heading": "cURL Üretici",
@@ -65,6 +77,12 @@
     "title": "DNS Sorgulama - Ücretsiz Online Araç",
     "description": "DNS sorguları yapın. A, AAAA, CNAME, MX, TXT, NS, SOA kayıtlarını görüntüleyin. Ücretsiz online DNS lookup aracı."
   },
+  "fake-data": {
+    "heading": "Sahte Veri Üretici",
+    "intro": "JSON veya CSV biçiminde uydurma test kayıtları oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Sahte Veri Üretici - Ücretsiz Online Araç",
+    "description": "JSON veya CSV biçiminde uydurma test kayıtları oluşturun. Ücretsiz online araç, kayıt gerekmez."
+  },
   "hmac-generator": {
     "heading": "HMAC Üretici",
     "intro": "HMAC (Hash-based Message Authentication Code) oluşturun — ücretsiz, kayıt gerektirmez.",
@@ -83,6 +101,18 @@
     "title": "HTML Kodlama - Ücretsiz Online Araç",
     "description": "HTML özel karakterlerini encode edin. XSS koruması için ücretsiz online HTML encoder aracı."
   },
+  "html-formatter": {
+    "heading": "HTML Biçimlendirici",
+    "intro": "Dağınık HTML kodunu girintileyip düzenleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "HTML Biçimlendirici - Ücretsiz Online Araç",
+    "description": "Dağınık HTML kodunu girintileyip düzenleyin. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "html-minifier": {
+    "heading": "HTML Küçültücü",
+    "intro": "Sayfanın görünümünü değiştirmeden HTML boyutunu küçültün. Ücretsiz, kayıt gerekmez.",
+    "title": "HTML Küçültücü - Ücretsiz Online Araç",
+    "description": "Sayfanın görünümünü değiştirmeden HTML boyutunu küçültün. Ücretsiz online araç, kayıt gerekmez."
+  },
   "http-header-viewer": {
     "heading": "HTTP Başlık Görüntüleyici",
     "intro": "Herhangi bir URL'nin HTTP başlıklarını anında görüntüleyin — ücretsiz, kayıt gerektirmez.",
@@ -95,11 +125,35 @@
     "title": "HTTP Durum Kodları - Ücretsiz Online Araç",
     "description": "Tüm HTTP durum kodlarını ve açıklamalarını görüntüleyin. 1xx, 2xx, 3xx, 4xx, 5xx kodları ve çözüm önerileri."
   },
+  "image-compressor": {
+    "heading": "Görsel Sıkıştırma",
+    "intro": "Görsel dosya boyutunu yüklemeden, tarayıcınızda küçültün. Ücretsiz, kayıt gerektirmez.",
+    "title": "Görsel Sıkıştırma - Ücretsiz Online",
+    "description": "Görsel dosya boyutunu yüklemeden, tarayıcınızda küçültün. Ücretsiz, kayıt gerektirmez."
+  },
+  "image-resizer": {
+    "heading": "Görsel Boyutlandırma",
+    "intro": "En-boy oranını koruyarak görselin genişlik ve yüksekliğini değiştirin. Ücretsiz, kayıt gerektirmez.",
+    "title": "Görsel Boyutlandırma - Ücretsiz Online",
+    "description": "En-boy oranını koruyarak görselin genişlik ve yüksekliğini değiştirin. Ücretsiz, kayıt gerektirmez."
+  },
   "ip-address-lookup": {
     "heading": "IP Adresi Sorgulama",
     "intro": "IP adresi bilgilerini anında sorgulayın — ücretsiz, kayıt gerektirmez.",
     "title": "IP Adresi Sorgulama - Ücretsiz Online Araç",
     "description": "IP adresi sorgulayın. Konum, ISP, organizasyon ve ağ bilgilerini görüntüleyin. Ücretsiz online IP address lookup aracı."
+  },
+  "js-formatter": {
+    "heading": "JavaScript Biçimlendirici",
+    "intro": "Küçültülmüş ya da dağınık JavaScript kodunu okunur hale getirin. Ücretsiz, kayıt gerekmez.",
+    "title": "JavaScript Biçimlendirici - Ücretsiz Online Araç",
+    "description": "Küçültülmüş ya da dağınık JavaScript kodunu okunur hale getirin. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "js-minifier": {
+    "heading": "JavaScript Küçültücü",
+    "intro": "JavaScript dosyalarını Terser ile küçültün. Ücretsiz, kayıt gerekmez.",
+    "title": "JavaScript Küçültücü - Ücretsiz Online Araç",
+    "description": "JavaScript dosyalarını Terser ile küçültün. Ücretsiz online araç, kayıt gerekmez."
   },
   "json-diff-viewer": {
     "heading": "JSON Karşılaştırıcı",
@@ -130,6 +184,12 @@
     "intro": "JSON verilerinizi JSON Schema ile doğrulayın — ücretsiz, kayıt gerektirmez.",
     "title": "JSON Schema Doğrulayıcı - Ücretsiz Online Araç",
     "description": "JSON verilerinizi JSON Schema ile doğrulayın. Ücretsiz online JSON Schema validator aracı."
+  },
+  "json-to-csv": {
+    "heading": "JSON'dan CSV'ye Dönüştürücü",
+    "intro": "İç içe nesneler dahil JSON dizilerini CSV'ye çevirin. Ücretsiz, kayıt gerektirmez.",
+    "title": "JSON'dan CSV'ye Dönüştürücü - Ücretsiz Online",
+    "description": "İç içe nesneler dahil JSON dizilerini CSV'ye çevirin. Ücretsiz, kayıt gerektirmez."
   },
   "json-to-xml": {
     "heading": "JSON'dan XML'e",
@@ -167,11 +227,23 @@
     "title": "JWT Süre Kontrolü - Ücretsiz Online Araç",
     "description": "JWT token'larının süre dolumunu kontrol edin. iat, exp ve kalan süreyi görüntüleyin. Ücretsiz online JWT expiry checker."
   },
+  "lorem-ipsum": {
+    "heading": "Lorem Ipsum Üretici",
+    "intro": "Dolgu paragrafı, cümlesi veya kelimesi oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Lorem Ipsum Üretici - Ücretsiz Online Araç",
+    "description": "Dolgu paragrafı, cümlesi veya kelimesi oluşturun. Ücretsiz online araç, kayıt gerekmez."
+  },
   "md5-generator": {
     "heading": "MD5 Üretici",
     "intro": "Metinlerin MD5 hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
     "title": "MD5 Üretici - Ücretsiz Online Araç",
     "description": "Metinlerin MD5 hash'ini oluşturun. 128-bit MD5 hash üretici. Ücretsiz online MD5 generator aracı."
+  },
+  "meta-tag-generator": {
+    "heading": "Meta Etiket Üretici",
+    "intro": "SEO, Open Graph ve Twitter Card meta etiketleri oluşturun. Ücretsiz, kayıt gerektirmez.",
+    "title": "Meta Etiket Üretici - Ücretsiz Online",
+    "description": "SEO, Open Graph ve Twitter Card meta etiketleri oluşturun. Ücretsiz, kayıt gerektirmez."
   },
   "nano-id-generator": {
     "heading": "Nano ID Üretici",
@@ -179,11 +251,59 @@
     "title": "Nano ID Üretici - Ücretsiz Online Araç",
     "description": "Nano ID oluşturun. Küçük, güvenli, URL dostu benzersiz kimlik üretici. Ücretsiz online Nano ID generator."
   },
+  "password-generator": {
+    "heading": "Şifre Üretici",
+    "intro": "Tarayıcınızda güçlü ve rastgele şifreler oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Şifre Üretici - Ücretsiz Online Araç",
+    "description": "Tarayıcınızda güçlü ve rastgele şifreler oluşturun. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "pdf-compressor": {
+    "heading": "PDF Sıkıştırma",
+    "intro": "PDF dosya boyutunu yüklemeden, tarayıcınızda küçültün. Ücretsiz, kayıt gerektirmez.",
+    "title": "PDF Sıkıştırma - Ücretsiz Online",
+    "description": "PDF dosya boyutunu yüklemeden, tarayıcınızda küçültün. Ücretsiz, kayıt gerektirmez."
+  },
+  "pdf-merger": {
+    "heading": "PDF Birleştirme",
+    "intro": "Birden fazla PDF dosyasını yüklemeden tek dosyada birleştirin. Ücretsiz, kayıt gerektirmez.",
+    "title": "PDF Birleştirme - Ücretsiz Online",
+    "description": "Birden fazla PDF dosyasını yüklemeden tek dosyada birleştirin. Ücretsiz, kayıt gerektirmez."
+  },
+  "pdf-splitter": {
+    "heading": "PDF Ayırma",
+    "intro": "PDF'ten ihtiyacınız olan sayfaları yeni bir dosyaya ayırın. Ücretsiz, kayıt gerektirmez.",
+    "title": "PDF Ayırma - Ücretsiz Online",
+    "description": "PDF'ten ihtiyacınız olan sayfaları yeni bir dosyaya ayırın. Ücretsiz, kayıt gerektirmez."
+  },
+  "pdf-to-word": {
+    "heading": "PDF'den Word'e (Metin)",
+    "intro": "PDF içindeki metni düzenlenebilir bir Word dosyasına aktarın. Sayfa düzeni ve görseller korunmaz. Ücretsiz, kayıt gerektirmez.",
+    "title": "PDF'den Word'e (Metin) - Ücretsiz Online",
+    "description": "PDF içindeki metni düzenlenebilir bir Word dosyasına aktarın. Sayfa düzeni ve görseller korunmaz. Ücretsiz, kayıt gerektirmez."
+  },
   "port-number-reference": {
     "heading": "Port Numaraları",
     "intro": "Tüm port numaralarını ve açıklamalarını görüntüleyin — ücretsiz, kayıt gerektirmez.",
     "title": "Port Numaraları - Ücretsiz Online Araç",
     "description": "TCP ve UDP port numaraları referansı. Well-known, registered ve dynamic portlar hakkında detaylı bilgi."
+  },
+  "qr-generator": {
+    "heading": "QR Kod Üretici",
+    "intro": "Metni veya bağlantıyı PNG ya da SVG QR koda dönüştürün. Ücretsiz, kayıt gerekmez.",
+    "title": "QR Kod Üretici - Ücretsiz Online Araç",
+    "description": "Metni veya bağlantıyı PNG ya da SVG QR koda dönüştürün. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "qr-reader": {
+    "heading": "QR Kod Okuyucu",
+    "intro": "Görsel dosyasından veya ekran görüntüsünden QR kod okuyun. Ücretsiz, kayıt gerekmez.",
+    "title": "QR Kod Okuyucu - Ücretsiz Online Araç",
+    "description": "Görsel dosyasından veya ekran görüntüsünden QR kod okuyun. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "random-string": {
+    "heading": "Rastgele Metin Üretici",
+    "intro": "Kriptografik olarak güvenli rastgele metinler oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Rastgele Metin Üretici - Ücretsiz Online Araç",
+    "description": "Kriptografik olarak güvenli rastgele metinler oluşturun. Ücretsiz online araç, kayıt gerekmez."
   },
   "regex-cheat-sheet": {
     "heading": "Regex Kopya Kâğıdı",
@@ -245,11 +365,29 @@
     "title": "SHA-512 Üretici - Ücretsiz Online Araç",
     "description": "Metinlerin SHA-512 hash'ini oluşturun. 512-bit SHA-512 hash üretici. Ücretsiz online SHA-512 generator aracı."
   },
+  "sitemap-generator": {
+    "heading": "Sitemap Üretici",
+    "intro": "Adres listesinden geçerli bir sitemap.xml dosyası oluşturun. Ücretsiz, kayıt gerektirmez.",
+    "title": "Sitemap Üretici - Ücretsiz Online",
+    "description": "Adres listesinden geçerli bir sitemap.xml dosyası oluşturun. Ücretsiz, kayıt gerektirmez."
+  },
   "sort-lines": {
     "heading": "Satır Sıralama",
     "intro": "Metin satırlarını anında sıralayın — ücretsiz, kayıt gerektirmez.",
     "title": "Satır Sıralama - Ücretsiz Online Araç",
     "description": "Metin satırlarını alfabetik, uzunluk, sayısal veya rastgele sıralayın. Ücretsiz online line sorter aracı."
+  },
+  "sql-formatter": {
+    "heading": "SQL Biçimlendirici",
+    "intro": "PostgreSQL, MySQL, SQL Server ve diğerleri için SQL sorgularını girintileyip düzenleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "SQL Biçimlendirici - Ücretsiz Online Araç",
+    "description": "PostgreSQL, MySQL, SQL Server ve diğerleri için SQL sorgularını girintileyip düzenleyin. Ücretsiz online araç, kayıt gerekmez."
+  },
+  "sql-minifier": {
+    "heading": "SQL Küçültücü",
+    "intro": "SQL sorgularındaki yorumları ve gereksiz boşlukları kaldırın. Ücretsiz, kayıt gerekmez.",
+    "title": "SQL Küçültücü - Ücretsiz Online Araç",
+    "description": "SQL sorgularındaki yorumları ve gereksiz boşlukları kaldırın. Ücretsiz online araç, kayıt gerekmez."
   },
   "subnet-calculator": {
     "heading": "Alt Ağ Hesaplayıcı",
@@ -316,6 +454,12 @@
     "intro": "UUID v4 (Universally Unique Identifier) oluşturun — ücretsiz, kayıt gerektirmez.",
     "title": "UUID Üretici - Ücretsiz Online Araç",
     "description": "UUID v4 (Universally Unique Identifier) oluşturun. Rastgele 128-bit UUID üretici. Ücretsiz online UUID generator."
+  },
+  "webp-converter": {
+    "heading": "WebP Dönüştürücü",
+    "intro": "PNG, JPG ve diğer görselleri tarayıcınızda WebP'ye çevirin. Ücretsiz, kayıt gerektirmez.",
+    "title": "WebP Dönüştürücü - Ücretsiz Online",
+    "description": "PNG, JPG ve diğer görselleri tarayıcınızda WebP'ye çevirin. Ücretsiz, kayıt gerektirmez."
   },
   "word-counter": {
     "heading": "Kelime Sayacı",
