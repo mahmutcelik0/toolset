@@ -237,3 +237,4 @@ Yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Build
 - `/pdf-editor`: metin, imza, görsel ekleme; sayfa döndürme ve silme. Özel Araçlar bölümünde.
 - Mevcut yazı değiştirilmez (kullanıcı kararı: basit olsun, üstünü kapatıp yazma da olmasın).
 - Eklenen metin görsel olarak gömülür (her dil çalışır, ama seçilemez). Sayfa sıralama yok. Mantık `lib/pdfEdit.ts`.
+- İmza görselden de yüklenebilir; kâğıt zemini isteğe bağlı temizlenir (`removeBackground`).

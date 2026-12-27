@@ -1806,7 +1806,7 @@
     "color": "Renk",
     "addText": "Metin ekle",
     "signature": "İmza",
-    "signatureHint": "İmzanızı kutuya çizin",
+    "signatureHint": "İmzanızı kutuya çizin veya fotoğrafını yükleyin",
     "addSignature": "Sayfaya ekle",
     "clear": "Temizle",
     "addImage": "Görsel ekle",
@@ -1819,6 +1819,9 @@
     "invalidFile": "{name} okunabilir bir PDF değil",
     "renderFailed": "Bu sayfa gösterilemedi",
     "saveFailed": "PDF kaydedilemedi",
-    "notImage": "Bu dosya görsel olarak okunamadı"
+    "notImage": "Bu dosya görsel olarak okunamadı",
+    "signatureUpload": "Görselden yükle",
+    "signatureClean": "Kâğıt zeminini temizle",
+    "signatureEmpty": "Görselde imza bulunamadı. Zemin temizlemeyi kapatmayı deneyin."
   }
 }
