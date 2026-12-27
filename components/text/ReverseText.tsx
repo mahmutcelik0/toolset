@@ -1,12 +1,19 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { reverseEachWord, reverseGraphemes } from "@/lib/text"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_TEXT = `Merhaba Dünya!
-Bu bir reverse text test metnidir.
+const SAMPLE_TEXT = `Hello World!
+This is a reverse text test.
 1234567890
 !@#$%^&*()
-Merhaba`
+Hello`
 
 type ReverseMode = "full" | "words" | "lines" | "characters"
 
@@ -16,15 +23,15 @@ type Status = {
     meta?: string
 }
 
-export default function ReverseText() {
+export default function ReverseText({ t }: { t: Dictionary["components"]["text"] }) {
     const [input, setInput] = useState<string>(SAMPLE_TEXT)
     const [output, setOutput] = useState<string>("")
     const [mode, setMode] = useState<ReverseMode>("full")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Metin girip Ters Çevir butonuna tıklayın"
+        msg: t.reverseHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [stats, setStats] = useState<{
         originalLength: number
         reversedLength: number
@@ -39,7 +46,7 @@ export default function ReverseText() {
             setStats({ originalLength: 0, reversedLength: 0 })
             setStatus({
                 type: "idle",
-                msg: "Metin girin"
+                msg: t.enterText
             })
             return
         }
@@ -51,18 +58,12 @@ export default function ReverseText() {
             switch (reverseMode) {
                 case "full":
                     // Tüm metni ters çevir
-                    result = text.split('').reverse().join('')
+                    result = reverseGraphemes(text)
                     break
 
                 case "words":
                     // Kelimeleri ters çevir (kelime sırasını değil, her kelimeyi ters çevir)
-                    result = text.split(/\b/).map(word => {
-                        // Boşluk ve noktalama işaretlerini koru
-                        if (word.trim() === '' || /^[^a-zA-ZğüşıöçĞÜŞİÖÇ]$/.test(word)) {
-                            return word
-                        }
-                        return word.split('').reverse().join('')
-                    }).join('')
+                    result = reverseEachWord(text)
                     break
 
                 case "lines":
@@ -72,12 +73,11 @@ export default function ReverseText() {
 
                 case "characters":
                     // Karakterleri ters çevir (emoji'leri koruyarak)
-                    const chars = [...text]
-                    result = chars.reverse().join('')
+                    result = reverseGraphemes(text)
                     break
 
                 default:
-                    result = text.split('').reverse().join('')
+                    result = reverseGraphemes(text)
             }
 
             setOutput(result)
@@ -87,16 +87,16 @@ export default function ReverseText() {
             })
 
             const modeLabels: Record<ReverseMode, string> = {
-                full: "Tam metin",
-                words: "Kelimeler",
-                lines: "Satırlar",
-                characters: "Karakterler"
+                full: t.modeFull,
+                words: t.modeWords,
+                lines: t.modeLines,
+                characters: t.modeChars
             }
 
             setStatus({
                 type: "ok",
-                msg: `✅ ${modeLabels[reverseMode]} ters çevrildi`,
-                meta: `${originalLength} → ${result.length} karakter`
+                msg: format(t.reversedDone, { mode: modeLabels[reverseMode] }),
+                meta: format(t.charChange, { from: originalLength, to: result.length })
             })
         } catch (e) {
             const error = e as Error
@@ -104,10 +104,10 @@ export default function ReverseText() {
             setStats({ originalLength: 0, reversedLength: 0 })
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -137,7 +137,7 @@ export default function ReverseText() {
         setStats({ originalLength: 0, reversedLength: 0 })
         setStatus({
             type: "idle",
-            msg: "Metin girip Ters Çevir butonuna tıklayın"
+            msg: t.reverseHint
         })
     }
 
@@ -148,18 +148,15 @@ export default function ReverseText() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak metin yok")
+            showToast(t.noText)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -169,29 +166,29 @@ export default function ReverseText() {
             setInput(text)
             reverseText(text, mode)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Mode seçenekleri
     const modeOptions: { value: ReverseMode; label: string; description: string; icon: string }[] = [
-        { value: "full", label: "Tam Metin", description: "Tüm metni ters çevir", icon: "🔄" },
-        { value: "words", label: "Kelimeler", description: "Her kelimeyi ters çevir", icon: "📝" },
-        { value: "lines", label: "Satırlar", description: "Satır sırasını ters çevir", icon: "📄" },
-        { value: "characters", label: "Karakterler", description: "Karakterleri ters çevir (emoji korumalı)", icon: "🔤" },
+        { value: "full", label: t.modeFull, description: t.modeFullDesc, icon: "🔄" },
+        { value: "words", label: t.modeWords, description: t.modeWordsDesc, icon: "📝" },
+        { value: "lines", label: t.modeLines, description: t.modeLinesDesc, icon: "📄" },
+        { value: "characters", label: t.modeChars, description: t.modeCharsDesc, icon: "🔤" },
     ]
 
     return (
@@ -199,73 +196,69 @@ export default function ReverseText() {
             {/* Mode buttons */}
             <div className="flex flex-wrap gap-1.5">
                 {modeOptions.map((opt) => (
-                    <button
+                    <Button variant={mode === opt.value ? "secondary" : "outline"} size="xs"
                         key={opt.value}
                         onClick={() => onModeChange(opt.value)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                            mode === opt.value
-                                ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                                : "bg-white/5 hover:bg-white/10 border border-white/10 text-white/40 hover:text-white/60"
-                        }`}
+                        
                         title={opt.description}
                     >
                         <span className="mr-1">{opt.icon}</span>
                         {opt.label}
-                    </button>
+                    </Button>
                 ))}
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => reverseText(input, mode)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Ters Çevir
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.reverse}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Stats */}
             {stats.originalLength > 0 && (
-                <div className="flex flex-wrap gap-4 text-xs font-mono bg-[#1a1d27] p-3 rounded-lg border border-white/5">
-          <span className="text-white/40">
-            Orijinal: <span className="text-white">{stats.originalLength}</span>
+                <div className="flex flex-wrap gap-4 text-xs font-mono bg-card p-3 rounded-lg border border-border">
+          <span className="text-muted-foreground">
+            {t.originalLabel}{" "}<span className="text-foreground">{stats.originalLength}</span>
           </span>
-                    <span className="text-white/40">
-            Ters: <span className="text-white">{stats.reversedLength}</span>
+                    <span className="text-muted-foreground">
+            {t.reversedLabel}{" "}<span className="text-foreground">{stats.reversedLength}</span>
           </span>
                     {stats.originalLength === stats.reversedLength && (
-                        <span className="text-emerald-400">✅ Boyut aynı</span>
+                        <span className="text-success">{t.sameSize}</span>
                     )}
                     {stats.originalLength !== stats.reversedLength && (
-                        <span className="text-yellow-400">
-              Fark: {Math.abs(stats.originalLength - stats.reversedLength)}
+                        <span className="text-warning">
+              {t.diffLabel}{" "}{Math.abs(stats.originalLength - stats.reversedLength)}
             </span>
                     )}
                 </div>
@@ -274,81 +267,75 @@ export default function ReverseText() {
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Giriş</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.input}</span>
                         <div className="flex gap-1">
-                            <span className="text-xs text-white/30">{stats.originalLength} karakter</span>
-                            <button
+                            <span className="text-xs text-muted-foreground/80">{stats.originalLength}{" "}{t.charWord}</span>
+                            <Button variant="outline" size="xs"
                                 onClick={handlePaste}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Yapıştır
-                            </button>
+                                {t.paste}
+                            </Button>
                         </div>
-                    </div>
-                    <textarea
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder="Metin girin..."
+                        placeholder={t.enterTextPlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Çıktı</span>
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.output}</span>
                         <div className="flex gap-1">
-                            <span className="text-xs text-white/30">{stats.reversedLength} karakter</span>
-                            <button
+                            <span className="text-xs text-muted-foreground/80">{stats.reversedLength}{" "}{t.charWord}</span>
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed overflow-auto">
-            <span className="text-white/90 break-all whitespace-pre-wrap">
-              {output || "Ters çevrilmiş metin burada görünecek..."}
+            <span className="text-foreground/90 break-all whitespace-pre-wrap">
+              {output || t.reversedHere}
             </span>
                     </div>
-                </div>
+                </Card>
             </div>
 
             {/* Mode Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Ters Çevirme Metotları</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.reverseMethods}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">🔄 Tam Metin</span>
-                        <br />Tüm metni baştan sona ters çevirir
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.fullIcon}</span>
+                        <br />{t.fullInfo}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📝 Kelimeler</span>
-                        <br />Her kelimeyi ayrı ayrı ters çevirir
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.wordsIcon}</span>
+                        <br />{t.wordsInfo}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📄 Satırlar</span>
-                        <br />Satır sırasını ters çevirir
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.linesIcon}</span>
+                        <br />{t.linesInfo}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">🔤 Karakterler</span>
-                        <br />Karakterleri ters çevirir (emoji korumalı)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.charsIcon}</span>
+                        <br />{t.charsInfo}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,0 +1,338 @@
+{
+  "base64": {
+    "heading": "Base64 Kodlama / Çözme",
+    "intro": "Metni Base64'e çevir veya geri dönüştür.",
+    "title": "Base64 Kodlama / Çözme - Ücretsiz Online Araç",
+    "description": "Metni Base64'e encode et veya decode et. Anlık, ücretsiz online araç."
+  },
+  "bcrypt-generator": {
+    "heading": "BCrypt Üretici",
+    "intro": "Metinlerin BCrypt hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "BCrypt Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerin BCrypt hash'ini oluşturun. Güvenli şifre hash'leme için BCrypt üretici. Ücretsiz online BCrypt generator."
+  },
+  "case-converter": {
+    "heading": "Harf Dönüştürücü",
+    "intro": "Metinleri farklı case formatlarına anında dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "Harf Dönüştürücü - Ücretsiz Online Araç",
+    "description": "Metinleri farklı case formatlarına dönüştürün. Lowercase, Uppercase, Title Case, Camel Case ve daha fazlası. Ücretsiz online case converter."
+  },
+  "character-counter": {
+    "heading": "Karakter Sayacı",
+    "intro": "Karakter sayısını ve istatistikleri anında hesaplayın — ücretsiz, kayıt gerektirmez.",
+    "title": "Karakter Sayacı - Ücretsiz Online Araç",
+    "description": "Karakter sayısını, harf, rakam, boşluk ve özel karakterleri hesaplayın. Ücretsiz online karakter sayacı aracı."
+  },
+  "cidr-calculator": {
+    "heading": "CIDR Hesaplayıcı",
+    "intro": "CIDR notasyonunu hesaplayın — ücretsiz, kayıt gerektirmez.",
+    "title": "CIDR Hesaplayıcı - Ücretsiz Online Araç",
+    "description": "CIDR notasyonunu hesaplayın. Network, netmask, broadcast adresi, host aralığı ve daha fazlasını öğrenin. Ücretsiz online CIDR calculator."
+  },
+  "cron-expression-parser": {
+    "heading": "Cron İfadesi Çözümleyici",
+    "intro": "Cron ifadelerini anında çözümleyin ve insan okunabilir formata dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "Cron İfadesi Çözümleyici - Ücretsiz Online Araç",
+    "description": "Cron ifadelerini çözümleyin ve insan okunabilir formata dönüştürün. Ücretsiz online cron expression parser aracı."
+  },
+  "cron-generator": {
+    "heading": "Cron Üretici",
+    "intro": "Kolay arayüz ile cron ifadeleri oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "Cron Üretici - Ücretsiz Online Araç",
+    "description": "Kolay arayüz ile cron ifadeleri oluşturun. Görsel cron generator ile scheduling ifadeleri üretin. Ücretsiz online cron generator."
+  },
+  "css-minifier": {
+    "heading": "CSS Sıkıştırıcı",
+    "intro": "CSS'i minify et, boyutunu küçült veya güzel formatla.",
+    "title": "CSS Sıkıştırıcı - Ücretsiz Online Araç",
+    "description": "CSS kodunu minify et veya formatla. Ücretsiz online araç."
+  },
+  "curl-generator": {
+    "heading": "cURL Üretici",
+    "intro": "Kolay arayüz ile CURL komutları oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "cURL Üretici - Ücretsiz Online Araç",
+    "description": "Kolay arayüz ile CURL komutları oluşturun. HTTP isteklerini terminal komutuna dönüştürün. Ücretsiz online curl generator."
+  },
+  "date-difference-calculator": {
+    "heading": "Tarih Farkı Hesaplama",
+    "intro": "İki tarih arasındaki farkı anında hesaplayın — ücretsiz, kayıt gerektirmez.",
+    "title": "Tarih Farkı Hesaplama - Ücretsiz Online Araç",
+    "description": "İki tarih arasındaki farkı yıl, ay, gün, saat, dakika ve saniye cinsinden hesaplayın. Ücretsiz online date difference calculator."
+  },
+  "dns-lookup": {
+    "heading": "DNS Sorgulama",
+    "intro": "DNS kayıtlarını anında sorgulayın — ücretsiz, kayıt gerektirmez.",
+    "title": "DNS Sorgulama - Ücretsiz Online Araç",
+    "description": "DNS sorguları yapın. A, AAAA, CNAME, MX, TXT, NS, SOA kayıtlarını görüntüleyin. Ücretsiz online DNS lookup aracı."
+  },
+  "hmac-generator": {
+    "heading": "HMAC Üretici",
+    "intro": "HMAC (Hash-based Message Authentication Code) oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "HMAC Üretici - Ücretsiz Online Araç",
+    "description": "HMAC (Hash-based Message Authentication Code) oluşturun. SHA-1, SHA-256, SHA-384, SHA-512 desteği. Ücretsiz online HMAC generator."
+  },
+  "html-decode": {
+    "heading": "HTML Çözme",
+    "intro": "Encoded HTML entity'lerini anında decode edin — ücretsiz, kayıt gerektirmez.",
+    "title": "HTML Çözme - Ücretsiz Online Araç",
+    "description": "Encoded HTML entity'leri decode edin. Ücretsiz online HTML decoder aracı."
+  },
+  "html-encode": {
+    "heading": "HTML Kodlama",
+    "intro": "HTML özel karakterlerini anında encode edin — ücretsiz, kayıt gerektirmez.",
+    "title": "HTML Kodlama - Ücretsiz Online Araç",
+    "description": "HTML özel karakterlerini encode edin. XSS koruması için ücretsiz online HTML encoder aracı."
+  },
+  "http-header-viewer": {
+    "heading": "HTTP Başlık Görüntüleyici",
+    "intro": "Herhangi bir URL'nin HTTP başlıklarını anında görüntüleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "HTTP Başlık Görüntüleyici - Ücretsiz Online Araç",
+    "description": "Herhangi bir URL'nin HTTP başlıklarını görüntüleyin. İstek ve yanıt başlıklarını detaylı inceleyin. Ücretsiz online HTTP header viewer."
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTP Durum Kodları",
+    "intro": "Tüm HTTP durum kodlarını ve açıklamalarını görüntüleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "HTTP Durum Kodları - Ücretsiz Online Araç",
+    "description": "Tüm HTTP durum kodlarını ve açıklamalarını görüntüleyin. 1xx, 2xx, 3xx, 4xx, 5xx kodları ve çözüm önerileri."
+  },
+  "ip-address-lookup": {
+    "heading": "IP Adresi Sorgulama",
+    "intro": "IP adresi bilgilerini anında sorgulayın — ücretsiz, kayıt gerektirmez.",
+    "title": "IP Adresi Sorgulama - Ücretsiz Online Araç",
+    "description": "IP adresi sorgulayın. Konum, ISP, organizasyon ve ağ bilgilerini görüntüleyin. Ücretsiz online IP address lookup aracı."
+  },
+  "json-diff-viewer": {
+    "heading": "JSON Karşılaştırıcı",
+    "intro": "İki JSON objesini karşılaştırın ve farkları görün — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Karşılaştırıcı - Ücretsiz Online Araç",
+    "description": "İki JSON objesini karşılaştırın ve farkları görün. Ücretsiz online JSON diff viewer aracı."
+  },
+  "json-escape": {
+    "heading": "JSON Escape / Unescape",
+    "intro": "JSON özel karakterlerini escape edin veya unescape yapın — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Escape / Unescape - Ücretsiz Online Araç",
+    "description": "JSON özel karakterlerini escape edin veya unescape yapın. Ücretsiz online JSON escape/unescape aracı."
+  },
+  "json-formatter": {
+    "heading": "JSON Biçimlendirici",
+    "intro": "JSON'u anında formatla, doğrula ve minify et — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Biçimlendirici - Ücretsiz Online Araç",
+    "description": "JSON kodunu anında formatla, doğrula ve minify et. Ücretsiz online araç."
+  },
+  "json-minifier": {
+    "heading": "JSON Sıkıştırıcı",
+    "intro": "JSON'u anında küçült, gereksiz boşlukları kaldır ve dosya boyutunu azalt — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Sıkıştırıcı - Ücretsiz Online Araç",
+    "description": "JSON verilerini anında küçült, gereksiz boşlukları kaldır ve dosya boyutunu azalt. Ücretsiz online JSON minify aracı."
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schema Doğrulayıcı",
+    "intro": "JSON verilerinizi JSON Schema ile doğrulayın — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Schema Doğrulayıcı - Ücretsiz Online Araç",
+    "description": "JSON verilerinizi JSON Schema ile doğrulayın. Ücretsiz online JSON Schema validator aracı."
+  },
+  "json-to-xml": {
+    "heading": "JSON'dan XML'e",
+    "intro": "JSON verilerini anında XML formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON'dan XML'e - Ücretsiz Online Araç",
+    "description": "JSON verilerini anında XML formatına dönüştürün. Ücretsiz online JSON to XML dönüştürücü."
+  },
+  "json-to-yaml": {
+    "heading": "JSON'dan YAML'a",
+    "intro": "JSON verilerini anında YAML formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON'dan YAML'a - Ücretsiz Online Araç",
+    "description": "JSON verilerini anında YAML formatına dönüştürün. Ücretsiz online JSON to YAML dönüştürücü."
+  },
+  "json-validator": {
+    "heading": "JSON Doğrulayıcı",
+    "intro": "JSON verilerinin geçerliliğini kontrol edin, hataları tespit edin — ücretsiz, kayıt gerektirmez.",
+    "title": "JSON Doğrulayıcı - Ücretsiz Online Araç",
+    "description": "JSON verilerinin geçerliliğini kontrol edin, hataları tespit edin. Ücretsiz online JSON doğrulama aracı."
+  },
+  "jwt-decoder": {
+    "heading": "JWT Çözücü",
+    "intro": "JWT token'larını anında decode edin — ücretsiz, kayıt gerektirmez.",
+    "title": "JWT Çözücü - Ücretsiz Online Araç",
+    "description": "JWT token'larını decode edin, header ve payload'ı görüntüleyin. Ücretsiz online JWT decoder aracı."
+  },
+  "jwt-encoder": {
+    "heading": "JWT Üretici",
+    "intro": "JWT token'larını anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "JWT Üretici - Ücretsiz Online Araç",
+    "description": "JWT token'ları oluşturun. Header, payload ve secret ile JWT encode edin. Ücretsiz online JWT encoder aracı."
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWT Süre Kontrolü",
+    "intro": "JWT token'larının süre dolumunu anında kontrol edin — ücretsiz, kayıt gerektirmez.",
+    "title": "JWT Süre Kontrolü - Ücretsiz Online Araç",
+    "description": "JWT token'larının süre dolumunu kontrol edin. iat, exp ve kalan süreyi görüntüleyin. Ücretsiz online JWT expiry checker."
+  },
+  "md5-generator": {
+    "heading": "MD5 Üretici",
+    "intro": "Metinlerin MD5 hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "MD5 Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerin MD5 hash'ini oluşturun. 128-bit MD5 hash üretici. Ücretsiz online MD5 generator aracı."
+  },
+  "nano-id-generator": {
+    "heading": "Nano ID Üretici",
+    "intro": "Küçük, güvenli, URL dostu Nano ID oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "Nano ID Üretici - Ücretsiz Online Araç",
+    "description": "Nano ID oluşturun. Küçük, güvenli, URL dostu benzersiz kimlik üretici. Ücretsiz online Nano ID generator."
+  },
+  "port-number-reference": {
+    "heading": "Port Numaraları",
+    "intro": "Tüm port numaralarını ve açıklamalarını görüntüleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "Port Numaraları - Ücretsiz Online Araç",
+    "description": "TCP ve UDP port numaraları referansı. Well-known, registered ve dynamic portlar hakkında detaylı bilgi."
+  },
+  "regex-cheat-sheet": {
+    "heading": "Regex Kopya Kâğıdı",
+    "intro": "Regex sözdizimi için hızlı başvuru.",
+    "title": "Regex Kopya Kâğıdı - Ücretsiz Online Araç",
+    "description": "Regex sözdizimi için hızlı başvuru. Tüm metakarakterler, quantifier'lar, karakter sınıfları ve yaygın pattern'lar tek sayfada."
+  },
+  "regex-generator": {
+    "heading": "Regex Üretici",
+    "intro": "Metinlerden otomatik regex oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "Regex Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerden otomatik regex oluşturun. Email, URL, telefon, tarih ve daha fazlası için ücretsiz regex generator."
+  },
+  "regex-replace-tester": {
+    "heading": "Regex Değiştirme Testi",
+    "intro": "Regex ile metin üzerinde replace işlemlerini test edin — ücretsiz, kayıt gerektirmez.",
+    "title": "Regex Değiştirme Testi - Ücretsiz Online Araç",
+    "description": "Regex ile metin üzerinde replace işlemlerini test edin. Ücretsiz online regex replace tester aracı."
+  },
+  "regex-tester": {
+    "heading": "Regex Test Aracı",
+    "intro": "Pattern yaz, eşleşmeleri anlık gör.",
+    "title": "Regex Test Aracı - Ücretsiz Online Araç",
+    "description": "Regex pattern'larını online test et. Anlık eşleşme highlight, flag desteği."
+  },
+  "remove-duplicate-lines": {
+    "heading": "Yinelenen Satırları Sil",
+    "intro": "Metin içindeki tekrarlayan satırları anında temizleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "Yinelenen Satırları Sil - Ücretsiz Online Araç",
+    "description": "Metin içindeki tekrarlayan satırları temizleyin. Benzersiz satırlar elde etmek için ücretsiz online duplicate line remover."
+  },
+  "rest-request-builder": {
+    "heading": "REST İstek Oluşturucu",
+    "intro": "REST API istekleri oluşturun, gönderin ve yanıtları görüntüleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "REST İstek Oluşturucu - Ücretsiz Online Araç",
+    "description": "REST API istekleri oluşturun, gönderin ve yanıtları görüntüleyin. Ücretsiz online REST request builder aracı."
+  },
+  "reverse-text": {
+    "heading": "Metni Ters Çevir",
+    "intro": "Metni anında ters çevirin — ücretsiz, kayıt gerektirmez.",
+    "title": "Metni Ters Çevir - Ücretsiz Online Araç",
+    "description": "Metni ters çevirin. Tam metin, kelimeler, satırlar veya karakterler olarak ters çevirme. Ücretsiz online reverse text aracı."
+  },
+  "sha1-generator": {
+    "heading": "SHA-1 Üretici",
+    "intro": "Metinlerin SHA-1 hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "SHA-1 Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerin SHA-1 hash'ini oluşturun. 160-bit SHA-1 hash üretici. Ücretsiz online SHA-1 generator aracı."
+  },
+  "sha256-generator": {
+    "heading": "SHA-256 Üretici",
+    "intro": "Metinlerin SHA-256 hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "SHA-256 Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerin SHA-256 hash'ini oluşturun. 256-bit SHA-256 hash üretici. Ücretsiz online SHA-256 generator aracı."
+  },
+  "sha512-generator": {
+    "heading": "SHA-512 Üretici",
+    "intro": "Metinlerin SHA-512 hash'ini anında oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "SHA-512 Üretici - Ücretsiz Online Araç",
+    "description": "Metinlerin SHA-512 hash'ini oluşturun. 512-bit SHA-512 hash üretici. Ücretsiz online SHA-512 generator aracı."
+  },
+  "sort-lines": {
+    "heading": "Satır Sıralama",
+    "intro": "Metin satırlarını anında sıralayın — ücretsiz, kayıt gerektirmez.",
+    "title": "Satır Sıralama - Ücretsiz Online Araç",
+    "description": "Metin satırlarını alfabetik, uzunluk, sayısal veya rastgele sıralayın. Ücretsiz online line sorter aracı."
+  },
+  "subnet-calculator": {
+    "heading": "Alt Ağ Hesaplayıcı",
+    "intro": "Subnet bilgilerini anında hesaplayın — ücretsiz, kayıt gerektirmez.",
+    "title": "Alt Ağ Hesaplayıcı - Ücretsiz Online Araç",
+    "description": "Subnet hesaplamaları yapın. CIDR, netmask veya host sayısına göre alt ağ bilgilerini hesaplayın. Ücretsiz online subnet calculator."
+  },
+  "text-diff": {
+    "heading": "Metin Karşılaştırma",
+    "intro": "İki metni anında karşılaştırın ve farkları görün — ücretsiz, kayıt gerektirmez.",
+    "title": "Metin Karşılaştırma - Ücretsiz Online Araç",
+    "description": "İki metni karşılaştırın ve farkları görün. Satır, kelime veya karakter bazında diff. Ücretsiz online text diff aracı."
+  },
+  "timestamp-generator": {
+    "heading": "Zaman Damgası Üretici",
+    "intro": "Farklı formatlarda zaman damgası oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "Zaman Damgası Üretici - Ücretsiz Online Araç",
+    "description": "Unix, milliseconds, ISO 8601, UTC ve daha fazla formatında zaman damgası oluşturun. Ücretsiz online timestamp generator."
+  },
+  "timezone-converter": {
+    "heading": "Saat Dilimi Dönüştürücü",
+    "intro": "Farklı saat dilimleri arasında anında zaman dönüşümü yapın — ücretsiz, kayıt gerektirmez.",
+    "title": "Saat Dilimi Dönüştürücü - Ücretsiz Online Araç",
+    "description": "Farklı saat dilimleri arasında zaman dönüşümü yapın. Ücretsiz online timezone converter aracı."
+  },
+  "unicode-decode": {
+    "heading": "Unicode Çözme",
+    "intro": "Unicode kodlarını anında metne dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "Unicode Çözme - Ücretsiz Online Araç",
+    "description": "Unicode kodlarını metne dönüştürün. Ücretsiz online Unicode decoder aracı."
+  },
+  "unicode-encode": {
+    "heading": "Unicode Kodlama",
+    "intro": "Metinleri anında Unicode formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "Unicode Kodlama - Ücretsiz Online Araç",
+    "description": "Metinleri Unicode formatına dönüştürün. Ücretsiz online Unicode encoder aracı."
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unix Zaman Damgası Dönüştürücü",
+    "intro": "Unix timestamp'leri anında insan tarafından okunabilir tarihlere dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "Unix Zaman Damgası Dönüştürücü - Ücretsiz Online Araç",
+    "description": "Unix timestamp'leri insan tarafından okunabilir tarihlere dönüştürün. Ücretsiz online Unix timestamp converter."
+  },
+  "url-decode": {
+    "heading": "URL Çözme",
+    "intro": "Encoded URL'leri anında decode edin — ücretsiz, kayıt gerektirmez.",
+    "title": "URL Çözme - Ücretsiz Online Araç",
+    "description": "Encoded URL'leri decode edin. Ücretsiz online URL decoder aracı."
+  },
+  "url-encode": {
+    "heading": "URL Kodlama",
+    "intro": "URL'leri anında encode edin — ücretsiz, kayıt gerektirmez.",
+    "title": "URL Kodlama - Ücretsiz Online Araç",
+    "description": "URL'leri encode edin. Ücretsiz online URL encoder aracı."
+  },
+  "user-agent-parser": {
+    "heading": "User Agent Çözümleyici",
+    "intro": "User agent string'lerini anında çözümleyin — ücretsiz, kayıt gerektirmez.",
+    "title": "User Agent Çözümleyici - Ücretsiz Online Araç",
+    "description": "User agent string'leri çözümleyin. Tarayıcı, işletim sistemi, cihaz ve CPU bilgilerini görüntüleyin. Ücretsiz online user agent parser."
+  },
+  "uuid-generator": {
+    "heading": "UUID Üretici",
+    "intro": "UUID v4 (Universally Unique Identifier) oluşturun — ücretsiz, kayıt gerektirmez.",
+    "title": "UUID Üretici - Ücretsiz Online Araç",
+    "description": "UUID v4 (Universally Unique Identifier) oluşturun. Rastgele 128-bit UUID üretici. Ücretsiz online UUID generator."
+  },
+  "word-counter": {
+    "heading": "Kelime Sayacı",
+    "intro": "Kelime, karakter, cümle ve paragraf sayısını anında hesaplayın — ücretsiz, kayıt gerektirmez.",
+    "title": "Kelime Sayacı - Ücretsiz Online Araç",
+    "description": "Kelime, karakter, cümle ve paragraf sayısını hesaplayın. Ücretsiz online word counter aracı."
+  },
+  "xml-to-json": {
+    "heading": "XML'den JSON'a",
+    "intro": "XML verilerini anında JSON formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "XML'den JSON'a - Ücretsiz Online Araç",
+    "description": "XML verilerini anında JSON formatına dönüştürün. Ücretsiz online XML to JSON dönüştürücü."
+  },
+  "yaml-to-json": {
+    "heading": "YAML'dan JSON'a",
+    "intro": "YAML verilerini anında JSON formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
+    "title": "YAML'dan JSON'a - Ücretsiz Online Araç",
+    "description": "YAML verilerini anında JSON formatına dönüştürün. Ücretsiz online YAML to JSON dönüştürücü."
+  }
+}

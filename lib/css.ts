@@ -1,51 +1,48 @@
-// lib/css.ts
 export type CSSResult =
   | { ok: true; output: string; originalSize: number; newSize: number; saving: number }
   | { ok: false; error: string }
 
-export function minifyCSS(input: string): CSSResult {
-  try {
-    const output = input
-      .replace(/\/\*[\s\S]*?\*\//g, "")
+/** Yorumları ve gereksiz boşlukları atar; string içeriğine, calc() ve " :hover" boşluğuna dokunmaz */
+function compact(input: string): string {
+  const strings: string[] = []
+  const restore = (s: string) => s.replace(/\u0000(\d+)\u0000/g, (_, i) => strings[Number(i)])
+  return restore(
+    input
+      .replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\/\*[\s\S]*?\*\//g, (_, str) =>
+        str ? `\u0000${strings.push(str) - 1}\u0000` : ""
+      )
       .replace(/\s+/g, " ")
-      .replace(/\s*([{}:;,>~+])\s*/g, "$1")
+      .replace(/ ?([{};,]) ?/g, "$1")
+      // Seçicilerde birleştiriciler (parantez içi hariç)
+      .replace(/[^{};]+(?=\{)/g, (selector) => selector.replace(/ ?([>~+]) ?(?![^()]*\))/g, "$1"))
+      // Bildirimlerde "özellik : değer"
+      .replace(/([{;][-\w]+) ?: ?(?=[^{}]*[;}])/g, "$1:")
       .replace(/;}/g, "}")
-      .replace(/^\s+|\s+$/g, "")
+      .trim()
+  )
+}
 
-    const originalSize = new TextEncoder().encode(input).length
-    const newSize = new TextEncoder().encode(output).length
-    return { ok: true, output, originalSize, newSize, saving: Math.round((1 - newSize / originalSize) * 100) }
-  } catch (e) {
-    return { ok: false, error: (e as Error).message }
-  }
+const bytes = (s: string) => new TextEncoder().encode(s).length
+
+export function minifyCSS(input: string): CSSResult {
+  const output = compact(input)
+  const originalSize = bytes(input)
+  const newSize = bytes(output)
+  return { ok: true, output, originalSize, newSize, saving: originalSize ? Math.round((1 - newSize / originalSize) * 100) : 0 }
 }
 
 export function beautifyCSS(input: string): CSSResult {
-  try {
-    const minified = (minifyCSS(input) as { ok: true; output: string }).output
-    let depth = 0
-    let output = ""
-    let i = 0
-    while (i < minified.length) {
-      const ch = minified[i]
-      if (ch === "{") {
-        output += " {\n" + "  ".repeat(++depth)
-      } else if (ch === "}") {
-        depth--
-        output = output.trimEnd()
-        output += "\n" + "  ".repeat(depth) + "}\n" + (depth === 0 ? "\n" : "  ".repeat(depth))
-      } else if (ch === ";") {
-        output += ";\n" + "  ".repeat(depth)
-      } else {
-        output += ch
-      }
-      i++
-    }
-    output = output.trim()
-    const originalSize = new TextEncoder().encode(input).length
-    const newSize = new TextEncoder().encode(output).length
-    return { ok: true, output, originalSize, newSize, saving: 0 }
-  } catch (e) {
-    return { ok: false, error: (e as Error).message }
+  let depth = 0
+  let output = ""
+  // String'ler tek parça işlenir
+  for (const token of compact(input).match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[{};]|[^"'{};]+|["']/g) ?? []) {
+    if (token === "{") output += " {\n" + "  ".repeat(++depth)
+    else if (token === "}") {
+      depth = Math.max(0, depth - 1)
+      output = output.trimEnd() + "\n" + "  ".repeat(depth) + "}\n" + (depth === 0 ? "\n" : "  ".repeat(depth))
+    } else if (token === ";") output += ";\n" + "  ".repeat(depth)
+    else output += token
   }
+  output = output.trim()
+  return { ok: true, output, originalSize: bytes(input), newSize: bytes(output), saving: 0 }
 }

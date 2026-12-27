@@ -1,21 +1,27 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Textarea } from "@/components/ui/textarea"
 
 const SAMPLE = `{
-  "kullanici": {
+  "user": {
     "id": 1,
-    "ad": "Ahmet Yılmaz",
-    "email": "ahmet@ornek.com",
-    "aktif": true,
-    "roller": ["admin", "editor"],
-    "adres": {
-      "sehir": "İstanbul",
-      "posta": "34000"
+    "name": "John Smith",
+    "email": "john@example.com",
+    "active": true,
+    "roles": ["admin", "editor"],
+    "address": {
+      "city": "London",
+      "zip": "34000"
     }
   },
-  "toplam": 42,
-  "zaman_damgasi": null
+  "total": 42,
+  "timestamp": null
 }`
 
 type ValidationStatus = {
@@ -55,7 +61,7 @@ interface ValidationResult {
     byteSize: number
 }
 
-export default function JsonValidator() {
+export default function JsonValidator({ t }: { t: Dictionary["components"]["json"] }) {
     const [input, setInput] = useState<string>(SAMPLE)
     const [validation, setValidation] = useState<ValidationResult>({
         valid: true,
@@ -67,10 +73,10 @@ export default function JsonValidator() {
     })
     const [status, setStatus] = useState<ValidationStatus>({
         type: "valid",
-        msg: "✅ Geçerli JSON",
-        meta: "7 anahtar · 0.2 KB"
+        msg: t.validJson,
+        meta: `${format(t.keysCount, { count: 7 })} · 0.2 KB`
     })
-    const [toast, setToast] = useState<string>("")
+    
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
@@ -80,14 +86,14 @@ export default function JsonValidator() {
             setValidation({
                 valid: false,
                 data: null,
-                error: "Boş JSON girildi",
+                error: t.emptyJson,
                 keyCount: 0,
                 type: "empty",
                 byteSize: 0
             })
             setStatus({
                 type: "idle",
-                msg: "JSON girin veya yapıştırın"
+                msg: t.pasteJson
             })
             return
         }
@@ -109,8 +115,8 @@ export default function JsonValidator() {
 
             setStatus({
                 type: "valid",
-                msg: "✅ Geçerli JSON",
-                meta: `${keyCount > 0 ? keyCount + ' anahtar' : type} · ${(byteSize / 1024).toFixed(1)} KB`
+                msg: t.validJson,
+                meta: `${keyCount > 0 ? format(t.keysCount, { count: keyCount }) : type} · ${(byteSize / 1024).toFixed(1)} KB`
             })
         } catch (e) {
             const error = e as Error
@@ -124,10 +130,10 @@ export default function JsonValidator() {
             })
             setStatus({
                 type: "invalid",
-                msg: `❌ Geçersiz JSON: ${error.message}`
+                msg: format(t.invalidJsonError, { error: error.message })
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği - debounce ile
     const onInput = useCallback((val: string) => {
@@ -175,7 +181,7 @@ export default function JsonValidator() {
         })
         setStatus({
             type: "idle",
-            msg: "JSON girin veya yapıştırın"
+            msg: t.pasteJson
         })
     }
 
@@ -186,18 +192,15 @@ export default function JsonValidator() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyResult = () => {
         const text = validation.valid && validation.data !== null
             ? JSON.stringify(validation.data, null, 2)
-            : validation.error || "Geçersiz JSON"
+            : validation.error || t.invalidJson
 
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -207,27 +210,27 @@ export default function JsonValidator() {
             setInput(text)
             validateJSON(text)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getStatusColor = () => {
-        if (status.type === "valid") return "bg-emerald-500/10 border-emerald-500/20"
-        if (status.type === "invalid") return "bg-red-500/10 border-red-500/20"
-        return "bg-white/5 border-white/5"
+        if (status.type === "valid") return "bg-success/10 border-success/20"
+        if (status.type === "invalid") return "bg-destructive/10 border-destructive/20"
+        return "bg-foreground/5 border-border"
     }
 
     const getDotColor = () => {
-        if (status.type === "valid") return "bg-emerald-400"
-        if (status.type === "invalid") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "valid") return "bg-success"
+        if (status.type === "invalid") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "valid") return "text-emerald-400"
-        if (status.type === "invalid") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "valid") return "text-success"
+        if (status.type === "invalid") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // JSON Önizleme (valid JSON için)
@@ -235,24 +238,23 @@ export default function JsonValidator() {
         if (!validation.valid || validation.data === null) return null
 
         return (
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Önizleme</span>
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.preview}</span>
                     <div className="flex gap-1">
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={copyResult}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Kopyala
-                        </button>
+                            {t.copy}{" "}</Button>
                     </div>
-                </div>
-                <div className="p-4 font-mono text-sm text-white/70 overflow-auto max-h-64">
+                </CardHeader>
+                <div className="p-4 font-mono text-sm text-foreground/70 overflow-auto max-h-64">
           <pre className="whitespace-pre-wrap break-all">
             {JSON.stringify(validation.data, null, 2)}
           </pre>
                 </div>
-            </div>
+            </Card>
         )
     }
 
@@ -260,41 +262,36 @@ export default function JsonValidator() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => validateJSON(input)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Validate
-                </button>
+                    {t.validate}{" "}</Button>
                 {validation.valid && (
                     <>
-                        <button
+                        <Button variant="outline"
                             onClick={doFormat}
-                            className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                            
                         >
-                            Formatla
-                        </button>
-                        <button
+                            {t.format}{" "}</Button>
+                        <Button variant="outline"
                             onClick={doMinify}
-                            className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                            
                         >
-                            Minify
-                        </button>
+                            {t.minify}{" "}</Button>
                     </>
                 )}
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}{" "}</Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
+                    {t.sample}{" "}</Button>
             </div>
 
             {/* Status */}
@@ -303,52 +300,42 @@ export default function JsonValidator() {
                 <div>
                     <span className={getMsgColor()}>{status.msg}</span>
                     {status.meta && (
-                        <span className="text-white/40 ml-2 text-xs">{status.meta}</span>
+                        <span className="text-muted-foreground ml-2 text-xs">{status.meta}</span>
                     )}
                 </div>
                 <div className="ml-auto flex gap-2">
                     {validation.valid && (
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={copyResult}
-                            className="text-xs bg-white/5 hover:bg-white/10 border border-white/10 rounded px-3 py-1 text-white transition-colors"
+                            
                         >
-                            Kopyala
-                        </button>
+                            {t.copy}{" "}</Button>
                     )}
                 </div>
             </div>
 
             {/* Editor */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JSON Giriş</span>
-                    <button
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.jsonInput}</span>
+                    <Button variant="outline" size="xs"
                         onClick={handlePaste}
-                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                        
                     >
-                        Yapıştır
-                    </button>
-                </div>
-                <textarea
+                        {t.paste}{" "}</Button>
+                </CardHeader>
+                <Textarea
                     value={input}
                     onChange={(e) => onInput(e.target.value)}
                     placeholder='{ "key": "value" }'
                     spellCheck={false}
-                    className={`w-full min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent resize-none outline-none placeholder:text-white/20 ${
-                        validation.valid ? 'text-white' : 'text-red-400'
-                    }`}
+                    className="w-full min-h-64 p-4 font-mono text-sm leading-relaxed resize-none text-destructive field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Preview (valid JSON için) */}
             {renderPreview()}
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,0 +1,338 @@
+{
+  "json-formatter": {
+    "name": "JSON Formatter",
+    "description": "Format, validate and beautify JSON"
+  },
+  "json-minifier": {
+    "name": "JSON Minifier",
+    "description": "Compress JSON by removing whitespace"
+  },
+  "json-validator": {
+    "name": "JSON Validator",
+    "description": "Check if JSON syntax is valid"
+  },
+  "json-escape": {
+    "name": "JSON Escape / Unescape",
+    "description": "Escape or unescape JSON strings"
+  },
+  "json-to-yaml": {
+    "name": "JSON to YAML",
+    "description": "Convert JSON data to YAML format"
+  },
+  "yaml-to-json": {
+    "name": "YAML to JSON",
+    "description": "Convert YAML data to JSON format"
+  },
+  "json-to-xml": {
+    "name": "JSON to XML",
+    "description": "Convert JSON data to XML format"
+  },
+  "xml-to-json": {
+    "name": "XML to JSON",
+    "description": "Convert XML data to JSON format"
+  },
+  "json-diff-viewer": {
+    "name": "JSON Diff Viewer",
+    "description": "Compare two JSON objects side by side"
+  },
+  "json-schema-validator": {
+    "name": "JSON Schema Validator",
+    "description": "Validate JSON against a JSON Schema"
+  },
+  "regex-tester": {
+    "name": "Regex Tester",
+    "description": "Test regular expressions with live matching"
+  },
+  "regex-cheat-sheet": {
+    "name": "Regex Cheat Sheet",
+    "description": "Quick reference for regex syntax"
+  },
+  "regex-generator": {
+    "name": "Regex Generator",
+    "description": "Generate regular expressions from text"
+  },
+  "regex-replace-tester": {
+    "name": "Regex Replace Tester",
+    "description": "Test regular expression replacements"
+  },
+  "base64-encode": {
+    "name": "Base64 Encode",
+    "description": "Encode text to Base64 format"
+  },
+  "base64-decode": {
+    "name": "Base64 Decode",
+    "description": "Decode Base64 strings to plain text"
+  },
+  "url-encode": {
+    "name": "URL Encode",
+    "description": "Encode URLs"
+  },
+  "url-decode": {
+    "name": "URL Decode",
+    "description": "Decode encoded URLs"
+  },
+  "html-encode": {
+    "name": "HTML Encode",
+    "description": "Encode HTML special characters"
+  },
+  "html-decode": {
+    "name": "HTML Decode",
+    "description": "Decode HTML entities"
+  },
+  "unicode-encode": {
+    "name": "Unicode Encode",
+    "description": "Encode text to Unicode format"
+  },
+  "unicode-decode": {
+    "name": "Unicode Decode",
+    "description": "Decode Unicode to text"
+  },
+  "jwt-decoder": {
+    "name": "JWT Decoder",
+    "description": "Decode JWT tokens and view header and payload"
+  },
+  "jwt-encoder": {
+    "name": "JWT Encoder",
+    "description": "Generate JWT tokens from header and payload"
+  },
+  "jwt-expiry-checker": {
+    "name": "JWT Expiry Checker",
+    "description": "Check JWT token expiration and remaining time"
+  },
+  "md5-generator": {
+    "name": "MD5 Generator",
+    "description": "Generate MD5 hash from text"
+  },
+  "sha1-generator": {
+    "name": "SHA-1 Generator",
+    "description": "Generate SHA-1 hash from text"
+  },
+  "sha256-generator": {
+    "name": "SHA-256 Generator",
+    "description": "Generate SHA-256 hash from text"
+  },
+  "sha512-generator": {
+    "name": "SHA-512 Generator",
+    "description": "Generate SHA-512 hash from text"
+  },
+  "bcrypt-generator": {
+    "name": "BCrypt Generator",
+    "description": "Generate BCrypt hash from text"
+  },
+  "hmac-generator": {
+    "name": "HMAC Generator",
+    "description": "Generate HMAC hash with secret key"
+  },
+  "uuid-generator": {
+    "name": "UUID Generator",
+    "description": "Generate UUID v4 (Universally Unique Identifier)"
+  },
+  "nano-id-generator": {
+    "name": "Nano ID Generator",
+    "description": "Generate secure, URL-friendly Nano IDs"
+  },
+  "case-converter": {
+    "name": "Case Converter",
+    "description": "Convert text to different case formats"
+  },
+  "remove-duplicate-lines": {
+    "name": "Remove Duplicate Lines",
+    "description": "Remove duplicate lines from text"
+  },
+  "sort-lines": {
+    "name": "Sort Lines",
+    "description": "Sort text lines alphabetically, by length, numerically or randomly"
+  },
+  "reverse-text": {
+    "name": "Reverse Text",
+    "description": "Reverse text, words, lines or characters"
+  },
+  "text-diff": {
+    "name": "Text Diff",
+    "description": "Compare two texts and see differences"
+  },
+  "word-counter": {
+    "name": "Word Counter",
+    "description": "Count words, characters, sentences and paragraphs"
+  },
+  "character-counter": {
+    "name": "Character Counter",
+    "description": "Count characters, letters, digits, spaces and special characters"
+  },
+  "unix-timestamp-converter": {
+    "name": "Unix Timestamp Converter",
+    "description": "Convert Unix timestamps to readable dates"
+  },
+  "timestamp-generator": {
+    "name": "Timestamp Generator",
+    "description": "Generate timestamps in various formats"
+  },
+  "timezone-converter": {
+    "name": "Timezone Converter",
+    "description": "Convert time between different timezones"
+  },
+  "date-difference-calculator": {
+    "name": "Date Difference Calculator",
+    "description": "Calculate difference between two dates"
+  },
+  "cron-expression-parser": {
+    "name": "Cron Expression Parser",
+    "description": "Parse cron expressions to human readable format"
+  },
+  "cron-generator": {
+    "name": "Cron Generator",
+    "description": "Generate cron expressions with an easy interface"
+  },
+  "http-header-viewer": {
+    "name": "HTTP Header Viewer",
+    "description": "View HTTP headers of any URL"
+  },
+  "user-agent-parser": {
+    "name": "User Agent Parser",
+    "description": "Parse user agent strings to detect browser, OS and device"
+  },
+  "curl-generator": {
+    "name": "CURL Generator",
+    "description": "Generate CURL commands with an easy interface"
+  },
+  "rest-request-builder": {
+    "name": "REST Request Builder",
+    "description": "Build and test REST API requests"
+  },
+  "http-status-code-lookup": {
+    "name": "HTTP Status Code Lookup",
+    "description": "Look up HTTP status codes and their meanings"
+  },
+  "ip-address-lookup": {
+    "name": "IP Address Lookup",
+    "description": "Look up IP address information"
+  },
+  "cidr-calculator": {
+    "name": "CIDR Calculator",
+    "description": "Calculate CIDR subnet information"
+  },
+  "subnet-calculator": {
+    "name": "Subnet Calculator",
+    "description": "Calculate subnet information"
+  },
+  "dns-lookup": {
+    "name": "DNS Lookup",
+    "description": "Look up DNS records for any domain"
+  },
+  "port-number-reference": {
+    "name": "Port Number Reference",
+    "description": "Reference for TCP and UDP port numbers"
+  },
+  "sql-formatter": {
+    "name": "SQL Formatter",
+    "description": "Format and beautify SQL queries"
+  },
+  "sql-minifier": {
+    "name": "SQL Minifier",
+    "description": "Minify SQL by removing whitespace"
+  },
+  "sql-beautifier": {
+    "name": "SQL Beautifier",
+    "description": "Beautify SQL with proper indentation"
+  },
+  "html-formatter": {
+    "name": "HTML Formatter",
+    "description": "Format and beautify HTML code"
+  },
+  "css-formatter": {
+    "name": "CSS Formatter",
+    "description": "Format and beautify CSS code"
+  },
+  "js-formatter": {
+    "name": "JS Formatter",
+    "description": "Format and beautify JavaScript code"
+  },
+  "css-minifier": {
+    "name": "CSS Minifier",
+    "description": "Minify CSS by removing whitespace"
+  },
+  "js-minifier": {
+    "name": "JS Minifier",
+    "description": "Minify JavaScript code"
+  },
+  "html-minifier": {
+    "name": "HTML Minifier",
+    "description": "Minify HTML by removing whitespace"
+  },
+  "lorem-ipsum": {
+    "name": "Lorem Ipsum Generator",
+    "description": "Generate placeholder Lorem Ipsum text"
+  },
+  "fake-data": {
+    "name": "Fake Data Generator",
+    "description": "Generate realistic fake test data"
+  },
+  "random-string": {
+    "name": "Random String Generator",
+    "description": "Generate random strings of any length"
+  },
+  "password-generator": {
+    "name": "Password Generator",
+    "description": "Generate strong secure passwords"
+  },
+  "qr-generator": {
+    "name": "QR Code Generator",
+    "description": "Generate QR codes from text or URLs"
+  },
+  "qr-reader": {
+    "name": "QR Code Reader",
+    "description": "Decode QR codes from uploaded images"
+  },
+  "pdf-to-word": {
+    "name": "PDF to Word",
+    "description": "Convert PDF documents to editable Word files"
+  },
+  "pdf-merger": {
+    "name": "Merge PDF",
+    "description": "Combine multiple PDF files into one"
+  },
+  "pdf-splitter": {
+    "name": "PDF Splitter",
+    "description": "Split PDF files into separate pages"
+  },
+  "pdf-compressor": {
+    "name": "PDF Compressor",
+    "description": "Reduce PDF file size"
+  },
+  "image-compressor": {
+    "name": "Image Compressor",
+    "description": "Reduce image file size without losing quality"
+  },
+  "webp-converter": {
+    "name": "WebP Converter",
+    "description": "Convert images to and from WebP format"
+  },
+  "image-resizer": {
+    "name": "Image Resizer",
+    "description": "Resize images to custom dimensions"
+  },
+  "csv-to-json": {
+    "name": "CSV to JSON",
+    "description": "Convert CSV data to JSON format"
+  },
+  "json-to-csv": {
+    "name": "JSON to CSV",
+    "description": "Convert JSON data to CSV format"
+  },
+  "meta-tag-generator": {
+    "name": "Meta Tag Generator",
+    "description": "Generate HTML meta tags for SEO"
+  },
+  "sitemap-generator": {
+    "name": "Sitemap Generator",
+    "description": "Generate XML sitemaps for your website"
+  },
+  "ai-text-summarizer": {
+    "name": "AI Text Summarizer",
+    "description": "Summarize long text with AI"
+  },
+  "ai-code-explainer": {
+    "name": "AI Code Explainer",
+    "description": "Explain code snippets with AI"
+  }
+}

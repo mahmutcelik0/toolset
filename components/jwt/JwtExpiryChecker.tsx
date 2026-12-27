@@ -1,8 +1,14 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_JWT = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFobWV0IFlpbG1heiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxNzQ4NzY1NDIyLCJlbWFpbCI6ImFobWV0QG9ybmVrLmNvbSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c`
+const SAMPLE_JWT = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gU21pdGgiLCJpYXQiOjE1MTYyMzkwMjIsImV4cCI6MTg5MzQ1NjAwMCwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwicm9sZXMiOlsidXNlciIsImFkbWluIl19.EEAE2351fD3eDCkosHWg-WccVus2E_2gK7v-t5QQxFA`
 
 type Status = {
     type: "idle" | "ok" | "warning" | "error"
@@ -25,14 +31,34 @@ interface ExpiryInfo {
     error?: string
 }
 
-export default function JwtExpiryChecker() {
+const formatTime = (ms: number, expiredLabel: string): string => {
+    if (ms < 0) return expiredLabel
+
+    const seconds = Math.floor(ms / 1000)
+    const minutes = Math.floor(seconds / 60)
+    const hours = Math.floor(minutes / 60)
+    const days = Math.floor(hours / 24)
+
+    if (days > 0) {
+        return `${days}d ${hours % 24}h ${minutes % 60}m`
+    }
+    if (hours > 0) {
+        return `${hours}h ${minutes % 60}m ${seconds % 60}s`
+    }
+    if (minutes > 0) {
+        return `${minutes}m ${seconds % 60}s`
+    }
+    return `${seconds}s`
+}
+
+export default function JwtExpiryChecker({ t }: { t: Dictionary["components"]["jwt"] }) {
     const [input, setInput] = useState<string>(SAMPLE_JWT)
     const [info, setInfo] = useState<ExpiryInfo | null>(null)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "JWT token girip Kontrol et butonuna tıklayın"
+        msg: t.expiryHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [autoRefresh, setAutoRefresh] = useState<boolean>(false)
     const [timeLeft, setTimeLeft] = useState<string>("")
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -54,34 +80,13 @@ export default function JwtExpiryChecker() {
         return decoder.decode(bytes)
     }
 
-    // Kalan süreyi formatla
-    const formatTime = (ms: number): string => {
-        if (ms < 0) return "Expired"
-
-        const seconds = Math.floor(ms / 1000)
-        const minutes = Math.floor(seconds / 60)
-        const hours = Math.floor(minutes / 60)
-        const days = Math.floor(hours / 24)
-
-        if (days > 0) {
-            return `${days}d ${hours % 24}h ${minutes % 60}m`
-        }
-        if (hours > 0) {
-            return `${hours}h ${minutes % 60}m ${seconds % 60}s`
-        }
-        if (minutes > 0) {
-            return `${minutes}m ${seconds % 60}s`
-        }
-        return `${seconds}s`
-    }
-
     // JWT Expiry Kontrolü
     const checkExpiry = useCallback((token: string) => {
         if (!token.trim()) {
             setInfo(null)
             setStatus({
                 type: "idle",
-                msg: "JWT token girin"
+                msg: t.enterJwt
             })
             return
         }
@@ -93,7 +98,7 @@ export default function JwtExpiryChecker() {
                 setInfo(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz JWT formatı. Token 3 parçadan oluşmalıdır."
+                    msg: t.badJwt
                 })
                 return
             }
@@ -130,8 +135,8 @@ export default function JwtExpiryChecker() {
             }
 
             const remainingText = remainingTime !== null
-                ? formatTime(remainingTime)
-                : "Bilinmiyor"
+                ? formatTime(remainingTime, t.expired)
+                : t.unknown
 
             // Status mesajını ayarla
             let statusType: "ok" | "warning" | "error" = "ok"
@@ -139,13 +144,13 @@ export default function JwtExpiryChecker() {
 
             if (isExpired) {
                 statusType = "error"
-                statusMsg = "❌ Token süresi dolmuş"
+                statusMsg = t.tokenExpired
             } else if (isExpiringSoon) {
                 statusType = "warning"
-                statusMsg = "⚠️ Token yakında süresi dolacak"
+                statusMsg = t.tokenExpiringSoon
             } else {
                 statusType = "ok"
-                statusMsg = "✅ Token geçerli"
+                statusMsg = t.tokenValid
             }
 
             setInfo({
@@ -165,7 +170,7 @@ export default function JwtExpiryChecker() {
             setStatus({
                 type: statusType,
                 msg: statusMsg,
-                meta: exp ? `Expires: ${expDate?.toLocaleString()}` : "No expiry set"
+                meta: exp ? format(t.expiresAt, { date: expDate?.toLocaleString() ?? '' }) : t.noExpiry
             })
 
         } catch (e) {
@@ -173,10 +178,10 @@ export default function JwtExpiryChecker() {
             setInfo(null)
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -219,7 +224,7 @@ export default function JwtExpiryChecker() {
         setInfo(null)
         setStatus({
             type: "idle",
-            msg: "JWT token girin"
+            msg: t.enterJwt
         })
         setTimeLeft("")
         if (refreshInterval.current) {
@@ -236,19 +241,16 @@ export default function JwtExpiryChecker() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyResult = () => {
         if (!info) {
-            showToast("Kopyalanacak sonuç yok")
+            showToast(t.noResult)
             return
         }
         const text = JSON.stringify(info, null, 2)
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -258,107 +260,103 @@ export default function JwtExpiryChecker() {
             setInput(text)
             checkExpiry(text)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "warning") return "bg-yellow-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "warning") return "bg-warning"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "warning") return "text-yellow-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "warning") return "text-warning"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Progress bar rengi
     const getProgressColor = () => {
-        if (!info) return "bg-white/20"
-        if (info.isExpired) return "bg-red-500"
-        if (info.isExpiringSoon) return "bg-yellow-500"
-        return "bg-emerald-500"
+        if (!info) return "bg-foreground/20"
+        if (info.isExpired) return "bg-destructive"
+        if (info.isExpiringSoon) return "bg-warning"
+        return "bg-success"
     }
 
     return (
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => checkExpiry(input)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Kontrol Et
-                </button>
-                <button
+                    {t.check}
+                </Button>
+                <Button variant={autoRefresh ? "secondary" : "outline"}
                     onClick={() => {
                         setAutoRefresh(!autoRefresh)
                         if (!autoRefresh) {
-                            showToast("Auto-refresh başlatıldı")
+                            showToast(t.autoRefreshOn)
                         } else {
-                            showToast("Auto-refresh durduruldu")
+                            showToast(t.autoRefreshOff)
                         }
                     }}
-                    className={`h-8 px-4 border text-sm rounded-lg transition-colors ${
-                        autoRefresh
-                            ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-300"
-                            : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60"
-                    }`}
+                    
                 >
-                    {autoRefresh ? "⏸️ Auto-Refresh" : "▶️ Auto-Refresh"}
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {autoRefresh ? t.autoRefreshStop : t.autoRefreshStart}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyResult}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Sonucu Kopyala
-                </button>
+                    {t.copyResult}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Input */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JWT Token</span>
-                    <button
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JWT Token</span>
+                    <Button variant="outline" size="xs"
                         onClick={handlePaste}
-                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                        
                     >
-                        Yapıştır
-                    </button>
-                </div>
-                <textarea
+                        {t.paste}
+                    </Button>
+                </CardHeader>
+                <Textarea
                     value={input}
                     onChange={(e) => onInput(e.target.value)}
                     placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                     spellCheck={false}
-                    className="w-full min-h-20 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                    className="w-full min-h-20 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Results */}
             {info && (
@@ -366,43 +364,43 @@ export default function JwtExpiryChecker() {
                     {/* Status Card */}
                     <div className={`p-4 rounded-xl border ${
                         info.isExpired
-                            ? "bg-red-500/10 border-red-500/30"
+                            ? "bg-destructive/10 border-destructive/30"
                             : info.isExpiringSoon
-                                ? "bg-yellow-500/10 border-yellow-500/30"
-                                : "bg-emerald-500/10 border-emerald-500/30"
+                                ? "bg-warning/10 border-warning/30"
+                                : "bg-success/10 border-success/30"
                     }`}>
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <div className={`text-lg font-semibold ${
                                     info.isExpired
-                                        ? "text-red-400"
+                                        ? "text-destructive"
                                         : info.isExpiringSoon
-                                            ? "text-yellow-400"
-                                            : "text-emerald-400"
+                                            ? "text-warning"
+                                            : "text-success"
                                 }`}>
-                                    {info.isExpired ? "🔴 Token Süresi Dolmuş" : info.isExpiringSoon ? "🟡 Token Yakında Dolacak" : "🟢 Token Geçerli"}
+                                    {info.isExpired ? t.badgeExpired : info.isExpiringSoon ? t.badgeSoon : t.badgeValid}
                                 </div>
-                                <div className="text-xs text-white/40 mt-1">
-                                    {info.expDate ? `Expires: ${info.expDate.toLocaleString()}` : "No expiry date set"}
+                                <div className="text-xs text-muted-foreground mt-1">
+                                    {info.expDate ? format(t.expiresAt, { date: info.expDate.toLocaleString() }) : t.noExpiryDate}
                                 </div>
                             </div>
                             <div className="text-right">
-                                <div className="text-2xl font-bold text-white">
+                                <div className="text-2xl font-bold text-foreground">
                                     {info.remainingText}
                                 </div>
-                                <div className="text-xs text-white/30">Kalan Süre</div>
+                                <div className="text-xs text-muted-foreground/80">{t.remaining}</div>
                             </div>
                         </div>
                     </div>
 
                     {/* Progress Bar */}
                     <div className="space-y-1">
-                        <div className="flex justify-between text-xs text-white/40">
-                            <span>Oluşturulma</span>
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                            <span>{t.issued}</span>
                             <span>{info.percentage.toFixed(1)}%</span>
-                            <span>Süre Dolumu</span>
+                            <span>{t.expires}</span>
                         </div>
-                        <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div className="w-full h-2 bg-foreground/10 rounded-full overflow-hidden">
                             <div
                                 className={`h-full transition-all duration-500 ${getProgressColor()}`}
                                 style={{ width: `${Math.min(100, info.percentage)}%` }}
@@ -412,90 +410,84 @@ export default function JwtExpiryChecker() {
 
                     {/* Details Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-4">
-                            <div className="text-xs text-white/30">Issued At (iat)</div>
-                            <div className="text-sm font-mono text-white/80 mt-1">
-                                {info.iatDate ? info.iatDate.toLocaleString() : "❌ Yok"}
+                        <div className="bg-card border border-border rounded-xl p-4">
+                            <div className="text-xs text-muted-foreground/80">Issued At (iat)</div>
+                            <div className="text-sm font-mono text-foreground/80 mt-1">
+                                {info.iatDate ? info.iatDate.toLocaleString() : t.none}
                             </div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-4">
-                            <div className="text-xs text-white/30">Expires At (exp)</div>
-                            <div className="text-sm font-mono text-white/80 mt-1">
-                                {info.expDate ? info.expDate.toLocaleString() : "❌ Yok"}
+                        <div className="bg-card border border-border rounded-xl p-4">
+                            <div className="text-xs text-muted-foreground/80">Expires At (exp)</div>
+                            <div className="text-sm font-mono text-foreground/80 mt-1">
+                                {info.expDate ? info.expDate.toLocaleString() : t.none}
                             </div>
                         </div>
                     </div>
 
                     {/* Timestamps */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3">
-                            <div className="text-xs text-white/30">Unix (iat)</div>
-                            <div className="text-sm font-mono text-white/60 mt-1">
+                        <div className="bg-card border border-border rounded-xl p-3">
+                            <div className="text-xs text-muted-foreground/80">Unix (iat)</div>
+                            <div className="text-sm font-mono text-muted-foreground mt-1">
                                 {info.iat !== null ? info.iat : "❌"}
                             </div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3">
-                            <div className="text-xs text-white/30">Unix (exp)</div>
-                            <div className="text-sm font-mono text-white/60 mt-1">
+                        <div className="bg-card border border-border rounded-xl p-3">
+                            <div className="text-xs text-muted-foreground/80">Unix (exp)</div>
+                            <div className="text-sm font-mono text-muted-foreground mt-1">
                                 {info.exp !== null ? info.exp : "❌"}
                             </div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3">
-                            <div className="text-xs text-white/30">Status</div>
+                        <div className="bg-card border border-border rounded-xl p-3">
+                            <div className="text-xs text-muted-foreground/80">{t.status}</div>
                             <div className="text-sm font-mono mt-1">
-                <span className={info.isExpired ? "text-red-400" : "text-emerald-400"}>
-                  {info.isExpired ? "⚠️ Expired" : "✅ Valid"}
+                <span className={info.isExpired ? "text-destructive" : "text-success"}>
+                  {info.isExpired ? t.expired : t.valid}
                 </span>
                             </div>
                         </div>
                     </div>
 
                     {/* Payload Preview */}
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Payload</span>
-                            <span className="text-xs text-white/30">exp, iat içerir</span>
-                        </div>
-                        <div className="p-4 font-mono text-xs text-white/50 overflow-auto max-h-32">
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
+                            <span className="text-xs text-muted-foreground/80">{t.containsExpIat}</span>
+                        </CardHeader>
+                        <div className="p-4 font-mono text-xs text-muted-foreground overflow-auto max-h-32">
               <pre className="whitespace-pre-wrap break-all">
                 {JSON.stringify(info.payload, null, 2)}
               </pre>
                         </div>
-                    </div>
+                    </Card>
                 </>
             )}
 
             {/* Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JWT Expiry Bilgisi</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.expiryInfo}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">iat</span>
-                        <br />Token oluşturulma zamanı (Unix timestamp)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">iat</span>
+                        <br />{t.iatDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">exp</span>
-                        <br />Token süre dolum zamanı (Unix timestamp)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">exp</span>
+                        <br />{t.expDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Auto-Refresh</span>
-                        <br />Her 5 saniyede otomatik kontrol
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.autoRefresh}</span>
+                        <br />{t.autoRefreshDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Expiring Soon</span>
-                        <br />24 saat veya daha az kaldığında uyarı
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.expiringSoon}</span>
+                        <br />{t.expiringSoonDesc}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

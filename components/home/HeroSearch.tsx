@@ -1,55 +1,44 @@
 import Link from "next/link"
-import { heroPopularLinks, getToolByName, TOTAL_TOOL_COUNT } from "@/lib/tools"
 import ToolSearch from "@/components/ToolSearch"
+import { Badge } from "@/components/ui/badge"
+import { Kbd } from "@/components/ui/kbd"
+import { localePath, type Locale } from "@/lib/i18n/config"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { format } from "@/lib/i18n/format"
+import { getToolById, heroPopularIds, TOTAL_TOOL_COUNT } from "@/lib/tools"
 
-export default function HeroSearch() {
+export default function HeroSearch({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const t = dict.ui
+
   return (
-    <section className="relative px-6 pt-14 pb-10 text-center">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.12)_0%,_transparent_60%)] pointer-events-none" />
+    <section className="relative border-b px-6 pt-20 pb-16 text-center">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_50%_0%,color-mix(in_srgb,var(--secondary)_55%,transparent),transparent_70%)]" />
 
-      <div className="relative max-w-3xl mx-auto">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
-          Free Online Tools
-        </h1>
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-6">
+        <Badge>{format(t.footerCount, { count: TOTAL_TOOL_COUNT })}</Badge>
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">{t.heroTitle}</h1>
+        <p className="text-base text-foreground/75 sm:text-lg">{t.heroSubtitle}</p>
 
-        <p className="text-base sm:text-lg text-white/50 mb-8">
-          For Developers, PDFs, Images and Everyday Tasks
-        </p>
-
-        <div className="max-w-xl mx-auto">
+        <div className="w-full max-w-xl">
           <ToolSearch variant="hero" />
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-sm text-white/40">
-          <span>Popular:</span>
-          {heroPopularLinks.map((name, i) => {
-            const tool = getToolByName(name)
-            const isLast = i === heroPopularLinks.length - 1
+        <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
+          <span>{t.popular}</span>
+          {heroPopularIds.map((id) => {
+            const tool = getToolById(id)
+            if (!tool?.href) return null
 
             return (
-              <span key={name}>
-                {tool?.href ? (
-                  <Link
-                    href={tool.href}
-                    className="text-white/60 hover:text-blue-400 transition-colors"
-                  >
-                    {name}
-                  </Link>
-                ) : (
-                  <span className="text-white/50">{name}</span>
-                )}
-                {!isLast && <span className="mx-1.5 text-white/20">·</span>}
-              </span>
+              <Badge key={id} variant="outline" render={<Link href={localePath(lang, tool.href)} />}>
+                {dict.tools[id].name}
+              </Badge>
             )
           })}
         </div>
 
-        <p className="mt-6 text-xs text-white/25">
-          Press{" "}
-          <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-white/40">
-            ⌘K
-          </kbd>{" "}
-          to search {TOTAL_TOOL_COUNT}+ tools
+        <p className="text-xs text-muted-foreground">
+          {t.press} <Kbd>⌘K</Kbd> {format(t.toSearch, { count: TOTAL_TOOL_COUNT })}
         </p>
       </div>
     </section>

@@ -1,12 +1,19 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { splitWords } from "@/lib/text"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_TEXT = `Merhaba Dünya! Bu bir kelime sayacı test metnidir.
-Bu metin, kelime sayısını, karakter sayısını ve diğer istatistikleri göstermek için kullanılmaktadır.
+const SAMPLE_TEXT = `Hello World! This is a word counter test text.
+It shows the number of words, characters and other statistics.
 1234567890
 !@#$%^&*()
-Merhaba`
+Hello`
 
 type CountMode = "all" | "words" | "characters" | "sentences" | "paragraphs"
 
@@ -24,7 +31,7 @@ interface WordStats {
     wordFrequency: Record<string, number>
 }
 
-export default function WordCounter() {
+export default function WordCounter({ t }: { t: Dictionary["components"]["text"] }) {
     const [input, setInput] = useState<string>(SAMPLE_TEXT)
     const [stats, setStats] = useState<WordStats | null>(null)
     const [selectedMode, setSelectedMode] = useState<CountMode>("all")
@@ -33,9 +40,9 @@ export default function WordCounter() {
         msg: string
     }>({
         type: "idle",
-        msg: "Metin girin veya yapıştırın"
+        msg: t.typeOrPaste
     })
-    const [toast, setToast] = useState<string>("")
+    
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
@@ -45,7 +52,7 @@ export default function WordCounter() {
         const cleanText = text.replace(/[.,!?;:()"'`]/g, ' ')
 
         // Kelimeler
-        const words = cleanText.toLowerCase().match(/[a-zA-ZğüşıöçĞÜŞİÖÇ0-9]+/g) || []
+        const words = splitWords(cleanText.toLowerCase())
         const uniqueWords = new Set(words)
 
         // Cümleler
@@ -110,17 +117,17 @@ export default function WordCounter() {
                 setStats(result)
                 setStatus({
                     type: "ok",
-                    msg: `✅ ${result.wordCount} kelime, ${result.charCount} karakter`
+                    msg: format(t.wordsChars, { words: result.wordCount, chars: result.charCount })
                 })
             } else {
                 setStats(null)
                 setStatus({
                     type: "idle",
-                    msg: "Metin girin veya yapıştırın"
+                    msg: t.typeOrPaste
                 })
             }
         }, 300)
-    }, [calculateStats])
+    }, [calculateStats, t])
 
     // İlk yükleme
     useEffect(() => {
@@ -130,35 +137,22 @@ export default function WordCounter() {
             setStats(result)
             setStatus({
                 type: "ok",
-                msg: `✅ ${result.wordCount} kelime, ${result.charCount} karakter`
+                msg: format(t.wordsChars, { words: result.wordCount, chars: result.charCount })
             })
         }
-    }, [calculateStats])
+    }, [calculateStats, t])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyStats = () => {
         if (!stats) {
-            showToast("Kopyalanacak istatistik yok")
+            showToast(t.noStats)
             return
         }
-        const text = `
-Kelime Sayısı: ${stats.wordCount}
-Karakter Sayısı: ${stats.charCount}
-Karakter (boşluksuz): ${stats.charCountNoSpaces}
-Cümle Sayısı: ${stats.sentenceCount}
-Paragraf Sayısı: ${stats.paragraphCount}
-Benzersiz Kelime: ${stats.uniqueWords}
-En Uzun Kelime: ${stats.longestWord}
-En Kısa Kelime: ${stats.shortestWord}
-Ortalama Kelime Uzunluğu: ${stats.avgWordLength.toFixed(1)}
-    `.trim()
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        const text = format(t.statsReport, { words: stats.wordCount, chars: stats.charCount, noSpaces: stats.charCountNoSpaces, sentences: stats.sentenceCount, paragraphs: stats.paragraphCount, unique: stats.uniqueWords, longest: stats.longestWord, shortest: stats.shortestWord, avg: stats.avgWordLength.toFixed(1) }).trim()
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -171,11 +165,11 @@ Ortalama Kelime Uzunluğu: ${stats.avgWordLength.toFixed(1)}
                 setStats(result)
                 setStatus({
                     type: "ok",
-                    msg: `✅ ${result.wordCount} kelime, ${result.charCount} karakter`
+                    msg: format(t.wordsChars, { words: result.wordCount, chars: result.charCount })
                 })
             }
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
@@ -185,7 +179,7 @@ Ortalama Kelime Uzunluğu: ${stats.avgWordLength.toFixed(1)}
         setStats(null)
         setStatus({
             type: "idle",
-            msg: "Metin girin veya yapıştırın"
+            msg: t.typeOrPaste
         })
     }
 
@@ -196,55 +190,55 @@ Ortalama Kelime Uzunluğu: ${stats.avgWordLength.toFixed(1)}
         setStats(result)
         setStatus({
             type: "ok",
-            msg: `✅ ${result.wordCount} kelime, ${result.charCount} karakter`
+            msg: format(t.wordsChars, { words: result.wordCount, chars: result.charCount })
         })
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Ana istatistik kartları
     const statCards = stats ? [
-        { label: "Kelime", value: stats.wordCount, icon: "📝" },
-        { label: "Karakter", value: stats.charCount, icon: "🔤" },
-        { label: "Karakter (boşluksuz)", value: stats.charCountNoSpaces, icon: "📏" },
-        { label: "Cümle", value: stats.sentenceCount, icon: "📄" },
-        { label: "Paragraf", value: stats.paragraphCount, icon: "📑" },
-        { label: "Benzersiz Kelime", value: stats.uniqueWords, icon: "⭐" },
+        { label: t.wordTitle, value: stats.wordCount, icon: "📝" },
+        { label: t.characterTitle, value: stats.charCount, icon: "🔤" },
+        { label: t.charsNoSpaces, value: stats.charCountNoSpaces, icon: "📏" },
+        { label: t.sentences, value: stats.sentenceCount, icon: "📄" },
+        { label: t.paragraphs, value: stats.paragraphCount, icon: "📑" },
+        { label: t.uniqueWords, value: stats.uniqueWords, icon: "⭐" },
     ] : []
 
     return (
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyStats}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    İstatistikleri Kopyala
-                </button>
+                    {t.copyStats}
+                </Button>
             </div>
 
             {/* Status */}
@@ -254,136 +248,130 @@ Ortalama Kelime Uzunluğu: ${stats.avgWordLength.toFixed(1)}
             </div>
 
             {/* Editor */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Metin Girişi</span>
-                    <button
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.textInput}</span>
+                    <Button variant="outline" size="xs"
                         onClick={handlePaste}
-                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                        
                     >
-                        Yapıştır
-                    </button>
-                </div>
-                <textarea
+                        {t.paste}
+                    </Button>
+                </CardHeader>
+                <Textarea
                     value={input}
                     onChange={(e) => onInput(e.target.value)}
-                    placeholder="Metin girin veya yapıştırın..."
+                    placeholder={t.typeOrPastePlaceholder}
                     spellCheck={false}
-                    className="w-full min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                    className="w-full min-h-64 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Stats Cards */}
             {stats && (
                 <>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                         {statCards.map((card, index) => (
-                            <div key={index} className="bg-[#1a1d27] border border-white/8 rounded-xl p-4 text-center">
+                            <div key={index} className="bg-card border border-border rounded-xl p-4 text-center">
                                 <div className="text-2xl mb-1">{card.icon}</div>
-                                <div className="text-2xl font-bold text-white">{card.value}</div>
-                                <div className="text-xs text-white/40 mt-1">{card.label}</div>
+                                <div className="text-2xl font-bold text-foreground">{card.value}</div>
+                                <div className="text-xs text-muted-foreground mt-1">{card.label}</div>
                             </div>
                         ))}
                     </div>
 
                     {/* Ek Bilgiler */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-4">
-                            <div className="text-xs text-white/40">En Uzun Kelime</div>
-                            <div className="text-lg font-mono text-yellow-300 mt-1 break-all">
+                        <div className="bg-card border border-border rounded-xl p-4">
+                            <div className="text-xs text-muted-foreground">{t.longestWord}</div>
+                            <div className="text-lg font-mono text-warning mt-1 break-all">
                                 {stats.longestWord || "-"}
                             </div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-4">
-                            <div className="text-xs text-white/40">En Kısa Kelime</div>
-                            <div className="text-lg font-mono text-yellow-300 mt-1 break-all">
+                        <div className="bg-card border border-border rounded-xl p-4">
+                            <div className="text-xs text-muted-foreground">{t.shortestWord}</div>
+                            <div className="text-lg font-mono text-warning mt-1 break-all">
                                 {stats.shortestWord || "-"}
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-4">
-                        <div className="text-xs text-white/40">Ortalama Kelime Uzunluğu</div>
-                        <div className="text-lg font-mono text-emerald-400 mt-1">
-                            {stats.avgWordLength.toFixed(1)} karakter
+                    <div className="bg-card border border-border rounded-xl p-4">
+                        <div className="text-xs text-muted-foreground">{t.avgWordLength}</div>
+                        <div className="text-lg font-mono text-success mt-1">
+                            {stats.avgWordLength.toFixed(1)}{" "}{t.charWord}
                         </div>
                     </div>
 
                     {/* Kelime Frekansı */}
                     {Object.keys(stats.wordFrequency).length > 0 && (
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Kelime Frekansı</span>
-                                <span className="text-xs text-white/30">{Object.keys(stats.wordFrequency).length} benzersiz kelime</span>
-                            </div>
+                        <Card className="gap-0 py-0">
+                            <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.wordFrequency}</span>
+                                <span className="text-xs text-muted-foreground/80">{Object.keys(stats.wordFrequency).length}{" "}{t.uniqueWordsWord}</span>
+                            </CardHeader>
                             <div className="p-4 max-h-48 overflow-auto">
                                 <div className="flex flex-wrap gap-1.5">
                                     {Object.entries(stats.wordFrequency)
                                         .sort((a, b) => b[1] - a[1])
                                         .slice(0, 50)
                                         .map(([word, count]) => (
-                                            <span key={word} className="inline-flex items-center gap-1 bg-white/5 px-2 py-1 rounded text-xs">
-                        <span className="text-white/70">{word}</span>
-                        <span className="text-yellow-300 font-mono">{count}</span>
+                                            <span key={word} className="inline-flex items-center gap-1 bg-foreground/5 px-2 py-1 rounded text-xs">
+                        <span className="text-foreground/70">{word}</span>
+                        <span className="text-warning font-mono">{count}</span>
                       </span>
                                         ))}
                                 </div>
                             </div>
-                        </div>
+                        </Card>
                     )}
 
                     {/* Karakter Frekansı */}
                     {Object.keys(stats.characterFrequency).length > 0 && (
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Karakter Frekansı</span>
-                                <span className="text-xs text-white/30">{Object.keys(stats.characterFrequency).length} benzersiz karakter</span>
-                            </div>
+                        <Card className="gap-0 py-0">
+                            <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.charFrequency}</span>
+                                <span className="text-xs text-muted-foreground/80">{Object.keys(stats.characterFrequency).length}{" "}{t.uniqueCharsWord}</span>
+                            </CardHeader>
                             <div className="p-4 max-h-48 overflow-auto">
                                 <div className="flex flex-wrap gap-1.5">
                                     {Object.entries(stats.characterFrequency)
                                         .sort((a, b) => b[1] - a[1])
                                         .slice(0, 50)
                                         .map(([char, count]) => (
-                                            <span key={char} className="inline-flex items-center gap-1 bg-white/5 px-2 py-1 rounded text-xs">
-                        <span className="text-white/70 font-mono">{char}</span>
-                        <span className="text-yellow-300 font-mono">{count}</span>
+                                            <span key={char} className="inline-flex items-center gap-1 bg-foreground/5 px-2 py-1 rounded text-xs">
+                        <span className="text-foreground/70 font-mono">{char}</span>
+                        <span className="text-warning font-mono">{count}</span>
                       </span>
                                         ))}
                                 </div>
                             </div>
-                        </div>
+                        </Card>
                     )}
                 </>
             )}
 
             {/* Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Kelime Sayacı Bilgisi</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.wordInfo}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📝 Kelime</span>
-                        <br />Boşluklarla ayrılmış kelime grupları
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.wordIcon}</span>
+                        <br />{t.wordDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">🔤 Karakter</span>
-                        <br />Tüm karakterler (boşluk dahil)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.charIcon}</span>
+                        <br />{t.charDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📄 Cümle</span>
-                        <br />., !, ? ile sonlanan gruplar
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.sentenceIcon}</span>
+                        <br />{t.sentenceDesc}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

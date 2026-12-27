@@ -1,10 +1,16 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_TEXT = `https://example.com/search?q=merhaba dünya&category=yazılım&tags=[js,react,nextjs]`
+const SAMPLE_TEXT = `https://example.com/search?q=hello world&category=café&tags=[js,react,nextjs]`
 
-const SAMPLE_ENCODED = `https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dmerhaba%20d%C3%BCnya%26category%3Dyaz%C4%B1l%C4%B1m%26tags%3D%5Bjs%2Creact%2Cnextjs%5D`
+const SAMPLE_ENCODED = `https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world%26category%3Dcaf%C3%A9%26tags%3D%5Bjs%2Creact%2Cnextjs%5D`
 
 type Mode = "encode" | "decode"
 type EncodingType = "component" | "full"
@@ -16,19 +22,20 @@ type Status = {
 }
 
 interface UrlToolProps {
+    t: Dictionary["components"]["encode"]
     defaultMode?: Mode
 }
 
-export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
+export default function UrlTool({ defaultMode = "encode", t }: UrlToolProps) {
     const [input, setInput] = useState<string>(defaultMode === "encode" ? SAMPLE_TEXT : SAMPLE_ENCODED)
     const [output, setOutput] = useState<string>("")
     const [mode, setMode] = useState<Mode>(defaultMode)
     const [encodingType, setEncodingType] = useState<EncodingType>("component")
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: defaultMode === "encode" ? "URL girip Encode'a tıklayın" : "Encoded URL girip Decode'a tıklayın"
+        msg: defaultMode === "encode" ? t.urlEncodeHint : t.urlDecodeHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [stats, setStats] = useState<{ inputSize: number; outputSize: number }>({
         inputSize: 0,
         outputSize: 0
@@ -43,7 +50,7 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
             setStats({ inputSize: 0, outputSize: 0 })
             setStatus({
                 type: "idle",
-                msg: m === "encode" ? "URL veya metin girin" : "Encoded URL girin"
+                msg: m === "encode" ? t.enterUrl : t.enterEncodedUrl
             })
             return
         }
@@ -63,8 +70,8 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ URL encoded successfully",
-                    meta: `${val.length} → ${encoded.length} characters`
+                    msg: t.urlEncoded,
+                    meta: format(t.sizeChange, { from: val.length, to: encoded.length })
                 })
             } else {
                 let decoded: string
@@ -80,8 +87,8 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ URL decoded successfully",
-                    meta: `${val.length} → ${decoded.length} characters`
+                    msg: t.urlDecoded,
+                    meta: format(t.sizeChange, { from: val.length, to: decoded.length })
                 })
             }
         } catch (e) {
@@ -90,10 +97,10 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
             setStats({ inputSize: 0, outputSize: 0 })
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -110,9 +117,9 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
         setStats({ inputSize: 0, outputSize: 0 })
         setStatus({
             type: "idle",
-            msg: newMode === "encode" ? "URL girip Encode'a tıklayın" : "Encoded URL girip Decode'a tıklayın"
+            msg: newMode === "encode" ? t.urlEncodeHint : t.urlDecodeHint
         })
-    }, [])
+    }, [t])
 
     // Encoding type değişikliği
     const onEncodingTypeChange = useCallback((newType: EncodingType) => {
@@ -139,7 +146,7 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
         setStats({ inputSize: 0, outputSize: 0 })
         setStatus({
             type: "idle",
-            msg: mode === "encode" ? "URL girip Encode'a tıklayın" : "Encoded URL girip Decode'a tıklayın"
+            msg: mode === "encode" ? t.urlEncodeHint : t.urlDecodeHint
         })
     }
 
@@ -157,7 +164,7 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
     // Yer değiştir
     const doSwap = () => {
         if (!output) {
-            showToast("Değiştirilecek çıktı yok")
+            showToast(t.nothingToSwap)
             return
         }
         const temp = input
@@ -169,18 +176,15 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -190,21 +194,21 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
             setInput(text)
             processUrl(text, mode, encodingType)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Output'u highlight et
@@ -264,99 +268,83 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
         <div className="space-y-4">
             {/* Mode selector */}
             <div className="flex flex-wrap gap-2">
-                <button
+                <Button variant={mode === "encode" ? "default" : "outline"}
                     onClick={() => onModeChange("encode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "encode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="encode"
                 >
-                    🔐 Encode
-                </button>
-                <button
+                    {t.encodeButton}
+                </Button>
+                <Button variant={mode === "decode" ? "default" : "outline"}
                     onClick={() => onModeChange("decode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "decode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="decode"
                 >
-                    🔓 Decode
-                </button>
-                <div className="w-px h-8 bg-white/10 mx-1" />
-                <button
+                    {t.decodeButton}
+                </Button>
+                <div className="w-px h-8 bg-foreground/10 mx-1" />
+                <Button variant={encodingType === "component" ? "secondary" : "outline"} size="xs"
                     onClick={() => onEncodingTypeChange("component")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                        encodingType === "component"
-                            ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                            : "bg-white/5 hover:bg-white/10 text-white/40"
-                    }`}
+                    className="component"
                 >
-                    Component
-                </button>
-                <button
+                    {t.component}
+                </Button>
+                <Button variant={encodingType === "full" ? "secondary" : "outline"} size="xs"
                     onClick={() => onEncodingTypeChange("full")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                        encodingType === "full"
-                            ? "bg-indigo-500/20 border border-indigo-500/30 text-indigo-300"
-                            : "bg-white/5 hover:bg-white/10 text-white/40"
-                    }`}
+                    className="full"
                 >
-                    Full URL
-                </button>
+                    {t.fullUrl}
+                </Button>
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => processUrl(input, mode, encodingType)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {mode === "encode" ? "Encode" : "Decode"}
-                </button>
-                <button
+                    {mode === "encode" ? t.encode : t.decode}
+                </Button>
+                <Button variant="outline"
                     onClick={doSwap}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    ↔ Swap
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.swap}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Stats */}
             {stats.inputSize > 0 && stats.outputSize > 0 && (
-                <div className="flex gap-4 text-xs font-mono bg-[#1a1d27] p-3 rounded-lg border border-white/5">
-                    <span className="text-white/40">Input: <span className="text-white">{stats.inputSize} chars</span></span>
-                    <span className="text-white/40">Output: <span className="text-white">{stats.outputSize} chars</span></span>
+                <div className="flex gap-4 text-xs font-mono bg-card p-3 rounded-lg border border-border">
+                    <span className="text-muted-foreground">{t.inputLabel}{" "}<span className="text-foreground">{stats.inputSize}{" "}{t.charsUnit}</span></span>
+                    <span className="text-muted-foreground">{t.outputLabel}{" "}<span className="text-foreground">{stats.outputSize}{" "}{t.charsUnit}</span></span>
                     {mode === "encode" && stats.outputSize > stats.inputSize && (
-                        <span className="text-yellow-400">
-              +{stats.outputSize - stats.inputSize} chars
+                        <span className="text-warning">
+              +{stats.outputSize - stats.inputSize}{" "}{t.charsUnit}
             </span>
                     )}
                 </div>
@@ -365,79 +353,73 @@ export default function UrlTool({ defaultMode = "encode" }: UrlToolProps) {
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "URL / Metin" : "Encoded URL"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? t.urlOrText : t.encodedUrl}
             </span>
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={handlePaste}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <textarea
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder={mode === "encode" ? "URL veya metin girin..." : "Encoded URL girin..."}
+                        placeholder={mode === "encode" ? t.enterUrlPlaceholder : t.enterEncodedUrlPlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "Encoded URL" : "URL / Metin"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? t.encodedUrl : t.urlOrText}
             </span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div
                         className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed overflow-auto whitespace-pre-wrap break-all select-text"
                         dangerouslySetInnerHTML={{ __html: highlightOutput(output) }}
                     />
-                </div>
+                </Card>
             </div>
 
             {/* Character Reference Table */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">URL Encoding Reference</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.urlReference}</span>
                 </div>
                 <div className="p-4 overflow-x-auto">
                     <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-1 text-xs">
                         {getCharMapping().map(({ char, encoded }) => (
-                            <div key={char} className="flex flex-col items-center p-2 bg-white/5 rounded-lg">
-                <span className="text-white/60 text-[10px]">
-                  {char === " " ? "space" : `'${char}'`}
+                            <div key={char} className="flex flex-col items-center p-2 bg-foreground/5 rounded-lg">
+                <span className="text-muted-foreground text-[10px]">
+                  {char === " " ? t.space : `'${char}'`}
                 </span>
-                                <span className="text-yellow-300 font-mono text-[10px] break-all">{encoded}</span>
+                                <span className="text-warning font-mono text-[10px] break-all">{encoded}</span>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div className="px-4 py-2 border-t border-white/5 text-xs text-white/30">
-                    <span className="text-white/40">encodeURIComponent:</span> All characters except A-Z, a-z, 0-9, - _ . ! ~ * &apos; ( )
+                <div className="px-4 py-2 border-t border-border text-xs text-muted-foreground/80">
+                    <span className="text-muted-foreground">encodeURIComponent:</span>{" "}{t.componentRule}
                     <br />
-                    <span className="text-white/40">encodeURI:</span> All characters except A-Z, a-z, 0-9, ; , / ? : @ & = + $ - _ . ! ~ * &apos; ( ) #
+                    <span className="text-muted-foreground">encodeURI:</span>{" "}{t.fullRule}
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

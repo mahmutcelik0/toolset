@@ -1,25 +1,28 @@
 "use client"
 
-import { useState } from "react"
-import ToolSearch from "@/components/ToolSearch"
+import { Search } from "lucide-react"
+import { OPEN_SEARCH_EVENT } from "@/components/CommandPalette"
+import { Button } from "@/components/ui/button"
+import { Kbd } from "@/components/ui/kbd"
+import { format } from "@/lib/i18n/format"
+import { useI18n } from "@/lib/i18n/I18nProvider"
+import { TOTAL_TOOL_COUNT } from "@/lib/tools"
 
 export default function HeaderSearch() {
-  const [open, setOpen] = useState(false)
+  const { ui } = useI18n()
+  const label = format(ui.searchCount, { count: TOTAL_TOOL_COUNT })
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="w-full h-9 px-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white/30 text-left flex items-center justify-between hover:border-white/20 transition-colors"
-      >
-        <span>Search 500+ tools...</span>
-        <kbd className="hidden md:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-white/30">
-          ⌘K
-        </kbd>
-      </button>
-    )
-  }
-
-  return <ToolSearch variant="header" autoFocus onSelect={() => setOpen(false)} />
+  return (
+    <Button
+      variant="outline"
+      size="lg"
+      aria-label={label}
+      onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))}
+      className="ml-auto justify-start text-muted-foreground sm:w-72"
+    >
+      <Search data-icon="inline-start" />
+      <span className="hidden flex-1 truncate text-left sm:inline">{label}</span>
+      <Kbd className="hidden md:inline-flex">⌘K</Kbd>
+    </Button>
+  )
 }

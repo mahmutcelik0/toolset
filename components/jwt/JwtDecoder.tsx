@@ -1,8 +1,14 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
-const SAMPLE_JWT = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFobWV0IFlpbG1heiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxNzQ4NzY1NDIyLCJlbWFpbCI6ImFobWV0QG9ybmVrLmNvbSIsInJvbGVzIjpbInVzZXIiLCJhZG1pbiJdfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c`
+const SAMPLE_JWT = `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gU21pdGgiLCJpYXQiOjE1MTYyMzkwMjIsImV4cCI6MTg5MzQ1NjAwMCwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIiwicm9sZXMiOlsidXNlciIsImFkbWluIl19.EEAE2351fD3eDCkosHWg-WccVus2E_2gK7v-t5QQxFA`
 
 type Status = {
     type: "idle" | "ok" | "error"
@@ -18,15 +24,15 @@ interface JwtPayload {
     error?: string
 }
 
-export default function JwtDecoder() {
+export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }) {
     const [input, setInput] = useState<string>(SAMPLE_JWT)
     const [output, setOutput] = useState<JwtPayload | null>(null)
     const [status, setStatus] = useState<Status>({
         type: "ok",
-        msg: "✅ JWT decoded successfully",
-        meta: "3 parts"
+        msg: t.jwtDecoded,
+        meta: t.threeParts
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [showRaw, setShowRaw] = useState<boolean>(false)
     const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     const isFirstRender = useRef(true)
@@ -55,7 +61,7 @@ export default function JwtDecoder() {
             setOutput(null)
             setStatus({
                 type: "idle",
-                msg: "JWT token girin"
+                msg: t.enterJwt
             })
             return
         }
@@ -67,7 +73,7 @@ export default function JwtDecoder() {
                 setOutput(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz JWT formatı. Token 3 parçadan oluşmalıdır."
+                    msg: t.badJwt
                 })
                 return
             }
@@ -80,7 +86,7 @@ export default function JwtDecoder() {
                 const headerStr = base64UrlDecode(headerB64)
                 header = JSON.parse(headerStr)
             } catch {
-                throw new Error("Header decode edilemedi")
+                throw new Error(t.headerError)
             }
 
             // Payload'ı decode et
@@ -89,7 +95,7 @@ export default function JwtDecoder() {
                 const payloadStr = base64UrlDecode(payloadB64)
                 payload = JSON.parse(payloadStr)
             } catch {
-                throw new Error("Payload decode edilemedi")
+                throw new Error(t.payloadError)
             }
 
             // Signature kontrolü (sadece format kontrolü)
@@ -106,35 +112,35 @@ export default function JwtDecoder() {
             const info: string[] = []
             if (payload.iat) {
                 const date = new Date((payload.iat as number) * 1000)
-                info.push(`Issued: ${date.toLocaleString()}`)
+                info.push(format(t.issuedAt, { date: date.toLocaleString() }))
             }
             if (payload.exp) {
                 const date = new Date((payload.exp as number) * 1000)
                 const now = new Date()
                 const expired = now > date
-                info.push(`Expires: ${date.toLocaleString()} ${expired ? '⚠️ Expired' : '✅ Valid'}`)
+                info.push(format(t.expiresAtState, { date: date.toLocaleString(), state: expired ? t.expired : t.valid }))
             }
             if (payload.sub) {
-                info.push(`Subject: ${payload.sub}`)
+                info.push(format(t.subject, { value: String(payload.sub) }))
             }
             if (payload.email) {
-                info.push(`Email: ${payload.email}`)
+                info.push(format(t.email, { value: String(payload.email) }))
             }
 
             setStatus({
                 type: "ok",
-                msg: "✅ JWT decoded successfully",
-                meta: info.join(' · ') || `${parts.length} parts`
+                msg: t.jwtDecoded,
+                meta: info.join(' · ') || format(t.parts, { count: parts.length })
             })
         } catch (e) {
             const error = e as Error
             setOutput(null)
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -157,7 +163,7 @@ export default function JwtDecoder() {
         setOutput(null)
         setStatus({
             type: "idle",
-            msg: "JWT token girin"
+            msg: t.enterJwt
         })
     }
 
@@ -168,15 +174,12 @@ export default function JwtDecoder() {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = (type: "header" | "payload" | "full") => {
         if (!output) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
 
@@ -189,7 +192,7 @@ export default function JwtDecoder() {
             text = JSON.stringify(output, null, 2)
         }
 
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -199,21 +202,21 @@ export default function JwtDecoder() {
             setInput(text)
             decodeJwt(text)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // JSON highlight
@@ -257,7 +260,7 @@ export default function JwtDecoder() {
             info.push({
                 label: "Expires At (exp)",
                 value: date.toLocaleString(),
-                color: expired ? "text-red-400" : "text-emerald-400"
+                color: expired ? "text-destructive" : "text-success"
             })
         }
         if (output.payload.sub) {
@@ -277,190 +280,180 @@ export default function JwtDecoder() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => decodeJwt(input)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Decode
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.decode}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant={showRaw ? "secondary" : "outline"}
                     onClick={() => setShowRaw(!showRaw)}
-                    className={`h-8 px-4 border text-sm rounded-lg transition-colors ${
-                        showRaw
-                            ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                            : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60"
-                    }`}
+                    
                 >
-                    {showRaw ? "📊 Görsel" : "📄 Ham"}
-                </button>
+                    {showRaw ? t.visual : t.raw}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Input */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JWT Token</span>
-                    <button
+            <Card className="gap-0 py-0">
+                <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JWT Token</span>
+                    <Button variant="outline" size="xs"
                         onClick={handlePaste}
-                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                        
                     >
-                        Yapıştır
-                    </button>
-                </div>
-                <textarea
+                        {t.paste}
+                    </Button>
+                </CardHeader>
+                <Textarea
                     value={input}
                     onChange={(e) => onInput(e.target.value)}
                     placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                     spellCheck={false}
-                    className="w-full min-h-20 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                    className="w-full min-h-20 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                 />
-            </div>
+            </Card>
 
             {/* Output */}
             {output && (
                 <>
                     {/* Token Info */}
                     {getTokenInfo() && getTokenInfo()!.length > 0 && (
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Token Info</span>
+                        <Card className="gap-0 py-0">
+                            <div className="px-3 py-2 bg-muted border-b border-border">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.tokenInfo}</span>
                             </div>
                             <div className="p-4 grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
                                 {getTokenInfo()!.map((item, i) => (
                                     <div key={i} className="flex flex-col">
-                                        <span className="text-xs text-white/30">{item.label}</span>
-                                        <span className={`font-mono ${item.color || 'text-white/80'}`}>{item.value}</span>
+                                        <span className="text-xs text-muted-foreground/80">{item.label}</span>
+                                        <span className={`font-mono ${item.color || 'text-foreground/80'}`}>{item.value}</span>
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </Card>
                     )}
 
                     {/* Header */}
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Header</span>
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
                             <div className="flex gap-1">
-                                <button
+                                <Button variant="outline" size="xs"
                                     onClick={() => copyOutput("header")}
-                                    className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                    
                                 >
-                                    Kopyala
-                                </button>
+                                    {t.copy}
+                                </Button>
                             </div>
-                        </div>
+                        </CardHeader>
                         <div className="p-4 font-mono text-sm leading-relaxed overflow-auto max-h-48">
               <pre
                   className="whitespace-pre-wrap break-all"
                   dangerouslySetInnerHTML={{ __html: highlightJson(JSON.stringify(output.header, null, 2)) }}
               />
                         </div>
-                    </div>
+                    </Card>
 
                     {/* Payload */}
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Payload</span>
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
                             <div className="flex gap-1">
-                                <button
+                                <Button variant="outline" size="xs"
                                     onClick={() => copyOutput("payload")}
-                                    className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                    
                                 >
-                                    Kopyala
-                                </button>
+                                    {t.copy}
+                                </Button>
                             </div>
-                        </div>
+                        </CardHeader>
                         <div className="p-4 font-mono text-sm leading-relaxed overflow-auto max-h-64">
               <pre
                   className="whitespace-pre-wrap break-all"
                   dangerouslySetInnerHTML={{ __html: highlightJson(JSON.stringify(output.payload, null, 2)) }}
               />
                         </div>
-                    </div>
+                    </Card>
 
                     {/* Signature */}
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Signature</span>
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Signature</span>
                             <div className="flex gap-1">
-                <span className={`text-xs ${output.isValid ? 'text-emerald-400' : 'text-red-400'}`}>
-                  {output.isValid ? '✅ Valid' : '❌ Invalid'}
+                <span className={`text-xs ${output.isValid ? 'text-success' : 'text-destructive'}`}>
+                  {output.isValid ? t.valid : t.invalid}
                 </span>
                             </div>
-                        </div>
-                        <div className="p-4 font-mono text-sm text-white/60 break-all">
+                        </CardHeader>
+                        <div className="p-4 font-mono text-sm text-muted-foreground break-all">
                             {output.signature}
                         </div>
-                    </div>
+                    </Card>
 
                     {/* Full (raw) */}
                     {showRaw && (
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                            <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                                <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Full Token</span>
+                        <Card className="gap-0 py-0">
+                            <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.fullToken}</span>
                                 <div className="flex gap-1">
-                                    <button
+                                    <Button variant="outline" size="xs"
                                         onClick={() => copyOutput("full")}
-                                        className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                        
                                     >
-                                        Kopyala
-                                    </button>
+                                        {t.copy}
+                                    </Button>
                                 </div>
-                            </div>
-                            <div className="p-4 font-mono text-xs text-white/40 break-all overflow-auto max-h-32">
+                            </CardHeader>
+                            <div className="p-4 font-mono text-xs text-muted-foreground break-all overflow-auto max-h-32">
                                 {input}
                             </div>
-                        </div>
+                        </Card>
                     )}
                 </>
             )}
 
             {/* JWT Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">JWT Nedir?</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.whatIsJwt}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Header</span>
-                        <br />Algoritma ve token tipi
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Header</span>
+                        <br />{t.headerDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Payload</span>
-                        <br />Veriler (claims)
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Payload</span>
+                        <br />{t.payloadDesc}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">Signature</span>
-                        <br />Doğrulama için imza
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">Signature</span>
+                        <br />{t.signatureDesc}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

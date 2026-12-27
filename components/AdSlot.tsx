@@ -14,15 +14,8 @@ export default function AdSlot({
 }) {
   const publisherId = process.env.NEXT_PUBLIC_ADSENSE_ID
 
-  if (!publisherId) {
-    return (
-      <div
-        className={`flex items-center justify-center border border-dashed border-white/10 rounded-lg text-xs text-white/20 font-mono tracking-widest ${className}`}
-      >
-        ADVERTISEMENT 2
-      </div>
-    )
-  }
+  // Yayıncı kimliği yokken ziyaretçiye boş yer tutucu göstermeyelim
+  if (!publisherId) return null
 
   return (
     <ins

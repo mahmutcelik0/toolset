@@ -1,56 +1,39 @@
 import Link from "next/link"
-import { categories, TOTAL_TOOL_COUNT } from "@/lib/tools"
+import { activeCategories, TOTAL_TOOL_COUNT } from "@/lib/tools"
 import BrandLogo from "@/components/BrandLogo"
+import { localePath, type Locale } from "@/lib/i18n/config"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { format } from "@/lib/i18n/format"
 
-const companyLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms" },
-]
+export default function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
+  const t = dict.ui
 
-export default function Footer() {
   return (
-    <footer className="border-t border-white/8 mt-auto">
-      <div className="max-w-5xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 mb-10">
+    <footer className="mt-auto border-t bg-card">
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="mb-10">
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Tools</h3>
+            <h3 className="text-sm font-semibold text-foreground mb-4">{t.toolsHeading}</h3>
             <ul className="space-y-2.5">
-              {categories.map((cat) => (
+              {activeCategories.map((cat) => (
                 <li key={cat.id}>
                   <Link
-                    href={`/category/${cat.id}`}
-                    className="text-sm text-white/40 hover:text-white/70 transition-colors no-underline"
+                    href={localePath(lang, `/category/${cat.id}`)}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors no-underline"
                   >
-                    {cat.name}
+                    {t.categories[cat.id].name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Company</h3>
-            <ul className="space-y-2.5">
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/40 hover:text-white/70 transition-colors no-underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        <div className="pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandLogo linked={false} size="md" />
-          <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} toolsetapp · {TOTAL_TOOL_COUNT}+ Free Online Tools
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} toolsetapp · {format(t.footerCount, { count: TOTAL_TOOL_COUNT })}
           </p>
         </div>
       </div>

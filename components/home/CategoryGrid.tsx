@@ -1,34 +1,36 @@
 import Link from "next/link"
-import { categories } from "@/lib/tools"
+import { ArrowRight } from "lucide-react"
+import { categoryIcons } from "@/components/ToolIcon"
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { localePath, type Locale } from "@/lib/i18n/config"
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { format } from "@/lib/i18n/format"
+import { activeCategories } from "@/lib/tools"
 
-export default function CategoryGrid() {
+export default function CategoryGrid({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
-    <section className="px-6 py-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/category/${cat.id}`}
-              className="group flex items-center justify-between p-5 rounded-2xl bg-[#1e293b] border border-white/5 hover:border-blue-500/30 hover:scale-[1.02] transition-all duration-200 no-underline"
-            >
-              <div className="flex items-center gap-4">
-                <span className="text-2xl" role="img" aria-hidden="true">
-                  {cat.emoji}
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold text-white group-hover:text-blue-400 transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="text-sm text-white/40 mt-0.5">{cat.description}</p>
-                </div>
-              </div>
-              <span className="text-sm text-white/30 group-hover:text-blue-400 transition-colors shrink-0 ml-4">
-                {cat.toolCount} Tools →
-              </span>
+    <section className="mx-auto w-full max-w-6xl px-6 py-10">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {activeCategories.map((cat) => {
+          const Icon = categoryIcons[cat.id]
+          return (
+            <Link key={cat.id} href={localePath(lang, `/category/${cat.id}`)} className="group rounded-xl">
+              <Card className="h-full bg-secondary text-secondary-foreground transition-transform group-hover:-translate-y-0.5">
+                <CardHeader className="gap-2">
+                  <Icon className="mb-6 size-8 text-primary" aria-hidden="true" />
+                  <CardTitle className="text-2xl font-bold">{dict.ui.categories[cat.id].name}</CardTitle>
+                  <CardDescription className="text-secondary-foreground/80">
+                    {dict.ui.categories[cat.id].description}
+                  </CardDescription>
+                  <CardAction className="flex items-center gap-2 text-sm font-medium text-primary">
+                    {format(dict.ui.toolsCount, { count: cat.toolCount })}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </CardAction>
+                </CardHeader>
+              </Card>
             </Link>
-          ))}
-        </div>
+          )
+        })}
       </div>
     </section>
   )

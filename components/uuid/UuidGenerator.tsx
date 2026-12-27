@@ -1,6 +1,13 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useEffect, useRef } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Card, CardHeader } from "@/components/ui/card"
 
 type Status = {
     type: "idle" | "ok" | "error"
@@ -8,15 +15,15 @@ type Status = {
     meta?: string
 }
 
-export default function UuidGenerator() {
+export default function UuidGenerator({ t }: { t: Dictionary["components"]["other"] }) {
     const [uuid, setUuid] = useState<string>("")
     const [count, setCount] = useState<number>(1)
     const [uuids, setUuids] = useState<string[]>([])
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "UUID oluşturmak için butona tıklayın"
+        msg: t.clickTheButtonToGenerate3
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [isUpperCase, setIsUpperCase] = useState<boolean>(false)
     const [autoGenerate, setAutoGenerate] = useState<boolean>(false)
     const [copiedIndex, setCopiedIndex] = useState<number | null>(null)
@@ -24,13 +31,7 @@ export default function UuidGenerator() {
 
     // UUID v4 oluştur
     const generateUUID = useCallback((): string => {
-        // UUID v4 formatı: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
-        // 4 = version, y = 8, 9, a, veya b
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-            const r = Math.random() * 16 | 0
-            const v = c === 'x' ? r : (r & 0x3 | 0x8)
-            return v.toString(16)
-        })
+        return crypto.randomUUID()
     }, [])
 
     // UUID oluştur (büyük/küçük harf seçeneği ile)
@@ -45,11 +46,11 @@ export default function UuidGenerator() {
         setUuid(id)
         setStatus({
             type: "ok",
-            msg: "✅ UUID oluşturuldu",
-            meta: `v4 · ${id.length} karakter`
+            msg: t.uuidGenerated,
+            meta: format(t.uuidLength, { count: id.length })
         })
         return id
-    }, [generateUuidWithCase])
+    }, [generateUuidWithCase, t])
 
     // Çoklu UUID oluştur
     const generateMultipleUuids = useCallback((upperCase: boolean, count: number) => {
@@ -60,11 +61,11 @@ export default function UuidGenerator() {
         setUuids(ids)
         setStatus({
             type: "ok",
-            msg: `✅ ${count} UUID oluşturuldu`,
-            meta: `v4 · ${ids.length} adet`
+            msg: format(t.uuidsGenerated, { count }),
+            meta: format(t.uuidCount, { count: ids.length })
         })
         return ids
-    }, [generateUuidWithCase])
+    }, [generateUuidWithCase, t])
 
     // Ana oluşturma fonksiyonu
     const generate = useCallback(() => {
@@ -102,25 +103,22 @@ export default function UuidGenerator() {
     }, [autoGenerate, generate])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala - Tek
     const copySingle = () => {
         if (!uuid) {
-            showToast("Kopyalanacak UUID yok")
+            showToast(t.noUuidToCopy)
             return
         }
-        navigator.clipboard.writeText(uuid).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(uuid).then(() => showToast(t.copied))
     }
 
     // Kopyala - Çoklu
     const copyMultiple = (id: string, index: number) => {
         navigator.clipboard.writeText(id).then(() => {
             setCopiedIndex(index)
-            showToast(`#${index + 1} kopyalandı ✓`)
+            showToast(format(t.itemCopied, { number: index + 1 }))
             setTimeout(() => setCopiedIndex(null), 1500)
         })
     }
@@ -128,17 +126,17 @@ export default function UuidGenerator() {
     // Hepsini kopyala
     const copyAll = () => {
         if (uuids.length === 0) {
-            showToast("Kopyalanacak UUID yok")
+            showToast(t.noUuidToCopy)
             return
         }
         const text = uuids.join('\n')
-        navigator.clipboard.writeText(text).then(() => showToast(`${uuids.length} UUID kopyalandı ✓`))
+        navigator.clipboard.writeText(text).then(() => showToast(format(t.uuidsCopied, { count: uuids.length })))
     }
 
     // UUID'leri indir
     const downloadUuids = () => {
         if (uuids.length === 0 && !uuid) {
-            showToast("İndirilecek UUID yok")
+            showToast(t.noUuidToDownload)
             return
         }
         const text = uuids.length > 0 ? uuids.join('\n') : uuid
@@ -146,7 +144,7 @@ export default function UuidGenerator() {
         a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
         a.download = `uuids_${Date.now()}.txt`
         a.click()
-        showToast("İndiriliyor…")
+        showToast(t.downloading)
     }
 
     // Temizle
@@ -155,21 +153,21 @@ export default function UuidGenerator() {
         setUuids([])
         setStatus({
             type: "idle",
-            msg: "UUID oluşturmak için butona tıklayın"
+            msg: t.clickTheButtonToGenerate3
         })
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // UUID v4 format kontrolü
@@ -182,73 +180,73 @@ export default function UuidGenerator() {
         <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={generate}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {count === 1 ? "Oluştur" : `${count} Adet Oluştur`}
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {count === 1 ? t.generate : format(t.generateMany, { count })}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={downloadUuids}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    İndir
-                </button>
+                    {t.download}
+                </Button>
             </div>
 
             {/* Options */}
-            <div className="flex flex-wrap items-center gap-4 p-3 bg-[#1a1d27] border border-white/8 rounded-lg">
+            <div className="flex flex-wrap items-center gap-4 p-3 bg-card border border-border rounded-lg">
                 <div className="flex items-center gap-2">
-                    <label className="text-xs text-white/40">Adet:</label>
-                    <select
+                    <label className="text-xs text-muted-foreground">{t.count}</label>
+                    <NativeSelect
                         value={count}
                         onChange={(e) => setCount(parseInt(e.target.value))}
-                        className="h-8 px-3 bg-white/5 border border-white/10 rounded-lg text-sm text-white outline-none focus:border-indigo-400"
+                        
                     >
                         {[1, 5, 10, 25, 50, 100].map((num) => (
-                            <option key={num} value={num}>{num}</option>
+                            <NativeSelectOption key={num} value={num}>{num}</NativeSelectOption>
                         ))}
-                    </select>
+                    </NativeSelect>
                 </div>
 
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={isUpperCase}
-                        onChange={(e) => {
-                            setIsUpperCase(e.target.checked)
+                        onCheckedChange={(checked) => {
+                            setIsUpperCase(checked)
                             // Mevcut UUID'leri güncelle
                             if (uuid) {
-                                setUuid(e.target.checked ? uuid.toUpperCase() : uuid.toLowerCase())
+                                setUuid(checked ? uuid.toUpperCase() : uuid.toLowerCase())
                             }
                             if (uuids.length > 0) {
-                                setUuids(uuids.map(id => e.target.checked ? id.toUpperCase() : id.toLowerCase()))
+                                setUuids(uuids.map(id => checked ? id.toUpperCase() : id.toLowerCase()))
                             }
                         }}
-                        className="accent-indigo-500"
+                        
                     />
-                    Büyük Harf
+                    {t.uppercase}
                 </label>
 
-                <label className="flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                    <input
-                        type="checkbox"
+                <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <Checkbox
+                        
                         checked={autoGenerate}
-                        onChange={(e) => setAutoGenerate(e.target.checked)}
-                        className="accent-indigo-500"
+                        onCheckedChange={(checked) => setAutoGenerate(checked)}
+                        
                     />
-                    Auto-Generate
+                    {t.autoGenerate}
                 </label>
 
-                <span className="text-xs text-white/30 ml-auto">
-          UUID v4 · {count === 1 ? '32' : `${count} x 32`} karakter
+                <span className="text-xs text-muted-foreground/80 ml-auto">
+          UUID v4 · {count === 1 ? '32' : `${count} x 32`} {t.charsWord}
         </span>
             </div>
 
@@ -256,108 +254,102 @@ export default function UuidGenerator() {
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Single UUID */}
             {count === 1 && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">UUID</span>
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">UUID</span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copySingle}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="p-4 font-mono text-sm">
-            <span className="text-yellow-300 break-all">
-              {uuid || "UUID oluşturmak için butona tıklayın..."}
+            <span className="text-warning break-all">
+              {uuid || t.clickTheButtonToGenerate4}
             </span>
                         {uuid && isValidUuid(uuid) && (
-                            <span className="ml-2 text-xs text-emerald-400">✅ v4</span>
+                            <span className="ml-2 text-xs text-success">v4</span>
                         )}
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* Multiple UUIDs */}
             {count > 1 && uuids.length > 0 && (
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
               {uuids.length} UUID
             </span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyAll}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Hepsini Kopyala
-                            </button>
+                                {t.copyAll3}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div className="p-4 max-h-64 overflow-auto space-y-1">
                         {uuids.map((id, index) => (
                             <div
                                 key={index}
                                 className={`flex items-center justify-between p-2 rounded-lg transition-colors ${
-                                    copiedIndex === index ? 'bg-emerald-500/20' : 'hover:bg-white/5'
+                                    copiedIndex === index ? 'bg-success/20' : 'hover:bg-foreground/5'
                                 }`}
                             >
-                <span className="font-mono text-sm text-white/80 break-all">
+                <span className="font-mono text-sm text-foreground/80 break-all">
                   #{index + 1} {id}
                 </span>
-                                <button
+                                <Button variant="outline" size="xs"
                                     onClick={() => copyMultiple(id, index)}
-                                    className="ml-2 text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors shrink-0"
+                                    className="ml-2 shrink-0"
                                 >
                                     {copiedIndex === index ? '✅' : '📋'}
-                                </button>
+                                </Button>
                             </div>
                         ))}
                     </div>
-                </div>
+                </Card>
             )}
 
             {/* UUID Info */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">UUID v4 Nedir?</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.whatIsUuidV4}</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
                         <div>📌 UUID = Universally Unique Identifier</div>
-                        <div>🔢 128-bit (32 hex karakter)</div>
+                        <div>{t.n128Bit32HexCharacters}</div>
                         <div>📋 Format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</div>
-                        <div>🎲 Rastgele (kriptografik olmayan)</div>
-                        <div>🔄 Çakışma ihtimali çok düşük</div>
+                        <div>{t.cryptographicallySecureRandom}</div>
+                        <div>{t.collisionsAreExtremelyUnlikely}</div>
                     </div>
-                </div>
+                </Card>
 
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                        <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Kullanım Alanları</span>
+                <Card className="gap-0 py-0">
+                    <div className="px-3 py-2 bg-muted border-b border-border">
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.useCases}</span>
                     </div>
-                    <div className="p-4 text-xs text-white/40 space-y-1">
-                        <div>🗄️ Veritabanı primary key</div>
-                        <div>🌐 API request ID</div>
-                        <div>📦 Session/Token ID</div>
-                        <div>📨 Message ID</div>
-                        <div>🖥️ Dosya/Resource ID</div>
+                    <div className="p-4 text-xs text-muted-foreground space-y-1">
+                        <div>{t.databasePrimaryKey}</div>
+                        <div>{t.apiRequestId}</div>
+                        <div>{t.sessionTokenId}</div>
+                        <div>{t.messageId}</div>
+                        <div>{t.fileResourceId}</div>
                     </div>
-                </div>
+                </Card>
             </div>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

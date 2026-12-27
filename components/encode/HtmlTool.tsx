@@ -1,28 +1,34 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
+import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
 
 const SAMPLE_TEXT = `<html>
   <head>
-    <title>Merhaba Dünya</title>
+    <title>Hello World</title>
   </head>
   <body>
-    <h1>Başlık</h1>
-    <p>Bu bir <strong>test</strong> metnidir.</p>
-    <a href="https://example.com?q=merhaba&cat=1">Link</a>
-    <script>alert("Merhaba!");</script>
+    <h1>Heading</h1>
+    <p>This is a <strong>test</strong> text.</p>
+    <a href="https://example.com?q=hello&cat=1">Link</a>
+    <script>alert("Hello!");</script>
   </body>
 </html>`
 
 const SAMPLE_ENCODED = `&lt;html&gt;
   &lt;head&gt;
-    &lt;title&gt;Merhaba Dünya&lt;/title&gt;
+    &lt;title&gt;Hello World&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
-    &lt;h1&gt;Başlık&lt;/h1&gt;
-    &lt;p&gt;Bu bir &lt;strong&gt;test&lt;/strong&gt; metnidir.&lt;/p&gt;
-    &lt;a href=&quot;https://example.com?q=merhaba&amp;cat=1&quot;&gt;Link&lt;/a&gt;
-    &lt;script&gt;alert(&quot;Merhaba!&quot;);&lt;/script&gt;
+    &lt;h1&gt;Heading&lt;/h1&gt;
+    &lt;p&gt;This is a &lt;strong&gt;test&lt;/strong&gt; text.&lt;/p&gt;
+    &lt;a href=&quot;https://example.com?q=hello&amp;cat=1&quot;&gt;Link&lt;/a&gt;
+    &lt;script&gt;alert(&quot;Hello!&quot;);&lt;/script&gt;
   &lt;/body&gt;
 &lt;/html&gt;`
 
@@ -35,6 +41,7 @@ type Status = {
 }
 
 interface HtmlToolProps {
+    t: Dictionary["components"]["encode"]
     defaultMode?: Mode
 }
 
@@ -62,20 +69,15 @@ const htmlEntities: { [key: string]: string } = {
 }
 
 // Reverse mapping
-const htmlEntitiesReverse: { [key: string]: string } = {}
-Object.entries(htmlEntities).forEach(([key, value]) => {
-    htmlEntitiesReverse[value] = key
-})
-
-export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
+export default function HtmlTool({ defaultMode = "encode", t }: HtmlToolProps) {
     const [input, setInput] = useState<string>(defaultMode === "encode" ? SAMPLE_TEXT : SAMPLE_ENCODED)
     const [output, setOutput] = useState<string>("")
     const [mode, setMode] = useState<Mode>(defaultMode)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: defaultMode === "encode" ? "HTML girip Encode'a tıklayın" : "Encoded HTML girip Decode'a tıklayın"
+        msg: defaultMode === "encode" ? t.htmlEncodeHint : t.htmlDecodeHint
     })
-    const [toast, setToast] = useState<string>("")
+    
     const [stats, setStats] = useState<{ inputSize: number; outputSize: number }>({
         inputSize: 0,
         outputSize: 0
@@ -92,8 +94,11 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
 
     // HTML Decode işlemi
     const decodeHtml = (str: string): string => {
-        return str.replace(/&[a-zA-Z0-9#]+;/g, (entity) => {
-            return htmlEntitiesReverse[entity] || entity
+        // <textarea> içeriği kod çalıştırmaz; yalnızca tek bir entity verilir
+        const decoder = document.createElement("textarea")
+        return str.replace(/&(#[0-9]+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (entity) => {
+            decoder.innerHTML = entity
+            return decoder.value
         })
     }
 
@@ -104,7 +109,7 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
             setStats({ inputSize: 0, outputSize: 0 })
             setStatus({
                 type: "idle",
-                msg: m === "encode" ? "HTML metni girin" : "Encoded HTML girin"
+                msg: m === "encode" ? t.enterHtml : t.enterEncodedHtml
             })
             return
         }
@@ -119,8 +124,8 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ HTML encoded successfully",
-                    meta: `${val.length} → ${encoded.length} characters`
+                    msg: t.htmlEncoded,
+                    meta: format(t.sizeChange, { from: val.length, to: encoded.length })
                 })
             } else {
                 const decoded = decodeHtml(val)
@@ -131,8 +136,8 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
                 })
                 setStatus({
                     type: "ok",
-                    msg: "✅ HTML decoded successfully",
-                    meta: `${val.length} → ${decoded.length} characters`
+                    msg: t.htmlDecoded,
+                    meta: format(t.sizeChange, { from: val.length, to: decoded.length })
                 })
             }
         } catch (e) {
@@ -141,10 +146,10 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
             setStats({ inputSize: 0, outputSize: 0 })
             setStatus({
                 type: "error",
-                msg: `❌ ${error.message}`
+                msg: `${error.message}`
             })
         }
-    }, [])
+    }, [t])
 
     // Input değişikliği
     const onInput = useCallback((val: string) => {
@@ -161,9 +166,9 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
         setStats({ inputSize: 0, outputSize: 0 })
         setStatus({
             type: "idle",
-            msg: newMode === "encode" ? "HTML girip Encode'a tıklayın" : "Encoded HTML girip Decode'a tıklayın"
+            msg: newMode === "encode" ? t.htmlEncodeHint : t.htmlDecodeHint
         })
-    }, [])
+    }, [t])
 
     // İlk yükleme
     useEffect(() => {
@@ -182,7 +187,7 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
         setStats({ inputSize: 0, outputSize: 0 })
         setStatus({
             type: "idle",
-            msg: mode === "encode" ? "HTML girip Encode'a tıklayın" : "Encoded HTML girip Decode'a tıklayın"
+            msg: mode === "encode" ? t.htmlEncodeHint : t.htmlDecodeHint
         })
     }
 
@@ -200,7 +205,7 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
     // Yer değiştir
     const doSwap = () => {
         if (!output) {
-            showToast("Değiştirilecek çıktı yok")
+            showToast(t.nothingToSwap)
             return
         }
         const temp = input
@@ -212,18 +217,15 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
     }
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyOutput = () => {
         if (!output) {
-            showToast("Kopyalanacak çıktı yok")
+            showToast(t.nothingToCopy)
             return
         }
-        navigator.clipboard.writeText(output).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(output).then(() => showToast(t.copied))
     }
 
     // Yapıştır
@@ -233,21 +235,21 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
             setInput(text)
             processHtml(text, mode)
         } catch {
-            showToast("Pano okunamadı")
+            showToast(t.clipboardError)
         }
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Output'u highlight et
@@ -293,78 +295,70 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
         <div className="space-y-4">
             {/* Mode selector */}
             <div className="flex gap-2">
-                <button
+                <Button variant={mode === "encode" ? "default" : "outline"}
                     onClick={() => onModeChange("encode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "encode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="encode"
                 >
-                    🔐 Encode
-                </button>
-                <button
+                    {t.encodeButton}
+                </Button>
+                <Button variant={mode === "decode" ? "default" : "outline"}
                     onClick={() => onModeChange("decode")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "decode"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="decode"
                 >
-                    🔓 Decode
-                </button>
+                    {t.decodeButton}
+                </Button>
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => processHtml(input, mode)}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    {mode === "encode" ? "Encode" : "Decode"}
-                </button>
-                <button
+                    {mode === "encode" ? t.encode : t.decode}
+                </Button>
+                <Button variant="outline"
                     onClick={doSwap}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    ↔ Swap
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {t.swap}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={doClear}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
-                <button
+                    {t.clear}
+                </Button>
+                <Button variant="outline"
                     onClick={doLoadSample}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Örnek yükle
-                </button>
-                <button
+                    {t.sample}
+                </Button>
+                <Button variant="outline"
                     onClick={copyOutput}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Kopyala
-                </button>
+                    {t.copy}
+                </Button>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Stats */}
             {stats.inputSize > 0 && stats.outputSize > 0 && (
-                <div className="flex gap-4 text-xs font-mono bg-[#1a1d27] p-3 rounded-lg border border-white/5">
-                    <span className="text-white/40">Input: <span className="text-white">{stats.inputSize} chars</span></span>
-                    <span className="text-white/40">Output: <span className="text-white">{stats.outputSize} chars</span></span>
+                <div className="flex gap-4 text-xs font-mono bg-card p-3 rounded-lg border border-border">
+                    <span className="text-muted-foreground">{t.inputLabel}{" "}<span className="text-foreground">{stats.inputSize}{" "}{t.charsUnit}</span></span>
+                    <span className="text-muted-foreground">{t.outputLabel}{" "}<span className="text-foreground">{stats.outputSize}{" "}{t.charsUnit}</span></span>
                     {mode === "encode" && stats.outputSize > stats.inputSize && (
-                        <span className="text-yellow-400">
-              +{stats.outputSize - stats.inputSize} chars
+                        <span className="text-warning">
+              +{stats.outputSize - stats.inputSize}{" "}{t.charsUnit}
             </span>
                     )}
                 </div>
@@ -373,79 +367,73 @@ export default function HtmlTool({ defaultMode = "encode" }: HtmlToolProps) {
             {/* Editor panes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {/* Input */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "HTML" : "Encoded HTML"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? "HTML" : t.encodedHtml}
             </span>
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={handlePaste}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Yapıştır
-                        </button>
-                    </div>
-                    <textarea
+                            {t.paste}
+                        </Button>
+                    </CardHeader>
+                    <Textarea
                         value={input}
                         onChange={(e) => onInput(e.target.value)}
-                        placeholder={mode === "encode" ? "HTML metni girin..." : "Encoded HTML girin..."}
+                        placeholder={mode === "encode" ? t.enterHtmlPlaceholder : t.enterEncodedHtmlPlaceholder}
                         spellCheck={false}
-                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed bg-transparent text-white resize-none outline-none placeholder:text-white/20"
+                        className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
-                </div>
+                </Card>
 
                 {/* Output */}
-                <div className="flex flex-col bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8 shrink-0">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "encode" ? "Encoded HTML" : "HTML"}
+                <Card className="gap-0 py-0 flex flex-col">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "encode" ? t.encodedHtml : "HTML"}
             </span>
                         <div className="flex gap-1">
-                            <button
+                            <Button variant="outline" size="xs"
                                 onClick={copyOutput}
-                                className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                                
                             >
-                                Kopyala
-                            </button>
+                                {t.copy}
+                            </Button>
                         </div>
-                    </div>
+                    </CardHeader>
                     <div
                         className="flex-1 min-h-64 p-4 font-mono text-sm leading-relaxed overflow-auto whitespace-pre-wrap break-all select-text"
                         dangerouslySetInnerHTML={{ __html: highlightOutput(output) }}
                     />
-                </div>
+                </Card>
             </div>
 
             {/* Character Reference Table */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">HTML Entity Reference</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.entityReference}</span>
                 </div>
                 <div className="p-4 overflow-x-auto">
                     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1 text-xs">
                         {getCharMapping().map(({ char, encoded }) => (
-                            <div key={char} className="flex flex-col items-center p-2 bg-white/5 rounded-lg">
-                <span className="text-white/60 text-[10px]">
-                  {char === " " ? "space" : `'${char}'`}
+                            <div key={char} className="flex flex-col items-center p-2 bg-foreground/5 rounded-lg">
+                <span className="text-muted-foreground text-[10px]">
+                  {char === " " ? t.space : `'${char}'`}
                 </span>
-                                <span className="text-yellow-300 font-mono text-[10px] break-all">{encoded}</span>
+                                <span className="text-warning font-mono text-[10px] break-all">{encoded}</span>
                             </div>
                         ))}
                     </div>
                 </div>
-                <div className="px-4 py-2 border-t border-white/5 text-xs text-white/30">
-                    <span className="text-white/40">Note:</span> HTML encode işlemi, XSS (Cross-Site Scripting) saldırılarını önlemek için kullanılır.
+                <div className="px-4 py-2 border-t border-border text-xs text-muted-foreground/80">
+                    <span className="text-muted-foreground">{t.note}</span>{" "}{t.xssNote}
                     <br />
-                    <span className="text-white/40">Common uses:</span> &lt;, &gt;, &amp;, &quot;, &#39; characters are always encoded.
+                    <span className="text-muted-foreground">{t.commonUses}</span>{" "}{t.alwaysEncoded}
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }

@@ -1,0 +1,98 @@
+{
+  "siteTitle": "toolsetapp — Ücretsiz Online Araçlar",
+  "siteDescription": "Geliştiriciler için ücretsiz online araçlar. JSON biçimlendirici, regex test aracı, hash üreticiler, metin araçları ve daha fazlası. Kayıt gerekmez.",
+  "homeTitle": "Ücretsiz Online Geliştirici Araçları",
+  "heroTitle": "Ücretsiz Online Araçlar",
+  "heroSubtitle": "Geliştiriciler ve günlük metin işleri için",
+  "popular": "Popüler:",
+  "press": "",
+  "toSearch": "ile {count} araçta arayın",
+  "popularTools": "Popüler Araçlar",
+  "recentlyAdded": "Yeni Eklenenler",
+  "newBadge": "Yeni",
+  "whyTitle": "Neden toolsetapp?",
+  "fastTitle": "Hızlı",
+  "fastText": "Tüm araçlar anında çalışır",
+  "privateTitle": "Gizli",
+  "privateText": "Araçların çoğu tamamen tarayıcınızda çalışır",
+  "freeTitle": "Ücretsiz",
+  "freeText": "Ödeme yok, sınır yok",
+  "signupTitle": "Kayıt Yok",
+  "signupText": "Hemen kullanmaya başlayın",
+  "toolsHeading": "Araçlar",
+  "companyHeading": "Kurumsal",
+  "about": "Hakkımızda",
+  "contact": "İletişim",
+  "privacy": "Gizlilik Politikası",
+  "terms": "Kullanım Şartları",
+  "footerCount": "{count} Ücretsiz Online Araç",
+  "searchTools": "Araç ara...",
+  "searchCount": "{count} araçta ara...",
+  "search": "Ara",
+  "soon": "Yakında",
+  "comingSoon": "Çok Yakında",
+  "noResults": "“{query}” için araç bulunamadı",
+  "navigate": "gezin",
+  "open": "aç",
+  "close": "kapat",
+  "relatedTools": "İlgili Araçlar",
+  "toolsCount": "{count} araç",
+  "toolsAvailable": "{count} araç mevcut",
+  "advertisement": "REKLAM",
+  "language": "Dil",
+  "categoryDescription": "Ücretsiz {name}. {description}",
+  "categories": {
+    "developer": {
+      "name": "Geliştirici Araçları",
+      "description": "JSON, Regex, API ve daha fazlası"
+    },
+    "pdf": {
+      "name": "PDF Araçları",
+      "description": "Dönüştür, birleştir, böl ve sıkıştır"
+    },
+    "image": {
+      "name": "Görsel Araçları",
+      "description": "Sıkıştır, boyutlandır ve dönüştür"
+    },
+    "convert": {
+      "name": "Dönüştürücüler",
+      "description": "Dosya ve veri biçimi dönüştürme"
+    },
+    "seo": {
+      "name": "SEO Araçları",
+      "description": "Meta etiket, sitemap ve analiz"
+    },
+    "security": {
+      "name": "Güvenlik Araçları",
+      "description": "Özetle, şifrele ve çöz"
+    },
+    "text": {
+      "name": "Metin Araçları",
+      "description": "Metni dönüştür, say ve düzenle"
+    },
+    "ai": {
+      "name": "Yapay Zekâ Araçları",
+      "description": "Yapay zekâ destekli araçlar"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Kodlama ve Çözme",
+    "jwt": "JWT",
+    "hash": "Hash ve Kripto",
+    "uuid": "UUID ve Kimlikler",
+    "text": "Metin Araçları",
+    "datetime": "Tarih ve Saat",
+    "api": "API Araçları",
+    "network": "Ağ",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Geliştirici Verimliliği",
+    "yaml": "YAML"
+  },
+  "myFavorites": "Favorilerim",
+  "favoritesEmpty": "Bir aracın yıldızına dokunun, burada görünsün. Bu tarayıcıda saklanır.",
+  "addFavorite": "Favorilere ekle",
+  "removeFavorite": "Favorilerden çıkar"
+}

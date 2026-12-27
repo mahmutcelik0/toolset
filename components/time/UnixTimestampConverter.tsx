@@ -1,9 +1,15 @@
 "use client"
 
+import type { Dictionary } from "@/lib/i18n/dictionary"
+import { toLocalInputValue, weekdayName } from "@/lib/date"
 import { useState, useCallback, useRef, useEffect } from "react"
+import { toast } from "@/components/ui/toast"
+import { Button } from "@/components/ui/button"
+import { Card, CardHeader } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 
 const SAMPLE_TIMESTAMP = Math.floor(Date.now() / 1000)
-const SAMPLE_DATE = new Date().toISOString().slice(0, 16)
+const SAMPLE_DATE = toLocalInputValue(new Date())
 
 type Status = {
     type: "idle" | "ok" | "error"
@@ -25,17 +31,17 @@ interface TimestampInfo {
     timezone: string
 }
 
-export default function UnixTimestampConverter() {
+export default function UnixTimestampConverter({ t }: { t: Dictionary["components"]["time"] }) {
     const [timestampInput, setTimestampInput] = useState<string>(String(SAMPLE_TIMESTAMP))
     const [dateInput, setDateInput] = useState<string>(SAMPLE_DATE)
     const [mode, setMode] = useState<"timestamp-to-date" | "date-to-timestamp">("timestamp-to-date")
     const [result, setResult] = useState<TimestampInfo | null>(null)
     const [status, setStatus] = useState<Status>({
         type: "idle",
-        msg: "Unix timestamp girin veya tarih seçin"
+        msg: t.enterAUnixTimestampOr
     })
-    const [toast, setToast] = useState<string>("")
-    const [isLive, setIsLive] = useState<boolean>(true)
+    
+    const [isLive, setIsLive] = useState<boolean>(false)
     const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
     const isFirstRender = useRef(true)
 
@@ -73,42 +79,32 @@ export default function UnixTimestampConverter() {
         const diffMonths = Math.floor(Math.abs(diffSeconds) / 2592000)
         const diffYears = Math.floor(Math.abs(diffSeconds) / 31536000)
 
-        let relative = ""
         const isFuture = diffMs > 0
+        const rtf = new Intl.RelativeTimeFormat(t.dateLocale, { numeric: "always" })
+        const ago = (value: number, unit: Intl.RelativeTimeFormatUnit) => rtf.format(isFuture ? value : -value, unit)
 
-        if (Math.abs(diffSeconds) < 60) {
-            relative = "just now"
-        } else if (Math.abs(diffMinutes) < 60) {
-            relative = `${diffMinutes} ${isFuture ? 'from now' : 'ago'}`
-        } else if (Math.abs(diffHours) < 24) {
-            relative = `${diffHours} ${isFuture ? 'from now' : 'ago'}`
-        } else if (Math.abs(diffDays) < 7) {
-            relative = `${diffDays} ${isFuture ? 'from now' : 'ago'}`
-        } else if (Math.abs(diffWeeks) < 4) {
-            relative = `${diffWeeks} ${isFuture ? 'from now' : 'ago'}`
-        } else if (Math.abs(diffMonths) < 12) {
-            relative = `${diffMonths} ${isFuture ? 'from now' : 'ago'}`
-        } else {
-            relative = `${diffYears} ${isFuture ? 'from now' : 'ago'}`
-        }
-
-        const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-        const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+        const relative = Math.abs(diffSeconds) < 60 ? t.justNow
+            : diffMinutes < 60 ? ago(diffMinutes, "minute")
+                : diffHours < 24 ? ago(diffHours, "hour")
+                    : diffDays < 7 ? ago(diffDays, "day")
+                        : diffWeeks < 4 ? ago(diffWeeks, "week")
+                            : diffMonths < 12 ? ago(diffMonths, "month")
+                                : ago(diffYears, "year")
 
         return {
             timestamp: ts,
             date,
             iso: date.toISOString(),
-            local: date.toLocaleString(),
+            local: date.toLocaleString(t.dateLocale),
             utc: date.toUTCString(),
             relative,
-            dayOfWeek: dayNames[date.getDay()],
+            dayOfWeek: weekdayName(t.dateLocale, date.getDay()),
             dayOfYear,
             weekNumber,
             isLeapYear: (date.getFullYear() % 4 === 0 && date.getFullYear() % 100 !== 0) || (date.getFullYear() % 400 === 0),
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
         }
-    }, [])
+    }, [t])
 
     // Tarihten timestamp oluştur
     const dateToTimestamp = useCallback((dateStr: string): number | null => {
@@ -127,7 +123,7 @@ export default function UnixTimestampConverter() {
                 setResult(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz timestamp. Lütfen pozitif bir sayı girin."
+                    msg: t.invalidTimestampEnterAPositive
                 })
                 return
             }
@@ -137,7 +133,7 @@ export default function UnixTimestampConverter() {
                 setResult(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz timestamp"
+                    msg: t.invalidTimestamp
                 })
                 return
             }
@@ -145,7 +141,7 @@ export default function UnixTimestampConverter() {
             setResult(info)
             setStatus({
                 type: "ok",
-                msg: "✅ Timestamp başarıyla dönüştürüldü",
+                msg: t.timestampConverted,
                 meta: info.local
             })
         } else {
@@ -153,7 +149,7 @@ export default function UnixTimestampConverter() {
                 setResult(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Lütfen bir tarih seçin"
+                    msg: t.pickADate
                 })
                 return
             }
@@ -163,7 +159,7 @@ export default function UnixTimestampConverter() {
                 setResult(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz tarih"
+                    msg: t.invalidDate
                 })
                 return
             }
@@ -173,7 +169,7 @@ export default function UnixTimestampConverter() {
                 setResult(null)
                 setStatus({
                     type: "error",
-                    msg: "❌ Geçersiz tarih"
+                    msg: t.invalidDate
                 })
                 return
             }
@@ -182,14 +178,15 @@ export default function UnixTimestampConverter() {
             setTimestampInput(String(ts))
             setStatus({
                 type: "ok",
-                msg: "✅ Tarih başarıyla timestamp'e dönüştürüldü",
+                msg: t.dateConvertedToTimestamp,
                 meta: `${ts}`
             })
         }
-    }, [timestampToDate, dateToTimestamp])
+    }, [timestampToDate, dateToTimestamp, t])
 
     // Input değişiklikleri
     const onTimestampChange = useCallback((val: string) => {
+        setIsLive(false)
         setTimestampInput(val)
         if (mode === "timestamp-to-date") {
             convert("timestamp-to-date", val, dateInput)
@@ -197,6 +194,7 @@ export default function UnixTimestampConverter() {
     }, [mode, dateInput, convert])
 
     const onDateChange = useCallback((val: string) => {
+        setIsLive(false)
         setDateInput(val)
         if (mode === "date-to-timestamp") {
             convert("date-to-timestamp", timestampInput, val)
@@ -247,27 +245,24 @@ export default function UnixTimestampConverter() {
     }, [isLive, mode, dateInput, convert])
 
     // Toast
-    const showToast = (msg: string) => {
-        setToast(msg)
-        setTimeout(() => setToast(""), 2000)
-    }
+    const showToast = (msg: string) => toast.add({ title: msg })
 
     // Kopyala
     const copyResult = (text: string) => {
-        navigator.clipboard.writeText(text).then(() => showToast("Kopyalandı ✓"))
+        navigator.clipboard.writeText(text).then(() => showToast(t.copied))
     }
 
     // Status renkleri
     const getDotColor = () => {
-        if (status.type === "ok") return "bg-emerald-400"
-        if (status.type === "error") return "bg-red-400"
-        return "bg-white/20"
+        if (status.type === "ok") return "bg-success"
+        if (status.type === "error") return "bg-destructive"
+        return "bg-foreground/20"
     }
 
     const getMsgColor = () => {
-        if (status.type === "ok") return "text-emerald-400"
-        if (status.type === "error") return "text-red-400"
-        return "text-white/40"
+        if (status.type === "ok") return "text-success"
+        if (status.type === "error") return "text-destructive"
+        return "text-muted-foreground"
     }
 
     // Format number with commas
@@ -279,31 +274,23 @@ export default function UnixTimestampConverter() {
         <div className="space-y-4">
             {/* Mode selector */}
             <div className="flex flex-wrap gap-2">
-                <button
+                <Button variant={mode === "timestamp-to-date" ? "default" : "outline"}
                     onClick={() => onModeChange("timestamp-to-date")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "timestamp-to-date"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="timestamp-to-date"
                 >
-                    ⏱️ Timestamp → Tarih
-                </button>
-                <button
+                    {t.timestampDate}
+                </Button>
+                <Button variant={mode === "date-to-timestamp" ? "default" : "outline"}
                     onClick={() => onModeChange("date-to-timestamp")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                        mode === "date-to-timestamp"
-                            ? "bg-indigo-500 text-white"
-                            : "bg-white/5 hover:bg-white/10 text-white/60"
-                    }`}
+                    className="date-to-timestamp"
                 >
-                    📅 Tarih → Timestamp
-                </button>
+                    {t.dateTimestamp}
+                </Button>
             </div>
 
             {/* Toolbar */}
             <div className="flex flex-wrap gap-2 items-center">
-                <button
+                <Button variant="default"
                     onClick={() => {
                         const now = Math.floor(Date.now() / 1000)
                         setTimestampInput(String(now))
@@ -311,75 +298,71 @@ export default function UnixTimestampConverter() {
                             convert("timestamp-to-date", String(now), dateInput)
                         }
                     }}
-                    className="h-8 px-4 bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium rounded-lg transition-colors"
+                    
                 >
-                    Şimdi
-                </button>
-                <button
+                    {t.now}
+                </Button>
+                <Button variant={isLive ? "secondary" : "outline"}
                     onClick={() => setIsLive(!isLive)}
-                    className={`h-8 px-4 border text-sm rounded-lg transition-colors ${
-                        isLive
-                            ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-300"
-                            : "bg-white/5 hover:bg-white/10 border-white/10 text-white/60"
-                    }`}
+                    
                 >
-                    {isLive ? "⏸️ Canlı" : "▶️ Canlı"}
-                </button>
-                <div className="w-px h-5 bg-white/10" />
-                <button
+                    {isLive ? t.live : t.live2}
+                </Button>
+                <div className="w-px h-5 bg-foreground/10" />
+                <Button variant="outline"
                     onClick={() => {
                         setTimestampInput("")
                         setDateInput("")
                         setResult(null)
                         setStatus({
                             type: "idle",
-                            msg: "Unix timestamp girin veya tarih seçin"
+                            msg: t.enterAUnixTimestampOr
                         })
                     }}
-                    className="h-8 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white rounded-lg transition-colors"
+                    
                 >
-                    Temizle
-                </button>
+                    {t.clear}
+                </Button>
             </div>
 
             {/* Input */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {mode === "timestamp-to-date" ? (
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Unix Timestamp</span>
-                            <span className="text-xs text-white/30">saniye cinsinden</span>
-                        </div>
-                        <input
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Unix Timestamp</span>
+                            <span className="text-xs text-muted-foreground/80">{t.inSeconds2}</span>
+                        </CardHeader>
+                        <Input
                             type="number"
                             value={timestampInput}
                             onChange={(e) => onTimestampChange(e.target.value)}
                             placeholder="1700000000"
-                            className="w-full p-4 font-mono text-sm bg-transparent text-white outline-none placeholder:text-white/20"
+                            className="w-full p-4 font-mono text-sm rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                         />
-                    </div>
+                    </Card>
                 ) : (
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Tarih / Saat</span>
-                            <span className="text-xs text-white/30">yerel saat</span>
-                        </div>
-                        <input
+                    <Card className="gap-0 py-0">
+                        <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.dateTime2}</span>
+                            <span className="text-xs text-muted-foreground/80">{t.localTime2}</span>
+                        </CardHeader>
+                        <Input
                             type="datetime-local"
                             value={dateInput}
                             onChange={(e) => onDateChange(e.target.value)}
-                            className="w-full p-4 font-mono text-sm bg-transparent text-white outline-none [color-scheme:dark]"
+                            className="w-full p-4 font-mono text-sm [color-scheme:dark] rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                         />
-                    </div>
+                    </Card>
                 )}
 
                 {/* Result Preview */}
-                <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                    <div className="flex items-center justify-between px-3 py-2 bg-[#22263a] border-b border-white/8">
-            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">
-              {mode === "timestamp-to-date" ? "Tarih" : "Timestamp"}
+                <Card className="gap-0 py-0">
+                    <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
+            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
+              {mode === "timestamp-to-date" ? t.date : "Timestamp"}
             </span>
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={() => {
                                 if (result) {
                                     const text = mode === "timestamp-to-date"
@@ -388,26 +371,26 @@ export default function UnixTimestampConverter() {
                                     copyResult(text)
                                 }
                             }}
-                            className="text-xs text-white/30 hover:text-white border border-white/10 rounded px-2 py-0.5 transition-colors"
+                            
                         >
-                            Kopyala
-                        </button>
-                    </div>
-                    <div className="p-4 font-mono text-sm text-yellow-300 break-all">
+                            {t.copy}
+                        </Button>
+                    </CardHeader>
+                    <div className="p-4 font-mono text-sm text-warning break-all">
                         {result ? (
                             mode === "timestamp-to-date" ? result.local : String(result.timestamp)
                         ) : (
-                            <span className="text-white/30">Sonuç burada görünecek...</span>
+                            <span className="text-muted-foreground/80">{t.theResultAppearsHere}</span>
                         )}
                     </div>
-                </div>
+                </Card>
             </div>
 
             {/* Status */}
             <div className="flex items-center gap-2 text-xs font-mono min-h-5">
                 <div className={`w-1.5 h-1.5 rounded-full ${getDotColor()}`} />
                 <span className={getMsgColor()}>{status.msg}</span>
-                {status.meta && <span className="text-white/30 ml-auto">{status.meta}</span>}
+                {status.meta && <span className="text-muted-foreground/80 ml-auto">{status.meta}</span>}
             </div>
 
             {/* Result Details */}
@@ -415,114 +398,108 @@ export default function UnixTimestampConverter() {
                 <div className="space-y-3">
                     {/* Quick Info Cards */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3 text-center">
-                            <div className="text-xs text-white/40">Timestamp</div>
-                            <div className="text-sm font-mono text-yellow-300 mt-1">{formatNumber(result.timestamp)}</div>
+                        <div className="bg-card border border-border rounded-xl p-3 text-center">
+                            <div className="text-xs text-muted-foreground">Timestamp</div>
+                            <div className="text-sm font-mono text-warning mt-1">{formatNumber(result.timestamp)}</div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3 text-center">
-                            <div className="text-xs text-white/40">Relative</div>
-                            <div className="text-sm font-mono text-emerald-300 mt-1">{result.relative}</div>
+                        <div className="bg-card border border-border rounded-xl p-3 text-center">
+                            <div className="text-xs text-muted-foreground">{t.relative}</div>
+                            <div className="text-sm font-mono text-success mt-1">{result.relative}</div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3 text-center">
-                            <div className="text-xs text-white/40">Day of Week</div>
-                            <div className="text-sm font-mono text-blue-300 mt-1">{result.dayOfWeek}</div>
+                        <div className="bg-card border border-border rounded-xl p-3 text-center">
+                            <div className="text-xs text-muted-foreground">{t.dayOfWeek2}</div>
+                            <div className="text-sm font-mono text-primary mt-1">{result.dayOfWeek}</div>
                         </div>
-                        <div className="bg-[#1a1d27] border border-white/8 rounded-xl p-3 text-center">
-                            <div className="text-xs text-white/40">Week Number</div>
+                        <div className="bg-card border border-border rounded-xl p-3 text-center">
+                            <div className="text-xs text-muted-foreground">{t.weekNumber}</div>
                             <div className="text-sm font-mono text-purple-300 mt-1">{result.weekNumber}</div>
                         </div>
                     </div>
 
                     {/* Detailed Info */}
-                    <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                        <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                            <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Detaylı Bilgi</span>
+                    <Card className="gap-0 py-0">
+                        <div className="px-3 py-2 bg-muted border-b border-border">
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.details2}</span>
                         </div>
                         <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">UTC</span>
-                                <span className="text-white/70 font-mono">{result.utc}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">UTC</span>
+                                <span className="text-foreground/70 font-mono">{result.utc}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">Local</span>
-                                <span className="text-white/70 font-mono">{result.local}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">Local</span>
+                                <span className="text-foreground/70 font-mono">{result.local}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">ISO 8601</span>
-                                <span className="text-white/70 font-mono text-sm">{result.iso}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">ISO 8601</span>
+                                <span className="text-foreground/70 font-mono text-sm">{result.iso}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">Timezone</span>
-                                <span className="text-white/70 font-mono">{result.timezone}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">{t.timeZone3}</span>
+                                <span className="text-foreground/70 font-mono">{result.timezone}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">Day of Year</span>
-                                <span className="text-white/70 font-mono">{result.dayOfYear}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">{t.dayOfYear}</span>
+                                <span className="text-foreground/70 font-mono">{result.dayOfYear}</span>
                             </div>
-                            <div className="flex justify-between py-1 border-b border-white/5">
-                                <span className="text-white/40">Leap Year</span>
-                                <span className="text-white/70 font-mono">{result.isLeapYear ? "✅ Yes" : "❌ No"}</span>
+                            <div className="flex justify-between py-1 border-b border-border">
+                                <span className="text-muted-foreground">{t.leapYear}</span>
+                                <span className="text-foreground/70 font-mono">{result.isLeapYear ? t.yes : t.no}</span>
                             </div>
                         </div>
-                    </div>
+                    </Card>
 
                     {/* Quick Actions */}
                     <div className="flex flex-wrap gap-2">
-                        <button
+                        <Button variant="outline" size="xs"
                             onClick={() => copyResult(result.iso)}
-                            className="h-8 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white rounded-lg transition-colors"
+                            
                         >
                             📋 ISO
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="outline" size="xs"
                             onClick={() => copyResult(result.utc)}
-                            className="h-8 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white rounded-lg transition-colors"
+                            
                         >
                             📋 UTC
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="outline" size="xs"
                             onClick={() => copyResult(result.local)}
-                            className="h-8 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white rounded-lg transition-colors"
+                            
                         >
                             📋 Local
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="outline" size="xs"
                             onClick={() => copyResult(String(result.timestamp))}
-                            className="h-8 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white rounded-lg transition-colors"
+                            
                         >
                             📋 Timestamp
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}
 
             {/* Info */}
-            <div className="bg-[#1a1d27] border border-white/8 rounded-xl overflow-hidden">
-                <div className="px-3 py-2 bg-[#22263a] border-b border-white/8">
-                    <span className="text-xs font-medium tracking-widest text-white/30 uppercase">Unix Timestamp Bilgisi</span>
+            <Card className="gap-0 py-0">
+                <div className="px-3 py-2 bg-muted border-b border-border">
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.aboutUnixTimestamps}</span>
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">⏱️ Unix Timestamp</span>
-                        <br />1 Ocak 1970'ten bu yana geçen saniye
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">⏱️ Unix Timestamp</span>
+                        <br />{t.secondsSinceJanuary11970}
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">📅 Epoch</span>
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">📅 Epoch</span>
                         <br />1970-01-01 00:00:00 UTC
                     </div>
-                    <div className="text-white/40">
-                        <span className="text-white/60 font-medium">🌍 Zaman Dilimi</span>
-                        <br />UTC bazlı, yerel saate dönüştürülür
+                    <div className="text-muted-foreground">
+                        <span className="text-muted-foreground font-medium">{t.timeZone4}</span>
+                        <br />{t.utcBasedNote}
                     </div>
                 </div>
-            </div>
+            </Card>
 
-            {/* Toast */}
-            {toast && (
-                <div className="fixed bottom-6 right-6 bg-[#22263a] border border-white/10 rounded-lg px-4 py-2 text-sm text-white z-50">
-                    {toast}
-                </div>
-            )}
         </div>
     )
 }
