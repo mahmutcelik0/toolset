@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import CommandPalette from "@/components/CommandPalette"
+import OfflineSupport from "@/components/OfflineSupport"
 import { Toaster } from "@/components/ui/toast"
 import { localeConfig, locales } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/dictionary"
@@ -25,8 +26,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
-  const { ui: t } = await getDictionary(await getLocale(params))
+  const lang = await getLocale(params)
+  const { ui: t } = await getDictionary(lang)
   return {
+    manifest: `/${lang}/manifest.webmanifest`,
     title: { default: t.siteTitle, template: "%s | toolsetapp" },
     description: t.siteDescription,
     metadataBase: new URL(SITE_URL),
@@ -53,6 +56,7 @@ export default async function RootLayout({ children, params }: LangProps & { chi
           <Footer lang={lang} dict={dict} />
           <CommandPalette />
           <Toaster />
+          <OfflineSupport />
         </I18nProvider>
         <Analytics />
         <SpeedInsights />

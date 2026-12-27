@@ -49,3 +49,4 @@ next-env.d.ts
 
 # scripts/copy-pdfjs.mjs üretir
 public/pdfjs/
+public/vendor

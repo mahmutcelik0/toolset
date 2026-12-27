@@ -186,6 +186,8 @@ export const tools: Tool[] = [
   tool("qr-reader", "developer", "productivity", "⚡", ["qr", "code", "reader", "decode", "scan"], { href: "/qr-reader", isNew: true }),
 
   // PDF Tools
+  tool("image-to-pdf", "pdf", null, "📄", ["pdf", "image", "jpg", "png", "convert", "resim", "fotoğraf"], { href: "/image-to-pdf", isNew: true, popular: true }),
+  tool("pdf-to-image", "pdf", null, "📄", ["pdf", "image", "jpg", "png", "convert", "resim"], { href: "/pdf-to-image", isNew: true }),
   tool("pdf-to-word", "pdf", null, "📄", ["pdf", "word", "docx", "convert"], { href: "/pdf-to-word", isNew: true, popular: true }),
   tool("pdf-editor", "pdf", null, "📄", ["pdf", "editor", "edit", "sign", "signature", "imza", "düzenle"], { href: "/pdf-editor", popular: true, isNew: true }),
   tool("pdf-merger", "pdf", null, "📄", ["pdf", "merge", "combine", "join"], { href: "/pdf-merger", isNew: true, popular: true }),
@@ -194,6 +196,7 @@ export const tools: Tool[] = [
 
   // Image Tools
   tool("image-compressor", "image", null, "🖼", ["image", "compress", "optimize", "reduce"], { href: "/image-compressor", isNew: true, popular: true }),
+  tool("image-converter", "image", null, "🖼", ["image", "convert", "jpg", "png", "webp", "format", "resim", "dönüştür"], { href: "/image-converter", isNew: true }),
   tool("webp-converter", "image", null, "🖼", ["webp", "convert", "image", "png", "jpg"], { href: "/webp-converter", isNew: true }),
   tool("image-resizer", "image", null, "🖼", ["image", "resize", "scale", "dimensions"], { href: "/image-resizer", isNew: true }),
 
@@ -204,6 +207,58 @@ export const tools: Tool[] = [
   // SEO Tools
   tool("meta-tag-generator", "seo", null, "📈", ["meta", "tag", "seo", "generator"], { href: "/meta-tag-generator", isNew: true }),
   tool("sitemap-generator", "seo", null, "📈", ["sitemap", "xml", "seo", "generator"], { href: "/sitemap-generator", isNew: true }),
+
+  // app/[lang]/[tool] rotasındaki araçlar (lib/extra.ts)
+  tool("slugify", "developer", "text", "🔗", ["slugify"], { href: "/slugify", isNew: true }),
+  tool("text-to-binary", "developer", "encoding", "🔤", ["text", "to", "binary"], { href: "/text-to-binary", isNew: true }),
+  tool("nato-alphabet", "developer", "text", "📝", ["nato", "alphabet"], { href: "/nato-alphabet", isNew: true }),
+  tool("roman-numeral-converter", "developer", "productivity", "🔢", ["roman", "numeral", "converter"], { href: "/roman-numeral-converter", isNew: true }),
+  tool("number-base-converter", "developer", "encoding", "🔢", ["number", "base", "converter"], { href: "/number-base-converter", isNew: true }),
+  tool("color-converter", "developer", "productivity", "🎨", ["color", "converter"], { href: "/color-converter", isNew: true }),
+  tool("url-parser", "developer", "api", "🌐", ["url", "parser"], { href: "/url-parser", isNew: true }),
+  tool("chmod-calculator", "developer", "productivity", "🔐", ["chmod", "calculator"], { href: "/chmod-calculator", isNew: true }),
+  tool("basic-auth-generator", "developer", "api", "🔑", ["basic", "auth", "generator"], { href: "/basic-auth-generator", isNew: true }),
+  tool("text-encryption", "developer", "hash", "🔒", ["text", "encryption"], { href: "/text-encryption", isNew: true }),
+  tool("markdown-to-html", "developer", "text", "📝", ["markdown", "to", "html"], { href: "/markdown-to-html", isNew: true }),
+  tool("otp-generator", "developer", "hash", "⏱", ["otp", "generator"], { href: "/otp-generator", isNew: true }),
+  tool("ulid-generator", "developer", "uuid", "🆔", ["ulid", "generator"], { href: "/ulid-generator", isNew: true }),
+  tool("token-generator", "developer", "productivity", "🔑", ["token", "generator"], { href: "/token-generator", isNew: true }),
+  tool("mac-address-generator", "developer", "network", "📡", ["mac", "address", "generator"], { href: "/mac-address-generator", isNew: true }),
+  tool("random-port-generator", "developer", "network", "📡", ["random", "port", "generator"], { href: "/random-port-generator", isNew: true }),
+  tool("rsa-key-generator", "developer", "hash", "🔐", ["rsa", "key", "generator"], { href: "/rsa-key-generator", isNew: true }),
+  tool("file-hash-checker", "developer", "hash", "#", ["file", "hash", "checker"], { href: "/file-hash-checker", isNew: true }),
+  tool("zip-creator", "convert", null, "🗜", ["zip", "creator"], { href: "/zip-creator", isNew: true }),
+  tool("zip-extractor", "convert", null, "🗜", ["zip", "extractor"], { href: "/zip-extractor", isNew: true }),
+  tool("crop-image", "image", null, "✂️", ["crop", "image"], { href: "/crop-image", isNew: true }),
+  tool("rotate-image", "image", null, "🔄", ["rotate", "image"], { href: "/rotate-image", isNew: true }),
+  tool("watermark-image", "image", null, "💧", ["watermark", "image"], { href: "/watermark-image", isNew: true }),
+  tool("combine-images", "image", null, "🖼", ["combine", "images"], { href: "/combine-images", isNew: true }),
+  tool("image-to-base64", "image", null, "🔤", ["image", "to", "base64"], { href: "/image-to-base64", isNew: true }),
+  tool("image-color-picker", "image", null, "🎨", ["image", "color", "picker"], { href: "/image-color-picker", isNew: true }),
+  tool("favicon-generator", "image", null, "⭐", ["favicon", "generator"], { href: "/favicon-generator", isNew: true }),
+  tool("compress-image-to-100kb", "image", null, "🗜", ["compress", "image", "to", "100kb"], { href: "/compress-image-to-100kb", isNew: true }),
+  tool("compress-image-to-200kb", "image", null, "🗜", ["compress", "image", "to", "200kb"], { href: "/compress-image-to-200kb", isNew: true }),
+  tool("compress-image-to-500kb", "image", null, "🗜", ["compress", "image", "to", "500kb"], { href: "/compress-image-to-500kb", isNew: true }),
+  tool("png-to-jpg", "image", null, "🔄", ["png", "to", "jpg"], { href: "/png-to-jpg", isNew: true }),
+  tool("jpg-to-png", "image", null, "🔄", ["jpg", "to", "png"], { href: "/jpg-to-png", isNew: true }),
+  tool("webp-to-jpg", "image", null, "🔄", ["webp", "to", "jpg"], { href: "/webp-to-jpg", isNew: true }),
+  tool("webp-to-png", "image", null, "🔄", ["webp", "to", "png"], { href: "/webp-to-png", isNew: true }),
+  tool("rotate-pdf", "pdf", null, "🔄", ["rotate", "pdf"], { href: "/rotate-pdf", isNew: true }),
+  tool("delete-pdf-pages", "pdf", null, "🗑", ["delete", "pdf", "pages"], { href: "/delete-pdf-pages", isNew: true }),
+  tool("pdf-page-numbers", "pdf", null, "🔢", ["pdf", "page", "numbers"], { href: "/pdf-page-numbers", isNew: true }),
+  tool("watermark-pdf", "pdf", null, "💧", ["watermark", "pdf"], { href: "/watermark-pdf", isNew: true }),
+  tool("pdf-to-text", "pdf", null, "📝", ["pdf", "to", "text"], { href: "/pdf-to-text", isNew: true }),
+  tool("sign-pdf", "pdf", null, "✍️", ["sign", "pdf"], { href: "/sign-pdf", isNew: true }),
+  tool("unit-converter", "convert", null, "📏", ["unit", "converter"], { href: "/unit-converter", isNew: true }),
+  tool("heic-to-jpg", "image", null, "🔄", ["heic", "to", "jpg"], { href: "/heic-to-jpg", isNew: true }),
+  tool("excel-to-csv", "convert", null, "🔄", ["excel", "to", "csv"], { href: "/excel-to-csv", isNew: true }),
+  tool("csv-to-excel", "convert", null, "🔄", ["csv", "to", "excel"], { href: "/csv-to-excel", isNew: true }),
+  tool("gif-maker", "image", null, "🖼", ["gif", "maker"], { href: "/gif-maker", isNew: true }),
+  tool("extract-pdf-images", "pdf", null, "🖼", ["extract", "pdf", "images"], { href: "/extract-pdf-images", isNew: true }),
+  tool("compare-pdf", "pdf", null, "📄", ["compare", "pdf"], { href: "/compare-pdf", isNew: true }),
+  tool("protect-pdf", "pdf", null, "🔒", ["protect", "pdf"], { href: "/protect-pdf", isNew: true }),
+  tool("unlock-pdf", "pdf", null, "🔒", ["unlock", "pdf"], { href: "/unlock-pdf", isNew: true }),
+  tool("image-to-text", "image", null, "📝", ["ocr", "image", "text", "scan", "tarama", "metin"], { href: "/image-to-text", isNew: true }),
 
   // AI: ücretli API gerektirdiği için listelenmiyor
   // tool("ai-text-summarizer", "ai", null, "✨", ["ai", "summarize", "text", "summary"]),
@@ -221,7 +276,9 @@ export const categories: ToolCategory[] = categoryList.map((c) => ({
 export const activeCategories = categories.filter((c) => c.toolCount > 0)
 
 export const popularTools = availableTools.filter((t) => t.popular)
-export const newTools = availableTools.filter((t) => t.isNew)
+// Ana sayfada yalnızca son eklenenlerden bir seçki gösterilir
+const latestIds = ["image-to-pdf", "crop-image", "sign-pdf", "compress-image-to-100kb", "zip-creator", "pdf-to-text", "favicon-generator", "text-encryption"]
+export const newTools = latestIds.map((id) => availableTools.find((t) => t.id === id)!)
 
 // Ana sayfada "Özel Araçlar" bölümünde öne çıkarılır
 export const specialTools = availableTools.filter((t) => t.id === "qr-generator" || t.id === "pdf-editor")

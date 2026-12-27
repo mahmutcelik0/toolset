@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { alternates, isLocale, localePath, type Locale } from "./config"
+import { alternates, isLocale, localeConfig, localePath, type Locale } from "./config"
 import { getDictionary } from "./dictionary"
 import type { PageSlug } from "@/lib/pages"
 
@@ -14,6 +14,15 @@ export async function getLocale(params: Promise<{ lang: string }>): Promise<Loca
   return lang
 }
 
+/** Open Graph ve Twitter kartı. Alt sayfadaki openGraph üsttekini ezdiği için her sayfa bunu kullanır */
+export function social(lang: Locale, path: string, title: string, description: string): Pick<Metadata, "openGraph" | "twitter"> {
+  const images = [{ url: `/${lang}/og.png`, width: 1200, height: 630, alt: title }]
+  return {
+    openGraph: { title, description, url: localePath(lang, path), siteName: "toolsetapp", locale: localeConfig[lang].ogLocale, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  }
+}
+
 export function toolMetadata(slug: PageSlug) {
   return async ({ params }: LangProps): Promise<Metadata> => {
     const lang = await getLocale(params)
@@ -22,7 +31,7 @@ export function toolMetadata(slug: PageSlug) {
       title,
       description,
       alternates: alternates(lang, `/${slug}`),
-      openGraph: { title, description, url: localePath(lang, `/${slug}`), locale: lang, type: "website" },
+      ...social(lang, `/${slug}`, title, description),
     }
   }
 }

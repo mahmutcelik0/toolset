@@ -1,0 +1,2395 @@
+{
+  "base64": {
+    "steps": [
+      "“Encode” (kodla) veya “Decode” (çöz) seçeneğini belirleyin.",
+      "Metni yazın ya da yapıştırın.",
+      "Sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Base64 bir şifreleme midir?",
+        "a": "Hayır. Herkes çözebilir; gizli bilgileri korumak için kullanmayın."
+      },
+      {
+        "q": "Türkçe karakterler destekleniyor mu?",
+        "a": "Evet. Metin UTF-8 olarak işlenir."
+      },
+      {
+        "q": "Çıktı neden girdiden uzun?",
+        "a": "Base64 her 3 baytı 4 karakterle gösterir, bu yüzden boyut yaklaşık üçte bir artar."
+      }
+    ]
+  },
+  "bcrypt-generator": {
+    "steps": [
+      "Özetini almak istediğiniz metni girin.",
+      "Tur sayısını seçin.",
+      "Hash'i oluşturup kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Tur sayısı ne demek?",
+        "a": "Maliyet katsayısıdır. Her ek tur işlemi iki katına çıkarır; hem sizi hem saldırganı yavaşlatır."
+      },
+      {
+        "q": "Hash neden her seferinde farklı?",
+        "a": "BCrypt rastgele bir tuz ekler; aynı metin farklı ama hepsi doğrulanabilen hash'ler üretir."
+      },
+      {
+        "q": "Uzunluk sınırı var mı?",
+        "a": "BCrypt girdinin yalnızca ilk 72 baytını kullanır."
+      }
+    ]
+  },
+  "case-converter": {
+    "steps": [
+      "Metninizi yapıştırın.",
+      "Title Case, camelCase veya snake_case gibi bir biçim seçin.",
+      "Dönüştürülen metni kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi biçimler kod için?",
+        "a": "camelCase, PascalCase, snake_case, kebab-case ve CONSTANT_CASE programlamada yaygın adlandırma biçimleridir."
+      },
+      {
+        "q": "Noktalama işaretleri korunur mu?",
+        "a": "Kod adlandırma biçimlerinde kelime ayırıcı sayılıp kaldırılır. Büyük ve küçük harf dönüşümlerinde korunur."
+      }
+    ]
+  },
+  "character-counter": {
+    "steps": [
+      "Metni yazın veya yapıştırın.",
+      "Karakter sayılarını ve sıklıklarını inceleyin.",
+      "Gerekirse istatistikleri kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Boşluklar karakter sayılır mı?",
+        "a": "İki toplam da gösterilir: boşluklu ve boşluksuz."
+      },
+      {
+        "q": "Metnim saklanıyor mu?",
+        "a": "Hayır. Tarayıcınızda sayılır."
+      }
+    ]
+  },
+  "cidr-calculator": {
+    "steps": [
+      "192.168.1.0/24 gibi önekli bir IPv4 adresi girin.",
+      "Hesaplatın.",
+      "Ağ, yayın adresi ve host aralığını okuyun."
+    ],
+    "faq": [
+      {
+        "q": "/24 ne demek?",
+        "a": "İlk 24 bit ağı gösterir, hostlara 8 bit yani 256 adres kalır."
+      },
+      {
+        "q": "/31 ve /32 neden farklı?",
+        "a": "Ayrı ağ ve yayın adresleri yoktur: /31 noktadan noktaya bağlantılarda, /32 tek bir host için kullanılır."
+      },
+      {
+        "q": "IPv6 destekleniyor mu?",
+        "a": "Hayır, yalnızca IPv4."
+      }
+    ]
+  },
+  "cron-expression-parser": {
+    "steps": [
+      "Beş alanlı bir cron ifadesi girin.",
+      "Açıklamasını okuyun.",
+      "Sonraki çalışma zamanlarını kontrol edin."
+    ],
+    "faq": [
+      {
+        "q": "Beş alan nedir?",
+        "a": "Dakika, saat, ayın günü, ay ve haftanın günü."
+      },
+      {
+        "q": "Hem ayın günü hem haftanın günü yazılırsa?",
+        "a": "Standart cron'da olduğu gibi ikisinden biri uyunca çalışır."
+      },
+      {
+        "q": "Zamanlar hangi saat diliminde?",
+        "a": "Tarayıcınızın yerel saat diliminde. Sunucunuz farklı bir dilim kullanabilir."
+      }
+    ]
+  },
+  "cron-generator": {
+    "steps": [
+      "Hazır bir seçenekle başlayın veya her alanın değerini seçin.",
+      "İfadeyi oluşturun.",
+      "crontab veya zamanlayıcınıza kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Bu araç bir görev zamanlar mı?",
+        "a": "Hayır. Yalnızca ifadeyi yazar; kendi sisteminize siz eklersiniz."
+      },
+      {
+        "q": "Tüm zamanlayıcılar aynı biçimi mi kullanır?",
+        "a": "Klasik biçim beş alanlıdır. Bazı araçlar saniye veya yıl ekler, belgelerine bakın."
+      }
+    ]
+  },
+  "css-formatter": {
+    "steps": [
+      "CSS kodunuzu yapıştırın.",
+      "Girintiyi seçin.",
+      "Biçimlendirip sonucu kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Biçimlendirme görünümü değiştirir mi?",
+        "a": "Hayır. Yalnızca boşlukları ve satır sonlarını değiştirir."
+      },
+      {
+        "q": "Kodum yükleniyor mu?",
+        "a": "Hayır. Tarayıcınızda biçimlendirilir."
+      }
+    ]
+  },
+  "css-minifier": {
+    "steps": [
+      "CSS kodunuzu yapıştırın.",
+      "Küçültün; sıkıştırılmış CSS'i okunaklı yapmak için güzelleştirme seçeneğini kullanın.",
+      "Sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Küçültme neleri siler?",
+        "a": "Yorumları, gereksiz boşlukları ve noktalı virgülleri."
+      },
+      {
+        "q": "CSS neden küçültülür?",
+        "a": "Küçük dosyalar daha hızlı iner."
+      }
+    ]
+  },
+  "csv-to-json": {
+    "steps": [
+      "CSV yapıştırın veya dosya seçin.",
+      "Ayracı ve sayı/mantıksal değer algılamayı ayarlayın.",
+      "Dönüştürüp JSON'u kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "İlk satır başlık olarak mı kullanılır?",
+        "a": "Evet. Sonraki her satır bu anahtarlara sahip bir nesne olur."
+      },
+      {
+        "q": "Bazı sayılar neden metin kalıyor?",
+        "a": "Başında sıfır olan veya çok haneli değerler bilgi kaybolmasın diye metin bırakılır."
+      },
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Tarayıcınızda dönüştürülür."
+      }
+    ]
+  },
+  "curl-generator": {
+    "steps": [
+      "Adresi girip yöntemi seçin.",
+      "Başlık, gövde ve seçenekleri ekleyin.",
+      "Komutu oluşturup kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "İstek bu sayfadan gönderilir mi?",
+        "a": "Hayır. Araç yalnızca komutu hazırlar; siz terminalde çalıştırırsınız."
+      },
+      {
+        "q": "Güvensiz seçeneği ne yapar?",
+        "a": "Sertifika denetimini atlayan -k bayrağını ekler. Yalnızca test için kullanın."
+      }
+    ]
+  },
+  "date-difference-calculator": {
+    "steps": [
+      "Başlangıç tarihini seçin.",
+      "Bitiş tarihini seçin.",
+      "Farkı okuyup kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Saat ve dakika ekleyebilir miyim?",
+        "a": "Evet, saat seçeneğini açın."
+      },
+      {
+        "q": "Artık yıllar hesaba katılır mı?",
+        "a": "Evet. Hesap gerçek takvim tarihleriyle yapılır."
+      }
+    ]
+  },
+  "dns-lookup": {
+    "steps": [
+      "Bir alan adı girin.",
+      "Kayıt türünü seçin.",
+      "Sorgulayıp kayıtları okuyun."
+    ],
+    "faq": [
+      {
+        "q": "Sorguyu kim yanıtlıyor?",
+        "a": "Sorgu tarayıcınızdan Google'ın herkese açık DNS servisine gider; yazdığınız alan adı onunla paylaşılır."
+      },
+      {
+        "q": "Sonuç neden bilgisayarımdan farklı olabilir?",
+        "a": "DNS yanıtları bir süre önbellekte tutulur; yeni değişikliklerin her yerde görünmesi zaman alabilir."
+      }
+    ]
+  },
+  "fake-data": {
+    "steps": [
+      "İhtiyacınız olan alanları seçin.",
+      "Kayıt sayısını ve JSON veya CSV biçimini belirleyin.",
+      "Üretip kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Bunlar gerçek kişiler mi?",
+        "a": "Hayır. Test için rastgele birleştirilmiş örnek verilerdir."
+      },
+      {
+        "q": "Gerçek veri yerine kullanılır mı?",
+        "a": "Test ve tanıtım için kullanın, gerçek müşteri kaydı olarak değil."
+      }
+    ]
+  },
+  "hmac-generator": {
+    "steps": [
+      "Mesajı ve gizli anahtarı girin.",
+      "Özet algoritmasını seçin.",
+      "HMAC değerini kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "HMAC ne için kullanılır?",
+        "a": "Mesajın değişmediğini ve anahtarı bilen biri tarafından üretildiğini doğrulamak için; örneğin webhook kontrolünde."
+      },
+      {
+        "q": "Gizli anahtarım bir yere gönderiliyor mu?",
+        "a": "Hayır. Hesap tarayıcınızın kriptografi işlevleriyle yapılır."
+      }
+    ]
+  },
+  "html-decode": {
+    "steps": [
+      "HTML varlıkları içeren metni yapıştırın.",
+      "Çözün.",
+      "Okunabilir metni kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "HTML varlığı nedir?",
+        "a": "&amp; veya &lt; gibi, HTML'de özel anlamı olan bir karakterin yerine yazılan koddur."
+      },
+      {
+        "q": "Çözülen HTML çalıştırılır mı?",
+        "a": "Hayır. Yalnızca metin olarak gösterilir."
+      }
+    ]
+  },
+  "html-encode": {
+    "steps": [
+      "Metni veya HTML'i yapıştırın.",
+      "Kodlayın.",
+      "Sonucu sayfanıza kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "HTML ne zaman kodlanmalı?",
+        "a": "İşaretlemenin tarayıcı tarafından yorumlanmayıp metin olarak görünmesini istediğinizde."
+      },
+      {
+        "q": "Tüm enjeksiyon saldırılarını önler mi?",
+        "a": "Hayır. Güvenlik, değerin nereye yazıldığına da bağlıdır; çatınızın kaçış işlevlerini kullanın."
+      }
+    ]
+  },
+  "html-formatter": {
+    "steps": [
+      "HTML kodunuzu yapıştırın.",
+      "Girintiyi seçin.",
+      "Biçimlendirip kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Hatalı HTML'i düzeltir mi?",
+        "a": "Hayır. Girinti ve satırları düzenler, hataları onarmaz."
+      },
+      {
+        "q": "Kodum yükleniyor mu?",
+        "a": "Hayır. Biçimlendirme tarayıcınızda yapılır."
+      }
+    ]
+  },
+  "html-minifier": {
+    "steps": [
+      "HTML kodunuzu yapıştırın.",
+      "Küçültün.",
+      "Sonucu kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Neler silinir?",
+        "a": "Yorumlar ve fazla boşluklar."
+      },
+      {
+        "q": "Önceden biçimlendirilmiş içerik bozulur mu?",
+        "a": "Hayır. pre, textarea, script ve style içerikleri olduğu gibi kalır."
+      }
+    ]
+  },
+  "http-header-viewer": {
+    "steps": [
+      "Bir adres girin.",
+      "Başlıkları alın.",
+      "Okuyun veya kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Bazı sitelerde istek neden başarısız?",
+        "a": "Tarayıcılar, site izin vermedikçe farklı kaynağa istekleri engeller (CORS). Bunlar için curl veya geliştirici araçlarını kullanın."
+      },
+      {
+        "q": "Bazı başlıklar neden görünmüyor?",
+        "a": "Farklı kaynaklı isteklerde tarayıcı yalnızca sunucunun izin verdiği başlıkları gösterir."
+      }
+    ]
+  },
+  "http-status-code-lookup": {
+    "steps": [
+      "Numara veya ada göre arayın.",
+      "İsterseniz sınıfa göre süzün.",
+      "Kodun anlamını okuyun."
+    ],
+    "faq": [
+      {
+        "q": "Sınıflar ne anlama gelir?",
+        "a": "1xx bilgi, 2xx başarı, 3xx yönlendirme, 4xx istemci hatası, 5xx sunucu hatasıdır."
+      },
+      {
+        "q": "401 ile 403 farkı nedir?",
+        "a": "401 kimlik doğrulamanın eksik veya geçersiz olduğunu, 403 kimliğiniz bilinse de izniniz olmadığını söyler."
+      },
+      {
+        "q": "Hangi yönlendirme kalıcıdır?",
+        "a": "301 ve 308 kalıcı; 302 ve 307 geçicidir."
+      }
+    ]
+  },
+  "image-compressor": {
+    "steps": [
+      "Bir görsel seçin veya kutuya bırakın.",
+      "WebP ya da JPEG seçip kaliteyi ayarlayın.",
+      "“Sıkıştır” düğmesine basın, boyutları karşılaştırıp indirin."
+    ],
+    "faq": [
+      {
+        "q": "Hangi biçimi seçmeliyim?",
+        "a": "WebP genellikle daha küçüktür ve saydamlığı korur. JPEG neredeyse her yerde açılır ama saydam alanlar beyaz olur."
+      },
+      {
+        "q": "Sonuç neden özgününden büyük?",
+        "a": "Bazı görseller zaten iyi sıkıştırılmıştır. Daha düşük kalite deneyin veya özgününü kullanın."
+      },
+      {
+        "q": "Fotoğraf bilgilerine ne olur?",
+        "a": "Görsel yeniden kodlandığı için kamera ayrıntıları ve konum bilgisi sonuçta yer almaz."
+      },
+      {
+        "q": "Görselim yükleniyor mu?",
+        "a": "Hayır. Tarayıcınızda işlenir."
+      }
+    ]
+  },
+  "image-resizer": {
+    "steps": [
+      "Bir görsel seçin.",
+      "Yeni genişlik veya yüksekliği girin. Görselin bozulmaması için en-boy oranını koruyun.",
+      "“Boyutlandır” düğmesine basıp sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sonuç hangi biçimde olur?",
+        "a": "JPG, PNG ve WebP kendi biçiminde kalır. Diğer biçimler PNG olarak kaydedilir."
+      },
+      {
+        "q": "Görseli büyütebilir miyim?",
+        "a": "Evet, ancak büyütme ayrıntı ekleyemez; görüntü yumuşak görünebilir."
+      },
+      {
+        "q": "Hareketli GIF'ler ne olur?",
+        "a": "Yalnızca tek bir kare işlenir."
+      }
+    ]
+  },
+  "js-formatter": {
+    "steps": [
+      "JavaScript kodunuzu yapıştırın.",
+      "Girintiyi seçin.",
+      "Biçimlendirip kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Küçültülmüş kodu okunur yapar mı?",
+        "a": "Girintiyi geri getirir ama özgün değişken adları ve yorumlar geri gelmez."
+      },
+      {
+        "q": "Kodum çalıştırılır veya yüklenir mi?",
+        "a": "Hayır. Yalnızca tarayıcınızda yeniden biçimlendirilir."
+      }
+    ]
+  },
+  "js-minifier": {
+    "steps": [
+      "JavaScript kodunuzu yapıştırın.",
+      "Küçültün.",
+      "Sonucu kopyalayın veya indirin ve test edin."
+    ],
+    "faq": [
+      {
+        "q": "Neden hata alıyorum?",
+        "a": "Küçültücü geçerli JavaScript ister. Girdinizin sözdizimini kontrol edin."
+      },
+      {
+        "q": "Değişken adları değişir mi?",
+        "a": "Yerel adlar kısaltılabilir. Yayınlamadan önce çıktıyı mutlaka test edin."
+      }
+    ]
+  },
+  "json-diff-viewer": {
+    "steps": [
+      "İki JSON belgesini yapıştırın.",
+      "Karşılaştırın.",
+      "Eklenen, silinen ve değişen değerleri inceleyin."
+    ],
+    "faq": [
+      {
+        "q": "Anahtar sırası önemli mi?",
+        "a": "Karşılaştırma değerlere anahtarla bakar; farklı sıra değişiklik sayılmaz."
+      },
+      {
+        "q": "Diziler nasıl karşılaştırılır?",
+        "a": "Konuma göre; araya eleman eklemek birden fazla değişiklik gösterebilir."
+      }
+    ]
+  },
+  "json-escape": {
+    "steps": [
+      "Kaçış ekleme veya kaldırmayı seçin.",
+      "Metni yapıştırın.",
+      "Sonucu kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "JSON ne zaman kaçışlanır?",
+        "a": "Bir JSON belgesini veya tırnak ve satır sonu içeren metni bir JSON metninin içine koyarken."
+      },
+      {
+        "q": "Kaçış kaldırma ne yapar?",
+        "a": "Kaçışlı metni geri çevirir; sonuç JSON ise biçimlendirir."
+      }
+    ]
+  },
+  "json-formatter": {
+    "steps": [
+      "JSON metnini giriş kutusuna yapıştırın.",
+      "2 boşluk, 4 boşluk veya sekme girintisini seçin.",
+      "Biçimlendirilmiş sonucu kopyalayın; isterseniz küçültün veya anahtarları sıralayın."
+    ],
+    "faq": [
+      {
+        "q": "JSON'um neden geçersiz görünüyor?",
+        "a": "Sık nedenler sondaki virgüller, tek tırnaklar, tırnaksız anahtarlar ve yorumlardır. JSON bunların hiçbirine izin vermez."
+      },
+      {
+        "q": "Verim sunucuya gönderiliyor mu?",
+        "a": "Hayır. Biçimlendirme tarayıcınızda yapılır."
+      },
+      {
+        "q": "Anahtarları sıralamak veriyi değiştirir mi?",
+        "a": "Yalnızca nesne anahtarlarının sırası değişir. Değerler ve dizi sırası aynı kalır."
+      }
+    ]
+  },
+  "json-minifier": {
+    "steps": [
+      "JSON'u yapıştırın.",
+      "Küçültün.",
+      "Sıkı sonucu kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Küçültme veriyi değiştirir mi?",
+        "a": "Hayır. Yalnızca metinlerin dışındaki boşluk ve satır sonları silinir."
+      },
+      {
+        "q": "Yeniden biçimlendirebilir miyim?",
+        "a": "Evet, biçimlendirme düğmesini kullanın."
+      }
+    ]
+  },
+  "json-schema-validator": {
+    "steps": [
+      "Bir JSON Schema yapıştırın.",
+      "Denetlenecek JSON'u yapıştırın.",
+      "Doğrulayıp hataları okuyun."
+    ],
+    "faq": [
+      {
+        "q": "JSON Schema nedir?",
+        "a": "JSON verisinin yapısını tanımlar: türler, zorunlu alanlar ve sınırlar."
+      },
+      {
+        "q": "E-posta gibi biçimler denetlenir mi?",
+        "a": "Evet, yaygın biçimler doğrulanır."
+      },
+      {
+        "q": "Verim yükleniyor mu?",
+        "a": "Hayır. Doğrulama tarayıcınızda yapılır."
+      }
+    ]
+  },
+  "json-to-csv": {
+    "steps": [
+      "JSON yapıştırın veya dosya seçin.",
+      "Ayracı seçin.",
+      "Dönüştürüp CSV'yi kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Nasıl bir girdi beklenir?",
+        "a": "Nesnelerden oluşan bir dizi veya tek bir nesne."
+      },
+      {
+        "q": "İç içe nesneler ne olur?",
+        "a": "address.city gibi sütunlara dönüşür. Diziler JSON metni olarak yazılır."
+      }
+    ]
+  },
+  "json-to-xml": {
+    "steps": [
+      "JSON'u yapıştırın.",
+      "Kök öğe adını ve çıktı biçimini ayarlayın.",
+      "Dönüştürüp kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Kök öğe neden gerekli?",
+        "a": "Bir XML belgesinin tam olarak bir üst öğesi olur."
+      },
+      {
+        "q": "Her anahtar XML etiketi olabilir mi?",
+        "a": "XML adları boşluk içeremez ve rakamla başlayamaz; böyle anahtarları önce yeniden adlandırın."
+      }
+    ]
+  },
+  "json-to-yaml": {
+    "steps": [
+      "JSON'u yapıştırın.",
+      "Girintiyi ve satır genişliğini seçin.",
+      "Dönüştürüp YAML'ı kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Veri kaybı olur mu?",
+        "a": "Hayır. Her JSON değeri YAML ile yazılabilir."
+      },
+      {
+        "q": "Anahtar sırası korunur mu?",
+        "a": "Evet."
+      }
+    ]
+  },
+  "json-validator": {
+    "steps": [
+      "JSON'u yapıştırın.",
+      "Doğrulayın.",
+      "Bildirilen sorunu düzeltin; isterseniz biçimlendirin veya küçültün."
+    ],
+    "faq": [
+      {
+        "q": "Sık JSON hataları nelerdir?",
+        "a": "Sondaki virgüller, tek tırnaklar, tırnaksız anahtarlar ve yorumlar."
+      },
+      {
+        "q": "Şema doğrulamasıyla aynı şey mi?",
+        "a": "Hayır. Bu araç sözdizimini denetler; yapı için şema doğrulayıcıyı kullanın."
+      }
+    ]
+  },
+  "jwt-decoder": {
+    "steps": [
+      "Bir token yapıştırın.",
+      "Çözün.",
+      "Başlık, içerik ve son kullanma bilgisini okuyun."
+    ],
+    "faq": [
+      {
+        "q": "İmza doğrulanıyor mu?",
+        "a": "Hayır. Araç yalnızca token'ı okur; içeriğe güvenilir veri gözüyle bakmayın."
+      },
+      {
+        "q": "JWT'yi herkes okuyabilir mi?",
+        "a": "Evet. İçerik kodlanmıştır, şifrelenmemiştir."
+      },
+      {
+        "q": "Token'ım bir yere gönderiliyor mu?",
+        "a": "Hayır. Tarayıcınızda çözülür."
+      }
+    ]
+  },
+  "jwt-encoder": {
+    "steps": [
+      "Başlık ve içeriği düzenleyin.",
+      "Gizli anahtarı girip HS256, HS384 veya HS512 seçin.",
+      "Token'ı oluşturup kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi algoritmalar destekleniyor?",
+        "a": "HMAC ailesi: HS256, HS384 ve HS512."
+      },
+      {
+        "q": "Gerçek anahtar kullanmalı mıyım?",
+        "a": "İmzalama tarayıcınızda yapılır, yine de çevrim içi araçlarda test anahtarı kullanmak iyi bir alışkanlıktır."
+      }
+    ]
+  },
+  "jwt-expiry-checker": {
+    "steps": [
+      "Bir token yapıştırın.",
+      "Kontrol edin.",
+      "Hâlâ geçerli mi ve ne kadar süresi kaldı görün."
+    ],
+    "faq": [
+      {
+        "q": "Hangi alan kullanılır?",
+        "a": "Saniye cinsinden Unix zamanı olan exp alanı."
+      },
+      {
+        "q": "Süresi dolmamış token geçerli mi demektir?",
+        "a": "Hayır. İmza ve diğer alanlar doğrulanmaz."
+      }
+    ]
+  },
+  "lorem-ipsum": {
+    "steps": [
+      "Paragraf, cümle veya kelime seçin.",
+      "Adedi belirleyin.",
+      "Üretip kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Lorem ipsum nedir?",
+        "a": "Sayfa tasarımını önizlemek için kullanılan, karıştırılmış Latinceden oluşan yer tutucu metindir."
+      },
+      {
+        "q": "Klasik ifadeyle başlayabilir mi?",
+        "a": "Evet, başlangıç seçeneğini açın."
+      }
+    ]
+  },
+  "md5-generator": {
+    "steps": [
+      "Metninizi girin.",
+      "Hash'i oluşturun.",
+      "Kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "MD5 güvenli mi?",
+        "a": "Hayır. Çakışma üretmek pratiktir; yalnızca sağlama toplamı veya eski sistemler için kullanın."
+      },
+      {
+        "q": "MD5 geri çevrilebilir mi?",
+        "a": "Doğrudan değil ama yaygın değerler sorgulanabilir; parolaları asla böyle saklamayın."
+      }
+    ]
+  },
+  "meta-tag-generator": {
+    "steps": [
+      "Başlık, açıklama ve adresleri doldurun.",
+      "Önerilen uzunlukları kontrol edin.",
+      "Etiketleri sayfanızın head bölümüne kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Başlık ve açıklama ne kadar olmalı?",
+        "a": "Yaklaşık 60 ve 160 karakter; uzun metin arama sonuçlarında kesilebilir."
+      },
+      {
+        "q": "Open Graph etiketleri nedir?",
+        "a": "Bağlantı paylaşıldığında görünen başlık, açıklama ve görseli belirler."
+      }
+    ]
+  },
+  "nano-id-generator": {
+    "steps": [
+      "Adet, uzunluk ve alfabeyi seçin.",
+      "Üretin.",
+      "Kimlikleri kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Nano ID'nin UUID'den farkı ne?",
+        "a": "Daha kısa ve adreslerde kullanılabilir; uzunluğunu ve alfabesini belirleyebilirsiniz."
+      },
+      {
+        "q": "Özel alfabe kullanabilir miyim?",
+        "a": "Evet. Küçük alfabede aynı benzersizlik için daha uzun kimlik gerekir."
+      }
+    ]
+  },
+  "password-generator": {
+    "steps": [
+      "Uzunluğu ve karakter türlerini seçin.",
+      "“Oluştur” düğmesine basın.",
+      "Parolayı parola yöneticinize kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Üretilen parola saklanıyor veya bir yere gönderiliyor mu?",
+        "a": "Hayır. Tarayıcınızda üretilir ve kaydedilmez."
+      },
+      {
+        "q": "Parola ne kadar uzun olmalı?",
+        "a": "Uzun olan daha güçlüdür. Çoğu hesap için 16 karakter ve üzeri iyi bir seçimdir."
+      },
+      {
+        "q": "“Benzer karakterleri çıkar” ne yapar?",
+        "a": "l, 1, O ve 0 gibi kolay karıştırılan karakterleri kullanmaz."
+      }
+    ]
+  },
+  "pdf-compressor": {
+    "steps": [
+      "Bir PDF dosyası seçin.",
+      "Yöntemi ve görsel kalitesini belirleyin.",
+      "“Sıkıştır” düğmesine basın, yeni boyutu kontrol edip indirin."
+    ],
+    "faq": [
+      {
+        "q": "İki yöntemin farkı nedir?",
+        "a": "“Metin seçilebilir kalsın” yalnızca içindeki JPEG görselleri küçültür. “Sayfaları görsele çevir” daha fazla küçültebilir ama metin artık seçilemez, aranamaz ve bağlantılar kaybolur."
+      },
+      {
+        "q": "Dosyam neden küçülmedi?",
+        "a": "Ağırlıklı olarak metinden oluşan veya zaten sıkıştırılmış PDF'lerde kazanılacak pek bir şey yoktur. Bu durumda indirme sunulmaz."
+      },
+      {
+        "q": "Belgem yükleniyor mu?",
+        "a": "Hayır. Sıkıştırma tarayıcınızda yapılır."
+      }
+    ]
+  },
+  "pdf-editor": {
+    "steps": [
+      "Bir PDF dosyası açın.",
+      "Metin, imza veya görsel ekleyip sürükleyerek yerleştirin. + ve − ile boyutunu ayarlayın.",
+      "Gerekirse sayfaları döndürün veya silin, ardından yeni PDF'i indirin."
+    ],
+    "faq": [
+      {
+        "q": "PDF'in mevcut yazısını değiştirebilir miyim?",
+        "a": "Hayır. Bu araç sayfaların üzerine yeni içerik ekler; var olanı yeniden yazmaz."
+      },
+      {
+        "q": "İmzamı nasıl eklerim?",
+        "a": "“İmza” düğmesine basıp çizin veya fotoğrafını yükleyin. Kâğıt zemini otomatik temizlenebilir."
+      },
+      {
+        "q": "Bu yasal geçerliliği olan bir e-imza mı?",
+        "a": "Hayır. İmzanızın görselini sayfaya yerleştirir; sertifikaya dayalı dijital imza değildir."
+      },
+      {
+        "q": "Eklenen metin sonradan seçilebilir mi?",
+        "a": "Hayır. Metin görsel olarak eklenir; böylece her dil ve karakter gördüğünüz gibi çıkar."
+      }
+    ]
+  },
+  "pdf-merger": {
+    "steps": [
+      "İki veya daha fazla PDF dosyası seçin ya da kutuya bırakın.",
+      "Sayfa önizlemelerini sürükleyerek veya ok düğmeleriyle sıralayın. İstemediğiniz sayfayı × ile çıkarın.",
+      "“Birleştir ve indir” düğmesiyle tek dosyayı kaydedin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyalarım bir sunucuya yükleniyor mu?",
+        "a": "Hayır. PDF'ler tarayıcınızda okunup birleştirilir, cihazınızdan çıkmaz."
+      },
+      {
+        "q": "Farklı dosyaların sayfalarını karıştırabilir miyim?",
+        "a": "Evet. Sayfalar hangi dosyadan geldiğine bakılmadan istediğiniz sıraya konabilir."
+      },
+      {
+        "q": "Yeni dosyaya taşınmayan bir şey var mı?",
+        "a": "Yer imleri kopyalanmaz. Parola korumalı PDF'ler eklenemez."
+      },
+      {
+        "q": "Boyut sınırı var mı?",
+        "a": "Sabit bir sınır yok; çok büyük dosyalar cihazınızın belleğine bağlıdır."
+      }
+    ]
+  },
+  "pdf-splitter": {
+    "steps": [
+      "Bir PDF dosyası seçin.",
+      "İstediğiniz sayfaları yazın; örneğin 1-3, 5 ya da 8. sayfadan sona kadar için 8-.",
+      "“Ayır ve indir” düğmesiyle yalnızca bu sayfaları içeren yeni PDF'i alın."
+    ],
+    "faq": [
+      {
+        "q": "Ayırırken sırayı değiştirebilir miyim?",
+        "a": "Evet. Sayfalar yazdığınız sırayla gelir; 3, 1 yazarsanız önce 3. sayfa olur."
+      },
+      {
+        "q": "Özgün dosyam değişir mi?",
+        "a": "Hayır. Yeni bir dosya oluşturulur, özgün dosya olduğu gibi kalır."
+      },
+      {
+        "q": "Parola korumalı PDF'i ayırabilir miyim?",
+        "a": "Hayır. Önce dosyayı oluşturan uygulamayla parolayı kaldırın."
+      }
+    ]
+  },
+  "pdf-to-word": {
+    "steps": [
+      "Bir PDF dosyası seçin.",
+      "“Word'e çevir” düğmesine basın.",
+      ".docx dosyasını indirip Word veya uyumlu bir programda düzenleyin."
+    ],
+    "faq": [
+      {
+        "q": "Sayfa düzeni aynı kalır mı?",
+        "a": "Hayır. Yalnızca metin paragraflar halinde aktarılır. Sütunlar, tablolar, görseller ve yazı tipleri korunmaz."
+      },
+      {
+        "q": "Neden metin bulunamıyor?",
+        "a": "Taranmış belgeler sayfaların fotoğrafıdır. Okumak için OCR gerekir; bu araç OCR yapmaz."
+      },
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dönüştürme tarayıcınızda yapılır."
+      }
+    ]
+  },
+  "port-number-reference": {
+    "steps": [
+      "Port numarası veya servis adı arayın.",
+      "Aralığa veya protokole göre süzün.",
+      "Açıklamayı okuyun."
+    ],
+    "faq": [
+      {
+        "q": "İyi bilinen portlar hangileri?",
+        "a": "HTTP ve SSH gibi yaygın servislere ayrılmış 0–1023 arası portlar."
+      },
+      {
+        "q": "Bu araç portlarımı tarar mı?",
+        "a": "Hayır. Yalnızca bir başvuru listesidir."
+      }
+    ]
+  },
+  "qr-generator": {
+    "steps": [
+      "Kodun içeriğini seçin: bağlantı, metin, Wi-Fi, e-posta, telefon, SMS veya kişi kartı.",
+      "Alanları doldurup “Oluştur” düğmesine basın.",
+      "Kodu PNG, SVG veya PDF olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Bu QR kodların süresi dolar mı?",
+        "a": "Hayır. İçerik kodun kendisinde durur; çalışmayı bırakabilecek bir yönlendirme servisi yoktur."
+      },
+      {
+        "q": "Hata düzeltme ne demek?",
+        "a": "Yüksek seviyeler, kodun bir kısmı zarar görse veya kapansa da okunmasını sağlar; buna karşılık desen sıklaşır."
+      },
+      {
+        "q": "Wi-Fi QR kodunu paylaşmak güvenli mi?",
+        "a": "Kodu okutan herkes ağ parolasını görebilir; yalnızca ağınıza girmesini istediklerinizle paylaşın."
+      },
+      {
+        "q": "Baskı için hangi biçim iyi?",
+        "a": "SVG ve PDF vektöreldir, her boyutta net kalır."
+      }
+    ]
+  },
+  "qr-reader": {
+    "steps": [
+      "Görsel seçin, sürükleyin veya ekran görüntüsü yapıştırın.",
+      "Kod otomatik okunur.",
+      "Sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Kamerayla tarayabilir miyim?",
+        "a": "Hayır. Araç görsel dosyası okur; basılı kodları telefon kamerasıyla okutabilirsiniz."
+      },
+      {
+        "q": "Görsel yükleniyor mu?",
+        "a": "Hayır. Tarayıcınızda okunur."
+      },
+      {
+        "q": "Bağlantıyı açmak güvenli mi?",
+        "a": "Önce adresi kontrol edin; QR kod her yere yönlendirebilir."
+      }
+    ]
+  },
+  "random-string": {
+    "steps": [
+      "Uzunluğu ve adedi ayarlayın.",
+      "Karakter türlerini seçin veya kendi karakterlerinizi yazın.",
+      "Üretip kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Token olarak kullanılacak kadar rastgele mi?",
+        "a": "Tarayıcınızın kriptografik rastgele sayı üreteci kullanılır."
+      },
+      {
+        "q": "Yalnızca belirli karakterleri kullanabilir miyim?",
+        "a": "Evet, özel karakter alanına yazın."
+      }
+    ]
+  },
+  "regex-cheat-sheet": {
+    "steps": [
+      "Bir sembol veya konu arayın.",
+      "Kategoriye göre süzün.",
+      "Örnekleri kendi desenlerinizde kullanın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi regex sözdizimini anlatıyor?",
+        "a": "JavaScript düzenli ifadelerini."
+      },
+      {
+        "q": "Bir deseni nerede deneyebilirim?",
+        "a": "Sitedeki Regex Test Aracı'nda."
+      }
+    ]
+  },
+  "regex-generator": {
+    "steps": [
+      "Yaygın bir desen türü seçin.",
+      "Seçenekleri ve bayrakları ayarlayın.",
+      "Üretip metninizde deneyin ve kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Tek desen e-posta veya URL'yi tam doğrular mı?",
+        "a": "Hiçbir desen her geçerli durumu kapsamaz. Bunları pratik başlangıç sayın ve test edin."
+      },
+      {
+        "q": "Hangi sözdizimi üretiliyor?",
+        "a": "JavaScript düzenli ifadeleri."
+      }
+    ]
+  },
+  "regex-replace-tester": {
+    "steps": [
+      "Deseni ve bayrakları girin.",
+      "Yerine yazılacak metni ve asıl metni girin.",
+      "Değiştirip sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Yakalanan grupları nasıl kullanırım?",
+        "a": "Değiştirme metnine $1, $2 gibi yazın."
+      },
+      {
+        "q": "Neden yalnızca ilk eşleşme değişiyor?",
+        "a": "Global bayrağını açın."
+      }
+    ]
+  },
+  "regex-tester": {
+    "steps": [
+      "Bir desen yazın.",
+      "Gerekli bayrakları açın veya kapatın.",
+      "Test metnini yazın; eşleşmeler vurgulanır."
+    ],
+    "faq": [
+      {
+        "q": "Hangi regex sözdizimi kullanılıyor?",
+        "a": "Tarayıcınızın çalıştırdığı JavaScript düzenli ifadeleri. Başka dillerin bazı yapıları farklı davranır."
+      },
+      {
+        "q": "Bayraklar ne anlama geliyor?",
+        "a": "g tüm eşleşmeleri bulur, i büyük/küçük harfi yok sayar, m ile ^ ve $ satır bazında çalışır, s noktanın satır sonlarıyla eşleşmesini sağlar."
+      },
+      {
+        "q": "Metnim bir yere gönderiliyor mu?",
+        "a": "Hayır. Eşleştirme tarayıcınızda yapılır."
+      }
+    ]
+  },
+  "remove-duplicate-lines": {
+    "steps": [
+      "Listenizi yapıştırın.",
+      "Harf duyarlılığı, kırpma ve sıralama seçeneklerini belirleyin.",
+      "Yinelenenleri silip kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi kopya kalır?",
+        "a": "İlk geçen satır."
+      },
+      {
+        "q": "Benzer satırlar neden silinmiyor?",
+        "a": "İlgili seçenekler ayarlanmadıkça büyük harf ve boşluk farkları sayılır."
+      }
+    ]
+  },
+  "rest-request-builder": {
+    "steps": [
+      "Yöntemi seçip adresi girin.",
+      "Parametre, başlık ve gövde ekleyin.",
+      "Gönderip yanıtı okuyun."
+    ],
+    "faq": [
+      {
+        "q": "İstek neden ağ hatası veriyor?",
+        "a": "API'nin tarayıcı isteklerine izin vermesi gerekir (CORS). Aksi halde curl veya masaüstü istemcisi kullanın."
+      },
+      {
+        "q": "İstek nereden gönderiliyor?",
+        "a": "Doğrudan tarayıcınızdan yazdığınız adrese."
+      }
+    ]
+  },
+  "reverse-text": {
+    "steps": [
+      "Metni yapıştırın.",
+      "Neyin ters çevrileceğini seçin.",
+      "Sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Seçenekler neler?",
+        "a": "Metnin tamamını ters çevirebilir veya kelime, satır ya da karakter bazında çalışabilirsiniz."
+      },
+      {
+        "q": "Emojiler bozulur mu?",
+        "a": "Hayır. Birleşik karakterler bir arada tutulur."
+      }
+    ]
+  },
+  "sha1-generator": {
+    "steps": [
+      "Metninizi girin.",
+      "Hash'i oluşturun.",
+      "Kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "SHA-1 hâlâ güvenli mi?",
+        "a": "Güvenlik için hayır. SHA-256 veya daha güçlüsünü kullanın; SHA-1 eski sistemlerde sağlama için kalmıştır."
+      },
+      {
+        "q": "Metnim yükleniyor mu?",
+        "a": "Hayır. Tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "sha256-generator": {
+    "steps": [
+      "Metninizi girin.",
+      "Hash'i oluşturun.",
+      "Kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "SHA-256 nerede kullanılır?",
+        "a": "Dosya bütünlüğü, dijital imzalar ve pek çok güvenlik protokolünde."
+      },
+      {
+        "q": "Parolaları bununla özetlemeli miyim?",
+        "a": "Tek başına hayır. BCrypt gibi yavaş bir parola özeti kullanın."
+      },
+      {
+        "q": "Hash çözülebilir mi?",
+        "a": "Hayır. Özetleme tek yönlüdür."
+      }
+    ]
+  },
+  "sha512-generator": {
+    "steps": [
+      "Metninizi girin.",
+      "Hash'i oluşturun.",
+      "Kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "SHA-512'nin SHA-256'dan farkı ne?",
+        "a": "İki kat uzun, 512 bitlik özet üretir ve 64 bit işlemcilerde daha hızlı olabilir."
+      },
+      {
+        "q": "Aynı girdi hep aynı hash mi olur?",
+        "a": "Evet. Tek karakterlik değişiklik bile bambaşka bir sonuç verir."
+      }
+    ]
+  },
+  "sitemap-generator": {
+    "steps": [
+      "Adresleri her satıra bir tane yapıştırın.",
+      "İsterseniz tarih ekleyin.",
+      "Oluşturup sitemap.xml dosyasını kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sitemi tarar mı?",
+        "a": "Hayır. Dosyayı verdiğiniz adreslerden oluşturur."
+      },
+      {
+        "q": "Hatalı veya yinelenen satırlar ne olur?",
+        "a": "Yinelenenler birleştirilir, geçersiz adresler ayrıca gösterilir."
+      },
+      {
+        "q": "Dosyayı nereye koymalıyım?",
+        "a": "Genellikle sitenin kök dizinine; ardından Google Search Console'da gönderin."
+      }
+    ]
+  },
+  "sort-lines": {
+    "steps": [
+      "Satırlarınızı yapıştırın.",
+      "Alfabetik, uzunluk, sayısal veya rastgele sırayı seçin.",
+      "Sıralayıp kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Yinelenenleri de silebilir miyim?",
+        "a": "Evet, yinelenenler seçeneğini kullanın."
+      },
+      {
+        "q": "Sayısal sıralamanın farkı ne?",
+        "a": "Sayıları değerine göre karşılaştırır; 2, 10'dan önce gelir."
+      }
+    ]
+  },
+  "sql-formatter": {
+    "steps": [
+      "Sorgunuzu yapıştırın.",
+      "Lehçeyi, anahtar kelime harfini ve girintiyi seçin.",
+      "Biçimlendirip kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sorgumu çalıştırır mı?",
+        "a": "Hayır. Yalnızca metni yeniden biçimlendirir."
+      },
+      {
+        "q": "Lehçe neden seçilir?",
+        "a": "Her veritabanının kendi sözdizimi vardır; doğru seçim daha iyi sonuç verir."
+      }
+    ]
+  },
+  "sql-minifier": {
+    "steps": [
+      "SQL'inizi yapıştırın.",
+      "Küçültün.",
+      "Sonucu kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Neler silinir?",
+        "a": "Yorumlar ve fazla boşluklar."
+      },
+      {
+        "q": "Metin değerleri değişir mi?",
+        "a": "Hayır. Tırnak içindeki metinlere dokunulmaz."
+      }
+    ]
+  },
+  "subnet-calculator": {
+    "steps": [
+      "Bir IPv4 adresi girin.",
+      "Önek, ağ maskesi veya host modunu seçip değeri yazın.",
+      "Hesaplayıp alt ağ ayrıntılarını okuyun."
+    ],
+    "faq": [
+      {
+        "q": "Ağ maskesi nedir?",
+        "a": "255.255.255.0 gibi, adresin ağ kısmını host kısmından ayıran değerdir."
+      },
+      {
+        "q": "/24 ağa kaç host sığar?",
+        "a": "254 kullanılabilir adres."
+      }
+    ]
+  },
+  "text-diff": {
+    "steps": [
+      "İki metni yapıştırın.",
+      "Satır, kelime veya karakter bazında karşılaştırın.",
+      "Farkları inceleyip sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi modu seçmeliyim?",
+        "a": "Kod ve listeler için satır, düz yazı için kelime, küçük düzeltmeler için karakter."
+      },
+      {
+        "q": "Boyut sınırı var mı?",
+        "a": "Farkı çok olan çok büyük metinler karşılaştırılamaz."
+      }
+    ]
+  },
+  "timestamp-generator": {
+    "steps": [
+      "Saat dilimini seçin.",
+      "Üretin veya canlı modu kullanın.",
+      "İstediğiniz biçimi kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi biçimler var?",
+        "a": "Unix saniye, milisaniye, ISO 8601, UTC, yerel saat, RFC 3339 ve RFC 2822."
+      },
+      {
+        "q": "Yaz saati uygulaması dikkate alınır mı?",
+        "a": "Hayır. Listede sabit UTC farkları kullanılır."
+      }
+    ]
+  },
+  "timezone-converter": {
+    "steps": [
+      "Tarih ve saati seçin; şimdiki zaman için boş bırakın.",
+      "Kaynak ve hedef dilimi seçin.",
+      "Sonucu okuyup kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Yaz saati hesaba katılır mı?",
+        "a": "Evet, seçilen tarihe göre."
+      },
+      {
+        "q": "Fark neden tarihe göre değişiyor?",
+        "a": "Pek çok bölge yıl içinde saatini ileri geri alır."
+      }
+    ]
+  },
+  "unicode-decode": {
+    "steps": [
+      "\\u0041 gibi kaçışlı metni yapıştırın.",
+      "Çözün.",
+      "Okunabilir metni kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi gösterimler anlaşılır?",
+        "a": "\\uXXXX, U+XXXX ve sayısal HTML başvuruları."
+      },
+      {
+        "q": "Emojiler destekleniyor mu?",
+        "a": "Evet."
+      }
+    ]
+  },
+  "unicode-encode": {
+    "steps": [
+      "Metni yapıştırın.",
+      "Bir gösterim seçip kodlayın.",
+      "Sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Ne zaman işe yarar?",
+        "a": "Bir sistem yalnızca düz ASCII kabul ettiğinde veya karakterlerin kod noktalarını görmek istediğinizde."
+      },
+      {
+        "q": "Hangi gösterimi seçmeliyim?",
+        "a": "JavaScript ve JSON için \\uXXXX, belgeler için U+XXXX, HTML için sayısal başvurular."
+      }
+    ]
+  },
+  "unix-timestamp-converter": {
+    "steps": [
+      "Dönüştürme yönünü seçin.",
+      "Zaman damgası veya tarih girin.",
+      "Dönüştürülen değeri kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Unix zaman damgası nedir?",
+        "a": "1 Ocak 1970 UTC'den bu yana geçen saniye sayısıdır."
+      },
+      {
+        "q": "Milisaniye girebilir miyim?",
+        "a": "Dönüştürücü saniye bekler. Milisaniye değerini önce 1000'e bölün."
+      }
+    ]
+  },
+  "url-decode": {
+    "steps": [
+      "Kodlanmış adresi veya metni yapıştırın.",
+      "Parça veya tam adres modunu seçin.",
+      "Çözüp kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "%20 ne demek?",
+        "a": "Kodlanmış boşluk karakteridir."
+      },
+      {
+        "q": "Neden hata alıyorum?",
+        "a": "Ardından iki onaltılık rakam gelmeyen % geçerli bir kodlama değildir."
+      }
+    ]
+  },
+  "url-encode": {
+    "steps": [
+      "Adresi veya metni yapıştırın.",
+      "Parça veya tam adres modunu seçin.",
+      "Kodlayıp kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi modu kullanmalıyım?",
+        "a": "Sorgu parametresi gibi tek bir değer için parça; : / ? ve & korunacaksa tam adres."
+      },
+      {
+        "q": "Adresler neden kodlanır?",
+        "a": "Boşluk ve pek çok sembol adreslerde olduğu gibi kullanılamaz."
+      }
+    ]
+  },
+  "user-agent-parser": {
+    "steps": [
+      "User agent metnini yapıştırın veya mevcut tarayıcınızı kullanın.",
+      "Çözümleyin.",
+      "Tarayıcı, sistem ve cihaz bilgisini okuyun."
+    ],
+    "faq": [
+      {
+        "q": "Sonuç her zaman doğru mu?",
+        "a": "Her zaman değil. Tarayıcılar sadeleştirilmiş veya değiştirilmiş metin gönderebilir."
+      },
+      {
+        "q": "Bilgim saklanıyor mu?",
+        "a": "Hayır. Tarayıcınızda okunur."
+      }
+    ]
+  },
+  "uuid-generator": {
+    "steps": [
+      "Kaç UUID istediğinizi ve harf biçimini seçin.",
+      "Üret düğmesine basın.",
+      "Tek bir değeri veya tüm listeyi kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Hangi UUID sürümü üretiliyor?",
+        "a": "Rastgele olan 4. sürüm."
+      },
+      {
+        "q": "İki UUID aynı olabilir mi?",
+        "a": "Kuramsal olarak mümkündür ama uygulamada yok sayılacak kadar düşük bir olasılıktır."
+      },
+      {
+        "q": "Güvenli biçimde mi üretiliyor?",
+        "a": "Evet. Tarayıcının kriptografik rastgele sayı üretecinden gelir."
+      }
+    ]
+  },
+  "webp-converter": {
+    "steps": [
+      "PNG, JPG veya başka bir görsel seçin.",
+      "Kaliteyi ayarlayın.",
+      "“WebP'ye çevir” düğmesine basıp dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Neden WebP?",
+        "a": "Benzer kalitede genellikle JPG veya PNG'den küçüktür; web sayfaları daha hızlı açılır."
+      },
+      {
+        "q": "Saydamlık korunur mu?",
+        "a": "Evet, WebP saydam alanları destekler."
+      },
+      {
+        "q": "Tarayıcım neden bu biçimde kaydedemiyor?",
+        "a": "Bazı tarayıcılar WebP dosyası oluşturamaz. Güncel Chrome, Edge veya Firefox deneyin."
+      }
+    ]
+  },
+  "word-counter": {
+    "steps": [
+      "Metni yazın veya yapıştırın.",
+      "Sayılar yazdıkça güncellenir.",
+      "Gerekirse istatistikleri kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Neler sayılıyor?",
+        "a": "Kelimeler, boşluklu ve boşluksuz karakterler, cümleler, paragraflar ve kelimelerin geçme sıklığı."
+      },
+      {
+        "q": "Türkçe metinlerde çalışır mı?",
+        "a": "Evet. Kelimeler tarayıcının dile duyarlı ayırıcısıyla bölünür."
+      },
+      {
+        "q": "Metnim saklanıyor mu?",
+        "a": "Hayır. Tarayıcınızda kalır."
+      }
+    ]
+  },
+  "xml-to-json": {
+    "steps": [
+      "XML'i yapıştırın.",
+      "Girintiyi seçin.",
+      "Dönüştürüp kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Öznitelikler ne olur?",
+        "a": "Alt öğelerden ayırt edilsin diye bir önekle korunur."
+      },
+      {
+        "q": "XML'im neden reddediliyor?",
+        "a": "Düzgün biçimli olmalı: tek kök öğe ve doğru kapatılmış etiketler."
+      }
+    ]
+  },
+  "yaml-to-json": {
+    "steps": [
+      "YAML'ı yapıştırın.",
+      "Girintiyi seçin.",
+      "Dönüştürüp JSON'u kopyalayın veya indirin."
+    ],
+    "faq": [
+      {
+        "q": "Yorumlar korunur mu?",
+        "a": "Hayır. JSON'da yorum yoktur."
+      },
+      {
+        "q": "Birden fazla belgeyi birlikte dönüştürebilir miyim?",
+        "a": "Hayır. Her seferinde tek YAML belgesi dönüştürün."
+      }
+    ]
+  },
+  "image-converter": {
+    "steps": [
+      "Bir veya birden çok görsel seçin ya da kutuya bırakın.",
+      "JPG, PNG veya WebP seçin; görünüyorsa kaliteyi ayarlayın.",
+      "Dönüştür'e basın, dosyaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Görsellerim yükleniyor mu?",
+        "a": "Hayır. Dönüştürme tarayıcınızda yapılır, dosyalar cihazınızda kalır."
+      },
+      {
+        "q": "Hangi dosyaları dönüştürebilirim?",
+        "a": "Tarayıcınızın açabildiği her görseli: JPG, PNG, WebP, GIF, BMP, SVG gibi. HEIC fotoğraflar yalnızca bazı tarayıcılarda açılır."
+      },
+      {
+        "q": "JPG'de saydamlık ne olur?",
+        "a": "JPG saydamlık tutmaz, saydam alanlar beyaz olur. Korumak için PNG veya WebP seçin."
+      }
+    ]
+  },
+  "image-to-pdf": {
+    "steps": [
+      "Görselleri seçin ya da kutuya bırakın.",
+      "Oklarla sıralayın ve sayfa boyutunu seçin.",
+      "PDF oluştur'a basarak dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Fotoğraflarım yükleniyor mu?",
+        "a": "Hayır. PDF tarayıcınızda oluşturulur."
+      },
+      {
+        "q": "PDF kaç sayfa olur?",
+        "a": "Her görsel bir sayfa olur, sıra listede göründüğü gibidir."
+      },
+      {
+        "q": "Sayfa görselle aynı boyutta olabilir mi?",
+        "a": "Evet. Kenar boşluğu olmaması için Görselle aynı boyut'u seçin."
+      }
+    ]
+  },
+  "pdf-to-image": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "JPG veya PNG ve bir çözünürlük seçin.",
+      "Görsele dönüştür'e basın; sayfaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "PDF'im yükleniyor mu?",
+        "a": "Hayır. Sayfalar tarayıcınızda çizilir."
+      },
+      {
+        "q": "Hangi çözünürlüğü seçmeliyim?",
+        "a": "Ekran için 144 DPI yeterlidir. Baskı veya küçük yazı için 216 DPI seçin."
+      },
+      {
+        "q": "Parolalı PDF açılır mı?",
+        "a": "Hayır. Önce parolayı kaldırın."
+      }
+    ]
+  },
+  "slugify": {
+    "steps": [
+      "Her satıra bir başlık yazın.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Türkçe harfler ne olur?",
+        "a": "Sadeleştirilir: ş → s, ı → i, ğ → g."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "text-to-binary": {
+    "steps": [
+      "Yönü seçin; metni ya da bitleri girin.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Hangi kodlama kullanılıyor?",
+        "a": "UTF-8. Bu yüzden bir karakter birden fazla 8 bitlik grup tutabilir."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "nato-alphabet": {
+    "steps": [
+      "Kelimeyi ya da kodu yazın.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Ne işe yarar?",
+        "a": "Telefonda veya telsizde isim ve kodları anlaşılır biçimde hecelemeye."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "roman-numeral-converter": {
+    "steps": [
+      "Bir sayı ya da Roma rakamı girin.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Hangi aralık destekleniyor?",
+        "a": "1 (I) ile 3999 (MMMCMXCIX) arası."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "number-base-converter": {
+    "steps": [
+      "Sayıyı girin; onaltılık, ikilik, sekizlik için 0x, 0b, 0o kullanın.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Büyük sayılar doğru mu çevrilir?",
+        "a": "Evet. Her uzunluktaki tam sayı yuvarlanmadan çevrilir."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "color-converter": {
+    "steps": [
+      "#3b82f6, rgb(59, 130, 246) ya da hsl(217, 91%, 60%) gibi bir renk girin.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Saydamlık destekleniyor mu?",
+        "a": "Hayır. Yalnızca opak renkler çevrilir."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "url-parser": {
+    "steps": [
+      "https:// ile birlikte adresin tamamını yapıştırın.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Bağlantı açılıyor mu?",
+        "a": "Hayır. Yalnızca metin parçalanır, istek gönderilmez."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "chmod-calculator": {
+    "steps": [
+      "755 gibi üç rakam ya da rwxr-xr-x gibi dokuz karakter girin.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "755 ne demek?",
+        "a": "Sahibi okur, yazar, çalıştırır; grup ve diğerleri okur ve çalıştırır."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "basic-auth-generator": {
+    "steps": [
+      "Değeri kullanıcı:parola biçiminde girin.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Basic auth şifreli mi?",
+        "a": "Hayır. Yalnızca Base64'tür; HTTPS üzerinden kullanın."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "text-encryption": {
+    "steps": [
+      "Şifrele ya da Çöz'ü seçip parolayı girin.",
+      "Metni sola yapıştırın.",
+      "Sonucu kopyalayın, parolayı ayrı bir yoldan paylaşın."
+    ],
+    "faq": [
+      {
+        "q": "Unutulan parola geri alınabilir mi?",
+        "a": "Hayır. Parola olmadan metin çözülemez."
+      },
+      {
+        "q": "Çıktıyı başka araçlar çözebilir mi?",
+        "a": "Biçim bu araca özgüdür: tuz, IV ve şifreli veri Base64 olarak yazılır."
+      }
+    ]
+  },
+  "markdown-to-html": {
+    "steps": [
+      "Markdown metnini sola yapıştırın.",
+      "Sonuç siz yazdıkça sağda görünür.",
+      "Sonucu kopyalayın ya da dosya olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "HTML temizleniyor mu?",
+        "a": "Hayır. Kod olarak gösterilir; güvenmediğiniz metni yayınlamadan önce denetleyin."
+      },
+      {
+        "q": "Verim bir yere gönderiliyor mu?",
+        "a": "Hayır. Her şey tarayıcınızda hesaplanır."
+      }
+    ]
+  },
+  "otp-generator": {
+    "steps": [
+      "Base32 gizli anahtarı sola yapıştırın.",
+      "6 haneli kod sağda görünür ve 30 saniyede bir yenilenir.",
+      "Süre dolmadan kodu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Anahtarım saklanıyor mu?",
+        "a": "Hayır. Yalnızca bu sayfada durur, kapatınca silinir."
+      },
+      {
+        "q": "Kod neden kabul edilmiyor?",
+        "a": "Cihazınızın saatinin doğru olduğunu kontrol edin."
+      }
+    ]
+  },
+  "ulid-generator": {
+    "steps": [
+      "Kaç ULID istediğinizi seçin.",
+      "Üret'e basın.",
+      "Listeyi kopyalayın ya da indirin."
+    ],
+    "faq": [
+      {
+        "q": "ULID'in UUID'den farkı ne?",
+        "a": "ULID zaman damgasıyla başlar; değerler oluşturulma sırasına dizilir."
+      },
+      {
+        "q": "Değerler rastgele mi?",
+        "a": "Evet. Tarayıcınızın kriptografik rastgele üreteci kullanılır."
+      }
+    ]
+  },
+  "token-generator": {
+    "steps": [
+      "Kaç token istediğinizi seçin.",
+      "Üret'e basın.",
+      "Listeyi kopyalayın ya da indirin."
+    ],
+    "faq": [
+      {
+        "q": "Token ne kadar uzun?",
+        "a": "64 onaltılık karakter, yani 256 bit."
+      },
+      {
+        "q": "Değerler rastgele mi?",
+        "a": "Evet. Tarayıcınızın kriptografik rastgele üreteci kullanılır."
+      }
+    ]
+  },
+  "mac-address-generator": {
+    "steps": [
+      "Kaç adres istediğinizi seçin.",
+      "Üret'e basın.",
+      "Listeyi kopyalayın ya da indirin."
+    ],
+    "faq": [
+      {
+        "q": "Gerçek cihazlarla çakışır mı?",
+        "a": "Adresler yerel yönetimli olarak işaretlidir, üretici aralığı kullanmaz."
+      },
+      {
+        "q": "Değerler rastgele mi?",
+        "a": "Evet. Tarayıcınızın kriptografik rastgele üreteci kullanılır."
+      }
+    ]
+  },
+  "random-port-generator": {
+    "steps": [
+      "Kaç port istediğinizi seçin.",
+      "Üret'e basın.",
+      "Listeyi kopyalayın ya da indirin."
+    ],
+    "faq": [
+      {
+        "q": "Port boş mu?",
+        "a": "Garanti değil. Bilgisayarınızda kullanılmadığını kontrol edin."
+      },
+      {
+        "q": "Değerler rastgele mi?",
+        "a": "Evet. Tarayıcınızın kriptografik rastgele üreteci kullanılır."
+      }
+    ]
+  },
+  "rsa-key-generator": {
+    "steps": [
+      "Anahtar boyutunu seçin.",
+      "Üret'e basıp kısa bir süre bekleyin.",
+      "Anahtarları kopyalayın ya da indirin; özel anahtarı güvende tutun."
+    ],
+    "faq": [
+      {
+        "q": "Özel anahtar bir yere gönderiliyor mu?",
+        "a": "Hayır. Cihazınızda üretilir ve cihazdan çıkmaz."
+      },
+      {
+        "q": "Hangi biçimler kullanılıyor?",
+        "a": "Açık anahtar için SPKI, özel anahtar için PKCS#8."
+      }
+    ]
+  },
+  "file-hash-checker": {
+    "steps": [
+      "Dosyayı seçin ya da kutuya bırakın.",
+      "Özet değerlerinin görünmesini bekleyin.",
+      "Kaynağın yayınladığı değerle karşılaştırın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Hangi özeti kullanmalıyım?",
+        "a": "SHA-256 veya SHA-512'yi tercih edin; MD5 ve SHA-1 yalnızca kazara bozulmayı gösterir."
+      }
+    ]
+  },
+  "zip-creator": {
+    "steps": [
+      "Dosyalarınızı ekleyin.",
+      "İstemediklerinizi çıkarın.",
+      "ZIP oluştur'a basarak arşivi indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Dosyalar sıkıştırılıyor mu?",
+        "a": "Hayır. Oldukları gibi saklanır; hızlıdır ve fotoğraf, video için uygundur."
+      }
+    ]
+  },
+  "zip-extractor": {
+    "steps": [
+      "ZIP dosyasını seçin ya da kutuya bırakın.",
+      "Dosya listesine bakın.",
+      "İhtiyacınız olanları indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Parolalı ZIP açılır mı?",
+        "a": "Hayır. Şifreli arşivler desteklenmez."
+      }
+    ]
+  },
+  "crop-image": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "Resim üzerinde sürükleyerek alanı seçin ya da değerleri yazın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Kalite kaybı olur mu?",
+        "a": "PNG kayıpsız kalır; JPG ve WebP yüksek kalitede yeniden kaydedilir."
+      }
+    ]
+  },
+  "rotate-image": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "Düğmelerle döndürün ya da aynalayın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "İstediğim açıyla döndürebilir miyim?",
+        "a": "Yalnızca 90 derecelik adımlarla."
+      }
+    ]
+  },
+  "watermark-image": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "Yazınızı girin; konum, boyut ve saydamlığı ayarlayın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Filigran sonradan kaldırılabilir mi?",
+        "a": "Kaydedilen resmin parçası olur. Özgün dosyanızı saklayın."
+      }
+    ]
+  },
+  "combine-images": {
+    "steps": [
+      "İki veya daha çok görsel ekleyin.",
+      "Yönü ve boşluğu seçin.",
+      "Birleşen PNG'yi indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Boyutlar farklıysa?",
+        "a": "Hizalanmaları için en küçük genişliğe ya da yüksekliğe ölçeklenirler."
+      }
+    ]
+  },
+  "image-to-base64": {
+    "steps": [
+      "Bir görsel seçin.",
+      "Data URL'nin oluşmasını bekleyin.",
+      "Kopyala'ya basıp kodunuza yapıştırın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Ne zaman kullanılmalı?",
+        "a": "Küçük simgelerde. Büyük resimler sayfayı ağırlaştırır."
+      }
+    ]
+  },
+  "image-color-picker": {
+    "steps": [
+      "Bir görsel seçin.",
+      "İstediğiniz noktaya tıklayın.",
+      "HEX, RGB veya HSL değerini kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Renk neden biraz farklı?",
+        "a": "JPG sıkıştırması komşu pikselleri değiştirebilir."
+      }
+    ]
+  },
+  "favicon-generator": {
+    "steps": [
+      "Mümkünse en az 512 piksellik kare bir logo seçin.",
+      "Favicon oluştur'a basın.",
+      "ZIP'i açıp dosyaları sitenize kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "ZIP içinde ne var?",
+        "a": "favicon.ico ile 16, 32, 48, 180, 192 ve 512 piksellik PNG simgeler."
+      }
+    ]
+  },
+  "compress-image-to-100kb": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "100 KB'yi koruyun ya da başka bir sınır yazıp Sıkıştır'a basın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sonuç hangi biçimde?",
+        "a": "JPG. Saydam alanlar beyaz olur."
+      },
+      {
+        "q": "Resim neden küçüldü?",
+        "a": "Çok büyük fotoğraflar epey küçültülür; yazıların okunduğunu kontrol edin."
+      }
+    ]
+  },
+  "compress-image-to-200kb": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "200 KB'yi koruyun ya da başka bir sınır yazıp Sıkıştır'a basın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sonuç hangi biçimde?",
+        "a": "JPG. Saydam alanlar beyaz olur."
+      },
+      {
+        "q": "Vesikalık 200 KB'de net kalır mı?",
+        "a": "Evet, vesikalık bir fotoğrafta fark genelde azdır."
+      }
+    ]
+  },
+  "compress-image-to-500kb": {
+    "steps": [
+      "Bir görsel seçin ya da kutuya bırakın.",
+      "500 KB'yi koruyun ya da başka bir sınır yazıp Sıkıştır'a basın.",
+      "Sonucu indirin."
+    ],
+    "faq": [
+      {
+        "q": "Sonuç hangi biçimde?",
+        "a": "JPG. Saydam alanlar beyaz olur."
+      },
+      {
+        "q": "500 KB web için uygun mu?",
+        "a": "Evet. Çoğu fotoğraf bu boyutta ayrıntısını korur."
+      }
+    ]
+  },
+  "png-to-jpg": {
+    "steps": [
+      "PNG dosyalarınızı ekleyin.",
+      "JPG seçiliyken Dönüştür'e basın.",
+      "Dosyaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Dosya küçülür mü?",
+        "a": "Fotoğraflarda genelde evet; keskin yazılı ekran görüntüleri yumuşayabilir."
+      }
+    ]
+  },
+  "jpg-to-png": {
+    "steps": [
+      "JPG dosyalarınızı ekleyin.",
+      "PNG seçiliyken Dönüştür'e basın.",
+      "Dosyaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "PNG kaliteyi artırır mı?",
+        "a": "Hayır. Mevcut kaliteyi ek kayıpsız korur; dosya genelde büyür."
+      }
+    ]
+  },
+  "webp-to-jpg": {
+    "steps": [
+      "WebP dosyalarınızı ekleyin.",
+      "JPG seçiliyken Dönüştür'e basın.",
+      "Dosyaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "WebP neden JPG'ye çevrilir?",
+        "a": "Bazı eski programlar ve formlar WebP kabul etmez."
+      }
+    ]
+  },
+  "webp-to-png": {
+    "steps": [
+      "WebP dosyalarınızı ekleyin.",
+      "PNG seçiliyken Dönüştür'e basın.",
+      "Dosyaları tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Saydamlık korunur mu?",
+        "a": "Evet. PNG saydam alanları korur."
+      }
+    ]
+  },
+  "rotate-pdf": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "Açıyı seçin; tüm sayfalar için sayfa kutusunu boş bırakın.",
+      "Uygula'ya basarak yeni dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Sayfaları nasıl seçerim?",
+        "a": "1-3, 5 gibi bir aralık yazın."
+      }
+    ]
+  },
+  "delete-pdf-pages": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "Silinecek sayfaları yazın, ör. 2, 4-6.",
+      "Uygula'ya basarak yeni dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Silinen sayfalar gerçekten gider mi?",
+        "a": "Kalan sayfalar yeni dosyaya kopyalanır; silinenler dosyada bulunmaz."
+      }
+    ]
+  },
+  "pdf-page-numbers": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "Numaraların yerini seçin.",
+      "Uygula'ya basarak yeni dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Numaralar nasıl görünür?",
+        "a": "Sayfa ve toplam birlikte, örneğin 3 / 12."
+      }
+    ]
+  },
+  "watermark-pdf": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "Filigran yazısını girin, saydamlığını ayarlayın.",
+      "Uygula'ya basarak yeni dosyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Filigran güvenlik sağlar mı?",
+        "a": "Hayır. Kopyalamayı caydırır ama PDF düzenleyicilerle kaldırılabilir."
+      }
+    ]
+  },
+  "pdf-to-text": {
+    "steps": [
+      "Bir PDF seçin ya da kutuya bırakın.",
+      "Metni çıkar'a basın.",
+      "Okuyun ya da TXT dosyasını indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Taranmış PDF okunur mu?",
+        "a": "Hayır. Taranmış sayfalar resimdir, OCR gerekir."
+      }
+    ]
+  },
+  "sign-pdf": {
+    "steps": [
+      "Bir PDF seçin.",
+      "İmzanızı çizin ya da fotoğrafını yükleyip sayfaya yerleştirin.",
+      "İmzalı PDF'i kaydedin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Bu nitelikli e-imza mı?",
+        "a": "Hayır. İmzanızın görselini yerleştirir; yasal nitelikli elektronik imza değildir."
+      }
+    ]
+  },
+  "unit-converter": {
+    "steps": [
+      "Ne çevireceğinizi seçin.",
+      "Değeri girip iki birimi seçin.",
+      "Sonucu altta okuyun."
+    ],
+    "faq": [
+      {
+        "q": "KB 1000 mi 1024 bayt mı?",
+        "a": "KB 1000 bayt, KiB 1024 bayttır."
+      },
+      {
+        "q": "Hangi galon kullanılıyor?",
+        "a": "ABD ve İngiliz galonu ayrı ayrı listelenir."
+      }
+    ]
+  },
+  "heic-to-jpg": {
+    "steps": [
+      "HEIC veya HEIF fotoğraflarınızı ekleyin.",
+      "Dönüştürülmelerini bekleyin.",
+      "Tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "İlk fotoğraf neden uzun sürüyor?",
+        "a": "Çözücü, aracı ilk kullandığınızda yüklenir."
+      }
+    ]
+  },
+  "excel-to-csv": {
+    "steps": [
+      "Bir XLSX dosyası seçin.",
+      "Sayfayı ve ayracı seçin.",
+      "CSV dosyasını indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Eski XLS dosyaları destekleniyor mu?",
+        "a": "Hayır. Önce XLSX olarak kaydedin."
+      }
+    ]
+  },
+  "csv-to-excel": {
+    "steps": [
+      "CSV metnini yapıştırın ya da dosya seçin.",
+      "Veriyi kontrol edin.",
+      "Excel dosyası oluştur'a basın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Baştaki sıfırlar ne olur?",
+        "a": "007 gibi değerler metin olarak kalır."
+      }
+    ]
+  },
+  "gif-maker": {
+    "steps": [
+      "İki veya daha çok resmi sırayla ekleyin.",
+      "Bekleme süresini ve genişliği ayarlayın.",
+      "GIF oluştur'a basıp indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Renkler neden azalıyor?",
+        "a": "GIF biçimi kare başına en fazla 256 renk tutar."
+      }
+    ]
+  },
+  "extract-pdf-images": {
+    "steps": [
+      "Bir PDF seçin.",
+      "Resimlerin görünmesini bekleyin.",
+      "Tek tek ya da ZIP olarak indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Bazı grafikler neden yok?",
+        "a": "Çizgi ve şekillerden oluşan çizimler resim değildir, listelenmez."
+      }
+    ]
+  },
+  "compare-pdf": {
+    "steps": [
+      "Eski ve yeni PDF'i seçin.",
+      "Karşılaştır'a basın.",
+      "Eklenen ve silinen satırları okuyun."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Sayfa düzeni farkları bulunur mu?",
+        "a": "Hayır. Yalnızca metin karşılaştırılır."
+      }
+    ]
+  },
+  "protect-pdf": {
+    "steps": [
+      "Bir PDF seçin.",
+      "Bir parola yazın.",
+      "Parola koy'a basın ve parolayı saklayın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Unutulan parola kurtarılabilir mi?",
+        "a": "Hayır. Parolayı hiç görmüyoruz; güvenli bir yerde saklayın."
+      }
+    ]
+  },
+  "unlock-pdf": {
+    "steps": [
+      "Parolalı PDF'i seçin.",
+      "Parolasını girin.",
+      "Parolayı kaldır'a basıp kopyayı indirin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Bilinmeyen parolayı kırar mı?",
+        "a": "Hayır. Parolayı bilmeniz gerekir."
+      }
+    ]
+  },
+  "image-to-text": {
+    "steps": [
+      "Bir resim ya da taranmış PDF seçin.",
+      "Metnin dilini seçin.",
+      "Metni çıkar'a basıp sonucu kopyalayın."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Dosya tarayıcınızda işlenir ve cihazınızda kalır."
+      },
+      {
+        "q": "Ne kadar doğru okur?",
+        "a": "Düz ve net basılı yazıda iyidir. El yazısı ve bulanık fotoğraflar çoğu zaman hatalı olur; sonucu mutlaka kontrol edin."
+      },
+      {
+        "q": "PDF'in kaç sayfası okunur?",
+        "a": "İlk 30 sayfa."
+      }
+    ]
+  }
+}

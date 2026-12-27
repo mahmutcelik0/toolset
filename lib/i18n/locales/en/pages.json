@@ -8,7 +8,7 @@
   "bcrypt-generator": {
     "heading": "BCrypt Generator",
     "intro": "Generate BCrypt hash from text. Free, no registration required.",
-    "title": "BCrypt Generator - Generate BCrypt Hash Online Free",
+    "title": "BCrypt Generator Online Free",
     "description": "Generate BCrypt hash from text. Free online tool, no registration required."
   },
   "case-converter": {
@@ -20,25 +20,25 @@
   "character-counter": {
     "heading": "Character Counter",
     "intro": "Count characters, letters, digits, spaces and special characters. Free, no registration required.",
-    "title": "Character Counter - Count Characters Online Free",
+    "title": "Character Counter Online Free",
     "description": "Count characters, letters, digits, spaces and special characters. Free online tool, no registration required."
   },
   "cidr-calculator": {
     "heading": "CIDR Calculator",
     "intro": "Calculate CIDR subnet information. Free, no registration required.",
-    "title": "CIDR Calculator - Calculate CIDR Subnet Information Online Free",
+    "title": "CIDR Calculator Online Free",
     "description": "Calculate CIDR subnet information. Free online tool, no registration required."
   },
   "cron-expression-parser": {
     "heading": "Cron Expression Parser",
     "intro": "Parse cron expressions to human readable format. Free, no registration required.",
-    "title": "Cron Expression Parser - Parse Cron Expressions Online Free",
+    "title": "Cron Expression Parser Online Free",
     "description": "Parse cron expressions to human readable format. Free online tool, no registration required."
   },
   "cron-generator": {
     "heading": "Cron Generator",
     "intro": "Generate cron expressions with an easy interface. Free, no registration required.",
-    "title": "Cron Generator - Generate Cron Expressions Online Free",
+    "title": "Cron Generator Online Free",
     "description": "Generate cron expressions with an easy interface. Free online tool, no registration required."
   },
   "css-formatter": {
@@ -62,13 +62,13 @@
   "curl-generator": {
     "heading": "CURL Generator",
     "intro": "Generate CURL commands with an easy interface. Free, no registration required.",
-    "title": "CURL Generator - Generate CURL Commands Online Free",
+    "title": "CURL Generator Online Free",
     "description": "Generate CURL commands with an easy interface. Free online tool, no registration required."
   },
   "date-difference-calculator": {
     "heading": "Date Difference Calculator",
     "intro": "Calculate difference between two dates. Free, no registration required.",
-    "title": "Date Difference Calculator - Calculate Date Difference Online Free",
+    "title": "Date Difference Calculator Online Free",
     "description": "Calculate difference between two dates. Free online tool, no registration required."
   },
   "dns-lookup": {
@@ -93,7 +93,7 @@
     "heading": "HTML Decode",
     "intro": "Decode HTML entities. Free, no registration required.",
     "title": "HTML Decode - Decode HTML Entities Online Free",
-    "description": "Decode HTML entities. Free online tool, no registration required."
+    "description": "Decode HTML entities such as &amp; and &lt; back into readable text. Free online tool, no registration required."
   },
   "html-encode": {
     "heading": "HTML Encode",
@@ -116,13 +116,13 @@
   "http-header-viewer": {
     "heading": "HTTP Header Viewer",
     "intro": "View HTTP headers of any URL. Free, no registration required.",
-    "title": "HTTP Header Viewer - View HTTP Headers Online Free",
+    "title": "HTTP Header Viewer Online Free",
     "description": "View HTTP headers of any URL. Free online tool, no registration required."
   },
   "http-status-code-lookup": {
     "heading": "HTTP Status Code Lookup",
     "intro": "Look up HTTP status codes and their meanings. Free, no registration required.",
-    "title": "HTTP Status Code Lookup - HTTP Status Codes Reference Online Free",
+    "title": "HTTP Status Code Lookup Online Free",
     "description": "Look up HTTP status codes and their meanings. Free online tool, no registration required."
   },
   "image-compressor": {
@@ -140,7 +140,7 @@
   "ip-address-lookup": {
     "heading": "IP Address Lookup",
     "intro": "Look up IP address information. Free, no registration required.",
-    "title": "IP Address Lookup - IP Address Information Online Free",
+    "title": "IP Address Lookup Online Free",
     "description": "Look up IP address information. Free online tool, no registration required."
   },
   "js-formatter": {
@@ -176,13 +176,13 @@
   "json-minifier": {
     "heading": "JSON Minifier",
     "intro": "Compress JSON by removing whitespace. Free, no registration required.",
-    "title": "JSON Minifier - Compress & Minify JSON Online Free",
+    "title": "JSON Minifier Online Free",
     "description": "Compress JSON by removing whitespace. Free online tool, no registration required."
   },
   "json-schema-validator": {
     "heading": "JSON Schema Validator",
     "intro": "Validate JSON against a JSON Schema. Free, no registration required.",
-    "title": "JSON Schema Validator - Validate JSON Online Free",
+    "title": "JSON Schema Validator Online Free",
     "description": "Validate JSON against a JSON Schema. Free online tool, no registration required."
   },
   "json-to-csv": {
@@ -224,7 +224,7 @@
   "jwt-expiry-checker": {
     "heading": "JWT Expiry Checker",
     "intro": "Check JWT token expiration and remaining time. Free, no registration required.",
-    "title": "JWT Expiry Checker - Check JWT Token Expiration Online Free",
+    "title": "JWT Expiry Checker Online Free",
     "description": "Check JWT token expiration and remaining time. Free online tool, no registration required."
   },
   "lorem-ipsum": {
@@ -248,7 +248,7 @@
   "nano-id-generator": {
     "heading": "Nano ID Generator",
     "intro": "Generate secure, URL-friendly Nano IDs. Free, no registration required.",
-    "title": "Nano ID Generator - Generate Nano IDs Online Free",
+    "title": "Nano ID Generator Online Free",
     "description": "Generate secure, URL-friendly Nano IDs. Free online tool, no registration required."
   },
   "password-generator": {
@@ -290,7 +290,7 @@
   "port-number-reference": {
     "heading": "Port Number Reference",
     "intro": "Reference for TCP and UDP port numbers. Free, no registration required.",
-    "title": "Port Number Reference - Common Port Numbers Reference Online Free",
+    "title": "Port Number Reference Online Free",
     "description": "Reference for TCP and UDP port numbers. Free online tool, no registration required."
   },
   "qr-generator": {
@@ -314,19 +314,19 @@
   "regex-cheat-sheet": {
     "heading": "Regex Cheat Sheet",
     "intro": "Quick reference for regex syntax. Free, no registration required.",
-    "title": "Regex Cheat Sheet - Quick Reference for Regular Expressions",
+    "title": "Regex Cheat Sheet Online Free",
     "description": "Quick reference for regex syntax. Free online tool, no registration required."
   },
   "regex-generator": {
     "heading": "Regex Generator",
     "intro": "Generate regular expressions from text. Free, no registration required.",
-    "title": "Regex Generator - Create Regular Expressions Online Free",
+    "title": "Regex Generator Online Free",
     "description": "Generate regular expressions from text. Free online tool, no registration required."
   },
   "regex-replace-tester": {
     "heading": "Regex Replace Tester",
     "intro": "Test regular expression replacements. Free, no registration required.",
-    "title": "Regex Replace Tester - Test Regular Expression Replacements",
+    "title": "Regex Replace Tester Online Free",
     "description": "Test regular expression replacements. Free online tool, no registration required."
   },
   "regex-tester": {
@@ -338,13 +338,13 @@
   "remove-duplicate-lines": {
     "heading": "Remove Duplicate Lines",
     "intro": "Remove duplicate lines from text. Free, no registration required.",
-    "title": "Remove Duplicate Lines - Remove Duplicate Lines Online Free",
+    "title": "Remove Duplicate Lines Online Free",
     "description": "Remove duplicate lines from text. Free online tool, no registration required."
   },
   "rest-request-builder": {
     "heading": "REST Request Builder",
     "intro": "Build and test REST API requests. Free, no registration required.",
-    "title": "REST Request Builder - Build and Test REST API Requests Online Free",
+    "title": "REST Request Builder Online Free",
     "description": "Build and test REST API requests. Free online tool, no registration required."
   },
   "reverse-text": {
@@ -356,19 +356,19 @@
   "sha1-generator": {
     "heading": "SHA-1 Generator",
     "intro": "Generate SHA-1 hash from text. Free, no registration required.",
-    "title": "SHA-1 Generator - Generate SHA-1 Hash Online Free",
+    "title": "SHA-1 Generator Online Free",
     "description": "Generate SHA-1 hash from text. Free online tool, no registration required."
   },
   "sha256-generator": {
     "heading": "SHA-256 Generator",
     "intro": "Generate SHA-256 hash from text. Free, no registration required.",
-    "title": "SHA-256 Generator - Generate SHA-256 Hash Online Free",
+    "title": "SHA-256 Generator Online Free",
     "description": "Generate SHA-256 hash from text. Free online tool, no registration required."
   },
   "sha512-generator": {
     "heading": "SHA-512 Generator",
     "intro": "Generate SHA-512 hash from text. Free, no registration required.",
-    "title": "SHA-512 Generator - Generate SHA-512 Hash Online Free",
+    "title": "SHA-512 Generator Online Free",
     "description": "Generate SHA-512 hash from text. Free online tool, no registration required."
   },
   "sitemap-generator": {
@@ -398,7 +398,7 @@
   "subnet-calculator": {
     "heading": "Subnet Calculator",
     "intro": "Calculate subnet information. Free, no registration required.",
-    "title": "Subnet Calculator - Calculate Subnet Information Online Free",
+    "title": "Subnet Calculator Online Free",
     "description": "Calculate subnet information. Free online tool, no registration required."
   },
   "text-diff": {
@@ -410,49 +410,49 @@
   "timestamp-generator": {
     "heading": "Timestamp Generator",
     "intro": "Generate timestamps in various formats. Free, no registration required.",
-    "title": "Timestamp Generator - Generate Timestamps Online Free",
+    "title": "Timestamp Generator Online Free",
     "description": "Generate timestamps in various formats. Free online tool, no registration required."
   },
   "timezone-converter": {
     "heading": "Timezone Converter",
     "intro": "Convert time between different timezones. Free, no registration required.",
-    "title": "Timezone Converter - Convert Time Between Timezones Online Free",
+    "title": "Timezone Converter Online Free",
     "description": "Convert time between different timezones. Free online tool, no registration required."
   },
   "unicode-decode": {
     "heading": "Unicode Decode",
     "intro": "Decode Unicode to text. Free, no registration required.",
-    "title": "Unicode Decode - Decode Unicode to Text Online Free",
-    "description": "Decode Unicode to text. Free online tool, no registration required."
+    "title": "Unicode Decode Online Free",
+    "description": "Turn Unicode escape sequences back into readable text. Free online tool, no registration required."
   },
   "unicode-encode": {
     "heading": "Unicode Encode",
     "intro": "Encode text to Unicode format. Free, no registration required.",
-    "title": "Unicode Encode - Encode Text to Unicode Online Free",
+    "title": "Unicode Encode Online Free",
     "description": "Encode text to Unicode format. Free online tool, no registration required."
   },
   "unix-timestamp-converter": {
     "heading": "Unix Timestamp Converter",
     "intro": "Convert Unix timestamps to readable dates. Free, no registration required.",
-    "title": "Unix Timestamp Converter - Convert Unix Timestamps Online Free",
+    "title": "Unix Timestamp Converter Online Free",
     "description": "Convert Unix timestamps to readable dates. Free online tool, no registration required."
   },
   "url-decode": {
     "heading": "URL Decoder",
     "intro": "Decode encoded URLs. Free, no registration required.",
     "title": "URL Decoder - Decode URLs Online Free",
-    "description": "Decode encoded URLs. Free online tool, no registration required."
+    "description": "Decode percent-encoded URLs and query strings into readable text. Free online tool, no registration required."
   },
   "url-encode": {
     "heading": "URL Encode",
     "intro": "Encode URLs. Free, no registration required.",
     "title": "URL Encode - Encode URLs Online Free",
-    "description": "Encode URLs. Free online tool, no registration required."
+    "description": "Percent-encode URLs and query strings so they are safe to share. Free online tool, no registration required."
   },
   "user-agent-parser": {
     "heading": "User Agent Parser",
     "intro": "Parse user agent strings to detect browser, OS and device. Free, no registration required.",
-    "title": "User Agent Parser - Parse User Agent Strings Online Free",
+    "title": "User Agent Parser Online Free",
     "description": "Parse user agent strings to detect browser, OS and device. Free online tool, no registration required."
   },
   "uuid-generator": {
@@ -470,7 +470,7 @@
   "word-counter": {
     "heading": "Word Counter",
     "intro": "Count words, characters, sentences and paragraphs. Free, no registration required.",
-    "title": "Word Counter - Count Words, Characters, Sentences Online Free",
+    "title": "Word Counter Online Free",
     "description": "Count words, characters, sentences and paragraphs. Free online tool, no registration required."
   },
   "xml-to-json": {
@@ -484,5 +484,323 @@
     "intro": "Convert YAML data to JSON format. Free, no registration required.",
     "title": "YAML to JSON Converter - Free Online Tool",
     "description": "Convert YAML data to JSON format. Free online tool, no registration required."
+  },
+  "image-converter": {
+    "heading": "Image Converter",
+    "intro": "Convert one or many images to JPG, PNG or WebP in your browser. Free, no registration required.",
+    "title": "Image Converter: JPG, PNG, WebP",
+    "description": "Convert images between JPG, PNG and WebP in your browser, many at once. Nothing is uploaded."
+  },
+  "image-to-pdf": {
+    "heading": "Image to PDF",
+    "intro": "Combine photos or scans into a single PDF without uploading them. Free, no registration required.",
+    "title": "JPG to PDF: Images to PDF Online",
+    "description": "Turn JPG, PNG and WebP images into one PDF without uploading them. Free, no registration required."
+  },
+  "pdf-to-image": {
+    "heading": "PDF to Image",
+    "intro": "Save every page of a PDF as a JPG or PNG image in your browser. Free, no registration required.",
+    "title": "PDF to JPG and PNG Converter",
+    "description": "Save every PDF page as a JPG or PNG image in your browser, without uploading the file. Free."
+  },
+  "slugify": {
+    "heading": "Slug Generator",
+    "intro": "Turn titles into clean URL slugs. Free, no registration required.",
+    "title": "Slug Generator: URL-Friendly Text",
+    "description": "Turn titles into clean, URL-friendly slugs. Accents and Turkish letters are simplified automatically."
+  },
+  "text-to-binary": {
+    "heading": "Text to Binary",
+    "intro": "Convert text to binary and back. Free, no registration required.",
+    "title": "Text to Binary Converter",
+    "description": "Convert text to binary code and binary back to text. UTF-8 is supported, including emoji and accents."
+  },
+  "nato-alphabet": {
+    "heading": "NATO Alphabet",
+    "intro": "Spell text with the NATO phonetic alphabet. Free, no registration required.",
+    "title": "NATO Phonetic Alphabet Translator",
+    "description": "Spell names, codes and words with the NATO phonetic alphabet: Alfa, Bravo, Charlie and so on."
+  },
+  "roman-numeral-converter": {
+    "heading": "Roman Numeral Converter",
+    "intro": "Convert numbers to Roman numerals and back. Free, no registration required.",
+    "title": "Roman Numeral Converter",
+    "description": "Convert numbers to Roman numerals and Roman numerals to numbers, from 1 to 3999."
+  },
+  "number-base-converter": {
+    "heading": "Number Base Converter",
+    "intro": "Convert between decimal, hex, octal and binary. Free, no registration required.",
+    "title": "Binary, Hex, Decimal Converter",
+    "description": "Convert numbers between decimal, hexadecimal, octal and binary, including very large values."
+  },
+  "color-converter": {
+    "heading": "Color Converter",
+    "intro": "Convert HEX, RGB and HSL colors. Free, no registration required.",
+    "title": "HEX, RGB, HSL Color Converter",
+    "description": "Convert a color between HEX, RGB and HSL formats. Paste any of the three and get the others."
+  },
+  "url-parser": {
+    "heading": "URL Parser",
+    "intro": "Split a URL into its parts. Free, no registration required.",
+    "title": "URL Parser: Break Down Any Link",
+    "description": "Split a URL into protocol, host, port, path, query parameters and hash, and read each one."
+  },
+  "chmod-calculator": {
+    "heading": "Chmod Calculator",
+    "intro": "Convert Unix permissions between numbers and letters. Free, no registration required.",
+    "title": "Chmod Calculator for Permissions",
+    "description": "Convert Unix file permissions between octal (755) and symbolic (rwxr-xr-x) notation."
+  },
+  "basic-auth-generator": {
+    "heading": "Basic Auth Generator",
+    "intro": "Build an HTTP Basic Authorization header. Free, no registration required.",
+    "title": "HTTP Basic Auth Header Generator",
+    "description": "Create the HTTP Basic Authorization header from a user name and password, in your browser."
+  },
+  "text-encryption": {
+    "heading": "Text Encryption",
+    "intro": "Encrypt and decrypt text with a password. Free, no registration required.",
+    "title": "Encrypt Text with a Password (AES)",
+    "description": "Encrypt and decrypt text with a password using AES-256-GCM. It runs entirely in your browser."
+  },
+  "markdown-to-html": {
+    "heading": "Markdown to HTML",
+    "intro": "Convert Markdown into HTML code. Free, no registration required.",
+    "title": "Markdown to HTML Converter",
+    "description": "Convert Markdown to clean HTML code as you type, then copy or download the result."
+  },
+  "otp-generator": {
+    "heading": "OTP Code Generator",
+    "intro": "Generate 6-digit TOTP codes from a secret. Free, no registration required.",
+    "title": "TOTP Code Generator Online",
+    "description": "Generate time-based one-time passwords (TOTP) from a Base32 secret, the same way authenticator apps do."
+  },
+  "ulid-generator": {
+    "heading": "ULID Generator",
+    "intro": "Generate sortable unique identifiers. Free, no registration required.",
+    "title": "ULID Generator Online",
+    "description": "Generate ULIDs: 26-character unique identifiers that sort by creation time. Free and private."
+  },
+  "token-generator": {
+    "heading": "Token Generator",
+    "intro": "Generate random secret tokens. Free, no registration required.",
+    "title": "Random Token Generator (Hex)",
+    "description": "Generate 256-bit random tokens in hexadecimal for API keys and secrets, in your browser."
+  },
+  "mac-address-generator": {
+    "heading": "MAC Address Generator",
+    "intro": "Generate random MAC addresses. Free, no registration required.",
+    "title": "Random MAC Address Generator",
+    "description": "Generate random, locally administered unicast MAC addresses for testing and virtual machines."
+  },
+  "random-port-generator": {
+    "heading": "Random Port Generator",
+    "intro": "Pick random port numbers. Free, no registration required.",
+    "title": "Random Port Number Generator",
+    "description": "Get random port numbers between 1024 and 65535 for your local services and tests."
+  },
+  "rsa-key-generator": {
+    "heading": "RSA Key Generator",
+    "intro": "Create an RSA key pair in PEM format. Free, no registration required.",
+    "title": "RSA Key Pair Generator (PEM)",
+    "description": "Create 2048 or 4096-bit RSA key pairs in PEM format. Keys are generated in your browser."
+  },
+  "file-hash-checker": {
+    "heading": "File Hash Checker",
+    "intro": "Get MD5 and SHA checksums of a file. Free, no registration required.",
+    "title": "File Checksum: MD5, SHA-256",
+    "description": "Calculate MD5, SHA-1, SHA-256 and SHA-512 checksums of any file without uploading it."
+  },
+  "zip-creator": {
+    "heading": "ZIP Creator",
+    "intro": "Put several files into one ZIP. Free, no registration required.",
+    "title": "Create a ZIP File Online",
+    "description": "Bundle several files into one ZIP archive in your browser, without uploading them."
+  },
+  "zip-extractor": {
+    "heading": "ZIP Extractor",
+    "intro": "Open a ZIP and download its files. Free, no registration required.",
+    "title": "Open ZIP Files Online",
+    "description": "Open a ZIP archive in your browser and download the files inside, without uploading it."
+  },
+  "crop-image": {
+    "heading": "Crop Image",
+    "intro": "Cut out part of a picture. Free, no registration required.",
+    "title": "Crop Image Online Free",
+    "description": "Crop a photo by dragging over it or entering exact pixel values. Nothing is uploaded."
+  },
+  "rotate-image": {
+    "heading": "Rotate Image",
+    "intro": "Rotate and flip pictures. Free, no registration required.",
+    "title": "Rotate and Flip Image Online",
+    "description": "Rotate a picture by 90 degrees or mirror it horizontally and vertically, in your browser."
+  },
+  "watermark-image": {
+    "heading": "Watermark Image",
+    "intro": "Add a text watermark to a picture. Free, no registration required.",
+    "title": "Add Watermark to Photo Online",
+    "description": "Stamp your name or a notice onto a photo, in a corner, the center or tiled across it."
+  },
+  "combine-images": {
+    "heading": "Combine Images",
+    "intro": "Join pictures side by side or stacked. Free, no registration required.",
+    "title": "Merge Images into One Picture",
+    "description": "Join several photos into one image, vertically or horizontally, with an optional gap."
+  },
+  "image-to-base64": {
+    "heading": "Image to Base64",
+    "intro": "Get the data URL of a picture. Free, no registration required.",
+    "title": "Image to Base64 Converter",
+    "description": "Convert a picture into a Base64 data URL to embed in HTML or CSS, without uploading it."
+  },
+  "image-color-picker": {
+    "heading": "Image Color Picker",
+    "intro": "Read colors from a picture. Free, no registration required.",
+    "title": "Pick a Color from an Image",
+    "description": "Click anywhere on a picture to get the color as HEX, RGB and HSL. Nothing is uploaded."
+  },
+  "favicon-generator": {
+    "heading": "Favicon Generator",
+    "intro": "Create website icons from a picture. Free, no registration required.",
+    "title": "Favicon Generator from Image",
+    "description": "Turn a picture into favicon.ico and PNG icons for websites and phones, packed as a ZIP."
+  },
+  "compress-image-to-100kb": {
+    "heading": "Compress Image to 100 KB",
+    "intro": "Shrink a photo below 100 KB. Free, no registration required.",
+    "title": "Compress Image to 100 KB Online",
+    "description": "Reduce a JPG or PNG to under 100 KB, handy for application forms with strict limits. Runs in your browser."
+  },
+  "compress-image-to-200kb": {
+    "heading": "Compress Image to 200 KB",
+    "intro": "Shrink a photo below 200 KB. Free, no registration required.",
+    "title": "Compress Image to 200 KB Online",
+    "description": "Reduce a JPG or PNG to under 200 KB, handy for job and exam applications. Runs in your browser."
+  },
+  "compress-image-to-500kb": {
+    "heading": "Compress Image to 500 KB",
+    "intro": "Shrink a photo below 500 KB. Free, no registration required.",
+    "title": "Compress Image to 500 KB Online",
+    "description": "Reduce a JPG or PNG to under 500 KB, handy for email attachments and web pages. Runs in your browser."
+  },
+  "png-to-jpg": {
+    "heading": "PNG to JPG",
+    "intro": "Convert PNG images to JPG. Free, no registration required.",
+    "title": "PNG to JPG Converter Online",
+    "description": "Convert one or many PNG images to JPG in your browser and download them together as a ZIP."
+  },
+  "jpg-to-png": {
+    "heading": "JPG to PNG",
+    "intro": "Convert JPG images to PNG. Free, no registration required.",
+    "title": "JPG to PNG Converter Online",
+    "description": "Convert one or many JPG images to PNG in your browser and download them together as a ZIP."
+  },
+  "webp-to-jpg": {
+    "heading": "WebP to JPG",
+    "intro": "Convert WebP images to JPG. Free, no registration required.",
+    "title": "WebP to JPG Converter Online",
+    "description": "Convert one or many WebP images to JPG in your browser and download them together as a ZIP."
+  },
+  "webp-to-png": {
+    "heading": "WebP to PNG",
+    "intro": "Convert WebP images to PNG. Free, no registration required.",
+    "title": "WebP to PNG Converter Online",
+    "description": "Convert one or many WebP images to PNG in your browser and download them together as a ZIP."
+  },
+  "rotate-pdf": {
+    "heading": "Rotate PDF",
+    "intro": "Turn PDF pages the right way. Free, no registration required.",
+    "title": "Rotate PDF Pages Online",
+    "description": "Rotate all pages or selected pages of a PDF and save it, without uploading the file."
+  },
+  "delete-pdf-pages": {
+    "heading": "Delete PDF Pages",
+    "intro": "Remove pages from a PDF. Free, no registration required.",
+    "title": "Delete Pages from PDF Online",
+    "description": "Remove unwanted pages from a PDF and download a clean copy. The file stays on your device."
+  },
+  "pdf-page-numbers": {
+    "heading": "Add Page Numbers to PDF",
+    "intro": "Number the pages of a PDF. Free, no registration required.",
+    "title": "Add Page Numbers to PDF",
+    "description": "Add page numbers such as 1 / 10 to the bottom of every PDF page, in your browser."
+  },
+  "watermark-pdf": {
+    "heading": "Watermark PDF",
+    "intro": "Stamp text across PDF pages. Free, no registration required.",
+    "title": "Add Watermark to PDF Online",
+    "description": "Place a diagonal text watermark on every page of a PDF, without uploading the file."
+  },
+  "pdf-to-text": {
+    "heading": "PDF to Text",
+    "intro": "Extract the text of a PDF. Free, no registration required.",
+    "title": "PDF to Text Converter",
+    "description": "Extract the text from a PDF, read it on screen and download it as a TXT file."
+  },
+  "sign-pdf": {
+    "heading": "Sign PDF",
+    "intro": "Add your signature to a PDF. Free, no registration required.",
+    "title": "Sign PDF Online Free",
+    "description": "Draw or upload your signature and place it on a PDF. Your document stays in your browser."
+  },
+  "unit-converter": {
+    "heading": "Unit Converter",
+    "intro": "Convert length, weight, temperature and more. Free, no registration required.",
+    "title": "Unit Converter Online Free",
+    "description": "Convert length, weight, temperature, area, volume, speed, data and time units as you type."
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC to JPG",
+    "intro": "Convert iPhone HEIC photos to JPG. Free, no registration required.",
+    "title": "HEIC to JPG Converter Online",
+    "description": "Turn iPhone HEIC photos into JPG files that open everywhere, many at once, without uploading them."
+  },
+  "excel-to-csv": {
+    "heading": "Excel to CSV",
+    "intro": "Turn an XLSX sheet into CSV. Free, no registration required.",
+    "title": "Excel (XLSX) to CSV Converter",
+    "description": "Convert a sheet of an Excel XLSX file into CSV in your browser. The workbook is not uploaded."
+  },
+  "csv-to-excel": {
+    "heading": "CSV to Excel",
+    "intro": "Create an XLSX file from CSV. Free, no registration required.",
+    "title": "CSV to Excel (XLSX) Converter",
+    "description": "Turn CSV text or a CSV file into an Excel XLSX workbook in your browser, keeping leading zeros."
+  },
+  "gif-maker": {
+    "heading": "GIF Maker",
+    "intro": "Create an animated GIF from pictures. Free, no registration required.",
+    "title": "Make a GIF from Images",
+    "description": "Build an animated GIF from your pictures, set the speed and size, all inside your browser."
+  },
+  "extract-pdf-images": {
+    "heading": "Extract Images from PDF",
+    "intro": "Save the pictures inside a PDF. Free, no registration required.",
+    "title": "Extract Images from PDF Online",
+    "description": "Pull the pictures out of a PDF and save them as PNG files, without uploading the document."
+  },
+  "compare-pdf": {
+    "heading": "Compare PDF",
+    "intro": "Find text differences between two PDFs. Free, no registration required.",
+    "title": "Compare Two PDF Files Online",
+    "description": "Compare the text of two PDF files and see added and removed lines, without uploading them."
+  },
+  "protect-pdf": {
+    "heading": "Protect PDF",
+    "intro": "Add a password to a PDF. Free, no registration required.",
+    "title": "Password Protect PDF Online",
+    "description": "Encrypt a PDF with a password using AES-256, right in your browser. Nothing is uploaded."
+  },
+  "unlock-pdf": {
+    "heading": "Unlock PDF",
+    "intro": "Remove the password from a PDF. Free, no registration required.",
+    "title": "Unlock PDF: Remove Password",
+    "description": "Remove the password from a PDF you can already open, inside your browser without uploading it."
+  },
+  "image-to-text": {
+    "heading": "Image to Text (OCR)",
+    "intro": "Read the text in pictures and scanned PDFs. Free, no registration required.",
+    "title": "Image to Text: Free OCR Online",
+    "description": "Extract English or Turkish text from photos, screenshots and scanned PDFs with OCR in your browser."
   }
 }

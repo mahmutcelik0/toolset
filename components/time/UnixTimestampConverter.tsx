@@ -334,6 +334,7 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                             <span className="text-xs text-muted-foreground/80">{t.inSeconds2}</span>
                         </CardHeader>
                         <Input
+                            data-handoff
                             type="number"
                             value={timestampInput}
                             onChange={(e) => onTimestampChange(e.target.value)}

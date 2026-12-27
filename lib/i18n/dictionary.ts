@@ -5,17 +5,20 @@ import type ui from "./locales/en/ui.json"
 import type tools from "./locales/en/tools.json"
 import type pages from "./locales/en/pages.json"
 import type components from "./locales/en/components.json"
+import type content from "./locales/en/content.json"
 
 export interface Dictionary {
   ui: typeof ui
   tools: typeof tools
   pages: typeof pages
   components: typeof components
+  content: typeof content
 }
 
 /** Çevrilmemiş anahtarlar İngilizce kalır, böylece yarım çeviri siteyi bozmaz. */
 function withFallback<T>(base: T, override: unknown): T {
-  if (typeof base !== "object" || base === null) return (override as T) ?? base
+  // Diziler (adımlar, sorular) bütün olarak değiştirilir
+  if (typeof base !== "object" || base === null || Array.isArray(base)) return (override as T) ?? base
   const source = (override ?? {}) as Record<string, unknown>
   return Object.fromEntries(
     Object.entries(base).map(([key, value]) => [key, withFallback(value, source[key])])
@@ -23,12 +26,12 @@ function withFallback<T>(base: T, override: unknown): T {
 }
 
 async function load(lang: Locale): Promise<Dictionary> {
-  const [ui, tools, pages, components] = await Promise.all(
-    ["ui", "tools", "pages", "components"].map(
+  const [ui, tools, pages, components, content] = await Promise.all(
+    ["ui", "tools", "pages", "components", "content"].map(
       async (name) => (await import(`./locales/${lang}/${name}.json`)).default
     )
   )
-  return { ui, tools, pages, components }
+  return { ui, tools, pages, components, content }
 }
 
 export const getDictionary = cache(async (lang: Locale): Promise<Dictionary> => {

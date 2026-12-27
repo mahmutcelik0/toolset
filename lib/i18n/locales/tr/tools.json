@@ -338,5 +338,217 @@
   "pdf-editor": {
     "name": "PDF Düzenleyici",
     "description": "PDF'e metin, imza ve görsel ekle"
+  },
+  "image-converter": {
+    "name": "Görsel Dönüştürücü",
+    "description": "Görselleri JPG, PNG ve WebP arasında dönüştürün"
+  },
+  "image-to-pdf": {
+    "name": "Görselden PDF",
+    "description": "JPG, PNG ve diğer görselleri tek PDF yapın"
+  },
+  "pdf-to-image": {
+    "name": "PDF'ten Görsel",
+    "description": "PDF sayfalarını JPG veya PNG olarak kaydedin"
+  },
+  "slugify": {
+    "name": "Slug Üretici",
+    "description": "Başlıkları düzgün URL slug'ına çevirin"
+  },
+  "text-to-binary": {
+    "name": "Metinden İkiliye",
+    "description": "Metni ikili koda ve geriye çevirin"
+  },
+  "nato-alphabet": {
+    "name": "NATO Alfabesi",
+    "description": "Metni NATO fonetik alfabesiyle heceleyin"
+  },
+  "roman-numeral-converter": {
+    "name": "Roma Rakamı Çevirici",
+    "description": "Sayıları Roma rakamına ve geriye çevirin"
+  },
+  "number-base-converter": {
+    "name": "Sayı Tabanı Çevirici",
+    "description": "Onluk, onaltılık, sekizlik ve ikilik arasında çevirin"
+  },
+  "color-converter": {
+    "name": "Renk Dönüştürücü",
+    "description": "HEX, RGB ve HSL renklerini çevirin"
+  },
+  "url-parser": {
+    "name": "URL Çözümleyici",
+    "description": "Bir adresi parçalarına ayırın"
+  },
+  "chmod-calculator": {
+    "name": "Chmod Hesaplayıcı",
+    "description": "Unix izinlerini sayı ve harf arasında çevirin"
+  },
+  "basic-auth-generator": {
+    "name": "Basic Auth Üretici",
+    "description": "HTTP Basic Authorization başlığı oluşturun"
+  },
+  "text-encryption": {
+    "name": "Metin Şifreleme",
+    "description": "Metni parolayla şifreleyin ve çözün"
+  },
+  "markdown-to-html": {
+    "name": "Markdown'dan HTML'e",
+    "description": "Markdown'ı HTML koduna çevirin"
+  },
+  "otp-generator": {
+    "name": "OTP Kod Üretici",
+    "description": "Gizli anahtardan 6 haneli TOTP kodu üretin"
+  },
+  "ulid-generator": {
+    "name": "ULID Üretici",
+    "description": "Sıralanabilir benzersiz kimlikler üretin"
+  },
+  "token-generator": {
+    "name": "Token Üretici",
+    "description": "Rastgele gizli anahtarlar üretin"
+  },
+  "mac-address-generator": {
+    "name": "MAC Adresi Üretici",
+    "description": "Rastgele MAC adresleri üretin"
+  },
+  "random-port-generator": {
+    "name": "Rastgele Port Üretici",
+    "description": "Rastgele port numarası seçin"
+  },
+  "rsa-key-generator": {
+    "name": "RSA Anahtar Üretici",
+    "description": "PEM biçiminde RSA anahtar çifti oluşturun"
+  },
+  "file-hash-checker": {
+    "name": "Dosya Özeti Hesaplama",
+    "description": "Bir dosyanın MD5 ve SHA değerlerini alın"
+  },
+  "zip-creator": {
+    "name": "ZIP Oluşturucu",
+    "description": "Birkaç dosyayı tek ZIP yapın"
+  },
+  "zip-extractor": {
+    "name": "ZIP Açıcı",
+    "description": "ZIP'i açıp içindeki dosyaları indirin"
+  },
+  "crop-image": {
+    "name": "Görsel Kırpma",
+    "description": "Resmin bir bölümünü kesin"
+  },
+  "rotate-image": {
+    "name": "Görsel Döndürme",
+    "description": "Resimleri döndürün ve aynalayın"
+  },
+  "watermark-image": {
+    "name": "Görsele Filigran",
+    "description": "Resme yazılı filigran ekleyin"
+  },
+  "combine-images": {
+    "name": "Görsel Birleştirme",
+    "description": "Resimleri yan yana ya da alt alta ekleyin"
+  },
+  "image-to-base64": {
+    "name": "Görselden Base64",
+    "description": "Resmin data URL'sini alın"
+  },
+  "image-color-picker": {
+    "name": "Resimden Renk Seçici",
+    "description": "Bir resimdeki renkleri okuyun"
+  },
+  "favicon-generator": {
+    "name": "Favicon Üretici",
+    "description": "Resimden site simgeleri oluşturun"
+  },
+  "compress-image-to-100kb": {
+    "name": "Görseli 100 KB'ye Sıkıştır",
+    "description": "Fotoğrafı 100 KB altına indirin"
+  },
+  "compress-image-to-200kb": {
+    "name": "Görseli 200 KB'ye Sıkıştır",
+    "description": "Fotoğrafı 200 KB altına indirin"
+  },
+  "compress-image-to-500kb": {
+    "name": "Görseli 500 KB'ye Sıkıştır",
+    "description": "Fotoğrafı 500 KB altına indirin"
+  },
+  "png-to-jpg": {
+    "name": "PNG'den JPG'ye",
+    "description": "PNG görselleri JPG'ye çevirin"
+  },
+  "jpg-to-png": {
+    "name": "JPG'den PNG'ye",
+    "description": "JPG görselleri PNG'ye çevirin"
+  },
+  "webp-to-jpg": {
+    "name": "WebP'den JPG'ye",
+    "description": "WebP görselleri JPG'ye çevirin"
+  },
+  "webp-to-png": {
+    "name": "WebP'den PNG'ye",
+    "description": "WebP görselleri PNG'ye çevirin"
+  },
+  "rotate-pdf": {
+    "name": "PDF Döndürme",
+    "description": "PDF sayfalarını doğru yöne çevirin"
+  },
+  "delete-pdf-pages": {
+    "name": "PDF Sayfa Silme",
+    "description": "PDF'ten sayfa çıkarın"
+  },
+  "pdf-page-numbers": {
+    "name": "PDF Sayfa Numarası",
+    "description": "PDF sayfalarını numaralandırın"
+  },
+  "watermark-pdf": {
+    "name": "PDF Filigran",
+    "description": "PDF sayfalarına yazı basın"
+  },
+  "pdf-to-text": {
+    "name": "PDF'ten Metin",
+    "description": "PDF'in yazılarını çıkarın"
+  },
+  "sign-pdf": {
+    "name": "PDF İmzalama",
+    "description": "PDF'e imzanızı ekleyin"
+  },
+  "unit-converter": {
+    "name": "Birim Dönüştürücü",
+    "description": "Uzunluk, ağırlık, sıcaklık ve daha fazlasını çevirin"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC'ten JPG'ye",
+    "description": "iPhone HEIC fotoğraflarını JPG yapın"
+  },
+  "excel-to-csv": {
+    "name": "Excel'den CSV'ye",
+    "description": "XLSX sayfasını CSV yapın"
+  },
+  "csv-to-excel": {
+    "name": "CSV'den Excel'e",
+    "description": "CSV'den XLSX dosyası oluşturun"
+  },
+  "gif-maker": {
+    "name": "GIF Yapıcı",
+    "description": "Resimlerden hareketli GIF oluşturun"
+  },
+  "extract-pdf-images": {
+    "name": "PDF'ten Görsel Çıkarma",
+    "description": "PDF içindeki resimleri kaydedin"
+  },
+  "compare-pdf": {
+    "name": "PDF Karşılaştırma",
+    "description": "İki PDF arasındaki metin farklarını bulun"
+  },
+  "protect-pdf": {
+    "name": "PDF Şifreleme",
+    "description": "PDF'e parola koyun"
+  },
+  "unlock-pdf": {
+    "name": "PDF Parola Kaldırma",
+    "description": "PDF'in parolasını kaldırın"
+  },
+  "image-to-text": {
+    "name": "Resimden Metin (OCR)",
+    "description": "Resim ve taranmış PDF'lerdeki yazıyı okuyun"
   }
 }

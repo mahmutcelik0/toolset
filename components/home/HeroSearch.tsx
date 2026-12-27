@@ -1,14 +1,17 @@
 import Link from "next/link"
+import SmartDrop from "@/components/home/SmartDrop"
 import ToolSearch from "@/components/ToolSearch"
 import { Badge } from "@/components/ui/badge"
 import { Kbd } from "@/components/ui/kbd"
 import { localePath, type Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/dictionary"
 import { format } from "@/lib/i18n/format"
+import { pageToolIds } from "@/lib/pages"
 import { getToolById, heroPopularIds, TOTAL_TOOL_COUNT } from "@/lib/tools"
 
 export default function HeroSearch({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.ui
+  const names = Object.fromEntries(Object.entries(pageToolIds).map(([slug, id]) => [slug, dict.tools[id].name]))
 
   return (
     <section className="relative border-b px-6 pt-20 pb-16 text-center">
@@ -22,6 +25,8 @@ export default function HeroSearch({ lang, dict }: { lang: Locale; dict: Diction
         <div className="w-full max-w-xl">
           <ToolSearch variant="hero" />
         </div>
+
+        <SmartDrop lang={lang} t={t.smartDrop} names={names} />
 
         <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
           <span>{t.popular}</span>

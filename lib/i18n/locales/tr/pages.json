@@ -3,7 +3,7 @@
     "heading": "Base64 Kodlama / Çözme",
     "intro": "Metni Base64'e çevir veya geri dönüştür.",
     "title": "Base64 Kodlama / Çözme - Ücretsiz Online Araç",
-    "description": "Metni Base64'e encode et veya decode et. Anlık, ücretsiz online araç."
+    "description": "Metni Base64'e kodlayın veya Base64'ü çözün. Anlık sonuç veren ücretsiz online araç, kayıt gerekmez."
   },
   "bcrypt-generator": {
     "heading": "BCrypt Üretici",
@@ -51,7 +51,7 @@
     "heading": "CSS Sıkıştırıcı",
     "intro": "CSS'i minify et, boyutunu küçült veya güzel formatla.",
     "title": "CSS Sıkıştırıcı - Ücretsiz Online Araç",
-    "description": "CSS kodunu minify et veya formatla. Ücretsiz online araç."
+    "description": "CSS kodunu küçültün veya okunaklı biçimde düzenleyin. Ücretsiz online araç, kayıt gerekmez."
   },
   "csv-to-json": {
     "heading": "CSV'den JSON'a Dönüştürücü",
@@ -116,7 +116,7 @@
   "http-header-viewer": {
     "heading": "HTTP Başlık Görüntüleyici",
     "intro": "Herhangi bir URL'nin HTTP başlıklarını anında görüntüleyin — ücretsiz, kayıt gerektirmez.",
-    "title": "HTTP Başlık Görüntüleyici - Ücretsiz Online Araç",
+    "title": "HTTP Başlık Görüntüleyici - Ücretsiz Online",
     "description": "Herhangi bir URL'nin HTTP başlıklarını görüntüleyin. İstek ve yanıt başlıklarını detaylı inceleyin. Ücretsiz online HTTP header viewer."
   },
   "http-status-code-lookup": {
@@ -146,7 +146,7 @@
   "js-formatter": {
     "heading": "JavaScript Biçimlendirici",
     "intro": "Küçültülmüş ya da dağınık JavaScript kodunu okunur hale getirin. Ücretsiz, kayıt gerekmez.",
-    "title": "JavaScript Biçimlendirici - Ücretsiz Online Araç",
+    "title": "JavaScript Biçimlendirici - Ücretsiz Online",
     "description": "Küçültülmüş ya da dağınık JavaScript kodunu okunur hale getirin. Ücretsiz online araç, kayıt gerekmez."
   },
   "js-minifier": {
@@ -434,20 +434,20 @@
   "unix-timestamp-converter": {
     "heading": "Unix Zaman Damgası Dönüştürücü",
     "intro": "Unix timestamp'leri anında insan tarafından okunabilir tarihlere dönüştürün — ücretsiz, kayıt gerektirmez.",
-    "title": "Unix Zaman Damgası Dönüştürücü - Ücretsiz Online Araç",
+    "title": "Unix Zaman Damgası Dönüştürücü",
     "description": "Unix timestamp'leri insan tarafından okunabilir tarihlere dönüştürün. Ücretsiz online Unix timestamp converter."
   },
   "url-decode": {
     "heading": "URL Çözme",
     "intro": "Encoded URL'leri anında decode edin — ücretsiz, kayıt gerektirmez.",
     "title": "URL Çözme - Ücretsiz Online Araç",
-    "description": "Encoded URL'leri decode edin. Ücretsiz online URL decoder aracı."
+    "description": "Yüzde kodlu URL'leri ve sorgu parametrelerini okunabilir metne çözün. Ücretsiz online araç."
   },
   "url-encode": {
     "heading": "URL Kodlama",
     "intro": "URL'leri anında encode edin — ücretsiz, kayıt gerektirmez.",
     "title": "URL Kodlama - Ücretsiz Online Araç",
-    "description": "URL'leri encode edin. Ücretsiz online URL encoder aracı."
+    "description": "URL ve sorgu parametrelerini güvenle paylaşılacak biçimde kodlayın. Ücretsiz online araç."
   },
   "user-agent-parser": {
     "heading": "User Agent Çözümleyici",
@@ -484,5 +484,323 @@
     "intro": "YAML verilerini anında JSON formatına dönüştürün — ücretsiz, kayıt gerektirmez.",
     "title": "YAML'dan JSON'a - Ücretsiz Online Araç",
     "description": "YAML verilerini anında JSON formatına dönüştürün. Ücretsiz online YAML to JSON dönüştürücü."
+  },
+  "image-converter": {
+    "heading": "Görsel Dönüştürücü",
+    "intro": "Bir ya da birçok görseli tarayıcınızda JPG, PNG veya WebP'ye dönüştürün. Ücretsiz, kayıt gerekmez.",
+    "title": "Görsel Dönüştürücü: JPG, PNG, WebP",
+    "description": "Görselleri tarayıcınızda JPG, PNG ve WebP arasında toplu olarak dönüştürün. Hiçbir şey yüklenmez."
+  },
+  "image-to-pdf": {
+    "heading": "Görselden PDF",
+    "intro": "Fotoğraf veya taramaları yüklemeden tek bir PDF'te birleştirin. Ücretsiz, kayıt gerekmez.",
+    "title": "JPG'den PDF'e: Resmi PDF Yap",
+    "description": "JPG, PNG ve WebP görsellerini yüklemeden tek bir PDF yapın. Ücretsiz, kayıt gerekmez."
+  },
+  "pdf-to-image": {
+    "heading": "PDF'ten Görsel",
+    "intro": "PDF'in her sayfasını tarayıcınızda JPG veya PNG olarak kaydedin. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'ten JPG ve PNG'ye Dönüştürücü",
+    "description": "PDF sayfalarını dosyayı yüklemeden tarayıcınızda JPG veya PNG görseline dönüştürün. Ücretsiz."
+  },
+  "slugify": {
+    "heading": "Slug Üretici",
+    "intro": "Başlıkları düzgün URL slug'ına çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Slug Üretici: URL Uyumlu Metin",
+    "description": "Başlıkları temiz, URL uyumlu slug'a çevirin. Aksanlı ve Türkçe harfler otomatik sadeleşir."
+  },
+  "text-to-binary": {
+    "heading": "Metinden İkiliye",
+    "intro": "Metni ikili koda ve geriye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Metin İkili Kod (Binary) Çevirici",
+    "description": "Metni ikili koda, ikili kodu metne çevirin. Türkçe harfler ve emoji için UTF-8 desteklenir."
+  },
+  "nato-alphabet": {
+    "heading": "NATO Alfabesi",
+    "intro": "Metni NATO fonetik alfabesiyle heceleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "NATO Fonetik Alfabe Çevirici",
+    "description": "İsim, kod ve kelimeleri NATO fonetik alfabesiyle heceleyin: Alfa, Bravo, Charlie ve devamı."
+  },
+  "roman-numeral-converter": {
+    "heading": "Roma Rakamı Çevirici",
+    "intro": "Sayıları Roma rakamına ve geriye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Roma Rakamı Çevirici",
+    "description": "1 ile 3999 arasındaki sayıları Roma rakamına, Roma rakamlarını sayıya çevirin. Ücretsiz."
+  },
+  "number-base-converter": {
+    "heading": "Sayı Tabanı Çevirici",
+    "intro": "Onluk, onaltılık, sekizlik ve ikilik arasında çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "İkilik, Onaltılık, Onluk Çevirici",
+    "description": "Sayıları onluk, onaltılık, sekizlik ve ikilik tabanlar arasında, çok büyük değerlerde de çevirin."
+  },
+  "color-converter": {
+    "heading": "Renk Dönüştürücü",
+    "intro": "HEX, RGB ve HSL renklerini çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "HEX, RGB, HSL Renk Çevirici",
+    "description": "Bir rengi HEX, RGB ve HSL biçimleri arasında çevirin. Birini yazın, diğer ikisini alın."
+  },
+  "url-parser": {
+    "heading": "URL Çözümleyici",
+    "intro": "Bir adresi parçalarına ayırın. Ücretsiz, kayıt gerekmez.",
+    "title": "URL Çözümleyici: Bağlantı Parçala",
+    "description": "Bir URL'yi protokol, alan adı, port, yol, sorgu parametreleri ve bölüm olarak ayırıp okuyun."
+  },
+  "chmod-calculator": {
+    "heading": "Chmod Hesaplayıcı",
+    "intro": "Unix izinlerini sayı ve harf arasında çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Chmod İzin Hesaplayıcı",
+    "description": "Unix dosya izinlerini sekizlik (755) ve sembolik (rwxr-xr-x) gösterim arasında çevirin."
+  },
+  "basic-auth-generator": {
+    "heading": "Basic Auth Üretici",
+    "intro": "HTTP Basic Authorization başlığı oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "HTTP Basic Auth Başlığı Üretici",
+    "description": "Kullanıcı adı ve paroladan HTTP Basic Authorization başlığını tarayıcınızda oluşturun."
+  },
+  "text-encryption": {
+    "heading": "Metin Şifreleme",
+    "intro": "Metni parolayla şifreleyin ve çözün. Ücretsiz, kayıt gerekmez.",
+    "title": "Parolayla Metin Şifreleme (AES)",
+    "description": "Metni AES-256-GCM ile parolayla şifreleyin ve çözün. Tamamen tarayıcınızda çalışır."
+  },
+  "markdown-to-html": {
+    "heading": "Markdown'dan HTML'e",
+    "intro": "Markdown'ı HTML koduna çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Markdown HTML Dönüştürücü",
+    "description": "Markdown metnini yazdıkça temiz HTML koduna çevirin, sonucu kopyalayın ya da indirin."
+  },
+  "otp-generator": {
+    "heading": "OTP Kod Üretici",
+    "intro": "Gizli anahtardan 6 haneli TOTP kodu üretin. Ücretsiz, kayıt gerekmez.",
+    "title": "TOTP Kod Üretici (2FA)",
+    "description": "Base32 gizli anahtardan, doğrulayıcı uygulamalarla aynı yöntemle zamana bağlı tek kullanımlık kod üretin."
+  },
+  "ulid-generator": {
+    "heading": "ULID Üretici",
+    "intro": "Sıralanabilir benzersiz kimlikler üretin. Ücretsiz, kayıt gerekmez.",
+    "title": "ULID Üretici",
+    "description": "Oluşturulma zamanına göre sıralanan 26 karakterlik benzersiz ULID kimlikleri üretin. Ücretsiz."
+  },
+  "token-generator": {
+    "heading": "Token Üretici",
+    "intro": "Rastgele gizli anahtarlar üretin. Ücretsiz, kayıt gerekmez.",
+    "title": "Rastgele Token Üretici (Hex)",
+    "description": "API anahtarı ve gizli değer için 256 bitlik rastgele onaltılık token'ları tarayıcınızda üretin."
+  },
+  "mac-address-generator": {
+    "heading": "MAC Adresi Üretici",
+    "intro": "Rastgele MAC adresleri üretin. Ücretsiz, kayıt gerekmez.",
+    "title": "Rastgele MAC Adresi Üretici",
+    "description": "Test ve sanal makineler için yerel olarak yönetilen rastgele MAC adresleri üretin. Ücretsiz."
+  },
+  "random-port-generator": {
+    "heading": "Rastgele Port Üretici",
+    "intro": "Rastgele port numarası seçin. Ücretsiz, kayıt gerekmez.",
+    "title": "Rastgele Port Numarası Üretici",
+    "description": "Yerel servisleriniz ve testleriniz için 1024 ile 65535 arasında rastgele port numaraları alın."
+  },
+  "rsa-key-generator": {
+    "heading": "RSA Anahtar Üretici",
+    "intro": "PEM biçiminde RSA anahtar çifti oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "RSA Anahtar Çifti Üretici (PEM)",
+    "description": "2048 veya 4096 bitlik RSA anahtar çiftlerini PEM biçiminde tarayıcınızda oluşturun."
+  },
+  "file-hash-checker": {
+    "heading": "Dosya Özeti Hesaplama",
+    "intro": "Bir dosyanın MD5 ve SHA değerlerini alın. Ücretsiz, kayıt gerekmez.",
+    "title": "Dosya Checksum: MD5, SHA-256",
+    "description": "Herhangi bir dosyanın MD5, SHA-1, SHA-256 ve SHA-512 özetlerini yüklemeden hesaplayın."
+  },
+  "zip-creator": {
+    "heading": "ZIP Oluşturucu",
+    "intro": "Birkaç dosyayı tek ZIP yapın. Ücretsiz, kayıt gerekmez.",
+    "title": "Online ZIP Dosyası Oluşturma",
+    "description": "Birkaç dosyayı yüklemeden tarayıcınızda tek bir ZIP arşivinde toplayın. Ücretsiz."
+  },
+  "zip-extractor": {
+    "heading": "ZIP Açıcı",
+    "intro": "ZIP'i açıp içindeki dosyaları indirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Online ZIP Dosyası Açma",
+    "description": "ZIP arşivini tarayıcınızda açın ve içindeki dosyaları yüklemeden indirin. Ücretsiz."
+  },
+  "crop-image": {
+    "heading": "Görsel Kırpma",
+    "intro": "Resmin bir bölümünü kesin. Ücretsiz, kayıt gerekmez.",
+    "title": "Online Resim Kırpma",
+    "description": "Fotoğrafı üzerinde sürükleyerek ya da piksel değeri girerek kırpın. Hiçbir şey yüklenmez."
+  },
+  "rotate-image": {
+    "heading": "Görsel Döndürme",
+    "intro": "Resimleri döndürün ve aynalayın. Ücretsiz, kayıt gerekmez.",
+    "title": "Resim Döndürme ve Aynalama",
+    "description": "Resmi 90 derece döndürün ya da yatay ve dikey olarak aynalayın; tarayıcınızda çalışır."
+  },
+  "watermark-image": {
+    "heading": "Görsele Filigran",
+    "intro": "Resme yazılı filigran ekleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "Fotoğrafa Filigran Ekleme",
+    "description": "Fotoğrafa adınızı ya da bir notu köşeye, ortaya veya tüm yüzeye tekrarlayarak ekleyin."
+  },
+  "combine-images": {
+    "heading": "Görsel Birleştirme",
+    "intro": "Resimleri yan yana ya da alt alta ekleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimleri Tek Görselde Birleştirme",
+    "description": "Birkaç fotoğrafı dikey ya da yatay olarak, isteğe bağlı boşlukla tek görselde birleştirin."
+  },
+  "image-to-base64": {
+    "heading": "Görselden Base64",
+    "intro": "Resmin data URL'sini alın. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimden Base64 Dönüştürücü",
+    "description": "HTML veya CSS'e gömmek için resmi yüklemeden Base64 data URL'sine çevirin. Ücretsiz."
+  },
+  "image-color-picker": {
+    "heading": "Resimden Renk Seçici",
+    "intro": "Bir resimdeki renkleri okuyun. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimden Renk Kodu Bulma",
+    "description": "Resmin herhangi bir noktasına tıklayıp rengi HEX, RGB ve HSL olarak alın. Yükleme yok."
+  },
+  "favicon-generator": {
+    "heading": "Favicon Üretici",
+    "intro": "Resimden site simgeleri oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimden Favicon Oluşturma",
+    "description": "Bir resmi web siteleri ve telefonlar için favicon.ico ve PNG simgelerine çevirip ZIP olarak alın."
+  },
+  "compress-image-to-100kb": {
+    "heading": "Görseli 100 KB'ye Sıkıştır",
+    "intro": "Fotoğrafı 100 KB altına indirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Resmi 100 KB'ye Küçültme",
+    "description": "JPG veya PNG'yi 100 KB altına indirin; sıkı sınırı olan başvuru formları için kullanışlıdır. Tarayıcınızda çalışır."
+  },
+  "compress-image-to-200kb": {
+    "heading": "Görseli 200 KB'ye Sıkıştır",
+    "intro": "Fotoğrafı 200 KB altına indirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Resmi 200 KB'ye Küçültme",
+    "description": "JPG veya PNG'yi 200 KB altına indirin; iş ve sınav başvuruları için kullanışlıdır. Tarayıcınızda çalışır."
+  },
+  "compress-image-to-500kb": {
+    "heading": "Görseli 500 KB'ye Sıkıştır",
+    "intro": "Fotoğrafı 500 KB altına indirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Resmi 500 KB'ye Küçültme",
+    "description": "JPG veya PNG'yi 500 KB altına indirin; e-posta ekleri ve web sayfaları için kullanışlıdır. Tarayıcınızda çalışır."
+  },
+  "png-to-jpg": {
+    "heading": "PNG'den JPG'ye",
+    "intro": "PNG görselleri JPG'ye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "PNG JPG Dönüştürücü",
+    "description": "Bir ya da birçok PNG görselini tarayıcınızda JPG'ye çevirin ve ZIP olarak topluca indirin."
+  },
+  "jpg-to-png": {
+    "heading": "JPG'den PNG'ye",
+    "intro": "JPG görselleri PNG'ye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "JPG PNG Dönüştürücü",
+    "description": "Bir ya da birçok JPG görselini tarayıcınızda PNG'ye çevirin ve ZIP olarak topluca indirin."
+  },
+  "webp-to-jpg": {
+    "heading": "WebP'den JPG'ye",
+    "intro": "WebP görselleri JPG'ye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "WebP JPG Dönüştürücü",
+    "description": "Bir ya da birçok WebP görselini tarayıcınızda JPG'ye çevirin ve ZIP olarak topluca indirin."
+  },
+  "webp-to-png": {
+    "heading": "WebP'den PNG'ye",
+    "intro": "WebP görselleri PNG'ye çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "WebP PNG Dönüştürücü",
+    "description": "Bir ya da birçok WebP görselini tarayıcınızda PNG'ye çevirin ve ZIP olarak topluca indirin."
+  },
+  "rotate-pdf": {
+    "heading": "PDF Döndürme",
+    "intro": "PDF sayfalarını doğru yöne çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF Sayfası Döndürme",
+    "description": "PDF'in tüm sayfalarını ya da seçtiklerinizi döndürüp dosyayı yüklemeden kaydedin."
+  },
+  "delete-pdf-pages": {
+    "heading": "PDF Sayfa Silme",
+    "intro": "PDF'ten sayfa çıkarın. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'ten Sayfa Silme",
+    "description": "İstemediğiniz sayfaları PDF'ten silip temiz bir kopya indirin. Dosya cihazınızda kalır."
+  },
+  "pdf-page-numbers": {
+    "heading": "PDF Sayfa Numarası",
+    "intro": "PDF sayfalarını numaralandırın. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'e Sayfa Numarası Ekleme",
+    "description": "PDF'in her sayfasının altına 1 / 10 biçiminde sayfa numarasını tarayıcınızda ekleyin."
+  },
+  "watermark-pdf": {
+    "heading": "PDF Filigran",
+    "intro": "PDF sayfalarına yazı basın. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'e Filigran Ekleme",
+    "description": "PDF'in her sayfasına dosyayı yüklemeden çapraz yazılı filigran ekleyin. Ücretsiz."
+  },
+  "pdf-to-text": {
+    "heading": "PDF'ten Metin",
+    "intro": "PDF'in yazılarını çıkarın. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'ten Metin Çıkarma",
+    "description": "PDF'teki yazıları çıkarın, ekranda okuyun ve TXT dosyası olarak indirin. Ücretsiz."
+  },
+  "sign-pdf": {
+    "heading": "PDF İmzalama",
+    "intro": "PDF'e imzanızı ekleyin. Ücretsiz, kayıt gerekmez.",
+    "title": "Online PDF İmzalama",
+    "description": "İmzanızı çizin ya da yükleyip PDF üzerine yerleştirin. Belgeniz tarayıcınızda kalır."
+  },
+  "unit-converter": {
+    "heading": "Birim Dönüştürücü",
+    "intro": "Uzunluk, ağırlık, sıcaklık ve daha fazlasını çevirin. Ücretsiz, kayıt gerekmez.",
+    "title": "Birim Dönüştürücü",
+    "description": "Uzunluk, ağırlık, sıcaklık, alan, hacim, hız, veri ve zaman birimlerini yazdıkça çevirin."
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC'ten JPG'ye",
+    "intro": "iPhone HEIC fotoğraflarını JPG yapın. Ücretsiz, kayıt gerekmez.",
+    "title": "HEIC JPG Dönüştürücü",
+    "description": "iPhone HEIC fotoğraflarını her yerde açılan JPG dosyalarına yüklemeden, toplu olarak çevirin."
+  },
+  "excel-to-csv": {
+    "heading": "Excel'den CSV'ye",
+    "intro": "XLSX sayfasını CSV yapın. Ücretsiz, kayıt gerekmez.",
+    "title": "Excel (XLSX) CSV Dönüştürücü",
+    "description": "Excel XLSX dosyasının bir sayfasını tarayıcınızda CSV'ye çevirin. Dosya yüklenmez."
+  },
+  "csv-to-excel": {
+    "heading": "CSV'den Excel'e",
+    "intro": "CSV'den XLSX dosyası oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "CSV Excel (XLSX) Dönüştürücü",
+    "description": "CSV metnini ya da dosyasını tarayıcınızda, baştaki sıfırları koruyarak Excel XLSX dosyasına çevirin."
+  },
+  "gif-maker": {
+    "heading": "GIF Yapıcı",
+    "intro": "Resimlerden hareketli GIF oluşturun. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimlerden GIF Yapma",
+    "description": "Resimlerinizden hareketli GIF oluşturun, hızını ve boyutunu ayarlayın; tarayıcınızda çalışır."
+  },
+  "extract-pdf-images": {
+    "heading": "PDF'ten Görsel Çıkarma",
+    "intro": "PDF içindeki resimleri kaydedin. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'ten Resim Çıkarma",
+    "description": "PDF içindeki resimleri belgeyi yüklemeden çıkarıp PNG dosyası olarak kaydedin. Ücretsiz."
+  },
+  "compare-pdf": {
+    "heading": "PDF Karşılaştırma",
+    "intro": "İki PDF arasındaki metin farklarını bulun. Ücretsiz, kayıt gerekmez.",
+    "title": "İki PDF Dosyasını Karşılaştırma",
+    "description": "İki PDF'in metnini yüklemeden karşılaştırın; eklenen ve silinen satırları görün."
+  },
+  "protect-pdf": {
+    "heading": "PDF Şifreleme",
+    "intro": "PDF'e parola koyun. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF'e Şifre Koyma",
+    "description": "PDF'i tarayıcınızda AES-256 ile parolayla şifreleyin. Hiçbir şey yüklenmez."
+  },
+  "unlock-pdf": {
+    "heading": "PDF Parola Kaldırma",
+    "intro": "PDF'in parolasını kaldırın. Ücretsiz, kayıt gerekmez.",
+    "title": "PDF Şifre Kaldırma",
+    "description": "Parolasını bildiğiniz PDF'ten parolayı, dosyayı yüklemeden tarayıcınızda kaldırın."
+  },
+  "image-to-text": {
+    "heading": "Resimden Metin (OCR)",
+    "intro": "Resim ve taranmış PDF'lerdeki yazıyı okuyun. Ücretsiz, kayıt gerekmez.",
+    "title": "Resimden Yazıya Çevirme (OCR)",
+    "description": "Fotoğraf, ekran görüntüsü ve taranmış PDF'lerden Türkçe ya da İngilizce metni OCR ile çıkarın."
   }
 }
