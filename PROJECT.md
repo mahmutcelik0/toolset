@@ -1,6 +1,6 @@
 # toolsetapp — Proje İnceleme ve Yol Haritası
 
-Son güncelleme: 2026-12-26
+Son güncelleme: 2026-12-27
 
 **Hedef:** Yarım kalan online araç sitesini tamamlayıp reklam geliri elde etmek.
 
@@ -13,8 +13,8 @@ Son güncelleme: 2026-12-26
 | Teknoloji | Next.js 16.2.9, React 19, TypeScript, Tailwind 4, shadcn/ui (Base UI) |
 | Ölçüm | Vercel Analytics, Speed Insights |
 | Backend | Yok; tüm sayfalar statik, araçlar tarayıcıda çalışıyor |
-| Build | ✅ Başarılı (68 statik sayfa), TypeScript hatasız |
-| Lint | ⚠️ 18 hata, 33 uyarı |
+| Build | ✅ Başarılı (133 statik sayfa, en + tr), TypeScript hatasız |
+| Lint | ⚠️ 11 hata, 25 uyarı |
 
 ### Klasör yapısı
 
@@ -102,11 +102,11 @@ Menü, sitemap, hreflang ve sayfalar otomatik oluşur.
 
 - [x] **Araç içleri çevrildi** (27.12.2026, 52 araç). Metinler `lib/i18n/locales/<dil>/components.json` içinde.
 - [ ] **İçerik zayıf.** Araç sayfalarında açıklama metni, kullanım örneği, SSS yok. SEO ve AdSense onayı için gerekli.
-- [ ] Lint hataları (`react-hooks/immutability` 7, `no-unescaped-entities` 7, diğer 4).
+- [ ] Lint sorunları (11 hata, 25 uyarı).
 - [ ] Mobilde header'da arama gizli.
 - [ ] Open Graph görseli, JSON-LD yapılandırılmış veri yok.
 - [ ] `README.md` varsayılan Next.js şablonu.
-- [ ] `.idea/` `.gitignore`'a eklenmeli.
+- [x] `.idea/` `.gitignore`'a eklendi.
 
 ## 4. Yol haritası
 
@@ -174,4 +174,35 @@ Bulgular ve uygulama durumu [ROADMAP.md](ROADMAP.md) dosyasında tutulur.
 - **27.12.2026:** IP Lookup kapatıldı; Encode, JWT ve Hash araçlarının metinleri `components.json`'a taşındı, örnekler İngilizce oldu.
 - **27.12.2026:** Regex ve Metin araçları da çeviri dosyasına taşındı (34/52). Kalan: Tarih/saat, API, Ağ, Diğer.
 - **27.12.2026:** Tarih/saat ve API araçları çevrildi (45/52). Ay/gün adları, göreli süre ve süre birimleri `Intl` ile üretiliyor (`lib/date.ts`; her dil dosyasında `time.dateLocale` anahtarı gerekir).
-- **27.12.2026:** Ağ ve kalan araçlar da çevrildi; çeviri aşaması bitti (52/52). Henüz commit yapılmadı.
+- **27.12.2026:** Ağ ve kalan araçlar da çevrildi; çeviri aşaması bitti (52/52).
+- **27.12.2026:** `.claude/skills/` `.gitignore`'a eklendi. Tüm iş `i18n-ve-tasarim` dalında commit'lendi (`77c8f16`). Push GitHub kimlik hatası yüzünden yapılamadı.
+
+## 9. Yapılan değişiklikler (26–27.12.2026)
+
+Dal: `i18n-ve-tasarim`. `main` değişmedi, hiçbir şey deploy edilmedi.
+
+### Çok dilli yapı
+- Tüm sayfalar `/en` ve `/tr` altında; eski adresler `/en/...` adresine yönleniyor (`next.config.ts`).
+- Metinler `lib/i18n/locales/<dil>/` altında (`ui`, `tools`, `pages`, `components`). Eksik anahtar İngilizce görünür; `npm run i18n:check`.
+- 52 aracın arayüz ve durum mesajları çeviri dosyalarında; örnek veriler İngilizce.
+- Ay/gün adları, göreli süreler ve süre birimleri `Intl` ile üretiliyor.
+
+### Tasarım ve arayüz
+- Yeni koyu tema (`#04050A`, `#0245CA`, `#D3F51D`), shadcn/ui bileşenleri.
+- "Favorilerim" bölümü ve araç kartlarında yıldız (tarayıcıda `localStorage`).
+- Özel 404 sayfası; yazılmamış yasal sayfaların footer bağlantıları kaldırıldı.
+- Reklam alanları yayıncı kimliği yokken gizli.
+
+### SEO
+- `app/sitemap.ts` ve `app/robots.ts` eklendi (`public/robots.txt` silindi), canonical adresleri düzeltildi.
+- Araç sayıları gerçek veriden hesaplanıyor, boş kategoriler gizli.
+
+### Hata düzeltmeleri
+- JWT imzası, JSON escape, tarih ve saat dilimi hesapları, cron çözümleme, regex donmaları, CIDR/subnet, XML↔JSON, CSS küçültme, metin araçları (Unicode/emoji) ve diğerleri. Tam liste [ROADMAP.md](ROADMAP.md) bölüm 1'de.
+- Hesaplama mantığı `lib/` altına taşındı; birim testleri `npm test`.
+
+### Kapatılan
+- IP Address Lookup (geçici; bkz. bölüm 3).
+
+### Kalan işler
+14 eksik geliştirici aracı, yasal sayfalar, güvenlik güncellemeleri, lint, HTTP Header Viewer / REST Builder için proxy, SEO metinleri, Cloudflare'e taşıma ve reklam.
