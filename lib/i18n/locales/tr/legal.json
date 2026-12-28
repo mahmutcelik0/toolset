@@ -1,5 +1,5 @@
 {
-  "updated": "Son güncelleme: 27 Aralık 2026",
+  "updated": "Son güncelleme: 28 Aralık 2026",
   "email": "E-posta",
   "about": {
     "title": "Hakkımızda",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Ziyaret istatistikleri",
+        "heading": "Barındırma",
         "body": [
-          "Site Vercel üzerinde barındırılır ve sayfa görüntüleme ile yüklenme hızını ölçmek için Vercel Web Analytics ve Speed Insights kullanır. Bunlar çerez kullanmaz. Her barındırma hizmeti gibi Vercel de siteyi sunmak ve güvenliğini sağlamak için IP adresi ve tarayıcı türü gibi teknik verileri işler."
+          "Site Cloudflare üzerinde barındırılır. İstatistik aracı kullanmıyoruz. Her barındırma hizmeti gibi Cloudflare de siteyi sunmak ve güvenliğini sağlamak için IP adresi ve tarayıcı türü gibi teknik verileri işler."
         ]
       },
       {

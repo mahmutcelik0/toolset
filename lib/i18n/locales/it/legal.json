@@ -1,5 +1,5 @@
 {
-  "updated": "Ultimo aggiornamento: 27 dicembre 2026",
+  "updated": "Ultimo aggiornamento: 28 dicembre 2026",
   "email": "Email",
   "about": {
     "title": "Chi siamo",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Statistiche di visita",
+        "heading": "Hosting",
         "body": [
-          "Il sito è ospitato su Vercel e usa Vercel Web Analytics e Speed Insights per misurare le visualizzazioni di pagina e la velocità di caricamento. Questi non usano cookie. Come qualsiasi host, Vercel tratta dati tecnici come il tuo indirizzo IP e il tipo di browser per erogare il sito e mantenerlo sicuro."
+          "Il sito è ospitato su Cloudflare. Non usiamo strumenti di analisi. Come qualsiasi host, Cloudflare tratta dati tecnici come il tuo indirizzo IP e il tipo di browser per erogare il sito e mantenerlo sicuro."
         ]
       },
       {

@@ -1,5 +1,5 @@
 {
-  "updated": "Last updated: 27 December 2026",
+  "updated": "Last updated: 28 December 2026",
   "email": "Email",
   "about": {
     "title": "About",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Visit statistics",
+        "heading": "Hosting",
         "body": [
-          "The site is hosted on Vercel and uses Vercel Web Analytics and Speed Insights to measure page views and loading speed. These do not use cookies. Like any host, Vercel processes technical data such as your IP address and browser type to deliver the site and keep it secure."
+          "The site is hosted on Cloudflare. We do not use analytics tools. Like any host, Cloudflare processes technical data such as your IP address and browser type to deliver the site and keep it secure."
         ]
       },
       {

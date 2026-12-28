@@ -1,5 +1,5 @@
 {
-  "updated": "最后更新：2026 年 12 月 27 日",
+  "updated": "最后更新：2026 年 12 月 28 日",
   "email": "电子邮件",
   "about": {
     "title": "关于我们",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "访问统计",
+        "heading": "网站托管",
         "body": [
-          "本网站托管于 Vercel，并使用 Vercel Web Analytics 和 Speed Insights 统计页面浏览量和加载速度。它们不使用 Cookie。与任何托管服务商一样，Vercel 会处理你的 IP 地址和浏览器类型等技术数据，以便提供网站服务并保障安全。"
+          "本网站托管于 Cloudflare。我们不使用任何统计分析工具。与任何托管服务商一样，Cloudflare 会处理你的 IP 地址和浏览器类型等技术数据，以便提供网站服务并保障安全。"
         ]
       },
       {
