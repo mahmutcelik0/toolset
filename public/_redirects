@@ -1,0 +1,65 @@
+# Cloudflare yönlendirmeleri: kaynak hedef kod
+/ /en 302
+# IP Lookup geçici olarak kapalı
+/ip-address-lookup /en 302
+# Dil önekinden önceki eski adresler
+/base64 /en/base64 301
+/bcrypt-generator /en/bcrypt-generator 301
+/case-converter /en/case-converter 301
+/character-counter /en/character-counter 301
+/cidr-calculator /en/cidr-calculator 301
+/cron-expression-parser /en/cron-expression-parser 301
+/cron-generator /en/cron-generator 301
+/css-minifier /en/css-minifier 301
+/curl-generator /en/curl-generator 301
+/date-difference-calculator /en/date-difference-calculator 301
+/dns-lookup /en/dns-lookup 301
+/hmac-generator /en/hmac-generator 301
+/html-decode /en/html-decode 301
+/html-encode /en/html-encode 301
+/http-header-viewer /en/http-header-viewer 301
+/http-status-code-lookup /en/http-status-code-lookup 301
+/json-diff-viewer /en/json-diff-viewer 301
+/json-escape /en/json-escape 301
+/json-formatter /en/json-formatter 301
+/json-minifier /en/json-minifier 301
+/json-schema-validator /en/json-schema-validator 301
+/json-to-xml /en/json-to-xml 301
+/json-to-yaml /en/json-to-yaml 301
+/json-validator /en/json-validator 301
+/jwt-decoder /en/jwt-decoder 301
+/jwt-encoder /en/jwt-encoder 301
+/jwt-expiry-checker /en/jwt-expiry-checker 301
+/md5-generator /en/md5-generator 301
+/nano-id-generator /en/nano-id-generator 301
+/port-number-reference /en/port-number-reference 301
+/regex-cheat-sheet /en/regex-cheat-sheet 301
+/regex-generator /en/regex-generator 301
+/regex-replace-tester /en/regex-replace-tester 301
+/regex-tester /en/regex-tester 301
+/remove-duplicate-lines /en/remove-duplicate-lines 301
+/rest-request-builder /en/rest-request-builder 301
+/reverse-text /en/reverse-text 301
+/sha1-generator /en/sha1-generator 301
+/sha256-generator /en/sha256-generator 301
+/sha512-generator /en/sha512-generator 301
+/sort-lines /en/sort-lines 301
+/subnet-calculator /en/subnet-calculator 301
+/text-diff /en/text-diff 301
+/timestamp-generator /en/timestamp-generator 301
+/timezone-converter /en/timezone-converter 301
+/unicode-decode /en/unicode-decode 301
+/unicode-encode /en/unicode-encode 301
+/unix-timestamp-converter /en/unix-timestamp-converter 301
+/url-decode /en/url-decode 301
+/url-encode /en/url-encode 301
+/user-agent-parser /en/user-agent-parser 301
+/uuid-generator /en/uuid-generator 301
+/word-counter /en/word-counter 301
+/xml-to-json /en/xml-to-json 301
+/yaml-to-json /en/yaml-to-json 301
+# Yer tutuculu kurallar en sonda
+/:lang/ip-address-lookup /:lang 302
+/category/:id /en/category/:id 301
+# Google Search Console doğrulama dosyası .html adıyla, yönlendirmesiz sunulur
+/googlebd695928783359d5.html /googlebd695928783359d5 200

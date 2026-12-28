@@ -321,3 +321,15 @@ es, fr, de, it, nl, ru, zh (Basitleştirilmiş), zh-hk (Geleneksel, Hong Kong), 
 - Sınırlar: eski `.doc` desteklenmez; cihazda olmayan yazı tipleri ve karmaşık düzenler (metin kutusu, yüzen görsel) Word'den farklı çıkabilir
 - `lib/docxLayout.ts`: kütüphanenin eksiklerini giderir (yatay/dikey bölüm sonu, her sayfada üst/alt bilgi, varsayılan kenar boşluğu). Sayfa numarası "1 / 2" biçiminde yazdırma kuralıyla eklenir; Chrome/Edge dışında görünmeyebilir
 - Gerçek yazdırma penceresi telefonda ve Safari'de denenmedi
+
+## 23. Cloudflare hazırlığı (28 Aralık 2026, `cloudflare` dalı)
+
+Site tamamen statik (`output: "export"`, çıktı `out/`, yaklaşık 9.100 dosya; ücretsiz plan sınırı 20.000).
+
+- `wrangler.jsonc`: Cloudflare Workers, yalnızca statik dosya
+- `public/_redirects` (eski `next.config.ts` yönlendirmeleri), `public/_headers`
+- Vercel Analytics ve Speed Insights kaldırıldı; gizlilik metni güncellendi. Cloudflare panelinde Web Analytics **kapalı** tutulmalı, açılırsa gizlilik metni değişmeli
+- Yerel deneme: `npm run build && npm run preview`
+- Derleme komutu `npm run build`, yayın komutu `npx wrangler deploy`
+- **Geçiş tamamlanmadan `main`'e birleştirme:** Vercel'deki yönlendirmeler bozulur
+- Yeni dil eklerken dosya sayısı artar (dil başına yaklaşık 800)

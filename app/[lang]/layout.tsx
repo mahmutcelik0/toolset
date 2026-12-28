@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import CommandPalette from "@/components/CommandPalette"
@@ -58,8 +56,6 @@ export default async function RootLayout({ children, params }: LangProps & { chi
           <Toaster />
           <OfflineSupport />
         </I18nProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )

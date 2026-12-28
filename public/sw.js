@@ -43,7 +43,7 @@ self.addEventListener("fetch", (event) => {
   const { request } = event
   const url = new URL(request.url)
   if (request.method !== "GET" || url.origin !== self.location.origin) return
-  if (url.pathname.startsWith("/_vercel/") || request.headers.has("RSC")) return
+  if (request.headers.has("RSC")) return
 
   const refresh = () =>
     fetch(request).then((response) => {

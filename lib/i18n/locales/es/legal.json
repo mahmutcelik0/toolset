@@ -1,5 +1,5 @@
 {
-  "updated": "Última actualización: 27 de diciembre de 2026",
+  "updated": "Última actualización: 28 de diciembre de 2026",
   "email": "Correo electrónico",
   "about": {
     "title": "Acerca de",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Estadísticas de visitas",
+        "heading": "Alojamiento",
         "body": [
-          "El sitio está alojado en Vercel y utiliza Vercel Web Analytics y Speed Insights para medir las visitas a las páginas y la velocidad de carga. Estos no usan cookies. Como cualquier proveedor de alojamiento, Vercel procesa datos técnicos como tu dirección IP y tipo de navegador para servir el sitio y mantenerlo seguro."
+          "El sitio está alojado en Cloudflare. No usamos herramientas de analítica. Como cualquier proveedor de alojamiento, Cloudflare procesa datos técnicos como tu dirección IP y tipo de navegador para servir el sitio y mantenerlo seguro."
         ]
       },
       {

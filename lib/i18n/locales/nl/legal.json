@@ -1,5 +1,5 @@
 {
-  "updated": "Laatst bijgewerkt: 27 december 2026",
+  "updated": "Laatst bijgewerkt: 28 december 2026",
   "email": "E-mail",
   "about": {
     "title": "Over ons",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Bezoekstatistieken",
+        "heading": "Hosting",
         "body": [
-          "De site wordt gehost bij Vercel en gebruikt Vercel Web Analytics en Speed Insights om paginaweergaven en laadsnelheid te meten. Deze gebruiken geen cookies. Zoals elke host verwerkt Vercel technische gegevens zoals je IP-adres en browsertype om de site te leveren en veilig te houden."
+          "De site wordt gehost bij Cloudflare. We gebruiken geen analysetools. Zoals elke host verwerkt Cloudflare technische gegevens zoals je IP-adres en browsertype om de site te leveren en veilig te houden."
         ]
       },
       {

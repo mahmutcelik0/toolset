@@ -1,5 +1,5 @@
 {
-  "updated": "Dernière mise à jour : 27 décembre 2026",
+  "updated": "Dernière mise à jour : 28 décembre 2026",
   "email": "E-mail",
   "about": {
     "title": "À propos",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Statistiques de visite",
+        "heading": "Hébergement",
         "body": [
-          "Le site est hébergé chez Vercel et utilise Vercel Web Analytics et Speed Insights pour mesurer les pages vues et la vitesse de chargement. Ces services n'utilisent pas de cookies. Comme tout hébergeur, Vercel traite des données techniques telles que votre adresse IP et le type de navigateur pour fournir le site et le sécuriser."
+          "Le site est hébergé chez Cloudflare. Nous n’utilisons pas d’outils de mesure d’audience. Comme tout hébergeur, Cloudflare traite des données techniques telles que votre adresse IP et le type de navigateur pour fournir le site et le sécuriser."
         ]
       },
       {

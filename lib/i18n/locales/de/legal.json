@@ -1,5 +1,5 @@
 {
-  "updated": "Zuletzt aktualisiert: 27. Dezember 2026",
+  "updated": "Zuletzt aktualisiert: 28. Dezember 2026",
   "email": "E-Mail",
   "about": {
     "title": "Über uns",
@@ -60,9 +60,9 @@
         ]
       },
       {
-        "heading": "Besuchsstatistiken",
+        "heading": "Hosting",
         "body": [
-          "Die Website wird bei Vercel gehostet und nutzt Vercel Web Analytics und Speed Insights, um Seitenaufrufe und Ladegeschwindigkeit zu messen. Diese verwenden keine Cookies. Wie jeder Hoster verarbeitet Vercel technische Daten wie Ihre IP-Adresse und Ihren Browsertyp, um die Website auszuliefern und abzusichern."
+          "Die Website wird bei Cloudflare gehostet. Wir verwenden keine Analysewerkzeuge. Wie jeder Hoster verarbeitet Cloudflare technische Daten wie Ihre IP-Adresse und Ihren Browsertyp, um die Website auszuliefern und abzusichern."
         ]
       },
       {
