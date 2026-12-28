@@ -227,7 +227,7 @@ export default function Sha1Generator({ t }: { t: Dictionary["components"]["hash
                 {/* Output */}
                 <Card className="gap-0 py-0 flex flex-col">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">SHA-1 Hash</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{format(t.hashOf, { name: "SHA-1" })}</span>
                         <div className="flex gap-1">
                             <Button variant="outline" size="xs"
                                 onClick={copyOutput}
@@ -257,7 +257,7 @@ export default function Sha1Generator({ t }: { t: Dictionary["components"]["hash
                     </div>
                     <div className="text-muted-foreground">
                         <span className="text-muted-foreground font-medium">{t.bitLength}</span>
-                        <br />160-bit
+                        <br />{format(t.bitValue, { n: 160 })}
                     </div>
                     <div className="text-muted-foreground">
                         <span className="text-muted-foreground font-medium">{t.characterTitle}</span>

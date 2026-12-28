@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — 無料オンラインツール",
+  "siteDescription": "PDFの編集・結合、画像圧縮、QRコード作成、JSON整形など、開発やテキスト処理に使える無料オンラインツール集です。登録は不要です。",
+  "homeTitle": "無料の開発・PDF・画像ツール",
+  "heroTitle": "無料オンラインツール",
+  "heroSubtitle": "開発、テキスト、PDF、画像の作業に",
+  "popular": "人気:",
+  "press": "",
+  "toSearch": "で{count}個のツールを検索",
+  "popularTools": "人気のツール",
+  "recentlyAdded": "新着ツール",
+  "newBadge": "新着",
+  "whyTitle": "toolsetappの特長",
+  "fastTitle": "高速",
+  "fastText": "すべてのツールがすぐに動作します",
+  "privateTitle": "プライバシー",
+  "privateText": "ほとんどのツールはブラウザ内だけで動作します",
+  "freeTitle": "無料",
+  "freeText": "支払いも制限もありません",
+  "signupTitle": "登録不要",
+  "signupText": "すぐにツールを使い始められます",
+  "toolsHeading": "ツール",
+  "companyHeading": "運営情報",
+  "about": "このサイトについて",
+  "contact": "お問い合わせ",
+  "privacy": "プライバシーポリシー",
+  "terms": "利用規約",
+  "footerCount": "{count}個の無料オンラインツール",
+  "searchTools": "ツールを検索...",
+  "searchCount": "{count}個のツールを検索...",
+  "search": "検索",
+  "soon": "近日",
+  "comingSoon": "近日公開",
+  "noResults": "「{query}」に一致するツールはありません",
+  "navigate": "移動",
+  "open": "開く",
+  "close": "閉じる",
+  "relatedTools": "関連ツール",
+  "toolsCount": "{count}個のツール",
+  "toolsAvailable": "{count}個のツールを利用できます",
+  "advertisement": "広告",
+  "language": "言語",
+  "categoryDescription": "{name}: {description}。無料のオンラインツールで、登録は不要です。",
+  "categories": {
+    "developer": {
+      "name": "開発者ツール",
+      "description": "JSON、正規表現、APIなど"
+    },
+    "pdf": {
+      "name": "PDFツール",
+      "description": "変換、結合、分割、圧縮"
+    },
+    "image": {
+      "name": "画像ツール",
+      "description": "圧縮、サイズ変更、変換"
+    },
+    "convert": {
+      "name": "変換ツール",
+      "description": "ファイルとデータ形式の変換"
+    },
+    "seo": {
+      "name": "SEOツール",
+      "description": "メタタグ、サイトマップ、分析"
+    },
+    "security": {
+      "name": "セキュリティツール",
+      "description": "ハッシュ、暗号化、デコード"
+    },
+    "text": {
+      "name": "テキストツール",
+      "description": "テキストの変換、カウント、加工"
+    },
+    "ai": {
+      "name": "AIツール",
+      "description": "AIを活用した便利機能"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "正規表現",
+    "encoding": "エンコード・デコード",
+    "jwt": "JWT",
+    "hash": "ハッシュ・暗号",
+    "uuid": "UUID・ID",
+    "text": "テキスト処理",
+    "datetime": "日付と時刻",
+    "api": "APIツール",
+    "network": "ネットワーク",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "開発効率化",
+    "yaml": "YAML"
+  },
+  "myFavorites": "お気に入り",
+  "favoritesEmpty": "ツールの星をタップするとここに固定されます。このブラウザに保存されます。",
+  "addFavorite": "お気に入りに追加",
+  "removeFavorite": "お気に入りから削除",
+  "specialTools": "注目ツール",
+  "howTo": "使い方",
+  "faq": "よくある質問",
+  "smartDrop": {
+    "drop": "ファイルをドロップまたは選択すると、できる操作を表示します",
+    "paste": "…またはテキスト、JSON、リンク、トークンを貼り付け",
+    "textDetected": "このテキストに使えるツール",
+    "files": "{count}個のファイル",
+    "unknown": "このファイル形式に対応するツールはまだありません。",
+    "clear": "クリア",
+    "privacy": "アップロードはされません。ファイルはブラウザ内に留まります。"
+  },
+  "nextStep": "このファイルで次の操作へ",
+  "navNames": {
+    "developer": "開発",
+    "pdf": "PDF",
+    "image": "画像",
+    "convert": "変換",
+    "seo": "SEO",
+    "text": "テキスト"
+  },
+  "categoriesHeading": "カテゴリ",
+  "groupPages": {
+    "json": {
+      "title": "JSONツール一覧",
+      "description": "JSONの整形、検証、比較、変換をオンラインで。すべてブラウザで動作し、無料・登録不要です。"
+    },
+    "regex": {
+      "title": "正規表現ツール一覧",
+      "description": "正規表現のテスト、生成、置換ができ、チートシートも確認できます。無料でブラウザで使えます。"
+    },
+    "encoding": {
+      "title": "エンコード・デコードツール",
+      "description": "Base64、URL、HTML、Unicode、2進数のエンコードとデコード。無料で非公開、登録不要です。"
+    },
+    "jwt": {
+      "title": "JWTツール一覧",
+      "description": "JSON Web Tokenのデコード、作成、有効期限の確認をブラウザ内で実行。どこにも送信されません。"
+    },
+    "hash": {
+      "title": "ハッシュ・暗号化ツール",
+      "description": "MD5、SHA、bcrypt、HMACのハッシュ生成、テキスト暗号化、鍵の作成をブラウザ内で行えます。"
+    },
+    "uuid": {
+      "title": "UUID・ID生成ツール",
+      "description": "データベースやアプリ向けのUUID、Nano ID、ULIDを生成します。無料ですぐ使え、登録不要です。"
+    },
+    "text": {
+      "title": "開発者向けテキストツール",
+      "description": "スラッグ作成、MarkdownからHTMLへの変換、NATOフォネティックコードなどをブラウザで無料で使えます。"
+    },
+    "datetime": {
+      "title": "日付・時刻ツール",
+      "description": "Unixタイムスタンプとタイムゾーンの変換、日数計算、cron式の作成をオンラインで行えます。"
+    },
+    "api": {
+      "title": "APIツール一覧",
+      "description": "cURLコマンドやRESTリクエストの作成、URLの解析、HTTPステータスコードの検索が無料でできます。"
+    },
+    "network": {
+      "title": "ネットワークツール",
+      "description": "CIDR・サブネット計算、DNSルックアップ、ポート番号一覧、MACアドレス生成を無料で使えます。"
+    },
+    "sql": {
+      "title": "SQLツール一覧",
+      "description": "SQLクエリの整形と圧縮をブラウザ内で実行します。入力したクエリはどこにもアップロードされません。"
+    },
+    "web": {
+      "title": "HTML・CSS・JavaScriptツール",
+      "description": "HTML、CSS、JavaScriptのコードを整形・圧縮します。無料で高速、処理はブラウザ内で行われます。"
+    },
+    "productivity": {
+      "title": "開発効率化ツール",
+      "description": "パスワード、QRコード、テストデータ、トークンの生成や、色・ローマ数字の変換が無料でできます。"
+    },
+    "yaml": {
+      "title": "YAMLツール一覧",
+      "description": "YAMLの変換とチェックをオンラインで。無料で、処理はブラウザ内で行われ、登録は不要です。"
+    }
+  },
+  "breadcrumb": "パンくずリスト",
+  "suggestions": "候補",
+  "closeToast": "通知を閉じる",
+  "notifications": "通知"
+}

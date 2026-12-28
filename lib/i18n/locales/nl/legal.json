@@ -1,0 +1,124 @@
+{
+  "updated": "Laatst bijgewerkt: 27 december 2026",
+  "email": "E-mail",
+  "about": {
+    "title": "Over ons",
+    "description": "Wat toolsetapp is, hoe de tools werken en waarom je bestanden op je apparaat blijven.",
+    "sections": [
+      {
+        "heading": "Wat we doen",
+        "body": [
+          "toolsetapp is een verzameling gratis online tools voor PDF's, afbeeldingen, tekst en developers. Je hebt geen account nodig."
+        ]
+      },
+      {
+        "heading": "Hoe het werkt",
+        "body": [
+          "De meeste tools draaien volledig in je browser. Je bestanden en tekst worden op je eigen apparaat verwerkt en niet naar ons geüpload."
+        ]
+      },
+      {
+        "heading": "Enkele uitzonderingen",
+        "body": [
+          "Tools die iets op internet opzoeken, zoals DNS-lookup, de HTTP-headerviewer en de REST-request-builder, sturen wat je invoert naar de dienst of het adres dat nodig is om te antwoorden."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Meld een kapotte tool, stel een nieuwe voor of stel een vraag over privacy. Neem per e-mail contact op met het toolsetapp-team.",
+    "sections": [
+      {
+        "heading": "Schrijf ons",
+        "body": [
+          "Meld per e-mail een kapotte tool, stel een nieuwe voor of vraag iets over privacy."
+        ]
+      },
+      {
+        "heading": "Als je een probleem meldt",
+        "body": [
+          "Vertel ons welke tool je gebruikte, welke browser en welk apparaat je had en wat er gebeurde. Stuur geen bestanden met persoonlijke of vertrouwelijke informatie."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacybeleid",
+    "description": "Wat toolsetapp verzamelt, wat in je browser blijft en welke externe diensten erbij betrokken zijn.",
+    "sections": [
+      {
+        "heading": "Je bestanden en tekst",
+        "body": [
+          "De bestanden die je kiest en de tekst die je typt worden in je browser verwerkt. We ontvangen ze niet en slaan ze niet op."
+        ]
+      },
+      {
+        "heading": "Bewaard op je apparaat",
+        "body": [
+          "Je favoriete tools worden opgeslagen in de lokale opslag van je browser. Om offline te werken bewaart de site ook de pagina's en programmabestanden die je hebt geopend in de cache van je browser. Als je de sitegegevens wist, worden beide verwijderd."
+        ]
+      },
+      {
+        "heading": "Bezoekstatistieken",
+        "body": [
+          "De site wordt gehost bij Vercel en gebruikt Vercel Web Analytics en Speed Insights om paginaweergaven en laadsnelheid te meten. Deze gebruiken geen cookies. Zoals elke host verwerkt Vercel technische gegevens zoals je IP-adres en browsertype om de site te leveren en veilig te houden."
+        ]
+      },
+      {
+        "heading": "Tools die contact maken met andere diensten",
+        "body": [
+          "DNS-lookup stuurt de domeinnaam naar Google Public DNS. De HTTP-headerviewer en de REST-request-builder sturen je verzoek rechtstreeks vanuit je browser naar het adres dat je invoert. Die diensten hanteren hun eigen privacyregels."
+        ]
+      },
+      {
+        "heading": "Advertenties",
+        "body": [
+          "We tonen op dit moment geen advertenties. We zijn van plan Google AdSense te gebruiken. Als advertenties actief zijn, kunnen Google en zijn partners cookies gebruiken om advertenties te tonen en te meten, waaronder advertenties op basis van je eerdere bezoeken aan deze en andere sites. Je kunt dit beheren op https://adssettings.google.com, en we werken deze pagina bij en vragen om toestemming waar de wet dat vereist."
+        ]
+      },
+      {
+        "heading": "Je rechten",
+        "body": [
+          "Als je ons schrijft, gebruiken we je e-mailadres alleen om te antwoorden. Je kunt ons vragen om persoonsgegevens die we over je hebben in te zien, te corrigeren of te verwijderen, op grond van wetten zoals de AVG en de Turkse KVKK."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Gebruiksvoorwaarden",
+    "description": "De voorwaarden voor het gebruik van de gratis online tools op toolsetapp: jouw verantwoordelijkheid, garantie en aansprakelijkheid.",
+    "sections": [
+      {
+        "heading": "De dienst",
+        "body": [
+          "De tools worden gratis aangeboden en kunnen op elk moment worden gewijzigd of verwijderd."
+        ]
+      },
+      {
+        "heading": "Jouw verantwoordelijkheid",
+        "body": [
+          "Gebruik de tools alleen met bestanden en gegevens die je mag verwerken, en alleen voor wettige doeleinden. Stuur alleen verzoeken naar systemen waartoe je toegang mag hebben."
+        ]
+      },
+      {
+        "heading": "Geen garantie",
+        "body": [
+          "De tools worden aangeboden zoals ze zijn. Resultaten kunnen fouten bevatten, dus controleer ze voordat je erop vertrouwt en bewaar een kopie van je originele bestanden."
+        ]
+      },
+      {
+        "heading": "Aansprakelijkheid",
+        "body": [
+          "Voor zover de wet dat toestaat, is toolsetapp niet aansprakelijk voor verlies of schade door het gebruik van de tools."
+        ]
+      },
+      {
+        "heading": "Wijzigingen",
+        "body": [
+          "Deze voorwaarden kunnen worden bijgewerkt. De datum op deze pagina toont de laatste versie."
+        ]
+      }
+    ]
+  }
+}

@@ -341,7 +341,7 @@ export default function JwtExpiryChecker({ t }: { t: Dictionary["components"]["j
             {/* Input */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JWT Token</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.tokenLabel}</span>
                     <Button variant="outline" size="xs"
                         onClick={handlePaste}
                         
@@ -411,13 +411,13 @@ export default function JwtExpiryChecker({ t }: { t: Dictionary["components"]["j
                     {/* Details Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="bg-card border border-border rounded-xl p-4">
-                            <div className="text-xs text-muted-foreground/80">Issued At (iat)</div>
+                            <div className="text-xs text-muted-foreground/80">{t.issuedAtIat}</div>
                             <div className="text-sm font-mono text-foreground/80 mt-1">
                                 {info.iatDate ? info.iatDate.toLocaleString() : t.none}
                             </div>
                         </div>
                         <div className="bg-card border border-border rounded-xl p-4">
-                            <div className="text-xs text-muted-foreground/80">Expires At (exp)</div>
+                            <div className="text-xs text-muted-foreground/80">{t.expiresAtExp}</div>
                             <div className="text-sm font-mono text-foreground/80 mt-1">
                                 {info.expDate ? info.expDate.toLocaleString() : t.none}
                             </div>
@@ -451,7 +451,7 @@ export default function JwtExpiryChecker({ t }: { t: Dictionary["components"]["j
                     {/* Payload Preview */}
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.payloadLabel}</span>
                             <span className="text-xs text-muted-foreground/80">{t.containsExpIat}</span>
                         </CardHeader>
                         <div className="p-4 font-mono text-xs text-muted-foreground overflow-auto max-h-32">

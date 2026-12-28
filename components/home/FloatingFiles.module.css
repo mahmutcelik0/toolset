@@ -1,4 +1,4 @@
-/* Ana sayfanın iki yanında süzülen 3D dosyalar. Yalnızca CSS; dar ekranda hiç görünmez. */
+/* Ana sayfada 3D dosyalar. Yalnızca CSS. Geniş ekranda iki yanda, dar ekranda başlığın üstünde bir sıra. */
 
 .scene {
   --px: 0;
@@ -8,11 +8,6 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .scene { display: block; }
 }
 
 .item {
@@ -28,10 +23,28 @@
 
 .item:hover { opacity: 1; }
 
+@media (min-width: 1024px) {
+  .item { top: var(--y); }
+  .item[data-side="left"] { left: var(--x); }
+  .item[data-side="right"] { right: var(--x); }
+}
+
 /* 1280 pikselin altında kenarda yer az: küçük parçalar gizlenir */
-@media (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   .wideOnly { display: none; }
   .item { scale: calc(0.5 + var(--depth) * 0.35); }
+}
+
+/* Telefon ve tablet: ilk beş dosya başlığın üstündeki boşlukta yan yana */
+@media (max-width: 1023px) {
+  .item { display: none; top: 0; scale: 0.6; opacity: 1; }
+  .item:nth-child(-n + 5) { display: block; }
+  .item:nth-child(even) { top: 14px; }
+  .item:nth-child(1) { left: 0; }
+  .item:nth-child(2) { left: calc((100% - 92px) * 0.25); }
+  .item:nth-child(3) { left: calc((100% - 92px) * 0.5); }
+  .item:nth-child(4) { left: calc((100% - 92px) * 0.75); }
+  .item:nth-child(5) { left: calc(100% - 92px); }
 }
 
 .float {

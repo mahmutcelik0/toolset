@@ -1,0 +1,554 @@
+{
+  "json-formatter": {
+    "name": "JSON整形ツール",
+    "description": "JSONの整形、検証、見やすい表示"
+  },
+  "json-minifier": {
+    "name": "JSON圧縮ツール",
+    "description": "空白を削除してJSONを圧縮"
+  },
+  "json-validator": {
+    "name": "JSON検証ツール",
+    "description": "JSONの構文が正しいか確認"
+  },
+  "json-escape": {
+    "name": "JSONエスケープ / 解除",
+    "description": "JSON文字列をエスケープ・解除"
+  },
+  "json-to-yaml": {
+    "name": "JSON→YAML変換",
+    "description": "JSONデータをYAML形式に変換"
+  },
+  "yaml-to-json": {
+    "name": "YAML→JSON変換",
+    "description": "YAMLデータをJSON形式に変換"
+  },
+  "json-to-xml": {
+    "name": "JSON→XML変換",
+    "description": "JSONデータをXML形式に変換"
+  },
+  "xml-to-json": {
+    "name": "XML→JSON変換",
+    "description": "XMLデータをJSON形式に変換"
+  },
+  "json-diff-viewer": {
+    "name": "JSON差分比較",
+    "description": "2つのJSONオブジェクトを並べて比較"
+  },
+  "json-schema-validator": {
+    "name": "JSON Schema検証ツール",
+    "description": "JSON SchemaでJSONを検証"
+  },
+  "regex-tester": {
+    "name": "正規表現テスター",
+    "description": "マッチ結果をリアルタイムに確認"
+  },
+  "regex-cheat-sheet": {
+    "name": "正規表現チートシート",
+    "description": "正規表現の構文早見表"
+  },
+  "regex-generator": {
+    "name": "正規表現ジェネレーター",
+    "description": "テキストから正規表現を生成"
+  },
+  "regex-replace-tester": {
+    "name": "正規表現置換テスター",
+    "description": "正規表現による置換をテスト"
+  },
+  "base64-encode": {
+    "name": "Base64エンコード",
+    "description": "テキストをBase64形式にエンコード"
+  },
+  "base64-decode": {
+    "name": "Base64デコード",
+    "description": "Base64文字列をテキストにデコード"
+  },
+  "url-encode": {
+    "name": "URLエンコード",
+    "description": "URLをエンコード"
+  },
+  "url-decode": {
+    "name": "URLデコード",
+    "description": "エンコードされたURLをデコード"
+  },
+  "html-encode": {
+    "name": "HTMLエンコード",
+    "description": "HTMLの特殊文字をエンコード"
+  },
+  "html-decode": {
+    "name": "HTMLデコード",
+    "description": "HTMLエンティティをデコード"
+  },
+  "unicode-encode": {
+    "name": "Unicodeエンコード",
+    "description": "テキストをUnicode形式にエンコード"
+  },
+  "unicode-decode": {
+    "name": "Unicodeデコード",
+    "description": "Unicodeをテキストにデコード"
+  },
+  "jwt-decoder": {
+    "name": "JWTデコーダー",
+    "description": "JWTをデコードしてヘッダーとペイロードを表示"
+  },
+  "jwt-encoder": {
+    "name": "JWTエンコーダー",
+    "description": "ヘッダーとペイロードからJWTを生成"
+  },
+  "jwt-expiry-checker": {
+    "name": "JWT有効期限チェッカー",
+    "description": "JWTの有効期限と残り時間を確認"
+  },
+  "md5-generator": {
+    "name": "MD5生成ツール",
+    "description": "テキストからMD5ハッシュを生成"
+  },
+  "sha1-generator": {
+    "name": "SHA-1生成ツール",
+    "description": "テキストからSHA-1ハッシュを生成"
+  },
+  "sha256-generator": {
+    "name": "SHA-256生成ツール",
+    "description": "テキストからSHA-256ハッシュを生成"
+  },
+  "sha512-generator": {
+    "name": "SHA-512生成ツール",
+    "description": "テキストからSHA-512ハッシュを生成"
+  },
+  "bcrypt-generator": {
+    "name": "BCrypt生成ツール",
+    "description": "テキストからBCryptハッシュを生成"
+  },
+  "hmac-generator": {
+    "name": "HMAC生成ツール",
+    "description": "秘密鍵を使ってHMACハッシュを生成"
+  },
+  "uuid-generator": {
+    "name": "UUID生成ツール",
+    "description": "UUID v4(汎用一意識別子)を生成"
+  },
+  "nano-id-generator": {
+    "name": "Nano ID生成ツール",
+    "description": "安全でURLに使えるNano IDを生成"
+  },
+  "case-converter": {
+    "name": "大文字・小文字変換",
+    "description": "テキストをさまざまな表記形式に変換"
+  },
+  "remove-duplicate-lines": {
+    "name": "重複行の削除",
+    "description": "テキストから重複した行を削除"
+  },
+  "sort-lines": {
+    "name": "行の並べ替え",
+    "description": "アルファベット順、長さ順、数値順、ランダムに並べ替え"
+  },
+  "reverse-text": {
+    "name": "テキスト反転",
+    "description": "テキスト、単語、行、文字の順序を反転"
+  },
+  "text-diff": {
+    "name": "テキスト差分比較",
+    "description": "2つのテキストを比較して違いを表示"
+  },
+  "word-counter": {
+    "name": "単語数カウント",
+    "description": "単語、文字、文、段落を数える"
+  },
+  "character-counter": {
+    "name": "文字数カウント",
+    "description": "文字、英字、数字、空白、記号を数える"
+  },
+  "unix-timestamp-converter": {
+    "name": "Unix時間変換",
+    "description": "Unixタイムスタンプを読める日時に変換"
+  },
+  "timestamp-generator": {
+    "name": "タイムスタンプ生成",
+    "description": "さまざまな形式のタイムスタンプを生成"
+  },
+  "timezone-converter": {
+    "name": "タイムゾーン変換",
+    "description": "異なるタイムゾーン間で時刻を変換"
+  },
+  "date-difference-calculator": {
+    "name": "日数計算ツール",
+    "description": "2つの日付の差を計算"
+  },
+  "cron-expression-parser": {
+    "name": "cron式パーサー",
+    "description": "cron式を読みやすい形式に解析"
+  },
+  "cron-generator": {
+    "name": "cron式ジェネレーター",
+    "description": "簡単な操作でcron式を作成"
+  },
+  "http-header-viewer": {
+    "name": "HTTPヘッダービューアー",
+    "description": "任意のURLのHTTPヘッダーを表示"
+  },
+  "user-agent-parser": {
+    "name": "User-Agent解析",
+    "description": "User-Agentからブラウザ、OS、端末を判別"
+  },
+  "curl-generator": {
+    "name": "CURLコマンド生成",
+    "description": "簡単な操作でCURLコマンドを作成"
+  },
+  "rest-request-builder": {
+    "name": "RESTリクエストビルダー",
+    "description": "REST APIリクエストを作成してテスト"
+  },
+  "http-status-code-lookup": {
+    "name": "HTTPステータスコード検索",
+    "description": "HTTPステータスコードと意味を検索"
+  },
+  "ip-address-lookup": {
+    "name": "IPアドレス検索",
+    "description": "IPアドレスの情報を調べる"
+  },
+  "cidr-calculator": {
+    "name": "CIDR計算ツール",
+    "description": "CIDRのサブネット情報を計算"
+  },
+  "subnet-calculator": {
+    "name": "サブネット計算ツール",
+    "description": "サブネット情報を計算"
+  },
+  "dns-lookup": {
+    "name": "DNSルックアップ",
+    "description": "任意のドメインのDNSレコードを調べる"
+  },
+  "port-number-reference": {
+    "name": "ポート番号一覧",
+    "description": "TCPとUDPのポート番号早見表"
+  },
+  "sql-formatter": {
+    "name": "SQL整形ツール",
+    "description": "SQLクエリを整形"
+  },
+  "sql-minifier": {
+    "name": "SQL圧縮ツール",
+    "description": "空白を削除してSQLを圧縮"
+  },
+  "sql-beautifier": {
+    "name": "SQLビューティファイア",
+    "description": "適切なインデントでSQLを見やすく整形"
+  },
+  "html-formatter": {
+    "name": "HTML整形ツール",
+    "description": "HTMLコードを整形"
+  },
+  "css-formatter": {
+    "name": "CSS整形ツール",
+    "description": "CSSコードを整形"
+  },
+  "js-formatter": {
+    "name": "JS整形ツール",
+    "description": "JavaScriptコードを整形"
+  },
+  "css-minifier": {
+    "name": "CSS圧縮ツール",
+    "description": "空白を削除してCSSを圧縮"
+  },
+  "js-minifier": {
+    "name": "JS圧縮ツール",
+    "description": "JavaScriptコードを圧縮"
+  },
+  "html-minifier": {
+    "name": "HTML圧縮ツール",
+    "description": "空白を削除してHTMLを圧縮"
+  },
+  "lorem-ipsum": {
+    "name": "Lorem Ipsum生成",
+    "description": "ダミーのLorem Ipsumテキストを生成"
+  },
+  "fake-data": {
+    "name": "ダミーデータ生成",
+    "description": "本物らしいテスト用ダミーデータを生成"
+  },
+  "random-string": {
+    "name": "ランダム文字列生成",
+    "description": "任意の長さのランダム文字列を生成"
+  },
+  "password-generator": {
+    "name": "パスワード生成ツール",
+    "description": "強力で安全なパスワードを生成"
+  },
+  "qr-generator": {
+    "name": "QRコード作成",
+    "description": "リンク、テキスト、Wi-Fi、連絡先からQRコードを作成"
+  },
+  "qr-reader": {
+    "name": "QRコード読み取り",
+    "description": "アップロードした画像のQRコードを読み取る"
+  },
+  "pdf-to-word": {
+    "name": "PDF→Word変換",
+    "description": "PDFを編集可能なWordファイルに変換"
+  },
+  "pdf-merger": {
+    "name": "PDF結合",
+    "description": "複数のPDFファイルを1つに結合"
+  },
+  "pdf-splitter": {
+    "name": "PDF分割",
+    "description": "PDFファイルをページごとに分割"
+  },
+  "pdf-compressor": {
+    "name": "PDF圧縮",
+    "description": "PDFのファイルサイズを削減"
+  },
+  "image-compressor": {
+    "name": "画像圧縮",
+    "description": "画質を落とさずに画像のファイルサイズを削減"
+  },
+  "webp-converter": {
+    "name": "WebP変換",
+    "description": "画像をWebP形式との間で相互変換"
+  },
+  "image-resizer": {
+    "name": "画像リサイズ",
+    "description": "画像を指定の寸法に変更"
+  },
+  "csv-to-json": {
+    "name": "CSV→JSON変換",
+    "description": "CSVデータをJSON形式に変換"
+  },
+  "json-to-csv": {
+    "name": "JSON→CSV変換",
+    "description": "JSONデータをCSV形式に変換"
+  },
+  "meta-tag-generator": {
+    "name": "メタタグ生成ツール",
+    "description": "SEO用のHTMLメタタグを生成"
+  },
+  "sitemap-generator": {
+    "name": "サイトマップ生成ツール",
+    "description": "WebサイトのXMLサイトマップを生成"
+  },
+  "ai-text-summarizer": {
+    "name": "AI文章要約",
+    "description": "AIで長い文章を要約"
+  },
+  "ai-code-explainer": {
+    "name": "AIコード解説",
+    "description": "AIでコードの内容を解説"
+  },
+  "pdf-editor": {
+    "name": "PDF編集",
+    "description": "PDFに文字、署名、画像を追加"
+  },
+  "image-converter": {
+    "name": "画像形式変換",
+    "description": "JPG、PNG、WebPの画像を相互変換"
+  },
+  "image-to-pdf": {
+    "name": "画像→PDF変換",
+    "description": "JPGやPNGなどの画像を1つのPDFに変換"
+  },
+  "pdf-to-image": {
+    "name": "PDF→画像変換",
+    "description": "PDFのページをJPGやPNGで保存"
+  },
+  "slugify": {
+    "name": "スラッグ生成",
+    "description": "タイトルをきれいなURLスラッグに変換"
+  },
+  "text-to-binary": {
+    "name": "テキスト→2進数変換",
+    "description": "テキストと2進数を相互変換"
+  },
+  "nato-alphabet": {
+    "name": "NATOフォネティックコード",
+    "description": "NATOフォネティックコードで綴りを表示"
+  },
+  "roman-numeral-converter": {
+    "name": "ローマ数字変換",
+    "description": "数字とローマ数字を相互変換"
+  },
+  "number-base-converter": {
+    "name": "進数変換",
+    "description": "10進数、16進数、8進数、2進数を相互変換"
+  },
+  "color-converter": {
+    "name": "カラーコード変換",
+    "description": "HEX、RGB、HSLの色を変換"
+  },
+  "url-parser": {
+    "name": "URL解析",
+    "description": "URLを構成要素に分解"
+  },
+  "chmod-calculator": {
+    "name": "chmod計算ツール",
+    "description": "Unixの権限を数字と記号の間で変換"
+  },
+  "basic-auth-generator": {
+    "name": "Basic認証ヘッダー生成",
+    "description": "HTTP BasicのAuthorizationヘッダーを作成"
+  },
+  "text-encryption": {
+    "name": "テキスト暗号化",
+    "description": "パスワードでテキストを暗号化・復号"
+  },
+  "markdown-to-html": {
+    "name": "Markdown→HTML変換",
+    "description": "MarkdownをHTMLコードに変換"
+  },
+  "otp-generator": {
+    "name": "OTPコード生成",
+    "description": "シークレットから6桁のTOTPコードを生成"
+  },
+  "ulid-generator": {
+    "name": "ULID生成ツール",
+    "description": "並べ替え可能な一意の識別子を生成"
+  },
+  "token-generator": {
+    "name": "トークン生成ツール",
+    "description": "ランダムな秘密トークンを生成"
+  },
+  "mac-address-generator": {
+    "name": "MACアドレス生成",
+    "description": "ランダムなMACアドレスを生成"
+  },
+  "random-port-generator": {
+    "name": "ランダムポート生成",
+    "description": "ランダムなポート番号を選ぶ"
+  },
+  "rsa-key-generator": {
+    "name": "RSA鍵生成ツール",
+    "description": "PEM形式のRSA鍵ペアを作成"
+  },
+  "file-hash-checker": {
+    "name": "ファイルハッシュ確認",
+    "description": "ファイルのMD5とSHAのチェックサムを取得"
+  },
+  "zip-creator": {
+    "name": "ZIP作成",
+    "description": "複数のファイルを1つのZIPにまとめる"
+  },
+  "zip-extractor": {
+    "name": "ZIP解凍",
+    "description": "ZIPを開いて中のファイルをダウンロード"
+  },
+  "crop-image": {
+    "name": "画像トリミング",
+    "description": "画像の一部を切り抜く"
+  },
+  "rotate-image": {
+    "name": "画像の回転",
+    "description": "画像を回転・反転"
+  },
+  "watermark-image": {
+    "name": "画像に透かし追加",
+    "description": "画像に文字の透かしを追加"
+  },
+  "combine-images": {
+    "name": "画像の結合",
+    "description": "画像を横並びや縦並びでつなげる"
+  },
+  "image-to-base64": {
+    "name": "画像→Base64変換",
+    "description": "画像のデータURLを取得"
+  },
+  "image-color-picker": {
+    "name": "画像カラーピッカー",
+    "description": "画像から色を読み取る"
+  },
+  "favicon-generator": {
+    "name": "ファビコン作成",
+    "description": "画像からWebサイトのアイコンを作成"
+  },
+  "compress-image-to-100kb": {
+    "name": "画像を100 KBに圧縮",
+    "description": "写真を100 KB未満に縮小"
+  },
+  "compress-image-to-200kb": {
+    "name": "画像を200 KBに圧縮",
+    "description": "写真を200 KB未満に縮小"
+  },
+  "compress-image-to-500kb": {
+    "name": "画像を500 KBに圧縮",
+    "description": "写真を500 KB未満に縮小"
+  },
+  "png-to-jpg": {
+    "name": "PNG→JPG変換",
+    "description": "PNG画像をJPGに変換"
+  },
+  "jpg-to-png": {
+    "name": "JPG→PNG変換",
+    "description": "JPG画像をPNGに変換"
+  },
+  "webp-to-jpg": {
+    "name": "WebP→JPG変換",
+    "description": "WebP画像をJPGに変換"
+  },
+  "webp-to-png": {
+    "name": "WebP→PNG変換",
+    "description": "WebP画像をPNGに変換"
+  },
+  "rotate-pdf": {
+    "name": "PDF回転",
+    "description": "PDFのページを正しい向きに回転"
+  },
+  "delete-pdf-pages": {
+    "name": "PDFページ削除",
+    "description": "PDFからページを削除"
+  },
+  "pdf-page-numbers": {
+    "name": "PDFにページ番号を追加",
+    "description": "PDFのページに番号を振る"
+  },
+  "watermark-pdf": {
+    "name": "PDF透かし追加",
+    "description": "PDFのページに文字を重ねる"
+  },
+  "pdf-to-text": {
+    "name": "PDF→テキスト変換",
+    "description": "PDFからテキストを抽出"
+  },
+  "sign-pdf": {
+    "name": "PDFに署名",
+    "description": "PDFに自分の署名を追加"
+  },
+  "unit-converter": {
+    "name": "単位変換",
+    "description": "長さ、重さ、温度などを変換"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC→JPG変換",
+    "description": "iPhoneのHEIC写真をJPGに変換"
+  },
+  "excel-to-csv": {
+    "name": "Excel→CSV変換",
+    "description": "XLSXのシートをCSVに変換"
+  },
+  "csv-to-excel": {
+    "name": "CSV→Excel変換",
+    "description": "CSVからXLSXファイルを作成"
+  },
+  "gif-maker": {
+    "name": "GIF作成",
+    "description": "画像からアニメーションGIFを作成"
+  },
+  "extract-pdf-images": {
+    "name": "PDFから画像を抽出",
+    "description": "PDF内の画像を保存"
+  },
+  "compare-pdf": {
+    "name": "PDF比較",
+    "description": "2つのPDFのテキストの違いを調べる"
+  },
+  "protect-pdf": {
+    "name": "PDF保護",
+    "description": "PDFにパスワードを設定"
+  },
+  "unlock-pdf": {
+    "name": "PDFパスワード解除",
+    "description": "PDFのパスワードを削除"
+  },
+  "image-to-text": {
+    "name": "画像文字起こし(OCR)",
+    "description": "画像やスキャンPDFの文字を読み取る"
+  }
+}

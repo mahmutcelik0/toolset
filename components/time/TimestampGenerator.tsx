@@ -128,10 +128,10 @@ export default function TimestampGenerator({ t }: { t: Dictionary["components"][
         }
         const text = `
 Unix: ${result.unix}
-Milliseconds: ${result.milliseconds}
+${t.millisecondsLabel}: ${result.milliseconds}
 ISO: ${result.iso}
 UTC: ${result.utc}
-Local: ${result.local}
+${t.localLabel}: ${result.local}
 RFC 3339: ${result.rfc3339}
 RFC 2822: ${result.rfc2822}
     `.trim()
@@ -154,10 +154,10 @@ RFC 2822: ${result.rfc2822}
     // Format display
     const formatDisplay: Record<TimestampFormat, { label: string; description: string; icon: string }> = {
         unix: { label: "Unix", description: t.inSeconds, icon: "⏱️" },
-        milliseconds: { label: "Milliseconds", description: t.inMilliseconds, icon: "⏱️" },
+        milliseconds: { label: t.millisecondsLabel, description: t.inMilliseconds, icon: "⏱️" },
         iso: { label: "ISO 8601", description: "YYYY-MM-DDTHH:mm:ss.sssZ", icon: "📅" },
         utc: { label: "UTC", description: t.gmtTime, icon: "🌍" },
-        local: { label: "Local", description: t.localTime, icon: "🏠" },
+        local: { label: t.localLabel, description: t.localTime, icon: "🏠" },
         rfc3339: { label: "RFC 3339", description: "YYYY-MM-DDTHH:mm:ss+00:00", icon: "📄" },
         rfc2822: { label: "RFC 2822", description: "Day, DD Mon YYYY HH:mm:ss +0000", icon: "📧" },
     }
@@ -165,10 +165,10 @@ RFC 2822: ${result.rfc2822}
     // Format seçenekleri
     const formatOptions: { value: TimestampFormat; label: string; icon: string }[] = [
         { value: "unix", label: "Unix", icon: "⏱️" },
-        { value: "milliseconds", label: "Milliseconds", icon: "⏱️" },
+        { value: "milliseconds", label: t.millisecondsLabel, icon: "⏱️" },
         { value: "iso", label: "ISO 8601", icon: "📅" },
         { value: "utc", label: "UTC", icon: "🌍" },
-        { value: "local", label: "Local", icon: "🏠" },
+        { value: "local", label: t.localLabel, icon: "🏠" },
         { value: "rfc3339", label: "RFC 3339", icon: "📄" },
         { value: "rfc2822", label: "RFC 2822", icon: "📧" },
     ]
@@ -371,7 +371,7 @@ RFC 2822: ${result.rfc2822}
                         <br />{t.secondsSinceJanuary11970}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">⏱️ Milliseconds</span>
+                        <span className="text-muted-foreground font-medium">⏱️ {t.millisecondsLabel}</span>
                         <br />{t.millisecondsSinceJanuary11970}
                     </div>
                     <div className="text-muted-foreground">
@@ -379,7 +379,7 @@ RFC 2822: ${result.rfc2822}
                         <br />YYYY-MM-DDTHH:mm:ss.sssZ
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">🌍 UTC / Local</span>
+                        <span className="text-muted-foreground font-medium">🌍 {t.utcLocalLabel}</span>
                         <br />{t.coordinatedUniversalTimeLocalTime}
                     </div>
                 </div>

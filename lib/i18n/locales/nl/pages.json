@@ -1,0 +1,806 @@
+{
+  "base64": {
+    "heading": "Base64-encoder en -decoder",
+    "intro": "Codeer tekst naar Base64 of decodeer hem terug. Gratis, zonder registratie.",
+    "title": "Base64 coderen en decoderen",
+    "description": "Codeer tekst naar Base64 of decodeer hem terug. Gratis online tool, zonder registratie."
+  },
+  "bcrypt-generator": {
+    "heading": "BCrypt-generator",
+    "intro": "Genereer een BCrypt-hash van tekst. Gratis, zonder registratie.",
+    "title": "BCrypt-hash generator, gratis online",
+    "description": "Genereer een BCrypt-hash van tekst. Gratis online tool, zonder registratie."
+  },
+  "case-converter": {
+    "heading": "Hoofdletterconverter",
+    "intro": "Zet tekst om naar andere schrijfwijzen. Gratis, zonder registratie.",
+    "title": "Hoofdletters en kleine letters omzetten",
+    "description": "Zet tekst om naar andere schrijfwijzen. Gratis online tool, zonder registratie."
+  },
+  "character-counter": {
+    "heading": "Tekenteller",
+    "intro": "Tel tekens, letters, cijfers, spaties en speciale tekens. Gratis, zonder registratie.",
+    "title": "Tekens tellen online, gratis",
+    "description": "Tel tekens, letters, cijfers, spaties en speciale tekens. Gratis online tool, zonder registratie."
+  },
+  "cidr-calculator": {
+    "heading": "CIDR-calculator",
+    "intro": "Bereken de gegevens van een CIDR-subnet. Gratis, zonder registratie.",
+    "title": "CIDR-calculator online, gratis",
+    "description": "Bereken de gegevens van een CIDR-subnet. Gratis online tool, zonder registratie."
+  },
+  "cron-expression-parser": {
+    "heading": "Cron-expressie-parser",
+    "intro": "Zet cron-expressies om naar gewone taal. Gratis, zonder registratie.",
+    "title": "Cron-expressie uitleggen, online en gratis",
+    "description": "Zet cron-expressies om naar gewone taal. Gratis online tool, zonder registratie."
+  },
+  "cron-generator": {
+    "heading": "Cron-generator",
+    "intro": "Maak cron-expressies via een eenvoudige interface. Gratis, zonder registratie.",
+    "title": "Cron-generator online, gratis",
+    "description": "Maak cron-expressies via een eenvoudige interface. Gratis online tool, zonder registratie."
+  },
+  "css-formatter": {
+    "heading": "CSS-formatter",
+    "intro": "Laat CSS-stylesheets netjes inspringen. Gratis, zonder registratie.",
+    "title": "CSS formatteren - gratis online tool",
+    "description": "Laat CSS-stylesheets netjes inspringen. Gratis online tool, zonder registratie."
+  },
+  "css-minifier": {
+    "heading": "CSS minificeren en verfraaien",
+    "intro": "Minificeer CSS door witruimte te verwijderen. Gratis, zonder registratie.",
+    "title": "CSS minificeren en verfraaien",
+    "description": "Minificeer CSS door witruimte te verwijderen. Gratis online tool, zonder registratie."
+  },
+  "csv-to-json": {
+    "heading": "CSV naar JSON-converter",
+    "intro": "Zet CSV om naar JSON, met detectie van scheidingsteken en datatype. Gratis, zonder registratie.",
+    "title": "CSV naar JSON converteren, gratis online",
+    "description": "Zet CSV om naar JSON, met detectie van scheidingsteken en datatype. Gratis online tool, zonder registratie."
+  },
+  "curl-generator": {
+    "heading": "cURL-generator",
+    "intro": "Maak cURL-commando's via een eenvoudige interface. Gratis, zonder registratie.",
+    "title": "cURL-commando generator online",
+    "description": "Maak cURL-commando's via een eenvoudige interface. Gratis online tool, zonder registratie."
+  },
+  "date-difference-calculator": {
+    "heading": "Datumverschil berekenen",
+    "intro": "Bereken het verschil tussen twee datums. Gratis, zonder registratie.",
+    "title": "Aantal dagen tussen twee datums berekenen",
+    "description": "Bereken het verschil tussen twee datums. Gratis online tool, zonder registratie."
+  },
+  "dns-lookup": {
+    "heading": "DNS-lookup",
+    "intro": "Zoek de DNS-records van elk domein op. Gratis, zonder registratie.",
+    "title": "DNS-lookup: DNS-records online opzoeken",
+    "description": "Zoek de DNS-records van elk domein op. Gratis online tool, zonder registratie."
+  },
+  "fake-data": {
+    "heading": "Nepdata-generator",
+    "intro": "Genereer verzonnen testrecords als JSON of CSV. Gratis, zonder registratie.",
+    "title": "Testdata genereren - gratis online tool",
+    "description": "Genereer verzonnen testrecords als JSON of CSV. Gratis online tool, zonder registratie."
+  },
+  "hmac-generator": {
+    "heading": "HMAC-generator",
+    "intro": "Genereer een HMAC-hash met geheime sleutel. Gratis, zonder registratie.",
+    "title": "HMAC-hash genereren, gratis online",
+    "description": "Genereer een HMAC-hash met geheime sleutel. Gratis online tool, zonder registratie."
+  },
+  "html-decode": {
+    "heading": "HTML decoderen",
+    "intro": "Decodeer HTML-entiteiten. Gratis, zonder registratie.",
+    "title": "HTML-entiteiten decoderen, gratis online",
+    "description": "Zet HTML-entiteiten zoals &amp; en &lt; terug om naar leesbare tekst. Gratis online tool, zonder registratie."
+  },
+  "html-encode": {
+    "heading": "HTML coderen",
+    "intro": "Codeer speciale HTML-tekens. Gratis, zonder registratie.",
+    "title": "HTML-entiteiten coderen, gratis online",
+    "description": "Codeer speciale HTML-tekens naar entiteiten. Gratis online tool, zonder registratie."
+  },
+  "html-formatter": {
+    "heading": "HTML-formatter",
+    "intro": "Laat rommelige HTML netjes inspringen en ruim hem op. Gratis, zonder registratie.",
+    "title": "HTML formatteren - gratis online tool",
+    "description": "Laat rommelige HTML netjes inspringen en ruim hem op. Gratis online tool, zonder registratie."
+  },
+  "html-minifier": {
+    "heading": "HTML-minifier",
+    "intro": "Verklein HTML zonder de weergave van de pagina te veranderen. Gratis, zonder registratie.",
+    "title": "HTML minificeren - gratis online tool",
+    "description": "Verklein HTML zonder de weergave van de pagina te veranderen. Gratis online tool, zonder registratie."
+  },
+  "http-header-viewer": {
+    "heading": "HTTP-headerviewer",
+    "intro": "Bekijk de HTTP-headers van elke URL. Gratis, zonder registratie.",
+    "title": "HTTP-headers bekijken, gratis online",
+    "description": "Bekijk de HTTP-headers van elke URL. Gratis online tool, zonder registratie."
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTP-statuscodes opzoeken",
+    "intro": "Zoek HTTP-statuscodes en hun betekenis op. Gratis, zonder registratie.",
+    "title": "HTTP-statuscodes en hun betekenis",
+    "description": "Zoek HTTP-statuscodes en hun betekenis op. Gratis online tool, zonder registratie."
+  },
+  "image-compressor": {
+    "heading": "Afbeelding comprimeren",
+    "intro": "Maak afbeeldingen kleiner in je browser, zonder ze te uploaden. Gratis, zonder registratie.",
+    "title": "Afbeelding comprimeren, gratis online",
+    "description": "Maak afbeeldingen kleiner in je browser, zonder ze te uploaden. Gratis online tool, zonder registratie."
+  },
+  "image-resizer": {
+    "heading": "Afbeelding verkleinen",
+    "intro": "Pas breedte en hoogte van een afbeelding aan met behoud van verhouding. Gratis, zonder registratie.",
+    "title": "Afbeelding verkleinen online, gratis",
+    "description": "Pas breedte en hoogte van een afbeelding aan met behoud van verhouding. Gratis online tool, zonder registratie."
+  },
+  "ip-address-lookup": {
+    "heading": "IP-adres opzoeken",
+    "intro": "Zoek informatie over een IP-adres op. Gratis, zonder registratie.",
+    "title": "IP-adres opzoeken online, gratis",
+    "description": "Zoek informatie over een IP-adres op. Gratis online tool, zonder registratie."
+  },
+  "js-formatter": {
+    "heading": "JavaScript-formatter",
+    "intro": "Maak geminificeerde of rommelige JavaScript weer leesbaar. Gratis, zonder registratie.",
+    "title": "JavaScript formatteren - gratis online",
+    "description": "Maak geminificeerde of rommelige JavaScript weer leesbaar. Gratis online tool, zonder registratie."
+  },
+  "js-minifier": {
+    "heading": "JavaScript-minifier",
+    "intro": "Comprimeer JavaScript met Terser om het bestand te verkleinen. Gratis, zonder registratie.",
+    "title": "JavaScript minificeren - gratis online",
+    "description": "Comprimeer JavaScript met Terser om het bestand te verkleinen. Gratis online tool, zonder registratie."
+  },
+  "json-diff-viewer": {
+    "heading": "JSON-verschilweergave",
+    "intro": "Vergelijk twee JSON-objecten naast elkaar. Gratis, zonder registratie.",
+    "title": "JSON vergelijken online, gratis",
+    "description": "Vergelijk twee JSON-objecten naast elkaar. Gratis online tool, zonder registratie."
+  },
+  "json-escape": {
+    "heading": "JSON Escape / Unescape",
+    "intro": "JSON-strings escapen of unescapen. Gratis, zonder registratie.",
+    "title": "JSON escapen en unescapen - gratis tool",
+    "description": "JSON-strings escapen of unescapen. Gratis online tool, zonder registratie."
+  },
+  "json-formatter": {
+    "heading": "JSON-formatter en -validator",
+    "intro": "Formatteer, valideer en verfraai JSON. Gratis, zonder registratie.",
+    "title": "JSON-formatter en -validator",
+    "description": "Formatteer, valideer en verfraai JSON. Gratis online tool, zonder registratie."
+  },
+  "json-minifier": {
+    "heading": "JSON-minifier",
+    "intro": "Comprimeer JSON door witruimte te verwijderen. Gratis, zonder registratie.",
+    "title": "JSON minificeren online, gratis",
+    "description": "Comprimeer JSON door witruimte te verwijderen. Gratis online tool, zonder registratie."
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schema-validator",
+    "intro": "Valideer JSON tegen een JSON Schema. Gratis, zonder registratie.",
+    "title": "JSON Schema valideren, gratis online",
+    "description": "Valideer JSON tegen een JSON Schema. Gratis online tool, zonder registratie."
+  },
+  "json-to-csv": {
+    "heading": "JSON naar CSV-converter",
+    "intro": "Zet JSON-arrays om naar CSV, inclusief geneste objecten. Gratis, zonder registratie.",
+    "title": "JSON naar CSV converteren, gratis online",
+    "description": "Zet JSON-arrays om naar CSV, inclusief geneste objecten. Gratis online tool, zonder registratie."
+  },
+  "json-to-xml": {
+    "heading": "JSON naar XML-converter",
+    "intro": "Zet JSON-data om naar XML. Gratis, zonder registratie.",
+    "title": "JSON naar XML converteren, gratis online",
+    "description": "Zet JSON-data om naar XML-formaat. Gratis online tool, zonder registratie."
+  },
+  "json-to-yaml": {
+    "heading": "JSON naar YAML-converter",
+    "intro": "Zet JSON-data om naar YAML. Gratis, zonder registratie.",
+    "title": "JSON naar YAML converteren, gratis online",
+    "description": "Zet JSON-data om naar YAML-formaat. Gratis online tool, zonder registratie."
+  },
+  "json-validator": {
+    "heading": "JSON-validator",
+    "intro": "Controleer of de JSON-syntaxis geldig is. Gratis, zonder registratie.",
+    "title": "JSON valideren: syntaxis online checken",
+    "description": "Controleer of de JSON-syntaxis geldig is. Gratis online tool, zonder registratie."
+  },
+  "jwt-decoder": {
+    "heading": "JWT-decoder",
+    "intro": "Decodeer JWT-tokens en bekijk header en payload. Gratis, zonder registratie.",
+    "title": "JWT-tokens decoderen, gratis online",
+    "description": "Decodeer JWT-tokens en bekijk header en payload. Gratis online tool, zonder registratie."
+  },
+  "jwt-encoder": {
+    "heading": "JWT-encoder",
+    "intro": "Maak JWT-tokens uit header en payload. Gratis, zonder registratie.",
+    "title": "JWT-tokens genereren, gratis online",
+    "description": "Maak JWT-tokens uit header en payload. Gratis online tool, zonder registratie."
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWT-vervalcontrole",
+    "intro": "Controleer de vervaldatum en resterende tijd van een JWT-token. Gratis, zonder registratie.",
+    "title": "JWT-vervaldatum controleren, gratis",
+    "description": "Controleer de vervaldatum en resterende tijd van een JWT-token. Gratis online tool, zonder registratie."
+  },
+  "lorem-ipsum": {
+    "heading": "Lorem ipsum-generator",
+    "intro": "Maak opvulalinea's, -zinnen of -woorden. Gratis, zonder registratie.",
+    "title": "Lorem ipsum genereren - gratis online tool",
+    "description": "Maak opvulalinea's, -zinnen of -woorden. Gratis online tool, zonder registratie."
+  },
+  "md5-generator": {
+    "heading": "MD5-generator",
+    "intro": "Genereer een MD5-hash van tekst. Gratis, zonder registratie.",
+    "title": "MD5-hash genereren, gratis online",
+    "description": "Genereer een MD5-hash van tekst. Gratis online tool, zonder registratie."
+  },
+  "meta-tag-generator": {
+    "heading": "Metatag-generator",
+    "intro": "Maak metatags voor SEO, Open Graph en Twitter Card. Gratis, zonder registratie.",
+    "title": "Metatag-generator online, gratis",
+    "description": "Maak metatags voor SEO, Open Graph en Twitter Card. Gratis online tool, zonder registratie."
+  },
+  "nano-id-generator": {
+    "heading": "Nano ID-generator",
+    "intro": "Genereer veilige, URL-vriendelijke Nano ID's. Gratis, zonder registratie.",
+    "title": "Nano ID-generator online, gratis",
+    "description": "Genereer veilige, URL-vriendelijke Nano ID's. Gratis online tool, zonder registratie."
+  },
+  "password-generator": {
+    "heading": "Wachtwoordgenerator",
+    "intro": "Maak sterke, willekeurige wachtwoorden in je browser. Gratis, zonder registratie.",
+    "title": "Wachtwoord genereren - gratis online tool",
+    "description": "Maak sterke, willekeurige wachtwoorden in je browser. Gratis online tool, zonder registratie."
+  },
+  "pdf-compressor": {
+    "heading": "PDF comprimeren",
+    "intro": "Maak een PDF kleiner in je browser, zonder hem te uploaden. Gratis, zonder registratie.",
+    "title": "PDF comprimeren online, gratis",
+    "description": "Maak een PDF kleiner in je browser, zonder hem te uploaden. Gratis, zonder registratie."
+  },
+  "pdf-editor": {
+    "heading": "PDF-editor",
+    "intro": "Voeg tekst, een handtekening of afbeeldingen toe aan een PDF, draai en verwijder pagina's. Je bestand blijft in je browser. Gratis, zonder registratie.",
+    "title": "PDF bewerken online, gratis",
+    "description": "Voeg tekst, een handtekening of afbeeldingen toe aan een PDF en draai of verwijder pagina's. Je bestand blijft in je browser."
+  },
+  "pdf-merger": {
+    "heading": "PDF samenvoegen",
+    "intro": "Combineer meerdere PDF-bestanden tot één, zonder ze te uploaden. Gratis, zonder registratie.",
+    "title": "PDF samenvoegen online, gratis",
+    "description": "Combineer meerdere PDF-bestanden tot één, zonder ze te uploaden. Gratis online tool, zonder registratie."
+  },
+  "pdf-splitter": {
+    "heading": "PDF splitsen",
+    "intro": "Haal de pagina's die je nodig hebt uit een PDF naar een nieuw bestand. Gratis, zonder registratie.",
+    "title": "PDF splitsen online, gratis",
+    "description": "Haal de pagina's die je nodig hebt uit een PDF naar een nieuw bestand. Gratis online tool, zonder registratie."
+  },
+  "pdf-to-word": {
+    "heading": "PDF naar Word (tekst)",
+    "intro": "Haal de tekst uit een PDF naar een bewerkbaar Word-bestand. Opmaak en afbeeldingen blijven niet behouden. Gratis, zonder registratie.",
+    "title": "PDF naar Word (tekst) online, gratis",
+    "description": "Haal de tekst uit een PDF naar een bewerkbaar Word-bestand. Opmaak en afbeeldingen blijven niet behouden. Gratis, zonder registratie."
+  },
+  "port-number-reference": {
+    "heading": "Poortnummeroverzicht",
+    "intro": "Naslag voor TCP- en UDP-poortnummers. Gratis, zonder registratie.",
+    "title": "TCP- en UDP-poortnummers opzoeken",
+    "description": "Naslag voor TCP- en UDP-poortnummers. Gratis online tool, zonder registratie."
+  },
+  "qr-generator": {
+    "heading": "QR-code-generator",
+    "intro": "Maak QR-codes van links, tekst, wifi, e-mail, telefoon, sms of contactgegevens en download ze als PNG, SVG of PDF. Gratis, zonder registratie.",
+    "title": "QR-code maken - gratis online tool",
+    "description": "Maak QR-codes van links, tekst, wifi, e-mail, telefoon, sms of contactgegevens en download ze als PNG, SVG of PDF."
+  },
+  "qr-reader": {
+    "heading": "QR-code-scanner",
+    "intro": "Lees een QR-code uit een afbeeldingsbestand of screenshot. Gratis, zonder registratie.",
+    "title": "QR-code scannen uit een afbeelding, gratis",
+    "description": "Lees een QR-code uit een afbeeldingsbestand of screenshot. Gratis online tool, zonder registratie."
+  },
+  "random-string": {
+    "heading": "Willekeurige strings maken",
+    "intro": "Maak cryptografisch veilige willekeurige strings. Gratis, zonder registratie.",
+    "title": "Willekeurige string genereren - gratis",
+    "description": "Maak cryptografisch veilige willekeurige strings. Gratis online tool, zonder registratie."
+  },
+  "regex-cheat-sheet": {
+    "heading": "Regex-spiekbrief",
+    "intro": "Snel naslagwerk voor regex-syntaxis. Gratis, zonder registratie.",
+    "title": "Regex cheat sheet online, gratis",
+    "description": "Snel naslagwerk voor regex-syntaxis. Gratis online tool, zonder registratie."
+  },
+  "regex-generator": {
+    "heading": "Regex-generator",
+    "intro": "Genereer reguliere expressies uit tekst. Gratis, zonder registratie.",
+    "title": "Regex-generator online, gratis",
+    "description": "Genereer reguliere expressies uit tekst. Gratis online tool, zonder registratie."
+  },
+  "regex-replace-tester": {
+    "heading": "Regex-vervangtester",
+    "intro": "Test vervangingen met reguliere expressies. Gratis, zonder registratie.",
+    "title": "Regex zoeken en vervangen testen online",
+    "description": "Test vervangingen met reguliere expressies. Gratis online tool, zonder registratie."
+  },
+  "regex-tester": {
+    "heading": "Regex-tester",
+    "intro": "Test reguliere expressies met live matches. Gratis, zonder registratie.",
+    "title": "Regex-tester",
+    "description": "Test reguliere expressies met live matches. Gratis online tool, zonder registratie."
+  },
+  "remove-duplicate-lines": {
+    "heading": "Dubbele regels verwijderen",
+    "intro": "Haal dubbele regels uit je tekst. Gratis, zonder registratie.",
+    "title": "Dubbele regels verwijderen online, gratis",
+    "description": "Haal dubbele regels uit je tekst. Gratis online tool, zonder registratie."
+  },
+  "rest-request-builder": {
+    "heading": "REST-request-builder",
+    "intro": "Bouw en test REST API-verzoeken. Gratis, zonder registratie.",
+    "title": "REST API-verzoeken testen online, gratis",
+    "description": "Bouw en test REST API-verzoeken. Gratis online tool, zonder registratie."
+  },
+  "reverse-text": {
+    "heading": "Tekst omkeren",
+    "intro": "Keer tekst, woorden, regels of tekens om. Gratis, zonder registratie.",
+    "title": "Tekst omkeren online, gratis",
+    "description": "Keer tekst, woorden, regels of tekens om. Gratis online tool, zonder registratie."
+  },
+  "sha1-generator": {
+    "heading": "SHA-1-generator",
+    "intro": "Genereer een SHA-1-hash van tekst. Gratis, zonder registratie.",
+    "title": "SHA-1-hash genereren, gratis online",
+    "description": "Genereer een SHA-1-hash van tekst. Gratis online tool, zonder registratie."
+  },
+  "sha256-generator": {
+    "heading": "SHA-256-generator",
+    "intro": "Genereer een SHA-256-hash van tekst. Gratis, zonder registratie.",
+    "title": "SHA-256-hash genereren, gratis online",
+    "description": "Genereer een SHA-256-hash van tekst. Gratis online tool, zonder registratie."
+  },
+  "sha512-generator": {
+    "heading": "SHA-512-generator",
+    "intro": "Genereer een SHA-512-hash van tekst. Gratis, zonder registratie.",
+    "title": "SHA-512-hash genereren, gratis online",
+    "description": "Genereer een SHA-512-hash van tekst. Gratis online tool, zonder registratie."
+  },
+  "sitemap-generator": {
+    "heading": "Sitemap-generator",
+    "intro": "Zet een lijst met URL's om in een geldig sitemap.xml-bestand. Gratis, zonder registratie.",
+    "title": "Sitemap maken online, gratis",
+    "description": "Zet een lijst met URL's om in een geldig sitemap.xml-bestand. Gratis online tool, zonder registratie."
+  },
+  "sort-lines": {
+    "heading": "Regels sorteren",
+    "intro": "Sorteer tekstregels op alfabet, lengte, getal of willekeurig. Gratis, zonder registratie.",
+    "title": "Tekstregels sorteren online, gratis",
+    "description": "Sorteer tekstregels op alfabet, lengte, getal of willekeurig. Gratis online tool, zonder registratie."
+  },
+  "sql-formatter": {
+    "heading": "SQL-formatter en -beautifier",
+    "intro": "Formatteer SQL-query's met inspringing voor PostgreSQL, MySQL, SQL Server en meer. Gratis, zonder registratie.",
+    "title": "SQL formatteren - gratis online tool",
+    "description": "Formatteer SQL-query's met inspringing voor PostgreSQL, MySQL, SQL Server en meer. Gratis online tool, zonder registratie."
+  },
+  "sql-minifier": {
+    "heading": "SQL-minifier",
+    "intro": "Verwijder commentaar en overbodige witruimte uit SQL-query's. Gratis, zonder registratie.",
+    "title": "SQL minificeren - gratis online tool",
+    "description": "Verwijder commentaar en overbodige witruimte uit SQL-query's. Gratis online tool, zonder registratie."
+  },
+  "subnet-calculator": {
+    "heading": "Subnetcalculator",
+    "intro": "Bereken subnetgegevens. Gratis, zonder registratie.",
+    "title": "Subnet berekenen online, gratis",
+    "description": "Bereken de gegevens van een subnet. Gratis online tool, zonder registratie."
+  },
+  "text-diff": {
+    "heading": "Teksten vergelijken",
+    "intro": "Vergelijk twee teksten en bekijk de verschillen. Gratis, zonder registratie.",
+    "title": "Teksten vergelijken online, gratis",
+    "description": "Vergelijk twee teksten en bekijk de verschillen. Gratis online tool, zonder registratie."
+  },
+  "timestamp-generator": {
+    "heading": "Timestamp-generator",
+    "intro": "Genereer timestamps in verschillende formaten. Gratis, zonder registratie.",
+    "title": "Timestamp genereren online, gratis",
+    "description": "Genereer timestamps in verschillende formaten. Gratis online tool, zonder registratie."
+  },
+  "timezone-converter": {
+    "heading": "Tijdzone-converter",
+    "intro": "Reken tijden om tussen verschillende tijdzones. Gratis, zonder registratie.",
+    "title": "Tijdzones omrekenen online, gratis",
+    "description": "Reken tijden om tussen verschillende tijdzones. Gratis online tool, zonder registratie."
+  },
+  "unicode-decode": {
+    "heading": "Unicode decoderen",
+    "intro": "Decodeer Unicode naar tekst. Gratis, zonder registratie.",
+    "title": "Unicode decoderen online, gratis",
+    "description": "Zet Unicode-escapereeksen terug om naar leesbare tekst. Gratis online tool, zonder registratie."
+  },
+  "unicode-encode": {
+    "heading": "Unicode coderen",
+    "intro": "Codeer tekst naar Unicode. Gratis, zonder registratie.",
+    "title": "Unicode coderen online, gratis",
+    "description": "Codeer tekst naar Unicode-notatie. Gratis online tool, zonder registratie."
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unix-timestamp-converter",
+    "intro": "Zet Unix-timestamps om naar leesbare datums. Gratis, zonder registratie.",
+    "title": "Unix-timestamp omrekenen, gratis online",
+    "description": "Zet Unix-timestamps om naar leesbare datums. Gratis online tool, zonder registratie."
+  },
+  "url-decode": {
+    "heading": "URL-decoder",
+    "intro": "Decodeer gecodeerde URL's. Gratis, zonder registratie.",
+    "title": "URL decoderen online, gratis",
+    "description": "Zet procentgecodeerde URL's en querystrings om naar leesbare tekst. Gratis online tool, zonder registratie."
+  },
+  "url-encode": {
+    "heading": "URL coderen",
+    "intro": "Codeer URL's. Gratis, zonder registratie.",
+    "title": "URL coderen online, gratis",
+    "description": "Procentcodeer URL's en querystrings, zodat je ze veilig kunt delen. Gratis online tool, zonder registratie."
+  },
+  "user-agent-parser": {
+    "heading": "User-agent-parser",
+    "intro": "Haal browser, OS en apparaat uit een user-agent-string. Gratis, zonder registratie.",
+    "title": "User-agent ontleden online, gratis",
+    "description": "Haal browser, OS en apparaat uit een user-agent-string. Gratis online tool, zonder registratie."
+  },
+  "uuid-generator": {
+    "heading": "UUID-generator",
+    "intro": "Genereer een UUID v4 (Universally Unique Identifier). Gratis, zonder registratie.",
+    "title": "UUID v4 genereren, gratis online",
+    "description": "Genereer een UUID v4 (Universally Unique Identifier). Gratis online tool, zonder registratie."
+  },
+  "webp-converter": {
+    "heading": "WebP-converter",
+    "intro": "Zet PNG, JPG en andere afbeeldingen om naar WebP in je browser. Gratis, zonder registratie.",
+    "title": "Naar WebP converteren online, gratis",
+    "description": "Zet PNG, JPG en andere afbeeldingen om naar WebP in je browser. Gratis online tool, zonder registratie."
+  },
+  "word-counter": {
+    "heading": "Woordenteller",
+    "intro": "Tel woorden, tekens, zinnen en alinea's. Gratis, zonder registratie.",
+    "title": "Woorden tellen online, gratis",
+    "description": "Tel woorden, tekens, zinnen en alinea's. Gratis online tool, zonder registratie."
+  },
+  "xml-to-json": {
+    "heading": "XML naar JSON-converter",
+    "intro": "Zet XML-data om naar JSON. Gratis, zonder registratie.",
+    "title": "XML naar JSON converteren, gratis online",
+    "description": "Zet XML-data om naar JSON-formaat. Gratis online tool, zonder registratie."
+  },
+  "yaml-to-json": {
+    "heading": "YAML naar JSON-converter",
+    "intro": "Zet YAML-data om naar JSON. Gratis, zonder registratie.",
+    "title": "YAML naar JSON converteren, gratis online",
+    "description": "Zet YAML-data om naar JSON-formaat. Gratis online tool, zonder registratie."
+  },
+  "image-converter": {
+    "heading": "Afbeeldingsconverter",
+    "intro": "Zet een of meer afbeeldingen om naar JPG, PNG of WebP in je browser. Gratis, zonder registratie.",
+    "title": "Afbeelding converteren: JPG, PNG, WebP",
+    "description": "Zet afbeeldingen om tussen JPG, PNG en WebP in je browser, ook veel tegelijk. Er wordt niets geüpload."
+  },
+  "image-to-pdf": {
+    "heading": "Afbeelding naar PDF",
+    "intro": "Voeg foto's of scans samen tot één PDF, zonder ze te uploaden. Gratis, zonder registratie.",
+    "title": "JPG naar PDF: afbeeldingen omzetten online",
+    "description": "Zet JPG-, PNG- en WebP-afbeeldingen om in één PDF zonder ze te uploaden. Gratis, zonder registratie."
+  },
+  "pdf-to-image": {
+    "heading": "PDF naar afbeelding",
+    "intro": "Sla elke pagina van een PDF op als JPG- of PNG-afbeelding in je browser. Gratis, zonder registratie.",
+    "title": "PDF naar JPG en PNG converteren",
+    "description": "Sla elke PDF-pagina op als JPG- of PNG-afbeelding in je browser, zonder het bestand te uploaden. Gratis."
+  },
+  "slugify": {
+    "heading": "Slug-generator",
+    "intro": "Zet titels om in nette URL-slugs. Gratis, zonder registratie.",
+    "title": "Slug-generator: URL-vriendelijke tekst",
+    "description": "Zet titels om in nette, URL-vriendelijke slugs. Accenten en Turkse letters worden automatisch vereenvoudigd."
+  },
+  "text-to-binary": {
+    "heading": "Tekst naar binair",
+    "intro": "Zet tekst om naar binair en terug. Gratis, zonder registratie.",
+    "title": "Tekst naar binaire code omzetten",
+    "description": "Zet tekst om naar binaire code en binair terug naar tekst. UTF-8 wordt ondersteund, ook emoji en accenten."
+  },
+  "nato-alphabet": {
+    "heading": "NAVO-alfabet",
+    "intro": "Spel tekst met het NAVO-spellingsalfabet. Gratis, zonder registratie.",
+    "title": "NAVO-spellingsalfabet vertaler",
+    "description": "Spel namen, codes en woorden met het NAVO-spellingsalfabet: Alfa, Bravo, Charlie enzovoort."
+  },
+  "roman-numeral-converter": {
+    "heading": "Romeinse cijfers omrekenen",
+    "intro": "Zet getallen om naar Romeinse cijfers en terug. Gratis, zonder registratie.",
+    "title": "Romeinse cijfers omrekenen",
+    "description": "Zet getallen om naar Romeinse cijfers en Romeinse cijfers naar getallen, van 1 tot en met 3999."
+  },
+  "number-base-converter": {
+    "heading": "Talstelsel-converter",
+    "intro": "Reken om tussen decimaal, hex, octaal en binair. Gratis, zonder registratie.",
+    "title": "Binair, hex en decimaal omrekenen",
+    "description": "Reken getallen om tussen decimaal, hexadecimaal, octaal en binair, ook bij zeer grote waarden."
+  },
+  "color-converter": {
+    "heading": "Kleurconverter",
+    "intro": "Zet HEX-, RGB- en HSL-kleuren om. Gratis, zonder registratie.",
+    "title": "HEX, RGB, HSL kleurconverter",
+    "description": "Zet een kleur om tussen HEX, RGB en HSL. Plak een van de drie en je krijgt de andere twee."
+  },
+  "url-parser": {
+    "heading": "URL-parser",
+    "intro": "Splits een URL op in zijn onderdelen. Gratis, zonder registratie.",
+    "title": "URL-parser: ontleed elke link",
+    "description": "Splits een URL in protocol, host, poort, pad, queryparameters en hash, en lees elk onderdeel apart."
+  },
+  "chmod-calculator": {
+    "heading": "Chmod-calculator",
+    "intro": "Zet Unix-rechten om tussen cijfers en letters. Gratis, zonder registratie.",
+    "title": "Chmod-calculator voor bestandsrechten",
+    "description": "Zet Unix-bestandsrechten om tussen octale (755) en symbolische (rwxr-xr-x) notatie."
+  },
+  "basic-auth-generator": {
+    "heading": "Basic Auth-generator",
+    "intro": "Bouw een HTTP Basic Authorization-header. Gratis, zonder registratie.",
+    "title": "HTTP Basic Auth-header generator",
+    "description": "Maak de HTTP Basic Authorization-header van een gebruikersnaam en wachtwoord, in je browser."
+  },
+  "text-encryption": {
+    "heading": "Tekst versleutelen",
+    "intro": "Versleutel en ontsleutel tekst met een wachtwoord. Gratis, zonder registratie.",
+    "title": "Tekst versleutelen met wachtwoord (AES)",
+    "description": "Versleutel en ontsleutel tekst met een wachtwoord via AES-256-GCM. Alles draait volledig in je browser."
+  },
+  "markdown-to-html": {
+    "heading": "Markdown naar HTML",
+    "intro": "Zet Markdown om naar HTML-code. Gratis, zonder registratie.",
+    "title": "Markdown naar HTML converter",
+    "description": "Zet Markdown tijdens het typen om naar nette HTML-code en kopieer of download het resultaat."
+  },
+  "otp-generator": {
+    "heading": "OTP-codegenerator",
+    "intro": "Genereer 6-cijferige TOTP-codes uit een geheim. Gratis, zonder registratie.",
+    "title": "TOTP-codegenerator online",
+    "description": "Genereer tijdgebonden eenmalige wachtwoorden (TOTP) uit een Base32-geheim, net als authenticator-apps."
+  },
+  "ulid-generator": {
+    "heading": "ULID-generator",
+    "intro": "Genereer sorteerbare unieke ID's. Gratis, zonder registratie.",
+    "title": "ULID-generator online",
+    "description": "Genereer ULID's: unieke ID's van 26 tekens die op aanmaaktijd sorteren. Gratis en privé."
+  },
+  "token-generator": {
+    "heading": "Tokengenerator",
+    "intro": "Willekeurige geheime tokens maken. Gratis, zonder registratie.",
+    "title": "Willekeurige tokengenerator (hex)",
+    "description": "Genereer in je browser willekeurige tokens van 256 bits in hexadecimale vorm voor API-sleutels en geheimen."
+  },
+  "mac-address-generator": {
+    "heading": "MAC-adresgenerator",
+    "intro": "Willekeurige MAC-adressen maken. Gratis, zonder registratie.",
+    "title": "Willekeurig MAC-adres genereren",
+    "description": "Genereer willekeurige, lokaal beheerde unicast-MAC-adressen voor tests en virtuele machines."
+  },
+  "random-port-generator": {
+    "heading": "Willekeurige poortgenerator",
+    "intro": "Kies willekeurige poortnummers. Gratis, zonder registratie.",
+    "title": "Willekeurig poortnummer genereren",
+    "description": "Krijg willekeurige poortnummers tussen 1024 en 65535 voor je lokale services en tests."
+  },
+  "rsa-key-generator": {
+    "heading": "RSA-sleutelgenerator",
+    "intro": "Maak een RSA-sleutelpaar in PEM-formaat. Gratis, zonder registratie.",
+    "title": "RSA-sleutelpaar genereren (PEM)",
+    "description": "Maak RSA-sleutelparen van 2048 of 4096 bits in PEM-formaat. De sleutels worden in je browser gemaakt."
+  },
+  "file-hash-checker": {
+    "heading": "Bestandshash controleren",
+    "intro": "MD5- en SHA-checksums van een bestand opvragen. Gratis, zonder registratie.",
+    "title": "Checksum van bestand: MD5, SHA-256",
+    "description": "Bereken MD5-, SHA-1-, SHA-256- en SHA-512-checksums van elk bestand zonder het te uploaden."
+  },
+  "zip-creator": {
+    "heading": "ZIP maken",
+    "intro": "Zet meerdere bestanden in één ZIP. Gratis, zonder registratie.",
+    "title": "ZIP-bestand maken online",
+    "description": "Bundel meerdere bestanden in je browser tot één ZIP-archief, zonder ze te uploaden."
+  },
+  "zip-extractor": {
+    "heading": "ZIP uitpakken",
+    "intro": "Open een ZIP en download de bestanden. Gratis, zonder registratie.",
+    "title": "ZIP-bestand openen online",
+    "description": "Open een ZIP-archief in je browser en download de bestanden erin, zonder het te uploaden."
+  },
+  "crop-image": {
+    "heading": "Afbeelding bijsnijden",
+    "intro": "Snijd een deel uit een afbeelding. Gratis, zonder registratie.",
+    "title": "Foto bijsnijden online, gratis",
+    "description": "Snijd een foto bij door erover te slepen of exacte pixelwaarden in te vullen. Er wordt niets geüpload."
+  },
+  "rotate-image": {
+    "heading": "Afbeelding draaien",
+    "intro": "Afbeeldingen draaien en spiegelen. Gratis, zonder registratie.",
+    "title": "Foto draaien en spiegelen online",
+    "description": "Draai een afbeelding 90 graden of spiegel hem horizontaal en verticaal, in je browser."
+  },
+  "watermark-image": {
+    "heading": "Watermerk op afbeelding",
+    "intro": "Zet een tekstwatermerk op een afbeelding. Gratis, zonder registratie.",
+    "title": "Watermerk op foto zetten, online",
+    "description": "Stempel je naam of een melding op een foto, in een hoek, in het midden of herhaald over het hele beeld."
+  },
+  "combine-images": {
+    "heading": "Afbeeldingen samenvoegen",
+    "intro": "Zet afbeeldingen naast of onder elkaar. Gratis, zonder registratie.",
+    "title": "Foto's samenvoegen tot één afbeelding",
+    "description": "Voeg meerdere foto's samen tot één afbeelding, verticaal of horizontaal, met optionele tussenruimte."
+  },
+  "image-to-base64": {
+    "heading": "Afbeelding naar Base64",
+    "intro": "De data-URL van een afbeelding opvragen. Gratis, zonder registratie.",
+    "title": "Afbeelding naar Base64 converter",
+    "description": "Zet een afbeelding om naar een Base64-data-URL om in HTML of CSS in te sluiten, zonder te uploaden."
+  },
+  "image-color-picker": {
+    "heading": "Kleurkiezer voor afbeeldingen",
+    "intro": "Kleuren uit een afbeelding aflezen. Gratis, zonder registratie.",
+    "title": "Kleur uit een afbeelding halen",
+    "description": "Klik ergens op een afbeelding om de kleur als HEX, RGB en HSL te krijgen. Er wordt niets geüpload."
+  },
+  "favicon-generator": {
+    "heading": "Favicon-generator",
+    "intro": "Maak website-iconen van een afbeelding. Gratis, zonder registratie.",
+    "title": "Favicon maken van een afbeelding",
+    "description": "Maak van een afbeelding favicon.ico en PNG-iconen voor websites en telefoons, verpakt als ZIP."
+  },
+  "compress-image-to-100kb": {
+    "heading": "Afbeelding comprimeren tot 100 KB",
+    "intro": "Verklein een foto tot onder 100 KB. Gratis, zonder registratie.",
+    "title": "Foto verkleinen tot 100 KB, online",
+    "description": "Verklein een JPG of PNG tot onder 100 KB, handig voor formulieren met strikte limieten. Werkt in je browser."
+  },
+  "compress-image-to-200kb": {
+    "heading": "Afbeelding comprimeren tot 200 KB",
+    "intro": "Verklein een foto tot onder 200 KB. Gratis, zonder registratie.",
+    "title": "Foto verkleinen tot 200 KB, online",
+    "description": "Verklein een JPG of PNG tot onder 200 KB, handig voor sollicitaties en examenaanmeldingen. In je browser."
+  },
+  "compress-image-to-500kb": {
+    "heading": "Afbeelding comprimeren tot 500 KB",
+    "intro": "Verklein een foto tot onder 500 KB. Gratis, zonder registratie.",
+    "title": "Foto verkleinen tot 500 KB, online",
+    "description": "Verklein een JPG of PNG tot onder 500 KB, handig voor e-mailbijlagen en webpagina's. Werkt in je browser."
+  },
+  "png-to-jpg": {
+    "heading": "PNG naar JPG",
+    "intro": "PNG-afbeeldingen omzetten naar JPG. Gratis, zonder registratie.",
+    "title": "PNG naar JPG converteren, online",
+    "description": "Zet een of meer PNG-afbeeldingen in je browser om naar JPG en download ze samen als ZIP."
+  },
+  "jpg-to-png": {
+    "heading": "JPG naar PNG",
+    "intro": "JPG-afbeeldingen omzetten naar PNG. Gratis, zonder registratie.",
+    "title": "JPG naar PNG converteren, online",
+    "description": "Zet een of meer JPG-afbeeldingen in je browser om naar PNG en download ze samen als ZIP."
+  },
+  "webp-to-jpg": {
+    "heading": "WebP naar JPG",
+    "intro": "WebP-afbeeldingen omzetten naar JPG. Gratis, zonder registratie.",
+    "title": "WebP naar JPG converteren, online",
+    "description": "Zet een of meer WebP-afbeeldingen in je browser om naar JPG en download ze samen als ZIP."
+  },
+  "webp-to-png": {
+    "heading": "WebP naar PNG",
+    "intro": "WebP-afbeeldingen omzetten naar PNG. Gratis, zonder registratie.",
+    "title": "WebP naar PNG converteren, online",
+    "description": "Zet een of meer WebP-afbeeldingen in je browser om naar PNG en download ze samen als ZIP."
+  },
+  "rotate-pdf": {
+    "heading": "PDF draaien",
+    "intro": "Zet PDF-pagina's recht. Gratis, zonder registratie.",
+    "title": "PDF-pagina's draaien online",
+    "description": "Draai alle of geselecteerde pagina's van een PDF en sla het op, zonder het bestand te uploaden."
+  },
+  "delete-pdf-pages": {
+    "heading": "PDF-pagina's verwijderen",
+    "intro": "Verwijder pagina's uit een PDF. Gratis, zonder registratie.",
+    "title": "Pagina's uit PDF verwijderen, online",
+    "description": "Verwijder ongewenste pagina's uit een PDF en download een schone kopie. Het bestand blijft op je apparaat."
+  },
+  "pdf-page-numbers": {
+    "heading": "Paginanummers aan PDF toevoegen",
+    "intro": "Nummer de pagina's van een PDF. Gratis, zonder registratie.",
+    "title": "Paginanummers aan PDF toevoegen",
+    "description": "Voeg in je browser paginanummers zoals 1 / 10 toe onderaan elke pagina van een PDF."
+  },
+  "watermark-pdf": {
+    "heading": "Watermerk op PDF",
+    "intro": "Stempel tekst over PDF-pagina's. Gratis, zonder registratie.",
+    "title": "Watermerk aan PDF toevoegen, online",
+    "description": "Zet een diagonaal tekstwatermerk op elke pagina van een PDF, zonder het bestand te uploaden."
+  },
+  "pdf-to-text": {
+    "heading": "PDF naar tekst",
+    "intro": "Haal de tekst uit een PDF. Gratis, zonder registratie.",
+    "title": "PDF naar tekst converter",
+    "description": "Haal de tekst uit een PDF, lees hem op het scherm en download hem als TXT-bestand."
+  },
+  "sign-pdf": {
+    "heading": "PDF ondertekenen",
+    "intro": "Zet je handtekening in een PDF. Gratis, zonder registratie.",
+    "title": "PDF ondertekenen online, gratis",
+    "description": "Teken of upload je handtekening en plaats die op een PDF. Je document blijft in je browser."
+  },
+  "unit-converter": {
+    "heading": "Eenhedenconverter",
+    "intro": "Lengte, gewicht, temperatuur en meer omrekenen. Gratis, zonder registratie.",
+    "title": "Eenheden omrekenen online, gratis",
+    "description": "Reken tijdens het typen lengte, gewicht, temperatuur, oppervlakte, volume, snelheid, data en tijd om."
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC naar JPG",
+    "intro": "HEIC-foto's van je iPhone omzetten naar JPG. Gratis, zonder registratie.",
+    "title": "HEIC naar JPG converteren, online",
+    "description": "Maak van HEIC-foto's van je iPhone JPG-bestanden die overal openen, veel tegelijk, zonder te uploaden."
+  },
+  "excel-to-csv": {
+    "heading": "Excel naar CSV",
+    "intro": "Zet een XLSX-blad om naar CSV. Gratis, zonder registratie.",
+    "title": "Excel (XLSX) naar CSV converter",
+    "description": "Zet een blad uit een Excel XLSX-bestand in je browser om naar CSV. De werkmap wordt niet geüpload."
+  },
+  "csv-to-excel": {
+    "heading": "CSV naar Excel",
+    "intro": "Maak een XLSX-bestand van CSV. Gratis, zonder registratie.",
+    "title": "CSV naar Excel (XLSX) converter",
+    "description": "Zet CSV-tekst of een CSV-bestand in je browser om naar een Excel XLSX-werkmap, met voorloopnullen."
+  },
+  "gif-maker": {
+    "heading": "GIF maken",
+    "intro": "Maak een bewegende GIF van afbeeldingen. Gratis, zonder registratie.",
+    "title": "GIF maken van afbeeldingen",
+    "description": "Maak een bewegende GIF van je afbeeldingen en stel snelheid en formaat in, helemaal in je browser."
+  },
+  "extract-pdf-images": {
+    "heading": "Afbeeldingen uit PDF halen",
+    "intro": "Sla de afbeeldingen uit een PDF op. Gratis, zonder registratie.",
+    "title": "Afbeeldingen uit PDF halen, online",
+    "description": "Haal de afbeeldingen uit een PDF en sla ze op als PNG-bestanden, zonder het document te uploaden."
+  },
+  "compare-pdf": {
+    "heading": "PDF's vergelijken",
+    "intro": "Zoek tekstverschillen tussen twee PDF's. Gratis, zonder registratie.",
+    "title": "Twee PDF-bestanden vergelijken online",
+    "description": "Vergelijk de tekst van twee PDF-bestanden en zie toegevoegde en verwijderde regels, zonder te uploaden."
+  },
+  "protect-pdf": {
+    "heading": "PDF beveiligen",
+    "intro": "Voeg een wachtwoord toe aan een PDF. Gratis, zonder registratie.",
+    "title": "PDF met wachtwoord beveiligen, online",
+    "description": "Versleutel een PDF met een wachtwoord via AES-256, direct in je browser. Er wordt niets geüpload."
+  },
+  "unlock-pdf": {
+    "heading": "PDF ontgrendelen",
+    "intro": "Verwijder het wachtwoord van een PDF. Gratis, zonder registratie.",
+    "title": "PDF ontgrendelen: wachtwoord weghalen",
+    "description": "Verwijder in je browser het wachtwoord van een PDF die je al kunt openen, zonder hem te uploaden."
+  },
+  "image-to-text": {
+    "heading": "Afbeelding naar tekst (OCR)",
+    "intro": "Lees de tekst in afbeeldingen en gescande PDF's. Gratis, zonder registratie.",
+    "title": "Afbeelding naar tekst: gratis OCR",
+    "description": "Haal met OCR in je browser Engelse of Turkse tekst uit foto's, screenshots en gescande PDF's."
+  }
+}

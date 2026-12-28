@@ -330,7 +330,7 @@ export default function UuidGenerator({ t }: { t: Dictionary["components"]["othe
                     <div className="p-4 text-xs text-muted-foreground space-y-1">
                         <div>📌 UUID = Universally Unique Identifier</div>
                         <div>{t.n128Bit32HexCharacters}</div>
-                        <div>📋 Format: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</div>
+                        <div>📋 {t.formatLabel}: xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx</div>
                         <div>{t.cryptographicallySecureRandom}</div>
                         <div>{t.collisionsAreExtremelyUnlikely}</div>
                     </div>

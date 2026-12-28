@@ -131,7 +131,7 @@ const debounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
         >
           <NativeSelectOption value="2">{t.spaces2}</NativeSelectOption>
           <NativeSelectOption value="4">{t.spaces4}</NativeSelectOption>
-          <NativeSelectOption value="tab">Tab</NativeSelectOption>
+          <NativeSelectOption value="tab">{t.tabOption}</NativeSelectOption>
         </NativeSelect>
         <div className="w-px h-5 bg-foreground/10" />
         <Button variant="outline" onClick={() => { setInput(""); setOutput(""); setStatus({ type: "idle", msg: t.empty }) }}

@@ -14,11 +14,11 @@ const SAMPLE_INPUT = `Write to john@example.com or jane@company.org for details.
 Invalid: @nodomain, missing@, test@.com`
 
 const FLAG_OPTIONS = [
-  { flag: "g", label: "g", desc: "global" },
-  { flag: "i", label: "i", desc: "ignore case" },
-  { flag: "m", label: "m", desc: "multiline" },
-  { flag: "s", label: "s", desc: "dotAll" },
-]
+  { flag: "g", label: "g", desc: "flagGlobal" },
+  { flag: "i", label: "i", desc: "flagIgnoreCase" },
+  { flag: "m", label: "m", desc: "flagMultiline" },
+  { flag: "s", label: "s", desc: "flagDotAll" },
+] as const
 
 export default function RegexTester({ t }: { t: Dictionary["components"]["regex"] }) {
   const [pattern, setPattern] = useState(SAMPLE_PATTERN)
@@ -73,7 +73,7 @@ export default function RegexTester({ t }: { t: Dictionary["components"]["regex"
           <Input
             value={pattern}
             onChange={(e) => onPatternChange(e.target.value)}
-            placeholder="regex pattern"
+            placeholder={t.patternPlaceholder}
             spellCheck={false}
             className="flex-1 h-11 font-mono text-sm rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
           />
@@ -83,7 +83,7 @@ export default function RegexTester({ t }: { t: Dictionary["components"]["regex"
               <Button variant={flags.includes(flag) ? "default" : "ghost"} size="xs"
                 key={flag}
                 onClick={() => onFlagToggle(flag)}
-                title={desc}
+                title={t[desc]}
                 className="w-7 font-mono"
               >
                 {label}
@@ -136,7 +136,7 @@ export default function RegexTester({ t }: { t: Dictionary["components"]["regex"
               <div key={i} className="flex items-center gap-4 px-4 py-2 text-xs font-mono">
                 <span className="text-muted-foreground/80 w-6">{i + 1}</span>
                 <span className="text-success flex-1">{m.value}</span>
-                <span className="text-muted-foreground/80">index: {m.index}</span>
+                <span className="text-muted-foreground/80">{t.matchIndex}: {m.index}</span>
                 <span className="text-muted-foreground/80">{t.lengthLabel}{" "}{m.length}</span>
               </div>
             ))}

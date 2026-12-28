@@ -1,0 +1,554 @@
+{
+  "json-formatter": {
+    "name": "JSON 格式化工具",
+    "description": "格式化、驗證及美化 JSON"
+  },
+  "json-minifier": {
+    "name": "JSON 壓縮工具",
+    "description": "移除空白字元以壓縮 JSON"
+  },
+  "json-validator": {
+    "name": "JSON 驗證工具",
+    "description": "檢查 JSON 語法是否正確"
+  },
+  "json-escape": {
+    "name": "JSON 跳脫 / 反跳脫",
+    "description": "跳脫或還原 JSON 字串"
+  },
+  "json-to-yaml": {
+    "name": "JSON 轉 YAML",
+    "description": "將 JSON 資料轉換成 YAML 格式"
+  },
+  "yaml-to-json": {
+    "name": "YAML 轉 JSON",
+    "description": "將 YAML 資料轉換成 JSON 格式"
+  },
+  "json-to-xml": {
+    "name": "JSON 轉 XML",
+    "description": "將 JSON 資料轉換成 XML 格式"
+  },
+  "xml-to-json": {
+    "name": "XML 轉 JSON",
+    "description": "將 XML 資料轉換成 JSON 格式"
+  },
+  "json-diff-viewer": {
+    "name": "JSON 比較工具",
+    "description": "並排比較兩個 JSON 物件"
+  },
+  "json-schema-validator": {
+    "name": "JSON Schema 驗證工具",
+    "description": "按 JSON Schema 驗證 JSON"
+  },
+  "regex-tester": {
+    "name": "Regex 測試工具",
+    "description": "即時配對測試正則表達式"
+  },
+  "regex-cheat-sheet": {
+    "name": "Regex 速查表",
+    "description": "正則表達式語法快速參考"
+  },
+  "regex-generator": {
+    "name": "Regex 產生器",
+    "description": "根據文字產生正則表達式"
+  },
+  "regex-replace-tester": {
+    "name": "Regex 取代測試工具",
+    "description": "測試正則表達式的取代結果"
+  },
+  "base64-encode": {
+    "name": "Base64 編碼",
+    "description": "將文字編碼為 Base64 格式"
+  },
+  "base64-decode": {
+    "name": "Base64 解碼",
+    "description": "將 Base64 字串解碼為純文字"
+  },
+  "url-encode": {
+    "name": "URL 編碼",
+    "description": "為網址編碼"
+  },
+  "url-decode": {
+    "name": "URL 解碼",
+    "description": "解碼已編碼的網址"
+  },
+  "html-encode": {
+    "name": "HTML 編碼",
+    "description": "為 HTML 特殊字元編碼"
+  },
+  "html-decode": {
+    "name": "HTML 解碼",
+    "description": "解碼 HTML 實體"
+  },
+  "unicode-encode": {
+    "name": "Unicode 編碼",
+    "description": "將文字編碼為 Unicode 格式"
+  },
+  "unicode-decode": {
+    "name": "Unicode 解碼",
+    "description": "將 Unicode 解碼為文字"
+  },
+  "jwt-decoder": {
+    "name": "JWT 解碼器",
+    "description": "解碼 JWT 權杖並查看標頭和內容"
+  },
+  "jwt-encoder": {
+    "name": "JWT 編碼器",
+    "description": "用標頭和內容產生 JWT 權杖"
+  },
+  "jwt-expiry-checker": {
+    "name": "JWT 到期檢查工具",
+    "description": "檢查 JWT 權杖到期時間及剩餘時間"
+  },
+  "md5-generator": {
+    "name": "MD5 產生器",
+    "description": "由文字產生 MD5 雜湊值"
+  },
+  "sha1-generator": {
+    "name": "SHA-1 產生器",
+    "description": "由文字產生 SHA-1 雜湊值"
+  },
+  "sha256-generator": {
+    "name": "SHA-256 產生器",
+    "description": "由文字產生 SHA-256 雜湊值"
+  },
+  "sha512-generator": {
+    "name": "SHA-512 產生器",
+    "description": "由文字產生 SHA-512 雜湊值"
+  },
+  "bcrypt-generator": {
+    "name": "BCrypt 產生器",
+    "description": "由文字產生 BCrypt 雜湊值"
+  },
+  "hmac-generator": {
+    "name": "HMAC 產生器",
+    "description": "使用密鑰產生 HMAC 雜湊值"
+  },
+  "uuid-generator": {
+    "name": "UUID 產生器",
+    "description": "產生 UUID v4（通用唯一識別碼）"
+  },
+  "nano-id-generator": {
+    "name": "Nano ID 產生器",
+    "description": "產生安全、適用於網址的 Nano ID"
+  },
+  "case-converter": {
+    "name": "英文大小寫轉換",
+    "description": "將文字轉換成不同的大小寫格式"
+  },
+  "remove-duplicate-lines": {
+    "name": "移除重複行",
+    "description": "移除文字中的重複行"
+  },
+  "sort-lines": {
+    "name": "文字行排序",
+    "description": "按字母、長度、數值或隨機排列文字行"
+  },
+  "reverse-text": {
+    "name": "文字反轉",
+    "description": "反轉文字、詞語、行或字元"
+  },
+  "text-diff": {
+    "name": "文字比較",
+    "description": "比較兩段文字並查看差異"
+  },
+  "word-counter": {
+    "name": "字數統計",
+    "description": "統計字詞、字元、句子及段落數目"
+  },
+  "character-counter": {
+    "name": "字元統計",
+    "description": "點算字元、字母、數字、空格及特殊字元"
+  },
+  "unix-timestamp-converter": {
+    "name": "Unix 時間戳記轉換",
+    "description": "將 Unix 時間戳記轉換成易讀日期"
+  },
+  "timestamp-generator": {
+    "name": "時間戳記產生器",
+    "description": "產生各種格式的時間戳記"
+  },
+  "timezone-converter": {
+    "name": "時區轉換",
+    "description": "在不同時區之間換算時間"
+  },
+  "date-difference-calculator": {
+    "name": "日期相差計算機",
+    "description": "計算兩個日期之間的差距"
+  },
+  "cron-expression-parser": {
+    "name": "Cron 表達式解析",
+    "description": "將 cron 表達式解析成易讀文字"
+  },
+  "cron-generator": {
+    "name": "Cron 產生器",
+    "description": "以簡易介面產生 cron 表達式"
+  },
+  "http-header-viewer": {
+    "name": "HTTP 標頭查看器",
+    "description": "查看任何網址的 HTTP 標頭"
+  },
+  "user-agent-parser": {
+    "name": "User Agent 解析器",
+    "description": "解析 User Agent 字串以識別瀏覽器、系統和裝置"
+  },
+  "curl-generator": {
+    "name": "CURL 產生器",
+    "description": "以簡易介面產生 CURL 指令"
+  },
+  "rest-request-builder": {
+    "name": "REST 請求建立工具",
+    "description": "建立及測試 REST API 請求"
+  },
+  "http-status-code-lookup": {
+    "name": "HTTP 狀態碼查詢",
+    "description": "查詢 HTTP 狀態碼及其含義"
+  },
+  "ip-address-lookup": {
+    "name": "IP 位址查詢",
+    "description": "查詢 IP 位址資料"
+  },
+  "cidr-calculator": {
+    "name": "CIDR 計算機",
+    "description": "計算 CIDR 子網絡資料"
+  },
+  "subnet-calculator": {
+    "name": "子網絡計算機",
+    "description": "計算子網絡資料"
+  },
+  "dns-lookup": {
+    "name": "DNS 查詢",
+    "description": "查詢任何網域的 DNS 記錄"
+  },
+  "port-number-reference": {
+    "name": "連接埠號碼參考",
+    "description": "TCP 及 UDP 連接埠號碼參考"
+  },
+  "sql-formatter": {
+    "name": "SQL 格式化工具",
+    "description": "格式化及美化 SQL 查詢"
+  },
+  "sql-minifier": {
+    "name": "SQL 壓縮工具",
+    "description": "移除空白字元以壓縮 SQL"
+  },
+  "sql-beautifier": {
+    "name": "SQL 美化工具",
+    "description": "以適當縮排美化 SQL"
+  },
+  "html-formatter": {
+    "name": "HTML 格式化工具",
+    "description": "格式化及美化 HTML 程式碼"
+  },
+  "css-formatter": {
+    "name": "CSS 格式化工具",
+    "description": "格式化及美化 CSS 程式碼"
+  },
+  "js-formatter": {
+    "name": "JS 格式化工具",
+    "description": "格式化及美化 JavaScript 程式碼"
+  },
+  "css-minifier": {
+    "name": "CSS 壓縮工具",
+    "description": "移除空白字元以壓縮 CSS"
+  },
+  "js-minifier": {
+    "name": "JS 壓縮工具",
+    "description": "壓縮 JavaScript 程式碼"
+  },
+  "html-minifier": {
+    "name": "HTML 壓縮工具",
+    "description": "移除空白字元以壓縮 HTML"
+  },
+  "lorem-ipsum": {
+    "name": "Lorem Ipsum 產生器",
+    "description": "產生 Lorem Ipsum 佔位文字"
+  },
+  "fake-data": {
+    "name": "假資料產生器",
+    "description": "產生逼真的虛構測試資料"
+  },
+  "random-string": {
+    "name": "隨機字串產生器",
+    "description": "產生任意長度的隨機字串"
+  },
+  "password-generator": {
+    "name": "密碼產生器",
+    "description": "產生高強度安全密碼"
+  },
+  "qr-generator": {
+    "name": "QR Code 產生器",
+    "description": "用連結、文字、Wi-Fi 及聯絡資料製作 QR Code"
+  },
+  "qr-reader": {
+    "name": "QR Code 掃描器",
+    "description": "解讀上載圖片中的 QR Code"
+  },
+  "pdf-to-word": {
+    "name": "PDF 轉 Word",
+    "description": "將 PDF 文件轉換成可編輯的 Word 檔案"
+  },
+  "pdf-merger": {
+    "name": "合併 PDF",
+    "description": "將多個 PDF 檔案合併為一個"
+  },
+  "pdf-splitter": {
+    "name": "分割 PDF",
+    "description": "將 PDF 檔案分割成獨立頁面"
+  },
+  "pdf-compressor": {
+    "name": "壓縮 PDF",
+    "description": "縮減 PDF 檔案大小"
+  },
+  "image-compressor": {
+    "name": "圖片壓縮工具",
+    "description": "在不損失畫質的情況下縮減圖片大小"
+  },
+  "webp-converter": {
+    "name": "WebP 轉換器",
+    "description": "圖片與 WebP 格式互相轉換"
+  },
+  "image-resizer": {
+    "name": "圖片尺寸調整",
+    "description": "將圖片調整至自訂尺寸"
+  },
+  "csv-to-json": {
+    "name": "CSV 轉 JSON",
+    "description": "將 CSV 資料轉換成 JSON 格式"
+  },
+  "json-to-csv": {
+    "name": "JSON 轉 CSV",
+    "description": "將 JSON 資料轉換成 CSV 格式"
+  },
+  "meta-tag-generator": {
+    "name": "Meta 標籤產生器",
+    "description": "產生用於 SEO 的 HTML meta 標籤"
+  },
+  "sitemap-generator": {
+    "name": "Sitemap 產生器",
+    "description": "為你的網站產生 XML Sitemap"
+  },
+  "ai-text-summarizer": {
+    "name": "AI 文章摘要",
+    "description": "用 AI 撮要長篇文字"
+  },
+  "ai-code-explainer": {
+    "name": "AI 程式碼解說",
+    "description": "用 AI 解說程式碼片段"
+  },
+  "pdf-editor": {
+    "name": "PDF 編輯器",
+    "description": "在 PDF 加入文字、簽名和圖片"
+  },
+  "image-converter": {
+    "name": "圖片格式轉換",
+    "description": "在 JPG、PNG 和 WebP 之間轉換圖片"
+  },
+  "image-to-pdf": {
+    "name": "圖片轉 PDF",
+    "description": "將 JPG、PNG 等圖片製成一個 PDF"
+  },
+  "pdf-to-image": {
+    "name": "PDF 轉圖片",
+    "description": "將 PDF 頁面儲存為 JPG 或 PNG"
+  },
+  "slugify": {
+    "name": "Slug 產生器",
+    "description": "將標題轉換成簡潔的網址 Slug"
+  },
+  "text-to-binary": {
+    "name": "文字轉二進制",
+    "description": "文字與二進制互相轉換"
+  },
+  "nato-alphabet": {
+    "name": "北約音標字母",
+    "description": "用北約音標字母拼讀文字"
+  },
+  "roman-numeral-converter": {
+    "name": "羅馬數字轉換",
+    "description": "數字與羅馬數字互相轉換"
+  },
+  "number-base-converter": {
+    "name": "進制轉換器",
+    "description": "轉換十進制、十六進制、八進制及二進制"
+  },
+  "color-converter": {
+    "name": "顏色代碼轉換",
+    "description": "轉換 HEX、RGB 及 HSL 顏色"
+  },
+  "url-parser": {
+    "name": "URL 解析器",
+    "description": "將網址拆分成各個部分"
+  },
+  "chmod-calculator": {
+    "name": "Chmod 計算機",
+    "description": "轉換 Unix 權限的數字與字母表示法"
+  },
+  "basic-auth-generator": {
+    "name": "Basic Auth 產生器",
+    "description": "建立 HTTP Basic Authorization 標頭"
+  },
+  "text-encryption": {
+    "name": "文字加密",
+    "description": "用密碼加密和解密文字"
+  },
+  "markdown-to-html": {
+    "name": "Markdown 轉 HTML",
+    "description": "將 Markdown 轉換成 HTML 程式碼"
+  },
+  "otp-generator": {
+    "name": "OTP 驗證碼產生器",
+    "description": "用密鑰產生 6 位數 TOTP 驗證碼"
+  },
+  "ulid-generator": {
+    "name": "ULID 產生器",
+    "description": "產生可排序的唯一識別碼"
+  },
+  "token-generator": {
+    "name": "權杖產生器",
+    "description": "產生隨機秘密權杖"
+  },
+  "mac-address-generator": {
+    "name": "MAC 位址產生器",
+    "description": "產生隨機 MAC 位址"
+  },
+  "random-port-generator": {
+    "name": "隨機連接埠產生器",
+    "description": "隨機抽選連接埠號碼"
+  },
+  "rsa-key-generator": {
+    "name": "RSA 金鑰產生器",
+    "description": "建立 PEM 格式的 RSA 金鑰對"
+  },
+  "file-hash-checker": {
+    "name": "檔案雜湊檢查",
+    "description": "取得檔案的 MD5 及 SHA 校驗和"
+  },
+  "zip-creator": {
+    "name": "製作 ZIP",
+    "description": "將多個檔案放入一個 ZIP"
+  },
+  "zip-extractor": {
+    "name": "解壓 ZIP",
+    "description": "開啟 ZIP 並下載當中的檔案"
+  },
+  "crop-image": {
+    "name": "裁剪圖片",
+    "description": "裁出圖片的一部分"
+  },
+  "rotate-image": {
+    "name": "旋轉圖片",
+    "description": "旋轉及翻轉圖片"
+  },
+  "watermark-image": {
+    "name": "圖片加浮水印",
+    "description": "在圖片加入文字浮水印"
+  },
+  "combine-images": {
+    "name": "拼接圖片",
+    "description": "將圖片左右或上下拼合"
+  },
+  "image-to-base64": {
+    "name": "圖片轉 Base64",
+    "description": "取得圖片的 data URL"
+  },
+  "image-color-picker": {
+    "name": "圖片取色器",
+    "description": "讀取圖片中的顏色"
+  },
+  "favicon-generator": {
+    "name": "Favicon 產生器",
+    "description": "用圖片製作網站圖示"
+  },
+  "compress-image-to-100kb": {
+    "name": "圖片壓縮至 100 KB",
+    "description": "將相片縮至 100 KB 以下"
+  },
+  "compress-image-to-200kb": {
+    "name": "圖片壓縮至 200 KB",
+    "description": "將相片縮至 200 KB 以下"
+  },
+  "compress-image-to-500kb": {
+    "name": "圖片壓縮至 500 KB",
+    "description": "將相片縮至 500 KB 以下"
+  },
+  "png-to-jpg": {
+    "name": "PNG 轉 JPG",
+    "description": "將 PNG 圖片轉換成 JPG"
+  },
+  "jpg-to-png": {
+    "name": "JPG 轉 PNG",
+    "description": "將 JPG 圖片轉換成 PNG"
+  },
+  "webp-to-jpg": {
+    "name": "WebP 轉 JPG",
+    "description": "將 WebP 圖片轉換成 JPG"
+  },
+  "webp-to-png": {
+    "name": "WebP 轉 PNG",
+    "description": "將 WebP 圖片轉換成 PNG"
+  },
+  "rotate-pdf": {
+    "name": "旋轉 PDF",
+    "description": "將 PDF 頁面轉至正確方向"
+  },
+  "delete-pdf-pages": {
+    "name": "刪除 PDF 頁面",
+    "description": "移除 PDF 中的頁面"
+  },
+  "pdf-page-numbers": {
+    "name": "PDF 加頁碼",
+    "description": "為 PDF 頁面編號"
+  },
+  "watermark-pdf": {
+    "name": "PDF 加浮水印",
+    "description": "在 PDF 頁面蓋上文字"
+  },
+  "pdf-to-text": {
+    "name": "PDF 轉文字",
+    "description": "擷取 PDF 中的文字"
+  },
+  "sign-pdf": {
+    "name": "PDF 簽名",
+    "description": "在 PDF 加上你的簽名"
+  },
+  "unit-converter": {
+    "name": "單位換算",
+    "description": "換算長度、重量、溫度及更多"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC 轉 JPG",
+    "description": "將 iPhone 的 HEIC 相片轉換成 JPG"
+  },
+  "excel-to-csv": {
+    "name": "Excel 轉 CSV",
+    "description": "將 XLSX 工作表轉成 CSV"
+  },
+  "csv-to-excel": {
+    "name": "CSV 轉 Excel",
+    "description": "用 CSV 建立 XLSX 檔案"
+  },
+  "gif-maker": {
+    "name": "GIF 製作工具",
+    "description": "用圖片製作 GIF 動畫"
+  },
+  "extract-pdf-images": {
+    "name": "擷取 PDF 圖片",
+    "description": "儲存 PDF 內的圖片"
+  },
+  "compare-pdf": {
+    "name": "比較 PDF",
+    "description": "找出兩份 PDF 的文字差異"
+  },
+  "protect-pdf": {
+    "name": "PDF 加密保護",
+    "description": "為 PDF 加上密碼"
+  },
+  "unlock-pdf": {
+    "name": "解除 PDF 密碼",
+    "description": "移除 PDF 的密碼"
+  },
+  "image-to-text": {
+    "name": "圖片轉文字（OCR）",
+    "description": "讀取圖片及掃描 PDF 中的文字"
+  }
+}

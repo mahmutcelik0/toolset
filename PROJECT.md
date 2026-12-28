@@ -298,3 +298,16 @@ Arama alanının iki yanında süzülen 3D dosyalar: dönünce hedef biçimi gö
 - "Hareketi azalt" ayarında sabit durur; ekran okuyucudan ve Tab sırasından gizli
 
 **Düzeltme:** Geliştirici menüsü, imleç panele inerken kapanıyordu. Düğme ile panel arasındaki boşluk kaldırıldı ve kapanışa 0,3 saniye gecikme eklendi (`components/CategoryNav.tsx`).
+
+**Güncelleme:** 3D dosyalar artık telefonda da görünüyor (başlığın üstünde beş dosya). Dil menüsüne SVG bayraklar eklendi (`components/Flag.tsx`; yeni dil için `lib/i18n/config.ts` içinde `flag` alanı).
+
+## 21. Dokuz yeni dil (27 Aralık 2026)
+
+es, fr, de, it, nl, ru, zh (Basitleştirilmiş), zh-hk (Geleneksel, Hong Kong), ja eklendi; toplam 11 dil, 1727 sayfa. Çeviriler yapay zekâ ile yapıldı, ana dili konuşan biri kontrol etmedi.
+
+- Ekvador ve Singapur için ayrı (kopya) sayfa yok: `lib/i18n/config.ts` içindeki `hreflang` listesiyle es, en ve zh sayfaları bu ülkeleri de hedefler
+- Kontroller: çeviri anahtarları tam; her dilde tek h1, benzersiz başlık/açıklama, uzunluk sınırları, canonical ve hreflang (Çince/Japoncada daha kısa sınır)
+- Yeni araç eklerken metinler artık 11 dilde yazılmalı; eksik kalan İngilizce görünür
+- Cloudflare'e statik taşımada dosya sayısı sınırı (ücretsiz planda 20.000) kontrol edilmeli
+
+**Sabit metin düzeltmesi:** Bazı bileşenlerde etiketler çeviri dosyasından değil koddan geliyordu (JWT, hash, ağ, API, zaman, regex, metin araçları, bildirim etiketleri; REST ve cURL'de Türkçe kalmış kelimeler). Hepsi 11 dilin sözlüğüne taşındı. `npm run i18n:check` koda gömülü metni **yakalamaz**; yeni araçta görünen her yazı `t.` üzerinden gelmeli. Bilerek İngilizce kalanlar: marka/protokol adları, HTTP durum adları, örnek veriler, tarayıcının kendi JSON hata mesajları.

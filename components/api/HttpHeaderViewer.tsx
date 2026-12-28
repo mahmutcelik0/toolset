@@ -150,10 +150,10 @@ export default function HttpHeaderViewer({ t }: { t: Dictionary["components"]["a
             // General headers
             const generalHeaders: HeaderInfo[] = [
                 { name: "URL", value: formattedUrl, category: "general" },
-                { name: "Status", value: `${response.status} ${response.statusText}`, category: "general" },
-                { name: "Timing", value: `${timing}ms`, category: "general" },
-                { name: "Content Type", value: contentType || "N/A", category: "general" },
-                { name: "Content Length", value: contentLength ? `${contentLength} bytes` : "N/A", category: "general" },
+                { name: t.statusLabel, value: `${response.status} ${response.statusText}`, category: "general" },
+                { name: t.timingLabel, value: `${timing}ms`, category: "general" },
+                { name: t.contentTypeLabel, value: contentType || "N/A", category: "general" },
+                { name: t.contentLengthLabel, value: contentLength ? format(t.bytesValue, { n: contentLength }) : "N/A", category: "general" },
             ]
 
             setResult({
@@ -328,25 +328,25 @@ export default function HttpHeaderViewer({ t }: { t: Dictionary["components"]["a
                     {/* Summary */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
-                            <div className="text-xs text-muted-foreground">Status</div>
+                            <div className="text-xs text-muted-foreground">{t.statusLabel}</div>
                             <div className={`text-lg font-mono mt-1 ${getStatusColor(result.status)}`}>
                                 {result.status}
                             </div>
                         </div>
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
-                            <div className="text-xs text-muted-foreground">Timing</div>
+                            <div className="text-xs text-muted-foreground">{t.timingLabel}</div>
                             <div className="text-lg font-mono text-foreground/80 mt-1">
                                 {result.timing}ms
                             </div>
                         </div>
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
-                            <div className="text-xs text-muted-foreground">Headers</div>
+                            <div className="text-xs text-muted-foreground">{t.headersLabel}</div>
                             <div className="text-lg font-mono text-foreground/80 mt-1">
                                 {result.headers.length}
                             </div>
                         </div>
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
-                            <div className="text-xs text-muted-foreground">Content Type</div>
+                            <div className="text-xs text-muted-foreground">{t.contentTypeLabel}</div>
                             <div className="text-sm font-mono text-muted-foreground mt-1 truncate">
                                 {result.contentType || "N/A"}
                             </div>
@@ -482,7 +482,7 @@ export default function HttpHeaderViewer({ t }: { t: Dictionary["components"]["a
                     </div>
                     <div className="text-muted-foreground">
                         <span className="text-muted-foreground font-medium">{t.generalInformation}</span>
-                        <br />URL, Status, Timing, Content Type
+                        <br />URL, {t.statusLabel}, {t.timingLabel}, {t.contentTypeLabel}
                     </div>
                 </div>
             </Card>

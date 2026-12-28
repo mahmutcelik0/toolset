@@ -1,0 +1,806 @@
+{
+  "base64": {
+    "heading": "Encodeur / décodeur Base64",
+    "intro": "Encodez du texte en Base64 ou décodez-le. Gratuit, sans inscription.",
+    "title": "Encodeur et décodeur Base64 en ligne",
+    "description": "Encodez du texte en Base64 ou décodez-le. Outil en ligne gratuit, sans inscription."
+  },
+  "bcrypt-generator": {
+    "heading": "Générateur BCrypt",
+    "intro": "Générez un hash BCrypt à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur BCrypt en ligne gratuit",
+    "description": "Générez un hash BCrypt à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "case-converter": {
+    "heading": "Convertisseur de casse",
+    "intro": "Convertissez un texte vers différents formats de casse. Gratuit, sans inscription.",
+    "title": "Convertisseur majuscules et minuscules",
+    "description": "Convertissez un texte vers différents formats de casse. Outil en ligne gratuit, sans inscription."
+  },
+  "character-counter": {
+    "heading": "Compteur de caractères",
+    "intro": "Comptez caractères, lettres, chiffres, espaces et caractères spéciaux. Gratuit, sans inscription.",
+    "title": "Compteur de caractères en ligne gratuit",
+    "description": "Comptez caractères, lettres, chiffres, espaces et caractères spéciaux. Outil en ligne gratuit, sans inscription."
+  },
+  "cidr-calculator": {
+    "heading": "Calculateur CIDR",
+    "intro": "Calculez les informations d'un sous-réseau CIDR. Gratuit, sans inscription.",
+    "title": "Calculateur CIDR en ligne gratuit",
+    "description": "Calculez les informations d'un sous-réseau CIDR. Outil en ligne gratuit, sans inscription."
+  },
+  "cron-expression-parser": {
+    "heading": "Analyseur d'expressions cron",
+    "intro": "Convertissez une expression cron en texte lisible. Gratuit, sans inscription.",
+    "title": "Traduire une expression cron en ligne",
+    "description": "Convertissez une expression cron en texte lisible. Outil en ligne gratuit, sans inscription."
+  },
+  "cron-generator": {
+    "heading": "Générateur cron",
+    "intro": "Créez des expressions cron avec une interface simple. Gratuit, sans inscription.",
+    "title": "Générateur cron en ligne gratuit",
+    "description": "Créez des expressions cron avec une interface simple. Outil en ligne gratuit, sans inscription."
+  },
+  "css-formatter": {
+    "heading": "Formateur CSS",
+    "intro": "Indentez et remettez au propre vos feuilles de style CSS. Gratuit, sans inscription.",
+    "title": "Formater du CSS en ligne gratuitement",
+    "description": "Indentez et remettez au propre vos feuilles de style CSS. Outil en ligne gratuit, sans inscription."
+  },
+  "css-minifier": {
+    "heading": "Minifier et embellir le CSS",
+    "intro": "Minifiez le CSS en supprimant les espaces superflus. Gratuit, sans inscription.",
+    "title": "Minifier CSS en ligne",
+    "description": "Minifiez le CSS en supprimant les espaces superflus. Outil en ligne gratuit, sans inscription."
+  },
+  "csv-to-json": {
+    "heading": "Convertisseur CSV vers JSON",
+    "intro": "Convertissez du CSV en JSON avec détection du séparateur et des types. Gratuit, sans inscription.",
+    "title": "Convertir CSV en JSON en ligne gratuit",
+    "description": "Convertissez du CSV en JSON avec détection du séparateur et des types. Outil en ligne gratuit, sans inscription."
+  },
+  "curl-generator": {
+    "heading": "Générateur cURL",
+    "intro": "Générez des commandes cURL avec une interface simple. Gratuit, sans inscription.",
+    "title": "Générateur cURL en ligne gratuit",
+    "description": "Générez des commandes cURL avec une interface simple. Outil en ligne gratuit, sans inscription."
+  },
+  "date-difference-calculator": {
+    "heading": "Calcul d'écart entre deux dates",
+    "intro": "Calculez la durée qui sépare deux dates. Gratuit, sans inscription.",
+    "title": "Calculer le nombre de jours entre deux dates",
+    "description": "Calculez la durée qui sépare deux dates. Outil en ligne gratuit, sans inscription."
+  },
+  "dns-lookup": {
+    "heading": "Recherche DNS",
+    "intro": "Consultez les enregistrements DNS de n'importe quel domaine. Gratuit, sans inscription.",
+    "title": "Recherche DNS en ligne gratuite",
+    "description": "Consultez les enregistrements DNS de n'importe quel domaine. Outil en ligne gratuit, sans inscription."
+  },
+  "fake-data": {
+    "heading": "Générateur de fausses données",
+    "intro": "Générez des données de test fictives en JSON ou CSV. Gratuit, sans inscription.",
+    "title": "Générateur de fausses données de test",
+    "description": "Générez des données de test fictives en JSON ou CSV. Outil en ligne gratuit, sans inscription."
+  },
+  "hmac-generator": {
+    "heading": "Générateur HMAC",
+    "intro": "Générez un hash HMAC avec une clé secrète. Gratuit, sans inscription.",
+    "title": "Générateur HMAC en ligne gratuit",
+    "description": "Générez un hash HMAC avec une clé secrète. Outil en ligne gratuit, sans inscription."
+  },
+  "html-decode": {
+    "heading": "Décodeur HTML",
+    "intro": "Décodez les entités HTML. Gratuit, sans inscription.",
+    "title": "Décoder les entités HTML en ligne",
+    "description": "Retransformez les entités HTML comme &amp; et &lt; en texte lisible. Outil en ligne gratuit, sans inscription."
+  },
+  "html-encode": {
+    "heading": "Encodeur HTML",
+    "intro": "Encodez les caractères spéciaux HTML. Gratuit, sans inscription.",
+    "title": "Encoder en entités HTML en ligne",
+    "description": "Encodez les caractères spéciaux HTML. Outil en ligne gratuit, sans inscription."
+  },
+  "html-formatter": {
+    "heading": "Formateur HTML",
+    "intro": "Indentez et nettoyez un code HTML désordonné. Gratuit, sans inscription.",
+    "title": "Formater du HTML en ligne gratuitement",
+    "description": "Indentez et nettoyez un code HTML désordonné. Outil en ligne gratuit, sans inscription."
+  },
+  "html-minifier": {
+    "heading": "Minifier HTML",
+    "intro": "Réduisez le HTML sans modifier l'affichage de la page. Gratuit, sans inscription.",
+    "title": "Minifier HTML en ligne gratuitement",
+    "description": "Réduisez le HTML sans modifier l'affichage de la page. Outil en ligne gratuit, sans inscription."
+  },
+  "http-header-viewer": {
+    "heading": "Afficheur d'en-têtes HTTP",
+    "intro": "Affichez les en-têtes HTTP de n'importe quelle URL. Gratuit, sans inscription.",
+    "title": "Voir les en-têtes HTTP d'une URL",
+    "description": "Affichez les en-têtes HTTP de n'importe quelle URL. Outil en ligne gratuit, sans inscription."
+  },
+  "http-status-code-lookup": {
+    "heading": "Recherche de codes d'état HTTP",
+    "intro": "Recherchez les codes d'état HTTP et leur signification. Gratuit, sans inscription.",
+    "title": "Codes d'état HTTP et leur signification",
+    "description": "Recherchez les codes d'état HTTP et leur signification. Outil en ligne gratuit, sans inscription."
+  },
+  "image-compressor": {
+    "heading": "Compresseur d'images",
+    "intro": "Réduisez le poids d'une image dans votre navigateur, sans l'envoyer. Gratuit, sans inscription.",
+    "title": "Compresser une image en ligne gratuitement",
+    "description": "Réduisez le poids d'une image dans votre navigateur, sans l'envoyer. Outil en ligne gratuit, sans inscription."
+  },
+  "image-resizer": {
+    "heading": "Redimensionner une image",
+    "intro": "Modifiez la largeur et la hauteur d'une image en gardant ses proportions. Gratuit, sans inscription.",
+    "title": "Redimensionner une image en ligne gratuit",
+    "description": "Modifiez la largeur et la hauteur d'une image en gardant ses proportions. Outil en ligne gratuit, sans inscription."
+  },
+  "ip-address-lookup": {
+    "heading": "Recherche d'adresse IP",
+    "intro": "Consultez les informations liées à une adresse IP. Gratuit, sans inscription.",
+    "title": "Recherche d'adresse IP en ligne gratuite",
+    "description": "Consultez les informations liées à une adresse IP. Outil en ligne gratuit, sans inscription."
+  },
+  "js-formatter": {
+    "heading": "Formateur JavaScript",
+    "intro": "Rendez lisible un JavaScript minifié ou désordonné. Gratuit, sans inscription.",
+    "title": "Formater du JavaScript en ligne",
+    "description": "Rendez lisible un JavaScript minifié ou désordonné. Outil en ligne gratuit, sans inscription."
+  },
+  "js-minifier": {
+    "heading": "Minifier JavaScript",
+    "intro": "Compressez le JavaScript avec Terser pour réduire la taille du fichier. Gratuit, sans inscription.",
+    "title": "Minifier JavaScript en ligne gratuitement",
+    "description": "Compressez le JavaScript avec Terser pour réduire la taille du fichier. Outil en ligne gratuit, sans inscription."
+  },
+  "json-diff-viewer": {
+    "heading": "Comparateur JSON",
+    "intro": "Comparez deux objets JSON côte à côte. Gratuit, sans inscription.",
+    "title": "Comparer deux JSON en ligne gratuitement",
+    "description": "Comparez deux objets JSON côte à côte. Outil en ligne gratuit, sans inscription."
+  },
+  "json-escape": {
+    "heading": "Échapper / déséchapper du JSON",
+    "intro": "Échappez ou déséchappez des chaînes JSON. Gratuit, sans inscription.",
+    "title": "JSON Escape / Unescape en ligne",
+    "description": "Échappez ou déséchappez des chaînes JSON. Outil en ligne gratuit, sans inscription."
+  },
+  "json-formatter": {
+    "heading": "Formateur et validateur JSON",
+    "intro": "Formatez, validez et indentez du JSON. Gratuit, sans inscription.",
+    "title": "Formateur et validateur JSON en ligne",
+    "description": "Formatez, validez et indentez du JSON. Outil en ligne gratuit, sans inscription."
+  },
+  "json-minifier": {
+    "heading": "Minifier JSON",
+    "intro": "Compressez le JSON en supprimant les espaces. Gratuit, sans inscription.",
+    "title": "Minifier JSON en ligne gratuitement",
+    "description": "Compressez le JSON en supprimant les espaces. Outil en ligne gratuit, sans inscription."
+  },
+  "json-schema-validator": {
+    "heading": "Validateur JSON Schema",
+    "intro": "Validez un JSON par rapport à un JSON Schema. Gratuit, sans inscription.",
+    "title": "Validateur JSON Schema en ligne gratuit",
+    "description": "Validez un JSON par rapport à un JSON Schema. Outil en ligne gratuit, sans inscription."
+  },
+  "json-to-csv": {
+    "heading": "Convertisseur JSON vers CSV",
+    "intro": "Convertissez des tableaux JSON en CSV, objets imbriqués compris. Gratuit, sans inscription.",
+    "title": "Convertir JSON en CSV en ligne gratuit",
+    "description": "Convertissez des tableaux JSON en CSV, objets imbriqués compris. Outil en ligne gratuit, sans inscription."
+  },
+  "json-to-xml": {
+    "heading": "Convertisseur JSON vers XML",
+    "intro": "Convertissez des données JSON au format XML. Gratuit, sans inscription.",
+    "title": "Convertir JSON en XML en ligne gratuit",
+    "description": "Convertissez des données JSON au format XML. Outil en ligne gratuit, sans inscription."
+  },
+  "json-to-yaml": {
+    "heading": "Convertisseur JSON vers YAML",
+    "intro": "Convertissez des données JSON au format YAML. Gratuit, sans inscription.",
+    "title": "Convertir JSON en YAML en ligne gratuit",
+    "description": "Convertissez des données JSON au format YAML. Outil en ligne gratuit, sans inscription."
+  },
+  "json-validator": {
+    "heading": "Validateur JSON",
+    "intro": "Vérifiez que la syntaxe d'un JSON est valide. Gratuit, sans inscription.",
+    "title": "Validateur JSON : vérifier la syntaxe",
+    "description": "Vérifiez que la syntaxe d'un JSON est valide. Outil en ligne gratuit, sans inscription."
+  },
+  "jwt-decoder": {
+    "heading": "Décodeur JWT",
+    "intro": "Décodez un token JWT et affichez son header et son payload. Gratuit, sans inscription.",
+    "title": "Décodeur JWT en ligne gratuit",
+    "description": "Décodez un token JWT et affichez son header et son payload. Outil en ligne gratuit, sans inscription."
+  },
+  "jwt-encoder": {
+    "heading": "Encodeur JWT",
+    "intro": "Générez des tokens JWT à partir d'un header et d'un payload. Gratuit, sans inscription.",
+    "title": "Générateur de tokens JWT en ligne",
+    "description": "Générez des tokens JWT à partir d'un header et d'un payload. Outil en ligne gratuit, sans inscription."
+  },
+  "jwt-expiry-checker": {
+    "heading": "Vérificateur d'expiration JWT",
+    "intro": "Vérifiez l'expiration d'un token JWT et le temps restant. Gratuit, sans inscription.",
+    "title": "Vérifier l'expiration d'un JWT en ligne",
+    "description": "Vérifiez l'expiration d'un token JWT et le temps restant. Outil en ligne gratuit, sans inscription."
+  },
+  "lorem-ipsum": {
+    "heading": "Générateur de Lorem Ipsum",
+    "intro": "Créez des paragraphes, des phrases ou des mots de remplissage. Gratuit, sans inscription.",
+    "title": "Générateur de Lorem Ipsum en ligne",
+    "description": "Créez des paragraphes, des phrases ou des mots de remplissage. Outil en ligne gratuit, sans inscription."
+  },
+  "md5-generator": {
+    "heading": "Générateur MD5",
+    "intro": "Générez un hash MD5 à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur de hash MD5 en ligne",
+    "description": "Générez un hash MD5 à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "meta-tag-generator": {
+    "heading": "Générateur de balises meta",
+    "intro": "Générez des balises meta SEO, Open Graph et Twitter Card. Gratuit, sans inscription.",
+    "title": "Générateur de balises meta en ligne",
+    "description": "Générez des balises meta SEO, Open Graph et Twitter Card. Outil en ligne gratuit, sans inscription."
+  },
+  "nano-id-generator": {
+    "heading": "Générateur Nano ID",
+    "intro": "Générez des Nano ID sécurisés et compatibles avec les URL. Gratuit, sans inscription.",
+    "title": "Générateur Nano ID en ligne gratuit",
+    "description": "Générez des Nano ID sécurisés et compatibles avec les URL. Outil en ligne gratuit, sans inscription."
+  },
+  "password-generator": {
+    "heading": "Générateur de mot de passe",
+    "intro": "Créez des mots de passe forts et aléatoires dans votre navigateur. Gratuit, sans inscription.",
+    "title": "Générateur de mot de passe en ligne",
+    "description": "Créez des mots de passe forts et aléatoires dans votre navigateur. Outil en ligne gratuit, sans inscription."
+  },
+  "pdf-compressor": {
+    "heading": "Compresser un PDF",
+    "intro": "Réduisez la taille d'un PDF dans votre navigateur, sans l'envoyer. Gratuit, sans inscription.",
+    "title": "Compresser un PDF en ligne gratuitement",
+    "description": "Réduisez la taille d'un PDF dans votre navigateur, sans l'envoyer. Gratuit, sans inscription."
+  },
+  "pdf-editor": {
+    "heading": "Éditeur PDF",
+    "intro": "Ajoutez du texte, une signature ou des images à un PDF, pivotez et supprimez des pages. Votre fichier reste dans votre navigateur. Gratuit, sans inscription.",
+    "title": "Modifier un PDF en ligne gratuitement",
+    "description": "Ajoutez texte, signature ou images à un PDF, pivotez et supprimez des pages. Votre fichier reste dans votre navigateur."
+  },
+  "pdf-merger": {
+    "heading": "Fusionner des PDF",
+    "intro": "Réunissez plusieurs fichiers PDF en un seul, sans les envoyer. Gratuit, sans inscription.",
+    "title": "Fusionner PDF en ligne gratuitement",
+    "description": "Réunissez plusieurs fichiers PDF en un seul, sans les envoyer. Outil en ligne gratuit, sans inscription."
+  },
+  "pdf-splitter": {
+    "heading": "Diviser un PDF",
+    "intro": "Extrayez les pages voulues d'un PDF dans un nouveau fichier. Gratuit, sans inscription.",
+    "title": "Diviser un PDF en ligne gratuitement",
+    "description": "Extrayez les pages voulues d'un PDF dans un nouveau fichier. Outil en ligne gratuit, sans inscription."
+  },
+  "pdf-to-word": {
+    "heading": "PDF vers Word (texte)",
+    "intro": "Extrayez le texte d'un PDF dans un fichier Word modifiable. La mise en page et les images ne sont pas conservées. Gratuit, sans inscription.",
+    "title": "Convertir PDF en Word (texte) en ligne",
+    "description": "Extrayez le texte d'un PDF dans un fichier Word modifiable. La mise en page et les images ne sont pas conservées. Gratuit, sans inscription."
+  },
+  "port-number-reference": {
+    "heading": "Liste des numéros de port",
+    "intro": "Aide-mémoire des numéros de port TCP et UDP. Gratuit, sans inscription.",
+    "title": "Liste des ports TCP et UDP en ligne",
+    "description": "Aide-mémoire des numéros de port TCP et UDP. Outil en ligne gratuit, sans inscription."
+  },
+  "qr-generator": {
+    "heading": "Générateur de QR code",
+    "intro": "Créez des QR codes à partir d'un lien, d'un texte, du Wi-Fi, d'un e-mail, d'un téléphone, d'un SMS ou d'un contact et téléchargez-les en PNG, SVG ou PDF. Gratuit, sans inscription.",
+    "title": "Générateur de QR code gratuit en ligne",
+    "description": "Créez des QR codes (lien, texte, Wi-Fi, e-mail, téléphone, SMS ou contact) et téléchargez-les en PNG, SVG ou PDF."
+  },
+  "qr-reader": {
+    "heading": "Lecteur de QR code",
+    "intro": "Lisez un QR code depuis une image ou une capture d'écran. Gratuit, sans inscription.",
+    "title": "Lire un QR code en ligne depuis une image",
+    "description": "Lisez un QR code depuis une image ou une capture d'écran. Outil en ligne gratuit, sans inscription."
+  },
+  "random-string": {
+    "heading": "Générateur de chaînes aléatoires",
+    "intro": "Créez des chaînes aléatoires cryptographiquement sûres. Gratuit, sans inscription.",
+    "title": "Générateur de chaînes aléatoires en ligne",
+    "description": "Créez des chaînes aléatoires cryptographiquement sûres. Outil en ligne gratuit, sans inscription."
+  },
+  "regex-cheat-sheet": {
+    "heading": "Aide-mémoire regex",
+    "intro": "Référence rapide de la syntaxe des regex. Gratuit, sans inscription.",
+    "title": "Aide-mémoire regex en ligne gratuit",
+    "description": "Référence rapide de la syntaxe des regex. Outil en ligne gratuit, sans inscription."
+  },
+  "regex-generator": {
+    "heading": "Générateur de regex",
+    "intro": "Générez des expressions régulières à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur de regex en ligne gratuit",
+    "description": "Générez des expressions régulières à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "regex-replace-tester": {
+    "heading": "Testeur de remplacement regex",
+    "intro": "Testez des remplacements par expression régulière. Gratuit, sans inscription.",
+    "title": "Tester un remplacement regex en ligne",
+    "description": "Testez des remplacements par expression régulière. Outil en ligne gratuit, sans inscription."
+  },
+  "regex-tester": {
+    "heading": "Testeur de regex",
+    "intro": "Testez des expressions régulières avec les correspondances en direct. Gratuit, sans inscription.",
+    "title": "Testeur de regex en ligne",
+    "description": "Testez des expressions régulières avec les correspondances en direct. Outil en ligne gratuit, sans inscription."
+  },
+  "remove-duplicate-lines": {
+    "heading": "Supprimer les lignes en double",
+    "intro": "Supprimez les lignes en double d'un texte. Gratuit, sans inscription.",
+    "title": "Supprimer les doublons d'un texte en ligne",
+    "description": "Supprimez les lignes en double d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "rest-request-builder": {
+    "heading": "Créateur de requêtes REST",
+    "intro": "Composez et testez des requêtes vers une API REST. Gratuit, sans inscription.",
+    "title": "Tester une API REST en ligne gratuitement",
+    "description": "Composez et testez des requêtes vers une API REST. Outil en ligne gratuit, sans inscription."
+  },
+  "reverse-text": {
+    "heading": "Inverser un texte",
+    "intro": "Inversez un texte, des mots, des lignes ou des caractères. Gratuit, sans inscription.",
+    "title": "Inverser un texte en ligne gratuitement",
+    "description": "Inversez un texte, des mots, des lignes ou des caractères. Outil en ligne gratuit, sans inscription."
+  },
+  "sha1-generator": {
+    "heading": "Générateur SHA-1",
+    "intro": "Générez un hash SHA-1 à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur SHA-1 en ligne gratuit",
+    "description": "Générez un hash SHA-1 à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "sha256-generator": {
+    "heading": "Générateur SHA-256",
+    "intro": "Générez un hash SHA-256 à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur SHA-256 en ligne gratuit",
+    "description": "Générez un hash SHA-256 à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "sha512-generator": {
+    "heading": "Générateur SHA-512",
+    "intro": "Générez un hash SHA-512 à partir d'un texte. Gratuit, sans inscription.",
+    "title": "Générateur SHA-512 en ligne gratuit",
+    "description": "Générez un hash SHA-512 à partir d'un texte. Outil en ligne gratuit, sans inscription."
+  },
+  "sitemap-generator": {
+    "heading": "Générateur de sitemap",
+    "intro": "Transformez une liste d'URL en un fichier sitemap.xml valide. Gratuit, sans inscription.",
+    "title": "Générateur de sitemap XML en ligne",
+    "description": "Transformez une liste d'URL en un fichier sitemap.xml valide. Outil en ligne gratuit, sans inscription."
+  },
+  "sort-lines": {
+    "heading": "Trier des lignes",
+    "intro": "Triez des lignes par ordre alphabétique, par longueur, par valeur numérique ou au hasard. Gratuit, sans inscription.",
+    "title": "Trier les lignes d'un texte en ligne",
+    "description": "Triez des lignes par ordre alphabétique, par longueur, par valeur numérique ou au hasard. Outil en ligne gratuit, sans inscription."
+  },
+  "sql-formatter": {
+    "heading": "Formateur SQL",
+    "intro": "Formatez et indentez des requêtes SQL pour PostgreSQL, MySQL, SQL Server et d'autres. Gratuit, sans inscription.",
+    "title": "Formater et indenter du SQL en ligne",
+    "description": "Formatez et indentez des requêtes SQL pour PostgreSQL, MySQL, SQL Server et d'autres. Outil en ligne gratuit, sans inscription."
+  },
+  "sql-minifier": {
+    "heading": "Minifier SQL",
+    "intro": "Supprimez les commentaires et les espaces superflus des requêtes SQL. Gratuit, sans inscription.",
+    "title": "Minifier SQL en ligne gratuitement",
+    "description": "Supprimez les commentaires et les espaces superflus des requêtes SQL. Outil en ligne gratuit, sans inscription."
+  },
+  "subnet-calculator": {
+    "heading": "Calculateur de sous-réseau",
+    "intro": "Calculez les informations d'un sous-réseau. Gratuit, sans inscription.",
+    "title": "Calculateur de sous-réseau IP en ligne",
+    "description": "Calculez les informations d'un sous-réseau. Outil en ligne gratuit, sans inscription."
+  },
+  "text-diff": {
+    "heading": "Comparateur de texte",
+    "intro": "Comparez deux textes et visualisez les différences. Gratuit, sans inscription.",
+    "title": "Comparer deux textes en ligne",
+    "description": "Comparez deux textes et visualisez les différences. Outil en ligne gratuit, sans inscription."
+  },
+  "timestamp-generator": {
+    "heading": "Générateur de timestamps",
+    "intro": "Générez des timestamps dans différents formats. Gratuit, sans inscription.",
+    "title": "Générateur de timestamp en ligne",
+    "description": "Générez des timestamps dans différents formats. Outil en ligne gratuit, sans inscription."
+  },
+  "timezone-converter": {
+    "heading": "Convertisseur de fuseaux horaires",
+    "intro": "Convertissez une heure d'un fuseau horaire à un autre. Gratuit, sans inscription.",
+    "title": "Convertisseur de fuseaux horaires en ligne",
+    "description": "Convertissez une heure d'un fuseau horaire à un autre. Outil en ligne gratuit, sans inscription."
+  },
+  "unicode-decode": {
+    "heading": "Décodeur Unicode",
+    "intro": "Décodez de l'Unicode en texte. Gratuit, sans inscription.",
+    "title": "Décodeur Unicode en ligne gratuit",
+    "description": "Retransformez les séquences d'échappement Unicode en texte lisible. Outil en ligne gratuit, sans inscription."
+  },
+  "unicode-encode": {
+    "heading": "Encodeur Unicode",
+    "intro": "Encodez un texte au format Unicode. Gratuit, sans inscription.",
+    "title": "Encodeur Unicode en ligne gratuit",
+    "description": "Encodez un texte au format Unicode. Outil en ligne gratuit, sans inscription."
+  },
+  "unix-timestamp-converter": {
+    "heading": "Convertisseur de timestamp Unix",
+    "intro": "Convertissez des timestamps Unix en dates lisibles. Gratuit, sans inscription.",
+    "title": "Convertisseur de timestamp Unix en date",
+    "description": "Convertissez des timestamps Unix en dates lisibles. Outil en ligne gratuit, sans inscription."
+  },
+  "url-decode": {
+    "heading": "Décodeur d'URL",
+    "intro": "Décodez des URL encodées. Gratuit, sans inscription.",
+    "title": "Décoder une URL en ligne gratuitement",
+    "description": "Décodez les URL et chaînes de requête encodées en pourcentage en texte lisible. Outil en ligne gratuit, sans inscription."
+  },
+  "url-encode": {
+    "heading": "Encodeur d'URL",
+    "intro": "Encodez des URL. Gratuit, sans inscription.",
+    "title": "Encoder une URL en ligne gratuitement",
+    "description": "Encodez en pourcentage les URL et chaînes de requête pour les partager sans risque. Outil en ligne gratuit, sans inscription."
+  },
+  "user-agent-parser": {
+    "heading": "Analyseur de User-Agent",
+    "intro": "Analysez une chaîne User-Agent pour détecter le navigateur, le système et l'appareil. Gratuit, sans inscription.",
+    "title": "Analyser un User-Agent en ligne",
+    "description": "Analysez une chaîne User-Agent pour détecter le navigateur, le système et l'appareil. Outil en ligne gratuit, sans inscription."
+  },
+  "uuid-generator": {
+    "heading": "Générateur UUID",
+    "intro": "Générez des UUID v4 (identifiants uniques universels). Gratuit, sans inscription.",
+    "title": "Générateur UUID v4 en ligne gratuit",
+    "description": "Générez des UUID v4 (identifiants uniques universels). Outil en ligne gratuit, sans inscription."
+  },
+  "webp-converter": {
+    "heading": "Convertisseur WebP",
+    "intro": "Convertissez PNG, JPG et d'autres images en WebP dans votre navigateur. Gratuit, sans inscription.",
+    "title": "Convertir une image en WebP en ligne",
+    "description": "Convertissez PNG, JPG et d'autres images en WebP dans votre navigateur. Outil en ligne gratuit, sans inscription."
+  },
+  "word-counter": {
+    "heading": "Compteur de mots",
+    "intro": "Comptez les mots, les caractères, les phrases et les paragraphes. Gratuit, sans inscription.",
+    "title": "Compteur de mots en ligne gratuit",
+    "description": "Comptez les mots, les caractères, les phrases et les paragraphes. Outil en ligne gratuit, sans inscription."
+  },
+  "xml-to-json": {
+    "heading": "Convertisseur XML vers JSON",
+    "intro": "Convertissez des données XML au format JSON. Gratuit, sans inscription.",
+    "title": "Convertir XML en JSON en ligne gratuit",
+    "description": "Convertissez des données XML au format JSON. Outil en ligne gratuit, sans inscription."
+  },
+  "yaml-to-json": {
+    "heading": "Convertisseur YAML vers JSON",
+    "intro": "Convertissez des données YAML au format JSON. Gratuit, sans inscription.",
+    "title": "Convertir YAML en JSON en ligne gratuit",
+    "description": "Convertissez des données YAML au format JSON. Outil en ligne gratuit, sans inscription."
+  },
+  "image-converter": {
+    "heading": "Convertisseur d'images",
+    "intro": "Convertissez une ou plusieurs images en JPG, PNG ou WebP dans votre navigateur. Gratuit, sans inscription.",
+    "title": "Convertisseur d'images JPG, PNG, WebP",
+    "description": "Convertissez des images entre JPG, PNG et WebP dans votre navigateur, en lot. Aucun fichier n'est envoyé."
+  },
+  "image-to-pdf": {
+    "heading": "Image vers PDF",
+    "intro": "Réunissez photos ou scans en un seul PDF, sans les envoyer. Gratuit, sans inscription.",
+    "title": "JPG en PDF : convertir des images en PDF",
+    "description": "Transformez des images JPG, PNG et WebP en un seul PDF sans les envoyer. Gratuit, sans inscription."
+  },
+  "pdf-to-image": {
+    "heading": "PDF vers image",
+    "intro": "Enregistrez chaque page d'un PDF en image JPG ou PNG dans votre navigateur. Gratuit, sans inscription.",
+    "title": "Convertir un PDF en JPG ou PNG",
+    "description": "Enregistrez chaque page d'un PDF en image JPG ou PNG dans votre navigateur, sans envoyer le fichier. Gratuit."
+  },
+  "slugify": {
+    "heading": "Générateur de slug",
+    "intro": "Transformez vos titres en slugs d'URL propres. Gratuit, sans inscription.",
+    "title": "Générateur de slug pour URL",
+    "description": "Transformez des titres en slugs propres pour les URL. Les accents et les lettres turques sont simplifiés automatiquement."
+  },
+  "text-to-binary": {
+    "heading": "Texte en binaire",
+    "intro": "Convertissez du texte en binaire et inversement. Gratuit, sans inscription.",
+    "title": "Convertisseur de texte en binaire",
+    "description": "Convertissez du texte en code binaire et inversement. L'UTF-8 est pris en charge, y compris les emojis et les accents."
+  },
+  "nato-alphabet": {
+    "heading": "Alphabet OTAN",
+    "intro": "Épelez un texte avec l'alphabet phonétique de l'OTAN. Gratuit, sans inscription.",
+    "title": "Traducteur en alphabet phonétique OTAN",
+    "description": "Épelez noms, codes et mots avec l'alphabet phonétique de l'OTAN : Alfa, Bravo, Charlie, etc."
+  },
+  "roman-numeral-converter": {
+    "heading": "Convertisseur de chiffres romains",
+    "intro": "Convertissez des nombres en chiffres romains et inversement. Gratuit, sans inscription.",
+    "title": "Convertisseur de chiffres romains",
+    "description": "Convertissez des nombres en chiffres romains et des chiffres romains en nombres, de 1 à 3999."
+  },
+  "number-base-converter": {
+    "heading": "Convertisseur de bases numériques",
+    "intro": "Convertissez entre décimal, hexadécimal, octal et binaire. Gratuit, sans inscription.",
+    "title": "Convertisseur binaire, hexa, décimal",
+    "description": "Convertissez des nombres entre décimal, hexadécimal, octal et binaire, y compris de très grandes valeurs."
+  },
+  "color-converter": {
+    "heading": "Convertisseur de couleurs",
+    "intro": "Convertissez des couleurs HEX, RGB et HSL. Gratuit, sans inscription.",
+    "title": "Convertisseur de couleur HEX, RGB, HSL",
+    "description": "Convertissez une couleur entre les formats HEX, RGB et HSL. Collez l'un des trois pour obtenir les autres."
+  },
+  "url-parser": {
+    "heading": "Analyseur d'URL",
+    "intro": "Décomposez une URL en ses différentes parties. Gratuit, sans inscription.",
+    "title": "Analyseur d'URL : décomposer un lien",
+    "description": "Découpez une URL en protocole, hôte, port, chemin, paramètres de requête et hash, et lisez chaque élément."
+  },
+  "chmod-calculator": {
+    "heading": "Calculateur chmod",
+    "intro": "Convertissez des permissions Unix entre chiffres et lettres. Gratuit, sans inscription.",
+    "title": "Calculateur chmod : droits Unix",
+    "description": "Convertissez les permissions de fichiers Unix entre notation octale (755) et symbolique (rwxr-xr-x)."
+  },
+  "basic-auth-generator": {
+    "heading": "Générateur Basic Auth",
+    "intro": "Créez un en-tête HTTP Basic Authorization. Gratuit, sans inscription.",
+    "title": "Générateur d'en-tête HTTP Basic Auth",
+    "description": "Créez l'en-tête HTTP Basic Authorization à partir d'un nom d'utilisateur et d'un mot de passe, dans votre navigateur."
+  },
+  "text-encryption": {
+    "heading": "Chiffrement de texte",
+    "intro": "Chiffrez et déchiffrez un texte avec un mot de passe. Gratuit, sans inscription.",
+    "title": "Chiffrer un texte par mot de passe (AES)",
+    "description": "Chiffrez et déchiffrez un texte avec un mot de passe en AES-256-GCM. Tout se passe dans votre navigateur."
+  },
+  "markdown-to-html": {
+    "heading": "Markdown vers HTML",
+    "intro": "Convertissez du Markdown en code HTML. Gratuit, sans inscription.",
+    "title": "Convertisseur Markdown vers HTML",
+    "description": "Convertissez du Markdown en code HTML propre au fil de la saisie, puis copiez ou téléchargez le résultat."
+  },
+  "otp-generator": {
+    "heading": "Générateur de codes OTP",
+    "intro": "Générez des codes TOTP à 6 chiffres à partir d'un secret. Gratuit, sans inscription.",
+    "title": "Générateur de code TOTP en ligne",
+    "description": "Générez des mots de passe à usage unique (TOTP) depuis un secret Base32, comme une application d'authentification."
+  },
+  "ulid-generator": {
+    "heading": "Générateur ULID",
+    "intro": "Générez des identifiants uniques triables. Gratuit, sans inscription.",
+    "title": "Générateur ULID en ligne",
+    "description": "Générez des ULID : identifiants uniques de 26 caractères, triables par date de création. Gratuit et confidentiel."
+  },
+  "token-generator": {
+    "heading": "Générateur de tokens",
+    "intro": "Générez des tokens secrets aléatoires. Gratuit, sans inscription.",
+    "title": "Générateur de token aléatoire (hex)",
+    "description": "Générez des tokens aléatoires de 256 bits en hexadécimal pour vos clés d'API et secrets, dans votre navigateur."
+  },
+  "mac-address-generator": {
+    "heading": "Générateur d'adresses MAC",
+    "intro": "Générez des adresses MAC aléatoires. Gratuit, sans inscription.",
+    "title": "Générateur d'adresse MAC aléatoire",
+    "description": "Générez des adresses MAC unicast aléatoires, administrées localement, pour vos tests et machines virtuelles."
+  },
+  "random-port-generator": {
+    "heading": "Générateur de port aléatoire",
+    "intro": "Tirez des numéros de port au hasard. Gratuit, sans inscription.",
+    "title": "Générateur de numéro de port aléatoire",
+    "description": "Obtenez des numéros de port aléatoires entre 1024 et 65535 pour vos services locaux et vos tests."
+  },
+  "rsa-key-generator": {
+    "heading": "Générateur de clés RSA",
+    "intro": "Créez une paire de clés RSA au format PEM. Gratuit, sans inscription.",
+    "title": "Générateur de paire de clés RSA (PEM)",
+    "description": "Créez des paires de clés RSA de 2048 ou 4096 bits au format PEM. Les clés sont générées dans votre navigateur."
+  },
+  "file-hash-checker": {
+    "heading": "Vérificateur de hash de fichier",
+    "intro": "Obtenez les sommes de contrôle MD5 et SHA d'un fichier. Gratuit, sans inscription.",
+    "title": "Checksum de fichier : MD5, SHA-256",
+    "description": "Calculez les sommes de contrôle MD5, SHA-1, SHA-256 et SHA-512 d'un fichier sans l'envoyer."
+  },
+  "zip-creator": {
+    "heading": "Créateur de ZIP",
+    "intro": "Réunissez plusieurs fichiers dans un seul ZIP. Gratuit, sans inscription.",
+    "title": "Créer un fichier ZIP en ligne",
+    "description": "Regroupez plusieurs fichiers dans une archive ZIP, dans votre navigateur, sans les envoyer."
+  },
+  "zip-extractor": {
+    "heading": "Extracteur ZIP",
+    "intro": "Ouvrez un ZIP et téléchargez ses fichiers. Gratuit, sans inscription.",
+    "title": "Ouvrir un fichier ZIP en ligne",
+    "description": "Ouvrez une archive ZIP dans votre navigateur et téléchargez les fichiers qu'elle contient, sans l'envoyer."
+  },
+  "crop-image": {
+    "heading": "Rogner une image",
+    "intro": "Découpez une partie d'une image. Gratuit, sans inscription.",
+    "title": "Rogner une image en ligne gratuitement",
+    "description": "Recadrez une photo en la sélectionnant à la souris ou en saisissant des pixels précis. Rien n'est envoyé."
+  },
+  "rotate-image": {
+    "heading": "Pivoter une image",
+    "intro": "Faites pivoter et retournez des images. Gratuit, sans inscription.",
+    "title": "Pivoter et retourner une image en ligne",
+    "description": "Faites pivoter une image de 90 degrés ou retournez-la horizontalement et verticalement, dans votre navigateur."
+  },
+  "watermark-image": {
+    "heading": "Filigrane sur image",
+    "intro": "Ajoutez un filigrane texte à une image. Gratuit, sans inscription.",
+    "title": "Ajouter un filigrane à une photo en ligne",
+    "description": "Apposez votre nom ou une mention sur une photo, dans un coin, au centre ou en mosaïque."
+  },
+  "combine-images": {
+    "heading": "Assembler des images",
+    "intro": "Joignez des images côte à côte ou empilées. Gratuit, sans inscription.",
+    "title": "Assembler plusieurs images en une seule",
+    "description": "Réunissez plusieurs photos en une seule image, verticalement ou horizontalement, avec un espacement facultatif."
+  },
+  "image-to-base64": {
+    "heading": "Image vers Base64",
+    "intro": "Obtenez la data URL d'une image. Gratuit, sans inscription.",
+    "title": "Convertir une image en Base64",
+    "description": "Convertissez une image en data URL Base64 à intégrer dans du HTML ou du CSS, sans l'envoyer."
+  },
+  "image-color-picker": {
+    "heading": "Pipette à couleurs",
+    "intro": "Relevez les couleurs d'une image. Gratuit, sans inscription.",
+    "title": "Trouver la couleur d'une image en ligne",
+    "description": "Cliquez n'importe où sur une image pour obtenir la couleur en HEX, RGB et HSL. Rien n'est envoyé."
+  },
+  "favicon-generator": {
+    "heading": "Générateur de favicon",
+    "intro": "Créez les icônes d'un site à partir d'une image. Gratuit, sans inscription.",
+    "title": "Générateur de favicon depuis une image",
+    "description": "Transformez une image en favicon.ico et en icônes PNG pour sites web et téléphones, réunies dans un ZIP."
+  },
+  "compress-image-to-100kb": {
+    "heading": "Compresser une image à 100 Ko",
+    "intro": "Réduisez une photo à moins de 100 Ko. Gratuit, sans inscription.",
+    "title": "Compresser une image à 100 Ko en ligne",
+    "description": "Réduisez un JPG ou PNG à moins de 100 Ko, pratique pour les formulaires aux limites strictes. Dans votre navigateur."
+  },
+  "compress-image-to-200kb": {
+    "heading": "Compresser une image à 200 Ko",
+    "intro": "Réduisez une photo à moins de 200 Ko. Gratuit, sans inscription.",
+    "title": "Compresser une image à 200 Ko en ligne",
+    "description": "Réduisez un JPG ou PNG à moins de 200 Ko, pratique pour les candidatures et les concours. Dans votre navigateur."
+  },
+  "compress-image-to-500kb": {
+    "heading": "Compresser une image à 500 Ko",
+    "intro": "Réduisez une photo à moins de 500 Ko. Gratuit, sans inscription.",
+    "title": "Compresser une image à 500 Ko en ligne",
+    "description": "Réduisez un JPG ou PNG à moins de 500 Ko, pratique pour les pièces jointes et les pages web. Dans votre navigateur."
+  },
+  "png-to-jpg": {
+    "heading": "PNG en JPG",
+    "intro": "Convertissez des images PNG en JPG. Gratuit, sans inscription.",
+    "title": "Convertir PNG en JPG en ligne",
+    "description": "Convertissez une ou plusieurs images PNG en JPG dans votre navigateur et téléchargez-les ensemble en ZIP."
+  },
+  "jpg-to-png": {
+    "heading": "JPG en PNG",
+    "intro": "Convertissez des images JPG en PNG. Gratuit, sans inscription.",
+    "title": "Convertir JPG en PNG en ligne",
+    "description": "Convertissez une ou plusieurs images JPG en PNG dans votre navigateur et téléchargez-les ensemble en ZIP."
+  },
+  "webp-to-jpg": {
+    "heading": "WebP en JPG",
+    "intro": "Convertissez des images WebP en JPG. Gratuit, sans inscription.",
+    "title": "Convertir WebP en JPG en ligne",
+    "description": "Convertissez une ou plusieurs images WebP en JPG dans votre navigateur et téléchargez-les ensemble en ZIP."
+  },
+  "webp-to-png": {
+    "heading": "WebP en PNG",
+    "intro": "Convertissez des images WebP en PNG. Gratuit, sans inscription.",
+    "title": "Convertir WebP en PNG en ligne",
+    "description": "Convertissez une ou plusieurs images WebP en PNG dans votre navigateur et téléchargez-les ensemble en ZIP."
+  },
+  "rotate-pdf": {
+    "heading": "Pivoter un PDF",
+    "intro": "Remettez les pages d'un PDF dans le bon sens. Gratuit, sans inscription.",
+    "title": "Pivoter les pages d'un PDF en ligne",
+    "description": "Faites pivoter toutes les pages ou une sélection d'un PDF et enregistrez-le, sans envoyer le fichier."
+  },
+  "delete-pdf-pages": {
+    "heading": "Supprimer des pages d'un PDF",
+    "intro": "Retirez des pages d'un PDF. Gratuit, sans inscription.",
+    "title": "Supprimer des pages d'un PDF en ligne",
+    "description": "Supprimez les pages indésirables d'un PDF et téléchargez une copie propre. Le fichier reste sur votre appareil."
+  },
+  "pdf-page-numbers": {
+    "heading": "Numéroter les pages d'un PDF",
+    "intro": "Numérotez les pages d'un PDF. Gratuit, sans inscription.",
+    "title": "Ajouter des numéros de page à un PDF",
+    "description": "Ajoutez des numéros de page tels que 1 / 10 en bas de chaque page d'un PDF, dans votre navigateur."
+  },
+  "watermark-pdf": {
+    "heading": "Filigrane sur PDF",
+    "intro": "Apposez un texte sur les pages d'un PDF. Gratuit, sans inscription.",
+    "title": "Ajouter un filigrane à un PDF en ligne",
+    "description": "Placez un filigrane texte en diagonale sur chaque page d'un PDF, sans envoyer le fichier."
+  },
+  "pdf-to-text": {
+    "heading": "PDF vers texte",
+    "intro": "Extrayez le texte d'un PDF. Gratuit, sans inscription.",
+    "title": "Convertir un PDF en texte",
+    "description": "Extrayez le texte d'un PDF, lisez-le à l'écran et téléchargez-le au format TXT."
+  },
+  "sign-pdf": {
+    "heading": "Signer un PDF",
+    "intro": "Ajoutez votre signature à un PDF. Gratuit, sans inscription.",
+    "title": "Signer un PDF en ligne gratuitement",
+    "description": "Dessinez ou importez votre signature et placez-la sur un PDF. Votre document reste dans votre navigateur."
+  },
+  "unit-converter": {
+    "heading": "Convertisseur d'unités",
+    "intro": "Convertissez longueurs, poids, températures et plus encore. Gratuit, sans inscription.",
+    "title": "Convertisseur d'unités en ligne gratuit",
+    "description": "Convertissez longueur, poids, température, surface, volume, vitesse, données et temps au fil de la saisie."
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC en JPG",
+    "intro": "Convertissez les photos HEIC d'iPhone en JPG. Gratuit, sans inscription.",
+    "title": "Convertir HEIC en JPG en ligne",
+    "description": "Transformez les photos HEIC d'iPhone en fichiers JPG lisibles partout, en lot, sans les envoyer."
+  },
+  "excel-to-csv": {
+    "heading": "Excel vers CSV",
+    "intro": "Transformez une feuille XLSX en CSV. Gratuit, sans inscription.",
+    "title": "Convertir Excel (XLSX) en CSV",
+    "description": "Convertissez une feuille d'un fichier Excel XLSX en CSV dans votre navigateur. Le classeur n'est pas envoyé."
+  },
+  "csv-to-excel": {
+    "heading": "CSV vers Excel",
+    "intro": "Créez un fichier XLSX à partir d'un CSV. Gratuit, sans inscription.",
+    "title": "Convertir CSV en Excel (XLSX)",
+    "description": "Transformez un texte ou un fichier CSV en classeur Excel XLSX dans votre navigateur, en gardant les zéros initiaux."
+  },
+  "gif-maker": {
+    "heading": "Créateur de GIF",
+    "intro": "Créez un GIF animé à partir d'images. Gratuit, sans inscription.",
+    "title": "Créer un GIF animé à partir d'images",
+    "description": "Composez un GIF animé avec vos images, réglez la vitesse et la taille, le tout dans votre navigateur."
+  },
+  "extract-pdf-images": {
+    "heading": "Extraire les images d'un PDF",
+    "intro": "Enregistrez les images contenues dans un PDF. Gratuit, sans inscription.",
+    "title": "Extraire les images d'un PDF en ligne",
+    "description": "Récupérez les images d'un PDF et enregistrez-les en PNG, sans envoyer le document."
+  },
+  "compare-pdf": {
+    "heading": "Comparer des PDF",
+    "intro": "Trouvez les différences de texte entre deux PDF. Gratuit, sans inscription.",
+    "title": "Comparer deux fichiers PDF en ligne",
+    "description": "Comparez le texte de deux fichiers PDF et repérez les lignes ajoutées et supprimées, sans les envoyer."
+  },
+  "protect-pdf": {
+    "heading": "Protéger un PDF",
+    "intro": "Ajoutez un mot de passe à un PDF. Gratuit, sans inscription.",
+    "title": "Protéger un PDF par mot de passe en ligne",
+    "description": "Chiffrez un PDF avec un mot de passe en AES-256, directement dans votre navigateur. Rien n'est envoyé."
+  },
+  "unlock-pdf": {
+    "heading": "Déverrouiller un PDF",
+    "intro": "Retirez le mot de passe d'un PDF. Gratuit, sans inscription.",
+    "title": "Déverrouiller un PDF : retirer le code",
+    "description": "Retirez le mot de passe d'un PDF que vous pouvez déjà ouvrir, dans votre navigateur et sans l'envoyer."
+  },
+  "image-to-text": {
+    "heading": "Image en texte (OCR)",
+    "intro": "Lisez le texte d'images et de PDF scannés. Gratuit, sans inscription.",
+    "title": "Image en texte : OCR gratuit en ligne",
+    "description": "Extrayez du texte anglais ou turc de photos, captures d'écran et PDF scannés par OCR dans votre navigateur."
+  }
+}

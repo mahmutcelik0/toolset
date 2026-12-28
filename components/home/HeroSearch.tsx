@@ -15,7 +15,7 @@ export default function HeroSearch({ lang, dict }: { lang: Locale; dict: Diction
   const names = Object.fromEntries(Object.entries(pageToolIds).map(([slug, id]) => [slug, dict.tools[id].name]))
 
   return (
-    <section className="relative border-b px-6 pt-20 pb-16 text-center">
+    <section className="relative border-b px-6 pt-36 pb-16 lg:pt-20 text-center">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_50%_0%,color-mix(in_srgb,var(--secondary)_55%,transparent),transparent_70%)]" />
       <FloatingFiles lang={lang} />
 

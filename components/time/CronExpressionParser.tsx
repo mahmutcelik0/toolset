@@ -541,7 +541,7 @@ export default function CronExpressionParser({ t }: { t: Dictionary["components"
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">📋 Format</span>
+                        <span className="text-muted-foreground font-medium">📋 {t.formatLabel}</span>
                         <br />{t.minuteHourDayMonthWeekday}
                     </div>
                     <div className="text-muted-foreground">

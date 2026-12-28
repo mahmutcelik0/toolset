@@ -14,8 +14,8 @@ import { getLocale, type LangProps } from "@/lib/i18n/metadata"
 import { SITE_URL } from "@/lib/site"
 import "../globals.css"
 
-const geistSans = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-geist-sans" })
-const geistMono = Geist_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-geist-mono" })
+const geistSans = Geist({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-geist-sans" })
+const geistMono = Geist_Mono({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-geist-mono" })
 
 const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display" })
 
@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: LangProps & { chi
 
   return (
     <html
-      lang={lang}
+      lang={localeConfig[lang].hreflang[0]}
       dir={localeConfig[lang].dir}
       className={`dark ${geistSans.variable} ${geistMono.variable} ${display.variable}`}
     >

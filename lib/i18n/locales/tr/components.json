@@ -20,7 +20,8 @@
     "paste": "Yapıştır",
     "output": "Çıktı",
     "copy": "Kopyala",
-    "download": "İndir"
+    "download": "İndir",
+    "tabOption": "Sekme"
   },
   "json": {
     "keysCount": "{count} anahtar",
@@ -269,7 +270,19 @@
     "unknown": "Bilinmiyor",
     "valid": "Geçerli",
     "visual": "📊 Görsel",
-    "whatIsJwt": "JWT nedir?"
+    "whatIsJwt": "JWT nedir?",
+    "tokenLabel": "JWT Token",
+    "headerLabel": "Başlık",
+    "payloadLabel": "Yük (payload)",
+    "signatureLabel": "İmza",
+    "secretKeyLabel": "Gizli anahtar",
+    "issuedAtIat": "Veriliş zamanı (iat)",
+    "expiresAtExp": "Bitiş zamanı (exp)",
+    "subjectSub": "Konu (sub)",
+    "claimsLabel": "claim'ler",
+    "hmacSecretLabel": "HMAC gizli anahtarı",
+    "emailClaim": "E-posta",
+    "nameClaim": "Ad"
   },
   "hash": {
     "algorithm": "Algoritma:",
@@ -356,7 +369,13 @@
     "useJwt": "📦 JWT token doğrulama",
     "useOauth": "🔒 OAuth imzası oluşturma",
     "warning": "Uyarı",
-    "whatIsHmac": "HMAC nedir?"
+    "whatIsHmac": "HMAC nedir?",
+    "secretKeyLabel": "Gizli anahtar",
+    "saltRounds": "Salt tur sayısı:",
+    "salt": "Salt (tuz)",
+    "bitColumn": "Bit",
+    "bitValue": "{n} bit",
+    "hashOf": "{name} özeti"
   },
   "regex": {
     "allCategories": "📋 Tüm kategoriler",
@@ -502,7 +521,19 @@
     "writeOwn": "Kendi regex'ini yaz",
     "zeroMatches": "0 eşleşme",
     "zeroOrMore": "0 veya daha fazla",
-    "zeroOrOne": "0 veya 1"
+    "zeroOrOne": "0 veya 1",
+    "flagGlobal": "Genel",
+    "flagIgnoreCase": "Büyük/küçük harf duyarsız",
+    "flagMultiline": "Çok satırlı",
+    "flagDotAll": "Nokta satır sonunu da eşler",
+    "patternLabel": "Regex deseni",
+    "patternPlaceholder": "regex deseni",
+    "lookahead": "Pozitif ileri bakış",
+    "negLookahead": "Negatif ileri bakış",
+    "lookbehind": "Pozitif geri bakış",
+    "negLookbehind": "Negatif geri bakış",
+    "noFlags": "yok",
+    "matchIndex": "konum"
   },
   "text": {
     "added": "eklendi",
@@ -683,7 +714,14 @@
     "wordWord": "kelime",
     "wordsChars": "{words} kelime, {chars} karakter",
     "wordsIcon": "📝 Kelimeler",
-    "wordsInfo": "Her kelimeyi ayrı ayrı ters çevirir"
+    "wordsInfo": "Her kelimeyi ayrı ayrı ters çevirir",
+    "lblLower": "Küçük harf",
+    "lblUpper": "Büyük harf",
+    "lblCapitalize": "Kelime başları büyük",
+    "lblTitle": "Başlık düzeni",
+    "lblSentence": "Cümle düzeni",
+    "lblAlternating": "Sırayla",
+    "lblInverse": "Tersine çevir"
   },
   "time": {
     "aCronExpressionNeeds5": "Cron ifadesi 5 veya 6 alan içermelidir",
@@ -895,7 +933,46 @@
     "utcBasedNote": "UTC bazlı, yerel saate dönüştürülür",
     "itemsWord": "adet",
     "hoursWord": "saat",
-    "offsetInfo": "UTC'den fark (dakika veya saat cinsinden)"
+    "offsetInfo": "UTC'den fark (dakika veya saat cinsinden)",
+    "millisecondsLabel": "Milisaniye",
+    "localLabel": "Yerel",
+    "utcLocalLabel": "UTC / Yerel",
+    "unixTimestampLabel": "Unix zaman damgası",
+    "timestampLabel": "Zaman damgası",
+    "formatLabel": "Biçim",
+    "cities": {
+      "london": "Londra",
+      "istanbul": "İstanbul",
+      "paris": "Paris",
+      "berlin": "Berlin",
+      "moscow": "Moskova",
+      "new_york": "New York",
+      "los_angeles": "Los Angeles",
+      "chicago": "Chicago",
+      "denver": "Denver",
+      "toronto": "Toronto",
+      "sao_paulo": "São Paulo",
+      "mexico_city": "Meksiko",
+      "dubai": "Dubai",
+      "tokyo": "Tokyo",
+      "shanghai": "Şanghay",
+      "hong_kong": "Hong Kong",
+      "singapore": "Singapur",
+      "seoul": "Seul",
+      "kolkata": "Kalküta",
+      "bangkok": "Bangkok",
+      "jakarta": "Cakarta",
+      "sydney": "Sidney",
+      "melbourne": "Melbourne",
+      "perth": "Perth",
+      "auckland": "Auckland",
+      "honolulu": "Honolulu",
+      "cairo": "Kahire",
+      "johannesburg": "Johannesburg",
+      "anchorage": "Anchorage",
+      "fiji": "Fiji",
+      "guam": "Guam"
+    }
   },
   "api": {
     "aGatewayOrProxyTimed": "Gateway veya proxy zaman aşımına uğradı.",
@@ -1230,7 +1307,28 @@
     "wrongUrl": "Yanlış URL",
     "xmlReturnedWhenJsonWas": "JSON talep edilirken XML dönüşü",
     "xssProtectionPolicy": "XSS koruma politikası",
-    "youDoNotHavePermission": "Erişim izni yok."
+    "youDoNotHavePermission": "Erişim izni yok.",
+    "headersLabel": "Başlıklar",
+    "bodyLabel": "Gövde",
+    "textOption": "Metin",
+    "formOption": "Form",
+    "statusLabel": "Durum",
+    "timingLabel": "Süre",
+    "contentTypeLabel": "İçerik türü",
+    "contentLengthLabel": "İçerik uzunluğu",
+    "bytesValue": "{n} bayt",
+    "userAgentString": "User agent metni",
+    "rawUserAgent": "Ham user agent",
+    "verboseOption": "Ayrıntılı (-v)",
+    "redirectsOption": "Yönlendirmeleri izle (-L)",
+    "insecureOption": "Sertifikayı doğrulama (-k)",
+    "terminalLabel": "Terminal",
+    "jsonBodyPlaceholder": "JSON gövdesi...",
+    "errorPrefix": "Hata",
+    "deviceDesktop": "Masaüstü",
+    "deviceMobile": "Mobil",
+    "deviceTablet": "Tablet",
+    "deviceUnknown": "Bilinmiyor"
   },
   "network": {
     "aboutCidr": "CIDR Bilgisi",
@@ -1507,7 +1605,16 @@
     "wellKnown": "İyi bilinen",
     "wildcard": "Wildcard",
     "windowsRemoteDesktop": "Windows uzak masaüstü",
-    "xmppOverSslTls": "SSL/TLS üzerinden XMPP"
+    "xmppOverSslTls": "SSL/TLS üzerinden XMPP",
+    "hostLabel": "Host",
+    "portLabel": "Port",
+    "bothProtocols": "İkisi de",
+    "wellKnownRange": "İyi bilinen (0-1023)",
+    "registeredRange": "Kayıtlı (1024-49151)",
+    "dynamicRange": "Dinamik (49152-65535)",
+    "prefixLabel": "Önek",
+    "subnetLabel": "Alt ağ",
+    "netmaskLabel": "Ağ maskesi"
   },
   "other": {
     "alphabet": "Alfabe:",
@@ -1579,7 +1686,10 @@
     "whatIsNanoId": "Nano ID Nedir?",
     "whatIsUuidV4": "UUID v4 Nedir?",
     "nanoLength": "🔹 Nano ID: 21 karakter (126-bit)",
-    "uuidLengthInfo": "🔹 UUID v4: 36 karakter (128-bit)"
+    "uuidLengthInfo": "🔹 UUID v4: 36 karakter (128-bit)",
+    "formatLabel": "Biçim",
+    "minifyCss": "Küçült",
+    "beautifyCss": "Düzenle"
   },
   "format": {
     "hint": "Kodunu yapıştır ve aracı çalıştır",
@@ -1972,6 +2082,16 @@
     "noText": "Metin bulunamadı. Bunlar taranmış PDF gibi görünüyor.",
     "changes": "{count} satır farklı",
     "identical": "✓ Metinler aynı",
-    "compareFailed": "Dosyalar karşılaştırılamadı. Parolalı, bozuk ya da çok büyük olabilir."
+    "compareFailed": "Dosyalar karşılaştırılamadı. Parolalı, bozuk ya da çok büyük olabilir.",
+    "langEnglish": "İngilizce",
+    "langTurkish": "Türkçe",
+    "unitNames": {
+      "acre": "dönüm (acre)",
+      "knot": "knot (deniz mili/sa)",
+      "tsp (US)": "çay kaşığı (ABD)",
+      "cup (US)": "su bardağı (ABD)",
+      "gal (US)": "galon (ABD)",
+      "gal (UK)": "galon (İngiliz)"
+    }
   }
 }

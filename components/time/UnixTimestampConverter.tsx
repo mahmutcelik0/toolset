@@ -330,7 +330,7 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                 {mode === "timestamp-to-date" ? (
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Unix Timestamp</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.unixTimestampLabel}</span>
                             <span className="text-xs text-muted-foreground/80">{t.inSeconds2}</span>
                         </CardHeader>
                         <Input
@@ -400,7 +400,7 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                     {/* Quick Info Cards */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
-                            <div className="text-xs text-muted-foreground">Timestamp</div>
+                            <div className="text-xs text-muted-foreground">{t.timestampLabel}</div>
                             <div className="text-sm font-mono text-warning mt-1">{formatNumber(result.timestamp)}</div>
                         </div>
                         <div className="bg-card border border-border rounded-xl p-3 text-center">
@@ -428,7 +428,7 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                                 <span className="text-foreground/70 font-mono">{result.utc}</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-border">
-                                <span className="text-muted-foreground">Local</span>
+                                <span className="text-muted-foreground">{t.localLabel}</span>
                                 <span className="text-foreground/70 font-mono">{result.local}</span>
                             </div>
                             <div className="flex justify-between py-1 border-b border-border">
@@ -468,13 +468,13 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                             onClick={() => copyResult(result.local)}
                             
                         >
-                            📋 Local
+                            📋 {t.localLabel}
                         </Button>
                         <Button variant="outline" size="xs"
                             onClick={() => copyResult(String(result.timestamp))}
                             
                         >
-                            📋 Timestamp
+                            📋 {t.timestampLabel}
                         </Button>
                     </div>
                 </div>
@@ -487,7 +487,7 @@ export default function UnixTimestampConverter({ t }: { t: Dictionary["component
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">⏱️ Unix Timestamp</span>
+                        <span className="text-muted-foreground font-medium">⏱️ {t.unixTimestampLabel}</span>
                         <br />{t.secondsSinceJanuary11970}
                     </div>
                     <div className="text-muted-foreground">

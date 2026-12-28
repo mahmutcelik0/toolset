@@ -631,9 +631,9 @@ const getPortData = (t: Dictionary["components"]["network"]): PortInfo[] => [
 // Port kategorileri
 const getCategories = (t: Dictionary["components"]["network"]) => [
     { value: "all", label: t.all },
-    { value: "well-known", label: "Well-Known (0-1023)" },
-    { value: "registered", label: "Registered (1024-49151)" },
-    { value: "dynamic", label: "Dynamic (49152-65535)" },
+    { value: "well-known", label: t.wellKnownRange },
+    { value: "registered", label: t.registeredRange },
+    { value: "dynamic", label: t.dynamicRange },
 ]
 
 export default function PortNumberReference({ t }: { t: Dictionary["components"]["network"] }) {
@@ -815,7 +815,7 @@ ${t.usageName}: ${port.usage.join(', ')}
                         <NativeSelectOption value="all">{t.all}</NativeSelectOption>
                         <NativeSelectOption value="TCP">TCP</NativeSelectOption>
                         <NativeSelectOption value="UDP">UDP</NativeSelectOption>
-                        <NativeSelectOption value="Both">Both</NativeSelectOption>
+                        <NativeSelectOption value="Both">{t.bothProtocols}</NativeSelectOption>
                     </NativeSelect>
                 </Card>
             </div>
@@ -837,7 +837,7 @@ ${t.usageName}: ${port.usage.join(', ')}
                     <table className="w-full text-xs">
                         <thead className="sticky top-0 bg-card border-b border-border">
                         <tr>
-                            <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">Port</th>
+                            <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.portLabel}</th>
                             <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.name}</th>
                             <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.protocol}</th>
                             <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.category}</th>
@@ -939,15 +939,15 @@ ${t.usageName}: ${port.usage.join(', ')}
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-warning font-medium">Well-Known (0-1023)</span>
+                        <span className="text-warning font-medium">{t.wellKnownRange}</span>
                         <br />{t.systemAndStandardServices}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-primary font-medium">Registered (1024-49151)</span>
+                        <span className="text-primary font-medium">{t.registeredRange}</span>
                         <br />{t.applicationSpecificPorts}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-gray-400 font-medium">Dynamic (49152-65535)</span>
+                        <span className="text-gray-400 font-medium">{t.dynamicRange}</span>
                         <br />{t.temporaryEphemeralPorts}
                     </div>
                 </div>

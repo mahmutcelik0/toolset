@@ -1,0 +1,554 @@
+{
+  "json-formatter": {
+    "name": "JSON-formatter",
+    "description": "JSON formatteren, valideren en verfraaien"
+  },
+  "json-minifier": {
+    "name": "JSON-minifier",
+    "description": "JSON comprimeren door witruimte te verwijderen"
+  },
+  "json-validator": {
+    "name": "JSON-validator",
+    "description": "Controleer of de JSON-syntaxis geldig is"
+  },
+  "json-escape": {
+    "name": "JSON Escape / Unescape",
+    "description": "JSON-strings escapen of unescapen"
+  },
+  "json-to-yaml": {
+    "name": "JSON naar YAML",
+    "description": "JSON-data omzetten naar YAML"
+  },
+  "yaml-to-json": {
+    "name": "YAML naar JSON",
+    "description": "YAML-data omzetten naar JSON"
+  },
+  "json-to-xml": {
+    "name": "JSON naar XML",
+    "description": "JSON-data omzetten naar XML"
+  },
+  "xml-to-json": {
+    "name": "XML naar JSON",
+    "description": "XML-data omzetten naar JSON"
+  },
+  "json-diff-viewer": {
+    "name": "JSON-verschilweergave",
+    "description": "Vergelijk twee JSON-objecten naast elkaar"
+  },
+  "json-schema-validator": {
+    "name": "JSON Schema-validator",
+    "description": "Valideer JSON tegen een JSON Schema"
+  },
+  "regex-tester": {
+    "name": "Regex-tester",
+    "description": "Reguliere expressies testen met live matches"
+  },
+  "regex-cheat-sheet": {
+    "name": "Regex-spiekbrief",
+    "description": "Snel naslagwerk voor regex-syntaxis"
+  },
+  "regex-generator": {
+    "name": "Regex-generator",
+    "description": "Reguliere expressies genereren uit tekst"
+  },
+  "regex-replace-tester": {
+    "name": "Regex-vervangtester",
+    "description": "Vervangingen met reguliere expressies testen"
+  },
+  "base64-encode": {
+    "name": "Base64 coderen",
+    "description": "Tekst coderen naar Base64"
+  },
+  "base64-decode": {
+    "name": "Base64 decoderen",
+    "description": "Base64-strings decoderen naar tekst"
+  },
+  "url-encode": {
+    "name": "URL coderen",
+    "description": "URL's coderen"
+  },
+  "url-decode": {
+    "name": "URL decoderen",
+    "description": "Gecodeerde URL's decoderen"
+  },
+  "html-encode": {
+    "name": "HTML coderen",
+    "description": "Speciale HTML-tekens coderen"
+  },
+  "html-decode": {
+    "name": "HTML decoderen",
+    "description": "HTML-entiteiten decoderen"
+  },
+  "unicode-encode": {
+    "name": "Unicode coderen",
+    "description": "Tekst coderen naar Unicode"
+  },
+  "unicode-decode": {
+    "name": "Unicode decoderen",
+    "description": "Unicode decoderen naar tekst"
+  },
+  "jwt-decoder": {
+    "name": "JWT-decoder",
+    "description": "JWT-tokens decoderen en header en payload bekijken"
+  },
+  "jwt-encoder": {
+    "name": "JWT-encoder",
+    "description": "JWT-tokens maken uit header en payload"
+  },
+  "jwt-expiry-checker": {
+    "name": "JWT-vervalcontrole",
+    "description": "Vervaldatum en resterende tijd van een JWT"
+  },
+  "md5-generator": {
+    "name": "MD5-generator",
+    "description": "Een MD5-hash van tekst maken"
+  },
+  "sha1-generator": {
+    "name": "SHA-1-generator",
+    "description": "Een SHA-1-hash van tekst maken"
+  },
+  "sha256-generator": {
+    "name": "SHA-256-generator",
+    "description": "Een SHA-256-hash van tekst maken"
+  },
+  "sha512-generator": {
+    "name": "SHA-512-generator",
+    "description": "Een SHA-512-hash van tekst maken"
+  },
+  "bcrypt-generator": {
+    "name": "BCrypt-generator",
+    "description": "Een BCrypt-hash van tekst maken"
+  },
+  "hmac-generator": {
+    "name": "HMAC-generator",
+    "description": "Een HMAC-hash met geheime sleutel maken"
+  },
+  "uuid-generator": {
+    "name": "UUID-generator",
+    "description": "UUID v4 (Universally Unique Identifier) maken"
+  },
+  "nano-id-generator": {
+    "name": "Nano ID-generator",
+    "description": "Veilige, URL-vriendelijke Nano ID's maken"
+  },
+  "case-converter": {
+    "name": "Hoofdletterconverter",
+    "description": "Tekst omzetten naar andere schrijfwijzen"
+  },
+  "remove-duplicate-lines": {
+    "name": "Dubbele regels verwijderen",
+    "description": "Dubbele regels uit tekst halen"
+  },
+  "sort-lines": {
+    "name": "Regels sorteren",
+    "description": "Sorteer regels op alfabet, lengte, getal of willekeurig"
+  },
+  "reverse-text": {
+    "name": "Tekst omkeren",
+    "description": "Tekst, woorden, regels of tekens omkeren"
+  },
+  "text-diff": {
+    "name": "Teksten vergelijken",
+    "description": "Vergelijk twee teksten en bekijk de verschillen"
+  },
+  "word-counter": {
+    "name": "Woordenteller",
+    "description": "Tel woorden, tekens, zinnen en alinea's"
+  },
+  "character-counter": {
+    "name": "Tekenteller",
+    "description": "Tel tekens, letters, cijfers, spaties en speciale tekens"
+  },
+  "unix-timestamp-converter": {
+    "name": "Unix-timestamp-converter",
+    "description": "Unix-timestamps omzetten naar leesbare datums"
+  },
+  "timestamp-generator": {
+    "name": "Timestamp-generator",
+    "description": "Timestamps in verschillende formaten maken"
+  },
+  "timezone-converter": {
+    "name": "Tijdzone-converter",
+    "description": "Tijd omrekenen tussen tijdzones"
+  },
+  "date-difference-calculator": {
+    "name": "Datumverschil berekenen",
+    "description": "Bereken het verschil tussen twee datums"
+  },
+  "cron-expression-parser": {
+    "name": "Cron-expressie-parser",
+    "description": "Cron-expressies omzetten naar gewone taal"
+  },
+  "cron-generator": {
+    "name": "Cron-generator",
+    "description": "Cron-expressies maken via een eenvoudige interface"
+  },
+  "http-header-viewer": {
+    "name": "HTTP-headerviewer",
+    "description": "Bekijk de HTTP-headers van elke URL"
+  },
+  "user-agent-parser": {
+    "name": "User-agent-parser",
+    "description": "Browser, OS en apparaat uit een user-agent halen"
+  },
+  "curl-generator": {
+    "name": "cURL-generator",
+    "description": "cURL-commando's maken via een eenvoudige interface"
+  },
+  "rest-request-builder": {
+    "name": "REST-request-builder",
+    "description": "REST API-verzoeken bouwen en testen"
+  },
+  "http-status-code-lookup": {
+    "name": "HTTP-statuscodes opzoeken",
+    "description": "Zoek HTTP-statuscodes en hun betekenis op"
+  },
+  "ip-address-lookup": {
+    "name": "IP-adres opzoeken",
+    "description": "Informatie over een IP-adres opzoeken"
+  },
+  "cidr-calculator": {
+    "name": "CIDR-calculator",
+    "description": "Gegevens van een CIDR-subnet berekenen"
+  },
+  "subnet-calculator": {
+    "name": "Subnetcalculator",
+    "description": "Subnetgegevens berekenen"
+  },
+  "dns-lookup": {
+    "name": "DNS-lookup",
+    "description": "DNS-records van elk domein opzoeken"
+  },
+  "port-number-reference": {
+    "name": "Poortnummeroverzicht",
+    "description": "Naslag voor TCP- en UDP-poortnummers"
+  },
+  "sql-formatter": {
+    "name": "SQL-formatter",
+    "description": "SQL-query's formatteren en verfraaien"
+  },
+  "sql-minifier": {
+    "name": "SQL-minifier",
+    "description": "SQL minificeren door witruimte te verwijderen"
+  },
+  "sql-beautifier": {
+    "name": "SQL-beautifier",
+    "description": "SQL netjes maken met juiste inspringing"
+  },
+  "html-formatter": {
+    "name": "HTML-formatter",
+    "description": "HTML-code formatteren en verfraaien"
+  },
+  "css-formatter": {
+    "name": "CSS-formatter",
+    "description": "CSS-code formatteren en verfraaien"
+  },
+  "js-formatter": {
+    "name": "JS-formatter",
+    "description": "JavaScript-code formatteren en verfraaien"
+  },
+  "css-minifier": {
+    "name": "CSS-minifier",
+    "description": "CSS minificeren door witruimte te verwijderen"
+  },
+  "js-minifier": {
+    "name": "JS-minifier",
+    "description": "JavaScript-code minificeren"
+  },
+  "html-minifier": {
+    "name": "HTML-minifier",
+    "description": "HTML minificeren door witruimte te verwijderen"
+  },
+  "lorem-ipsum": {
+    "name": "Lorem ipsum-generator",
+    "description": "Lorem ipsum-opvultekst maken"
+  },
+  "fake-data": {
+    "name": "Nepdata-generator",
+    "description": "Realistische nepdata om te testen maken"
+  },
+  "random-string": {
+    "name": "Willekeurige strings maken",
+    "description": "Willekeurige strings van elke lengte maken"
+  },
+  "password-generator": {
+    "name": "Wachtwoordgenerator",
+    "description": "Sterke, veilige wachtwoorden maken"
+  },
+  "qr-generator": {
+    "name": "QR-code-generator",
+    "description": "QR-codes maken van links, tekst, wifi en contacten"
+  },
+  "qr-reader": {
+    "name": "QR-code-scanner",
+    "description": "QR-codes uit geüploade afbeeldingen uitlezen"
+  },
+  "pdf-to-word": {
+    "name": "PDF naar Word",
+    "description": "PDF's omzetten naar bewerkbare Word-bestanden"
+  },
+  "pdf-merger": {
+    "name": "PDF samenvoegen",
+    "description": "Meerdere PDF-bestanden tot één combineren"
+  },
+  "pdf-splitter": {
+    "name": "PDF splitsen",
+    "description": "PDF-bestanden opdelen in losse pagina's"
+  },
+  "pdf-compressor": {
+    "name": "PDF comprimeren",
+    "description": "Maak een PDF-bestand kleiner"
+  },
+  "image-compressor": {
+    "name": "Afbeelding comprimeren",
+    "description": "Kleinere afbeeldingen zonder kwaliteitsverlies"
+  },
+  "webp-converter": {
+    "name": "WebP-converter",
+    "description": "Afbeeldingen van en naar WebP converteren"
+  },
+  "image-resizer": {
+    "name": "Afbeelding verkleinen",
+    "description": "Afbeeldingen naar eigen afmetingen schalen"
+  },
+  "csv-to-json": {
+    "name": "CSV naar JSON",
+    "description": "CSV-data omzetten naar JSON"
+  },
+  "json-to-csv": {
+    "name": "JSON naar CSV",
+    "description": "JSON-data omzetten naar CSV"
+  },
+  "meta-tag-generator": {
+    "name": "Metatag-generator",
+    "description": "HTML-metatags voor SEO maken"
+  },
+  "sitemap-generator": {
+    "name": "Sitemap-generator",
+    "description": "XML-sitemaps voor je website maken"
+  },
+  "ai-text-summarizer": {
+    "name": "AI-tekstsamenvatter",
+    "description": "Lange teksten samenvatten met AI"
+  },
+  "ai-code-explainer": {
+    "name": "AI-code-uitleg",
+    "description": "Codefragmenten laten uitleggen door AI"
+  },
+  "pdf-editor": {
+    "name": "PDF-editor",
+    "description": "Voeg tekst, handtekeningen en beeld toe aan een PDF"
+  },
+  "image-converter": {
+    "name": "Afbeeldingsconverter",
+    "description": "Afbeeldingen omzetten tussen JPG, PNG en WebP"
+  },
+  "image-to-pdf": {
+    "name": "Afbeelding naar PDF",
+    "description": "Van JPG, PNG en andere afbeeldingen één PDF maken"
+  },
+  "pdf-to-image": {
+    "name": "PDF naar afbeelding",
+    "description": "PDF-pagina's opslaan als JPG of PNG"
+  },
+  "slugify": {
+    "name": "Slug-generator",
+    "description": "Titels omzetten naar nette URL-slugs"
+  },
+  "text-to-binary": {
+    "name": "Tekst naar binair",
+    "description": "Tekst omzetten naar binair en terug"
+  },
+  "nato-alphabet": {
+    "name": "NAVO-alfabet",
+    "description": "Spel tekst met het NAVO-spellingsalfabet"
+  },
+  "roman-numeral-converter": {
+    "name": "Romeinse cijfers omrekenen",
+    "description": "Getallen omzetten naar Romeinse cijfers en terug"
+  },
+  "number-base-converter": {
+    "name": "Talstelsel-converter",
+    "description": "Omrekenen tussen decimaal, hex, octaal en binair"
+  },
+  "color-converter": {
+    "name": "Kleurconverter",
+    "description": "HEX-, RGB- en HSL-kleuren omzetten"
+  },
+  "url-parser": {
+    "name": "URL-parser",
+    "description": "Een URL opsplitsen in onderdelen"
+  },
+  "chmod-calculator": {
+    "name": "Chmod-calculator",
+    "description": "Unix-rechten omzetten tussen cijfers en letters"
+  },
+  "basic-auth-generator": {
+    "name": "Basic Auth-generator",
+    "description": "Een HTTP Basic Authorization-header maken"
+  },
+  "text-encryption": {
+    "name": "Tekst versleutelen",
+    "description": "Tekst versleutelen en ontsleutelen met wachtwoord"
+  },
+  "markdown-to-html": {
+    "name": "Markdown naar HTML",
+    "description": "Markdown omzetten naar HTML-code"
+  },
+  "otp-generator": {
+    "name": "OTP-codegenerator",
+    "description": "6-cijferige TOTP-codes uit een geheim maken"
+  },
+  "ulid-generator": {
+    "name": "ULID-generator",
+    "description": "Sorteerbare unieke ID's maken"
+  },
+  "token-generator": {
+    "name": "Tokengenerator",
+    "description": "Willekeurige geheime tokens maken"
+  },
+  "mac-address-generator": {
+    "name": "MAC-adresgenerator",
+    "description": "Willekeurige MAC-adressen maken"
+  },
+  "random-port-generator": {
+    "name": "Willekeurige poortgenerator",
+    "description": "Kies willekeurige poortnummers"
+  },
+  "rsa-key-generator": {
+    "name": "RSA-sleutelgenerator",
+    "description": "Maak een RSA-sleutelpaar in PEM-formaat"
+  },
+  "file-hash-checker": {
+    "name": "Bestandshash controleren",
+    "description": "MD5- en SHA-checksums van een bestand opvragen"
+  },
+  "zip-creator": {
+    "name": "ZIP maken",
+    "description": "Zet meerdere bestanden in één ZIP"
+  },
+  "zip-extractor": {
+    "name": "ZIP uitpakken",
+    "description": "Open een ZIP en download de bestanden"
+  },
+  "crop-image": {
+    "name": "Afbeelding bijsnijden",
+    "description": "Snijd een deel uit een afbeelding"
+  },
+  "rotate-image": {
+    "name": "Afbeelding draaien",
+    "description": "Afbeeldingen draaien en spiegelen"
+  },
+  "watermark-image": {
+    "name": "Watermerk op afbeelding",
+    "description": "Zet een tekstwatermerk op een afbeelding"
+  },
+  "combine-images": {
+    "name": "Afbeeldingen samenvoegen",
+    "description": "Zet afbeeldingen naast of onder elkaar"
+  },
+  "image-to-base64": {
+    "name": "Afbeelding naar Base64",
+    "description": "De data-URL van een afbeelding opvragen"
+  },
+  "image-color-picker": {
+    "name": "Kleurkiezer voor afbeeldingen",
+    "description": "Kleuren uit een afbeelding aflezen"
+  },
+  "favicon-generator": {
+    "name": "Favicon-generator",
+    "description": "Maak website-iconen van een afbeelding"
+  },
+  "compress-image-to-100kb": {
+    "name": "Afbeelding comprimeren tot 100 KB",
+    "description": "Verklein een foto tot onder 100 KB"
+  },
+  "compress-image-to-200kb": {
+    "name": "Afbeelding comprimeren tot 200 KB",
+    "description": "Verklein een foto tot onder 200 KB"
+  },
+  "compress-image-to-500kb": {
+    "name": "Afbeelding comprimeren tot 500 KB",
+    "description": "Verklein een foto tot onder 500 KB"
+  },
+  "png-to-jpg": {
+    "name": "PNG naar JPG",
+    "description": "PNG-afbeeldingen omzetten naar JPG"
+  },
+  "jpg-to-png": {
+    "name": "JPG naar PNG",
+    "description": "JPG-afbeeldingen omzetten naar PNG"
+  },
+  "webp-to-jpg": {
+    "name": "WebP naar JPG",
+    "description": "WebP-afbeeldingen omzetten naar JPG"
+  },
+  "webp-to-png": {
+    "name": "WebP naar PNG",
+    "description": "WebP-afbeeldingen omzetten naar PNG"
+  },
+  "rotate-pdf": {
+    "name": "PDF draaien",
+    "description": "Zet PDF-pagina's recht"
+  },
+  "delete-pdf-pages": {
+    "name": "PDF-pagina's verwijderen",
+    "description": "Verwijder pagina's uit een PDF"
+  },
+  "pdf-page-numbers": {
+    "name": "Paginanummers aan PDF toevoegen",
+    "description": "Nummer de pagina's van een PDF"
+  },
+  "watermark-pdf": {
+    "name": "Watermerk op PDF",
+    "description": "Stempel tekst over PDF-pagina's"
+  },
+  "pdf-to-text": {
+    "name": "PDF naar tekst",
+    "description": "Haal de tekst uit een PDF"
+  },
+  "sign-pdf": {
+    "name": "PDF ondertekenen",
+    "description": "Zet je handtekening in een PDF"
+  },
+  "unit-converter": {
+    "name": "Eenhedenconverter",
+    "description": "Lengte, gewicht, temperatuur en meer omrekenen"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC naar JPG",
+    "description": "HEIC-foto's van je iPhone omzetten naar JPG"
+  },
+  "excel-to-csv": {
+    "name": "Excel naar CSV",
+    "description": "Zet een XLSX-blad om naar CSV"
+  },
+  "csv-to-excel": {
+    "name": "CSV naar Excel",
+    "description": "Maak een XLSX-bestand van CSV"
+  },
+  "gif-maker": {
+    "name": "GIF maken",
+    "description": "Maak een bewegende GIF van afbeeldingen"
+  },
+  "extract-pdf-images": {
+    "name": "Afbeeldingen uit PDF halen",
+    "description": "Sla de afbeeldingen uit een PDF op"
+  },
+  "compare-pdf": {
+    "name": "PDF's vergelijken",
+    "description": "Zoek tekstverschillen tussen twee PDF's"
+  },
+  "protect-pdf": {
+    "name": "PDF beveiligen",
+    "description": "Voeg een wachtwoord toe aan een PDF"
+  },
+  "unlock-pdf": {
+    "name": "PDF ontgrendelen",
+    "description": "Verwijder het wachtwoord van een PDF"
+  },
+  "image-to-text": {
+    "name": "Afbeelding naar tekst (OCR)",
+    "description": "Lees de tekst in afbeeldingen en gescande PDF's"
+  }
+}

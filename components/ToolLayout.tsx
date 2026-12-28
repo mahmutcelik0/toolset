@@ -47,7 +47,7 @@ export default function ToolLayout({ lang, dict, title, description, toolId, con
         }}
       />
 
-      <Breadcrumb>
+      <Breadcrumb aria-label={dict.ui.breadcrumb}>
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink render={<Link href={localePath(lang)} />}>toolsetapp</BreadcrumbLink>
@@ -75,7 +75,7 @@ export default function ToolLayout({ lang, dict, title, description, toolId, con
 
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <h1 className="font-heading text-3xl font-extrabold tracking-tight">{title}</h1>
+          <h1 className="min-w-0 hyphens-auto break-words font-heading text-3xl font-extrabold tracking-tight">{title}</h1>
           <FavoriteButton toolId={toolId} />
         </div>
         <p className="text-muted-foreground">{description}</p>

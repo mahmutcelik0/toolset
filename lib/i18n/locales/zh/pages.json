@@ -1,0 +1,806 @@
+{
+  "base64": {
+    "heading": "Base64 编码 / 解码器",
+    "intro": "将文本编码为 Base64，或解码还原。免费，无需注册。",
+    "title": "Base64 在线编码解码工具",
+    "description": "将文本编码为 Base64 格式，或把 Base64 字符串解码还原为文本。免费在线工具，无需注册即可使用。"
+  },
+  "bcrypt-generator": {
+    "heading": "BCrypt 生成器",
+    "intro": "从文本生成 BCrypt 哈希。免费，无需注册。",
+    "title": "BCrypt 哈希在线生成器",
+    "description": "输入任意文本即可生成 BCrypt 哈希值，常用于密码存储场景。免费在线工具，无需注册即可使用。"
+  },
+  "case-converter": {
+    "heading": "大小写转换",
+    "intro": "将文本转换为不同的大小写格式。免费，无需注册。",
+    "title": "英文大小写在线转换工具",
+    "description": "将文本转换为大写、小写、首字母大写等多种大小写格式。免费在线工具，无需注册即可使用。"
+  },
+  "character-counter": {
+    "heading": "字符计数",
+    "intro": "统计字符、字母、数字、空格和特殊字符。免费，无需注册。",
+    "title": "在线字符计数器",
+    "description": "统计文本中的字符、字母、数字、空格和特殊字符数量。免费在线工具，无需注册即可使用。"
+  },
+  "cidr-calculator": {
+    "heading": "CIDR 计算器",
+    "intro": "计算 CIDR 子网信息。免费，无需注册。",
+    "title": "CIDR 在线计算器",
+    "description": "根据 CIDR 表示法计算子网信息，方便进行网络规划与配置。免费在线工具，无需注册即可使用。"
+  },
+  "cron-expression-parser": {
+    "heading": "Cron 表达式解析",
+    "intro": "将 cron 表达式解析为易读的描述。免费，无需注册。",
+    "title": "Cron 表达式在线解析",
+    "description": "将 cron 表达式解析为通俗易懂的文字说明，方便核对定时任务。免费在线工具，无需注册即可使用。"
+  },
+  "cron-generator": {
+    "heading": "Cron 生成器",
+    "intro": "通过简单的界面生成 cron 表达式。免费，无需注册。",
+    "title": "Cron 表达式在线生成器",
+    "description": "通过简单直观的界面生成定时任务所需的 cron 表达式。免费在线工具，无需注册即可使用。"
+  },
+  "css-formatter": {
+    "heading": "CSS 格式化",
+    "intro": "为 CSS 样式表添加缩进并整理代码。免费，无需注册。",
+    "title": "CSS 在线格式化工具",
+    "description": "为 CSS 样式表自动缩进、整理代码结构，让样式更易阅读和维护。免费在线工具，无需注册即可使用。"
+  },
+  "css-minifier": {
+    "heading": "CSS 压缩与美化",
+    "intro": "去除空白字符以压缩 CSS。免费，无需注册。",
+    "title": "CSS 压缩与美化",
+    "description": "去除多余的空白字符来压缩 CSS 代码，从而减小样式文件体积。免费在线工具，无需注册即可使用。"
+  },
+  "csv-to-json": {
+    "heading": "CSV 转 JSON 转换器",
+    "intro": "将 CSV 数据转换为 JSON，可自动识别分隔符和数据类型。免费，无需注册。",
+    "title": "CSV 在线转 JSON",
+    "description": "将 CSV 数据转换为 JSON，支持自动识别分隔符和数据类型。免费在线工具，无需注册即可使用。"
+  },
+  "curl-generator": {
+    "heading": "cURL 命令生成器",
+    "intro": "通过简单的界面生成 cURL 命令。免费，无需注册。",
+    "title": "cURL 命令在线生成器",
+    "description": "通过简单直观的界面生成 cURL 命令，方便调试各类接口请求。免费在线工具，无需注册即可使用。"
+  },
+  "date-difference-calculator": {
+    "heading": "日期差计算器",
+    "intro": "计算两个日期之间的差值。免费，无需注册。",
+    "title": "日期差在线计算器",
+    "description": "选择开始和结束日期，计算两个日期之间相差的时间。免费在线工具，无需注册即可使用。"
+  },
+  "dns-lookup": {
+    "heading": "DNS 查询",
+    "intro": "查询任意域名的 DNS 记录。免费，无需注册。",
+    "title": "DNS 在线查询工具",
+    "description": "输入域名即可查询任意域名的 DNS 记录，便于排查解析问题。免费在线工具，无需注册即可使用。"
+  },
+  "fake-data": {
+    "heading": "假数据生成器",
+    "intro": "生成 JSON 或 CSV 格式的虚构测试记录。免费，无需注册。",
+    "title": "测试假数据在线生成器",
+    "description": "生成 JSON 或 CSV 格式的虚构测试记录，适合开发与调试使用。免费在线工具，无需注册即可使用。"
+  },
+  "hmac-generator": {
+    "heading": "HMAC 生成器",
+    "intro": "使用密钥生成 HMAC 哈希。免费，无需注册。",
+    "title": "HMAC 哈希在线生成器",
+    "description": "输入文本和密钥即可生成 HMAC 哈希值，用于接口签名与校验。免费在线工具，无需注册即可使用。"
+  },
+  "html-decode": {
+    "heading": "HTML 解码",
+    "intro": "解码 HTML 实体。免费，无需注册。",
+    "title": "HTML 实体在线解码",
+    "description": "将 &amp; 和 &lt; 等 HTML 实体解码还原为可读文本。免费在线工具，无需注册即可使用。"
+  },
+  "html-encode": {
+    "heading": "HTML 编码",
+    "intro": "对 HTML 特殊字符进行编码。免费，无需注册。",
+    "title": "HTML 实体在线编码",
+    "description": "将 HTML 特殊字符编码为实体，避免在页面中被当作标签解析。免费在线工具，无需注册即可使用。"
+  },
+  "html-formatter": {
+    "heading": "HTML 格式化",
+    "intro": "为杂乱的 HTML 添加缩进并整理代码。免费，无需注册。",
+    "title": "HTML 在线格式化工具",
+    "description": "为杂乱的 HTML 代码自动缩进和整理，让页面结构清晰易读。免费在线工具，无需注册即可使用。"
+  },
+  "html-minifier": {
+    "heading": "HTML 压缩",
+    "intro": "压缩 HTML，且不改变页面的渲染效果。免费，无需注册。",
+    "title": "HTML 在线压缩工具",
+    "description": "在不改变页面渲染效果的前提下缩小 HTML 体积。免费在线工具，无需注册即可使用。"
+  },
+  "http-header-viewer": {
+    "heading": "HTTP 响应头查看",
+    "intro": "查看任意 URL 的 HTTP 响应头。免费，无需注册。",
+    "title": "HTTP 响应头在线查看",
+    "description": "输入网址即可查看任意 URL 返回的 HTTP 响应头信息。免费在线工具，无需注册即可使用。"
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTP 状态码查询",
+    "intro": "查询 HTTP 状态码及其含义。免费，无需注册。",
+    "title": "HTTP 状态码在线查询",
+    "description": "查询 200、404、500 等各类 HTTP 状态码及其具体含义。免费在线工具，无需注册即可使用。"
+  },
+  "image-compressor": {
+    "heading": "图片压缩",
+    "intro": "直接在浏览器中减小图片文件大小，无需上传。免费，无需注册。",
+    "title": "图片在线压缩工具",
+    "description": "直接在浏览器中减小图片文件大小，图片无需上传到服务器。免费在线工具，无需注册即可使用。"
+  },
+  "image-resizer": {
+    "heading": "调整图片尺寸",
+    "intro": "修改图片宽度和高度，同时保持纵横比。免费，无需注册。",
+    "title": "在线修改图片尺寸",
+    "description": "修改图片的宽度和高度并保持原有纵横比，避免画面变形。免费在线工具，无需注册即可使用。"
+  },
+  "ip-address-lookup": {
+    "heading": "IP 地址查询",
+    "intro": "查询 IP 地址信息。免费，无需注册。",
+    "title": "IP 地址在线查询",
+    "description": "输入 IP 地址，查询与该 IP 地址相关的详细信息。免费在线工具，无需注册即可使用。"
+  },
+  "js-formatter": {
+    "heading": "JavaScript 格式化",
+    "intro": "美化已压缩或杂乱的 JavaScript 代码。免费，无需注册。",
+    "title": "JavaScript 在线格式化",
+    "description": "将已压缩或排版杂乱的 JavaScript 代码美化为易读格式。免费在线工具，无需注册即可使用。"
+  },
+  "js-minifier": {
+    "heading": "JavaScript 压缩",
+    "intro": "使用 Terser 压缩 JavaScript，减小文件大小。免费，无需注册。",
+    "title": "JavaScript 在线压缩",
+    "description": "使用 Terser 压缩 JavaScript 代码，有效减小脚本文件大小。免费在线工具，无需注册即可使用。"
+  },
+  "json-diff-viewer": {
+    "heading": "JSON 对比",
+    "intro": "并排比较两个 JSON 对象。免费，无需注册。",
+    "title": "JSON 在线对比工具",
+    "description": "并排比较两个 JSON 对象，快速找出字段和数值上的差异。免费在线工具，无需注册即可使用。"
+  },
+  "json-escape": {
+    "heading": "JSON 转义 / 反转义",
+    "intro": "对 JSON 字符串进行转义或反转义。免费，无需注册。",
+    "title": "JSON 转义与反转义工具",
+    "description": "对 JSON 字符串进行转义或反转义，方便嵌入代码和接口参数。免费在线工具，无需注册即可使用。"
+  },
+  "json-formatter": {
+    "heading": "JSON 格式化与校验",
+    "intro": "格式化、校验并美化 JSON。免费，无需注册。",
+    "title": "JSON 格式化与校验",
+    "description": "在线格式化、校验并美化 JSON 数据，让结构层次一目了然。免费在线工具，无需注册即可使用。"
+  },
+  "json-minifier": {
+    "heading": "JSON 压缩",
+    "intro": "去除空白字符以压缩 JSON。免费，无需注册。",
+    "title": "JSON 在线压缩工具",
+    "description": "去除多余的空白字符来压缩 JSON，减小数据传输体积。免费在线工具，无需注册即可使用。"
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schema 校验",
+    "intro": "根据 JSON Schema 校验 JSON。免费，无需注册。",
+    "title": "JSON Schema 在线校验",
+    "description": "根据你提供的 JSON Schema 校验 JSON 数据是否符合规范。免费在线工具，无需注册即可使用。"
+  },
+  "json-to-csv": {
+    "heading": "JSON 转 CSV 转换器",
+    "intro": "将 JSON 数组转换为 CSV，支持嵌套对象。免费，无需注册。",
+    "title": "JSON 在线转 CSV",
+    "description": "将 JSON 数组转换为 CSV 表格数据，支持处理嵌套对象。免费在线工具，无需注册即可使用。"
+  },
+  "json-to-xml": {
+    "heading": "JSON 转 XML 转换器",
+    "intro": "将 JSON 数据转换为 XML 格式。免费，无需注册。",
+    "title": "JSON 在线转 XML",
+    "description": "粘贴 JSON 数据即可将其转换为结构清晰的 XML 格式。免费在线工具，无需注册即可使用。"
+  },
+  "json-to-yaml": {
+    "heading": "JSON 转 YAML 转换器",
+    "intro": "将 JSON 数据转换为 YAML 格式。免费，无需注册。",
+    "title": "JSON 在线转 YAML",
+    "description": "粘贴 JSON 数据即可将其转换为 YAML 格式，适合编写配置文件。免费在线工具，无需注册即可使用。"
+  },
+  "json-validator": {
+    "heading": "JSON 校验",
+    "intro": "检查 JSON 语法是否有效。免费，无需注册。",
+    "title": "JSON 语法在线校验",
+    "description": "检查 JSON 语法是否有效，帮助定位括号、引号等格式问题。免费在线工具，无需注册即可使用。"
+  },
+  "jwt-decoder": {
+    "heading": "JWT 解码",
+    "intro": "解码 JWT 令牌，查看头部和载荷。免费，无需注册。",
+    "title": "JWT 在线解码工具",
+    "description": "解码 JWT 令牌，查看其中的头部（header）和载荷内容。免费在线工具，无需注册即可使用。"
+  },
+  "jwt-encoder": {
+    "heading": "JWT 生成器",
+    "intro": "用头部和载荷生成 JWT 令牌。免费，无需注册。",
+    "title": "JWT 令牌在线生成器",
+    "description": "填写头部（header）和载荷（payload）即可生成 JWT 令牌。免费在线工具，无需注册即可使用。"
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWT 过期检查",
+    "intro": "检查 JWT 令牌的过期时间和剩余时长。免费，无需注册。",
+    "title": "JWT 过期时间在线检查",
+    "description": "检查 JWT 令牌何时过期，以及距离过期还剩多长时间。免费在线工具，无需注册即可使用。"
+  },
+  "lorem-ipsum": {
+    "heading": "Lorem Ipsum 生成器",
+    "intro": "生成占位用的段落、句子或单词。免费，无需注册。",
+    "title": "Lorem Ipsum 在线生成",
+    "description": "生成段落、句子或单词形式的占位文本，用于网页和设计排版。免费在线工具，无需注册即可使用。"
+  },
+  "md5-generator": {
+    "heading": "MD5 生成器",
+    "intro": "从文本生成 MD5 哈希。免费，无需注册。",
+    "title": "MD5 在线加密生成器",
+    "description": "输入任意文本即可生成对应的 MD5 哈希值，用于数据校验。免费在线工具，无需注册即可使用。"
+  },
+  "meta-tag-generator": {
+    "heading": "Meta 标签生成器",
+    "intro": "生成 SEO、Open Graph 和 Twitter Card meta 标签。免费，无需注册。",
+    "title": "Meta 标签在线生成器",
+    "description": "为网页生成 SEO、Open Graph 和 Twitter Card meta 标签。免费在线工具，无需注册即可使用。"
+  },
+  "nano-id-generator": {
+    "heading": "Nano ID 生成器",
+    "intro": "生成安全、适用于 URL 的 Nano ID。免费，无需注册。",
+    "title": "Nano ID 在线生成器",
+    "description": "生成安全、适用于 URL 的 Nano ID，可用作数据记录的标识符。免费在线工具，无需注册即可使用。"
+  },
+  "password-generator": {
+    "heading": "密码生成器",
+    "intro": "在浏览器中生成高强度随机密码。免费，无需注册。",
+    "title": "随机密码在线生成器",
+    "description": "直接在浏览器中生成高强度的随机密码，用于保护你的账户。免费在线工具，无需注册即可使用。"
+  },
+  "pdf-compressor": {
+    "heading": "压缩 PDF",
+    "intro": "直接在浏览器中减小 PDF 文件大小，整个过程无需将文件上传到服务器。免费，无需注册。",
+    "title": "PDF 在线压缩工具",
+    "description": "直接在浏览器中减小 PDF 文件大小，整个过程无需将文件上传到服务器。免费，无需注册。"
+  },
+  "pdf-editor": {
+    "heading": "PDF 编辑器",
+    "intro": "在 PDF 中添加文字、签名或图片，旋转和删除页面。文件只留在浏览器中。免费，无需注册。",
+    "title": "免费在线 PDF 编辑器",
+    "description": "在 PDF 中添加文字、签名或图片，还可旋转和删除页面。你的文件始终留在浏览器中。"
+  },
+  "pdf-merger": {
+    "heading": "合并 PDF",
+    "intro": "将多个 PDF 文件合并为一个，无需上传。免费，无需注册。",
+    "title": "PDF 在线合并工具",
+    "description": "将多个 PDF 文件合并成一个文档，全程无需上传文件。免费在线工具，无需注册即可使用。"
+  },
+  "pdf-splitter": {
+    "heading": "拆分 PDF",
+    "intro": "从 PDF 中提取需要的页面，另存为新文件。免费，无需注册。",
+    "title": "PDF 在线拆分工具",
+    "description": "从 PDF 中提取你需要的页面，并保存为一个新的 PDF 文件。免费在线工具，无需注册即可使用。"
+  },
+  "pdf-to-word": {
+    "heading": "PDF 转 Word（文本）",
+    "intro": "将 PDF 中的文字提取到可编辑的 Word 文件中。不保留版式和图片。免费，无需注册。",
+    "title": "PDF 在线转 Word（仅文本）",
+    "description": "将 PDF 中的文字提取到可编辑的 Word 文件中。不保留版式和图片。免费，无需注册。"
+  },
+  "port-number-reference": {
+    "heading": "端口号参考",
+    "intro": "TCP 和 UDP 端口号参考。免费，无需注册。",
+    "title": "端口号在线查询表",
+    "description": "查阅常见 TCP 和 UDP 端口号及其对应用途的参考列表。免费在线工具，无需注册即可使用。"
+  },
+  "qr-generator": {
+    "heading": "二维码生成器",
+    "intro": "用链接、文本、Wi-Fi、邮件、电话、短信或联系人信息生成二维码，并下载为 PNG、SVG 或 PDF。免费，无需注册。",
+    "title": "二维码在线生成器",
+    "description": "用链接、文本、Wi-Fi、邮件、电话、短信或联系人信息生成二维码，并下载为 PNG、SVG 或 PDF。"
+  },
+  "qr-reader": {
+    "heading": "二维码识别",
+    "intro": "从图片文件或截图中读取二维码。免费，无需注册。",
+    "title": "二维码在线识别解码",
+    "description": "上传图片文件或屏幕截图，即可读取其中包含的二维码内容。免费在线工具，无需注册即可使用。"
+  },
+  "random-string": {
+    "heading": "随机字符串生成器",
+    "intro": "生成密码学安全的随机字符串。免费，无需注册。",
+    "title": "随机字符串在线生成器",
+    "description": "按需要的长度生成密码学安全的随机字符串，可用于各类密钥。免费在线工具，无需注册即可使用。"
+  },
+  "regex-cheat-sheet": {
+    "heading": "正则表达式速查表",
+    "intro": "正则语法快速参考。免费，无需注册。",
+    "title": "正则表达式语法速查表",
+    "description": "常用正则表达式语法的快速参考表，写匹配规则时随时查阅。免费在线工具，无需注册即可使用。"
+  },
+  "regex-generator": {
+    "heading": "正则表达式生成器",
+    "intro": "根据文本生成正则表达式。免费，无需注册。",
+    "title": "正则表达式在线生成器",
+    "description": "根据你提供的示例文本生成相应的正则表达式，省去手写规则。免费在线工具，无需注册即可使用。"
+  },
+  "regex-replace-tester": {
+    "heading": "正则替换测试",
+    "intro": "测试正则表达式替换结果。免费，无需注册。",
+    "title": "正则表达式在线替换测试",
+    "description": "输入匹配规则和替换内容，测试正则表达式的替换效果。免费在线工具，无需注册即可使用。"
+  },
+  "regex-tester": {
+    "heading": "正则表达式测试",
+    "intro": "实时匹配测试正则表达式。免费，无需注册。",
+    "title": "正则表达式测试",
+    "description": "在线测试正则表达式，输入内容时实时显示匹配结果。免费在线工具，无需注册即可使用。"
+  },
+  "remove-duplicate-lines": {
+    "heading": "删除重复行",
+    "intro": "删除文本中的重复行。免费，无需注册。",
+    "title": "在线删除重复行",
+    "description": "粘贴文本即可删除其中重复出现的行，快速完成列表去重。免费在线工具，无需注册即可使用。"
+  },
+  "rest-request-builder": {
+    "heading": "REST 请求构建器",
+    "intro": "构建并测试 REST API 请求。免费，无需注册。",
+    "title": "REST API 在线请求测试",
+    "description": "在网页中构建并测试 REST API 请求，查看接口返回结果。免费在线工具，无需注册即可使用。"
+  },
+  "reverse-text": {
+    "heading": "文本反转",
+    "intro": "反转文本、单词、行或字符。免费，无需注册。",
+    "title": "文本在线反转工具",
+    "description": "按整段文本、单词、行或字符的方式反转你输入的内容。免费在线工具，无需注册即可使用。"
+  },
+  "sha1-generator": {
+    "heading": "SHA-1 生成器",
+    "intro": "从文本生成 SHA-1 哈希。免费，无需注册。",
+    "title": "SHA-1 哈希在线生成器",
+    "description": "输入任意文本即可生成对应的 SHA-1 哈希值，用于数据校验。免费在线工具，无需注册即可使用。"
+  },
+  "sha256-generator": {
+    "heading": "SHA-256 生成器",
+    "intro": "从文本生成 SHA-256 哈希。免费，无需注册。",
+    "title": "SHA-256 在线加密工具",
+    "description": "输入任意文本即可生成对应的 SHA-256 哈希值，用于数据校验。免费在线工具，无需注册即可使用。"
+  },
+  "sha512-generator": {
+    "heading": "SHA-512 生成器",
+    "intro": "从文本生成 SHA-512 哈希。免费，无需注册。",
+    "title": "SHA-512 在线加密工具",
+    "description": "输入任意文本即可生成对应的 SHA-512 哈希值，用于数据校验。免费在线工具，无需注册即可使用。"
+  },
+  "sitemap-generator": {
+    "heading": "站点地图生成器",
+    "intro": "将 URL 列表转换为有效的 sitemap.xml 文件。免费，无需注册。",
+    "title": "Sitemap 在线生成器",
+    "description": "将一组 URL 列表转换为符合规范的 sitemap.xml 站点地图文件。免费在线工具，无需注册即可使用。"
+  },
+  "sort-lines": {
+    "heading": "文本行排序",
+    "intro": "按字母、长度、数值或随机顺序排列文本行。免费，无需注册。",
+    "title": "文本行在线排序工具",
+    "description": "按字母、长度、数值大小或随机顺序对文本行进行排序。免费在线工具，无需注册即可使用。"
+  },
+  "sql-formatter": {
+    "heading": "SQL 格式化与美化",
+    "intro": "格式化并缩进 PostgreSQL、MySQL、SQL Server 等的 SQL 查询。免费，无需注册。",
+    "title": "SQL 在线格式化美化工具",
+    "description": "为 PostgreSQL、MySQL、SQL Server 等数据库的 SQL 查询排版缩进。免费在线工具，无需注册即可使用。"
+  },
+  "sql-minifier": {
+    "heading": "SQL 压缩",
+    "intro": "删除 SQL 查询中的注释和多余空白。免费，无需注册。",
+    "title": "SQL 在线压缩工具",
+    "description": "删除 SQL 查询语句中的注释和多余空白字符，得到精简代码。免费在线工具，无需注册即可使用。"
+  },
+  "subnet-calculator": {
+    "heading": "子网计算器",
+    "intro": "计算子网信息。免费，无需注册。",
+    "title": "子网掩码在线计算器",
+    "description": "根据 IP 地址和子网掩码计算网络地址等子网信息。免费在线工具，无需注册即可使用。"
+  },
+  "text-diff": {
+    "heading": "文本对比",
+    "intro": "比较两段文本并查看差异。免费，无需注册。",
+    "title": "文本在线对比工具",
+    "description": "比较两段文本内容，直观查看两者之间新增和删除了哪些内容。免费在线工具，无需注册即可使用。"
+  },
+  "timestamp-generator": {
+    "heading": "时间戳生成器",
+    "intro": "生成多种格式的时间戳。免费，无需注册。",
+    "title": "时间戳在线生成器",
+    "description": "生成 Unix、ISO 8601 等多种常用格式的时间戳。免费在线工具，无需注册即可使用。"
+  },
+  "timezone-converter": {
+    "heading": "时区转换",
+    "intro": "在不同时区之间换算时间。免费，无需注册。",
+    "title": "时区在线转换工具",
+    "description": "在不同时区之间换算时间，方便安排跨地区会议和日程。免费在线工具，无需注册即可使用。"
+  },
+  "unicode-decode": {
+    "heading": "Unicode 解码",
+    "intro": "将 Unicode 解码为文本。免费，无需注册。",
+    "title": "Unicode 在线解码",
+    "description": "将 Unicode 转义序列还原为可读的文本内容。免费在线工具，无需注册即可使用。"
+  },
+  "unicode-encode": {
+    "heading": "Unicode 编码",
+    "intro": "将文本编码为 Unicode 格式。免费，无需注册。",
+    "title": "Unicode 在线编码",
+    "description": "将中文等任意文本编码为 Unicode 转义格式。免费在线工具，无需注册即可使用。"
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unix 时间戳转换",
+    "intro": "将 Unix 时间戳转换为可读日期。免费，无需注册。",
+    "title": "Unix 时间戳在线转换",
+    "description": "将 Unix 时间戳转换为便于阅读的日期和时间。免费在线工具，无需注册即可使用。"
+  },
+  "url-decode": {
+    "heading": "URL 解码器",
+    "intro": "解码已编码的 URL。免费，无需注册。",
+    "title": "URL 在线解码工具",
+    "description": "将百分号编码的 URL 和查询字符串解码为可读文本。免费在线工具，无需注册即可使用。"
+  },
+  "url-encode": {
+    "heading": "URL 编码",
+    "intro": "对 URL 进行编码。免费，无需注册。",
+    "title": "URL 在线编码工具",
+    "description": "对 URL 和查询字符串进行百分号编码，方便安全地分享链接。免费在线工具，无需注册即可使用。"
+  },
+  "user-agent-parser": {
+    "heading": "User Agent 解析",
+    "intro": "解析 User Agent 字符串，识别浏览器、操作系统和设备。免费，无需注册。",
+    "title": "User Agent 在线解析",
+    "description": "解析 User Agent 字符串，识别所用的浏览器、操作系统和设备。免费在线工具，无需注册即可使用。"
+  },
+  "uuid-generator": {
+    "heading": "UUID 生成器",
+    "intro": "生成 UUID v4（通用唯一识别码）。免费，无需注册。",
+    "title": "UUID v4 在线生成器",
+    "description": "在线生成 UUID v4（通用唯一识别码），可用作数据库主键。免费在线工具，无需注册即可使用。"
+  },
+  "webp-converter": {
+    "heading": "WebP 转换器",
+    "intro": "直接在浏览器中将 PNG、JPG 等图片转换为 WebP。免费，无需注册。",
+    "title": "WebP 在线转换器",
+    "description": "直接在浏览器中把 PNG、JPG 等格式的图片转换为 WebP。免费在线工具，无需注册即可使用。"
+  },
+  "word-counter": {
+    "heading": "字数统计",
+    "intro": "统计单词、字符、句子和段落。免费，无需注册。",
+    "title": "在线字数统计工具",
+    "description": "统计文章中的单词数、字符数、句子数和段落数，写作时随时查看。免费在线工具，无需注册即可使用。"
+  },
+  "xml-to-json": {
+    "heading": "XML 转 JSON 转换器",
+    "intro": "将 XML 数据转换为 JSON 格式。免费，无需注册。",
+    "title": "XML 在线转 JSON",
+    "description": "粘贴 XML 数据即可将其转换为结构清晰的 JSON 格式。免费在线工具，无需注册即可使用。"
+  },
+  "yaml-to-json": {
+    "heading": "YAML 转 JSON 转换器",
+    "intro": "将 YAML 数据转换为 JSON 格式。免费，无需注册。",
+    "title": "YAML 在线转 JSON",
+    "description": "粘贴 YAML 内容即可将其转换为结构清晰的 JSON 格式。免费在线工具，无需注册即可使用。"
+  },
+  "image-converter": {
+    "heading": "图片格式转换",
+    "intro": "直接在浏览器中将一张或多张图片转换为 JPG、PNG 或 WebP。免费，无需注册。",
+    "title": "图片格式转换：JPG、PNG、WebP",
+    "description": "直接在浏览器中批量转换 JPG、PNG 和 WebP 图片，一次可处理多张，不会上传任何内容。"
+  },
+  "image-to-pdf": {
+    "heading": "图片转 PDF",
+    "intro": "将照片或扫描件合并为一个 PDF，无需上传。免费，无需注册。",
+    "title": "JPG 转 PDF：图片在线转 PDF",
+    "description": "将 JPG、PNG 和 WebP 图片合成为一个 PDF，文件无需上传。免费使用，无需注册。"
+  },
+  "pdf-to-image": {
+    "heading": "PDF 转图片",
+    "intro": "直接在浏览器中将 PDF 的每一页保存为 JPG 或 PNG 图片。免费，无需注册。",
+    "title": "PDF 转 JPG / PNG 图片",
+    "description": "直接在浏览器中将 PDF 的每一页保存为 JPG 或 PNG 图片，无需上传文件。免费使用。"
+  },
+  "slugify": {
+    "heading": "Slug 生成器",
+    "intro": "将标题转换为简洁的 URL slug。免费，无需注册。",
+    "title": "Slug 生成器：URL 友好文本",
+    "description": "将标题转换为简洁、适合 URL 的 slug。重音字母和土耳其语字母会自动简化。"
+  },
+  "text-to-binary": {
+    "heading": "文本转二进制",
+    "intro": "文本与二进制互相转换。免费，无需注册。",
+    "title": "文本与二进制在线转换",
+    "description": "将文本转换为二进制代码，或将二进制还原为文本。支持 UTF-8，包括表情符号和重音字母。"
+  },
+  "nato-alphabet": {
+    "heading": "北约音标字母",
+    "intro": "用北约音标字母拼读文本。免费，无需注册。",
+    "title": "北约音标字母在线转换",
+    "description": "用北约音标字母拼读姓名、代码和单词：Alfa、Bravo、Charlie 等，便于电话沟通。"
+  },
+  "roman-numeral-converter": {
+    "heading": "罗马数字转换",
+    "intro": "数字与罗马数字互相转换。免费，无需注册。",
+    "title": "罗马数字转换",
+    "description": "在 1 到 3999 范围内，将阿拉伯数字转换为罗马数字，或将罗马数字转换为数字。"
+  },
+  "number-base-converter": {
+    "heading": "进制转换",
+    "intro": "在十进制、十六进制、八进制和二进制之间转换。免费，无需注册。",
+    "title": "二进制、十六进制、十进制转换",
+    "description": "在十进制、十六进制、八进制和二进制之间转换数字，支持任意长度的大整数且不做舍入。"
+  },
+  "color-converter": {
+    "heading": "颜色转换器",
+    "intro": "转换 HEX、RGB 和 HSL 颜色。免费，无需注册。",
+    "title": "HEX、RGB、HSL 颜色转换",
+    "description": "在 HEX、RGB 和 HSL 颜色格式之间转换。粘贴其中任意一种，即可得到另外两种。"
+  },
+  "url-parser": {
+    "heading": "URL 解析器",
+    "intro": "将 URL 拆分为各个组成部分。免费，无需注册。",
+    "title": "URL 解析器：拆解任意链接",
+    "description": "将 URL 拆分为协议、主机、端口、路径、查询参数和哈希片段，并逐项清晰地查看内容。"
+  },
+  "chmod-calculator": {
+    "heading": "Chmod 计算器",
+    "intro": "在数字与字母形式之间转换 Unix 权限。免费，无需注册。",
+    "title": "Chmod 权限在线计算器",
+    "description": "在八进制（755）与符号（rwxr-xr-x）两种表示法之间转换 Unix 文件权限。"
+  },
+  "basic-auth-generator": {
+    "heading": "Basic Auth 生成器",
+    "intro": "构建 HTTP Basic Authorization 请求头。免费，无需注册。",
+    "title": "HTTP Basic Auth 请求头生成",
+    "description": "直接在浏览器中，用用户名和密码生成 HTTP Basic Authorization 请求头。"
+  },
+  "text-encryption": {
+    "heading": "文本加密",
+    "intro": "用密码加密和解密文本。免费，无需注册。",
+    "title": "用密码加密文本（AES）",
+    "description": "使用密码通过 AES-256-GCM 算法加密和解密文本。全部操作都在你的浏览器中完成。"
+  },
+  "markdown-to-html": {
+    "heading": "Markdown 转 HTML",
+    "intro": "将 Markdown 转换为 HTML 代码。免费，无需注册。",
+    "title": "Markdown 转 HTML 在线工具",
+    "description": "输入时即时将 Markdown 转换为整洁的 HTML 代码，然后复制或下载结果。"
+  },
+  "otp-generator": {
+    "heading": "OTP 验证码生成器",
+    "intro": "根据密钥生成 6 位 TOTP 验证码。免费，无需注册。",
+    "title": "TOTP 验证码在线生成器",
+    "description": "根据 Base32 密钥生成基于时间的一次性密码（TOTP），原理与身份验证器应用相同。"
+  },
+  "ulid-generator": {
+    "heading": "ULID 生成器",
+    "intro": "生成可排序的唯一标识符。免费，无需注册。",
+    "title": "ULID 在线生成器",
+    "description": "生成 ULID：长度为 26 个字符、可按创建时间排序的唯一标识符。免费且保护隐私。"
+  },
+  "token-generator": {
+    "heading": "令牌生成器",
+    "intro": "生成随机密钥令牌。免费，无需注册。",
+    "title": "随机令牌生成器（十六进制）",
+    "description": "直接在浏览器中生成 256 位十六进制随机令牌，可用作 API 密钥和各类机密字符串。"
+  },
+  "mac-address-generator": {
+    "heading": "MAC 地址生成器",
+    "intro": "生成随机 MAC 地址。免费，无需注册。",
+    "title": "随机 MAC 地址生成器",
+    "description": "生成可用于软件测试和虚拟机网卡配置的随机单播 MAC 地址（本地管理地址类型）。"
+  },
+  "random-port-generator": {
+    "heading": "随机端口生成器",
+    "intro": "随机挑选端口号。免费，无需注册。",
+    "title": "随机端口号生成器",
+    "description": "获取 1024 到 65535 之间的随机端口号，可用于本地开发服务和各类测试环境。"
+  },
+  "rsa-key-generator": {
+    "heading": "RSA 密钥生成器",
+    "intro": "创建 PEM 格式的 RSA 密钥对。免费，无需注册。",
+    "title": "RSA 密钥对生成器（PEM）",
+    "description": "生成 2048 位或 4096 位的 PEM 格式 RSA 密钥对。密钥在你的浏览器中生成。"
+  },
+  "file-hash-checker": {
+    "heading": "文件哈希校验",
+    "intro": "获取文件的 MD5 和 SHA 校验值。免费，无需注册。",
+    "title": "文件校验：MD5、SHA-256",
+    "description": "计算任意文件的 MD5、SHA-1、SHA-256 和 SHA-512 校验值，无需上传文件。"
+  },
+  "zip-creator": {
+    "heading": "ZIP 压缩",
+    "intro": "将多个文件打包成一个 ZIP。免费，无需注册。",
+    "title": "在线创建 ZIP 压缩包",
+    "description": "直接在浏览器中将多个文件打包为一个 ZIP 压缩包，所有文件都无需上传到服务器。"
+  },
+  "zip-extractor": {
+    "heading": "ZIP 解压",
+    "intro": "打开 ZIP 并下载其中的文件。免费，无需注册。",
+    "title": "在线解压打开 ZIP 文件",
+    "description": "直接在浏览器中打开 ZIP 压缩包并下载里面的文件，整个压缩包无需上传到服务器。"
+  },
+  "crop-image": {
+    "heading": "裁剪图片",
+    "intro": "裁切图片中的一部分。免费，无需注册。",
+    "title": "在线裁剪图片",
+    "description": "在照片上拖动鼠标来选择区域，或输入精确的像素值进行裁剪。图片不会上传到任何地方。"
+  },
+  "rotate-image": {
+    "heading": "旋转图片",
+    "intro": "旋转和翻转图片。免费，无需注册。",
+    "title": "在线旋转和翻转图片",
+    "description": "直接在浏览器中将图片按 90 度为单位进行旋转，或者做水平、垂直方向的镜像翻转。"
+  },
+  "watermark-image": {
+    "heading": "图片加水印",
+    "intro": "给图片添加文字水印。免费，无需注册。",
+    "title": "在线给照片加水印",
+    "description": "在照片上加盖你的名字或版权声明文字，可以放在角落或居中位置，也可平铺覆盖整张图片。"
+  },
+  "combine-images": {
+    "heading": "图片拼接",
+    "intro": "将图片左右并排或上下拼接。免费，无需注册。",
+    "title": "多张图片在线拼接成一张",
+    "description": "将多张照片按纵向或横向拼接成一张完整的图片，还可以在图片与图片之间自由设置间距。"
+  },
+  "image-to-base64": {
+    "heading": "图片转 Base64",
+    "intro": "获取图片的 data URL。免费，无需注册。",
+    "title": "图片转 Base64 在线工具",
+    "description": "将图片转换为可嵌入 HTML 或 CSS 的 Base64 data URL，图片无需上传。"
+  },
+  "image-color-picker": {
+    "heading": "图片取色器",
+    "intro": "读取图片中的颜色。免费，无需注册。",
+    "title": "在线图片取色器",
+    "description": "点击图片任意位置，即可获取该处颜色的 HEX、RGB 和 HSL 值。不会上传任何内容。"
+  },
+  "favicon-generator": {
+    "heading": "Favicon 生成器",
+    "intro": "用图片制作网站图标。免费，无需注册。",
+    "title": "图片生成 Favicon 图标",
+    "description": "将图片制作成网站和手机使用的 favicon.ico 及 PNG 图标，并打包为 ZIP 下载。"
+  },
+  "compress-image-to-100kb": {
+    "heading": "图片压缩到 100 KB",
+    "intro": "将照片压缩到 100 KB 以下。免费，无需注册。",
+    "title": "图片在线压缩到 100 KB",
+    "description": "将 JPG 或 PNG 压缩到 100 KB 以下，适合对大小有严格限制的报名表单。在浏览器中运行。"
+  },
+  "compress-image-to-200kb": {
+    "heading": "图片压缩到 200 KB",
+    "intro": "将照片压缩到 200 KB 以下。免费，无需注册。",
+    "title": "图片在线压缩到 200 KB",
+    "description": "将 JPG 或 PNG 压缩到 200 KB 以下，适合求职和考试报名上传照片。在浏览器中运行。"
+  },
+  "compress-image-to-500kb": {
+    "heading": "图片压缩到 500 KB",
+    "intro": "将照片压缩到 500 KB 以下。免费，无需注册。",
+    "title": "图片在线压缩到 500 KB",
+    "description": "将 JPG 或 PNG 压缩到 500 KB 以下，适合邮件附件和网页使用。在浏览器中运行。"
+  },
+  "png-to-jpg": {
+    "heading": "PNG 转 JPG",
+    "intro": "将 PNG 图片转换为 JPG。免费，无需注册。",
+    "title": "PNG 转 JPG 在线转换器",
+    "description": "直接在浏览器中将一张或多张 PNG 图片转换为 JPG，并打包成 ZIP 一起下载。"
+  },
+  "jpg-to-png": {
+    "heading": "JPG 转 PNG",
+    "intro": "将 JPG 图片转换为 PNG。免费，无需注册。",
+    "title": "JPG 转 PNG 在线转换器",
+    "description": "直接在浏览器中将一张或多张 JPG 图片转换为 PNG，并打包成 ZIP 一起下载。"
+  },
+  "webp-to-jpg": {
+    "heading": "WebP 转 JPG",
+    "intro": "将 WebP 图片转换为 JPG。免费，无需注册。",
+    "title": "WebP 转 JPG 在线转换器",
+    "description": "直接在浏览器中将一张或多张 WebP 图片转换为 JPG，并打包成 ZIP 一起下载。"
+  },
+  "webp-to-png": {
+    "heading": "WebP 转 PNG",
+    "intro": "将 WebP 图片转换为 PNG。免费，无需注册。",
+    "title": "WebP 转 PNG 在线转换器",
+    "description": "直接在浏览器中将一张或多张 WebP 图片转换为 PNG，并打包成 ZIP 一起下载。"
+  },
+  "rotate-pdf": {
+    "heading": "旋转 PDF",
+    "intro": "把 PDF 页面转到正确方向。免费，无需注册。",
+    "title": "在线旋转 PDF 页面",
+    "description": "旋转 PDF 的全部页面或选定页面并保存为新文件，整个过程无需将文件上传到服务器。"
+  },
+  "delete-pdf-pages": {
+    "heading": "删除 PDF 页面",
+    "intro": "从 PDF 中移除页面。免费，无需注册。",
+    "title": "在线删除 PDF 页面",
+    "description": "删除 PDF 中不需要的页面，然后下载整理后的干净副本。文件始终保留在你的设备上。"
+  },
+  "pdf-page-numbers": {
+    "heading": "PDF 添加页码",
+    "intro": "为 PDF 页面编号。免费，无需注册。",
+    "title": "PDF 添加页码",
+    "description": "直接在浏览器中，为 PDF 文档每一页的底部添加形如 1 / 10 的页码，方便阅读和打印。"
+  },
+  "watermark-pdf": {
+    "heading": "PDF 加水印",
+    "intro": "在 PDF 页面上加盖文字。免费，无需注册。",
+    "title": "在线给 PDF 添加水印",
+    "description": "在 PDF 文档的每一页上添加倾斜排列的文字水印，整个过程无需将文件上传到服务器。"
+  },
+  "pdf-to-text": {
+    "heading": "PDF 转文本",
+    "intro": "提取 PDF 中的文字。免费，无需注册。",
+    "title": "PDF 转 TXT 文本工具",
+    "description": "提取 PDF 文件中的文字内容，可直接在屏幕上阅读，也可以下载保存为 TXT 文件。"
+  },
+  "sign-pdf": {
+    "heading": "PDF 签名",
+    "intro": "在 PDF 上添加你的签名。免费，无需注册。",
+    "title": "免费在线 PDF 签名",
+    "description": "手写绘制或上传你的签名图片，并放置到 PDF 页面上。文档始终保留在你的浏览器中。"
+  },
+  "unit-converter": {
+    "heading": "单位换算",
+    "intro": "换算长度、重量、温度等。免费，无需注册。",
+    "title": "在线单位换算器",
+    "description": "输入数值即时换算长度、重量、温度、面积、体积、速度、数据大小和时间等常用计量单位。"
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC 转 JPG",
+    "intro": "将 iPhone 的 HEIC 照片转换为 JPG。免费，无需注册。",
+    "title": "HEIC 转 JPG 在线转换器",
+    "description": "将 iPhone 的 HEIC 照片批量转换为到处都能打开的 JPG 文件，照片无需上传。"
+  },
+  "excel-to-csv": {
+    "heading": "Excel 转 CSV",
+    "intro": "将 XLSX 工作表转为 CSV。免费，无需注册。",
+    "title": "Excel（XLSX）转 CSV",
+    "description": "直接在浏览器中将 Excel XLSX 文件的工作表转换为 CSV。工作簿不会上传。"
+  },
+  "csv-to-excel": {
+    "heading": "CSV 转 Excel",
+    "intro": "用 CSV 创建 XLSX 文件。免费，无需注册。",
+    "title": "CSV 转 Excel（XLSX）",
+    "description": "直接在浏览器中将 CSV 文本或 CSV 文件转换为 Excel XLSX 工作簿，并保留前导零。"
+  },
+  "gif-maker": {
+    "heading": "GIF 制作",
+    "intro": "用多张图片制作 GIF 动图。免费，无需注册。",
+    "title": "图片在线制作 GIF 动图",
+    "description": "用你自己的图片合成 GIF 动图，可自由设置播放速度和尺寸，全部在浏览器中完成。"
+  },
+  "extract-pdf-images": {
+    "heading": "提取 PDF 图片",
+    "intro": "保存 PDF 中的图片。免费，无需注册。",
+    "title": "在线提取 PDF 中的图片",
+    "description": "把 PDF 文件里嵌入的图片提取出来并保存为 PNG 文件，整个过程无需上传文档。"
+  },
+  "compare-pdf": {
+    "heading": "PDF 对比",
+    "intro": "查找两个 PDF 之间的文字差异。免费，无需注册。",
+    "title": "在线对比两个 PDF 文件",
+    "description": "比较两个 PDF 文件的文字内容，查看其中新增和删除的行，两个文件都无需上传到服务器。"
+  },
+  "protect-pdf": {
+    "heading": "PDF 加密",
+    "intro": "为 PDF 添加密码。免费，无需注册。",
+    "title": "在线给 PDF 设置密码",
+    "description": "直接在浏览器中使用 AES-256 算法为 PDF 设置密码加密。不会上传任何内容。"
+  },
+  "unlock-pdf": {
+    "heading": "PDF 解密",
+    "intro": "移除 PDF 的密码。免费，无需注册。",
+    "title": "PDF 解密：移除密码",
+    "description": "移除你本来就能打开的 PDF 文件的密码，整个操作在浏览器中完成，无需上传文件。"
+  },
+  "image-to-text": {
+    "heading": "图片转文字（OCR）",
+    "intro": "识别图片和扫描版 PDF 中的文字。免费，无需注册。",
+    "title": "图片转文字：免费在线 OCR",
+    "description": "直接在浏览器中用 OCR 从照片、截图和扫描版 PDF 中提取英语或土耳其语文字。"
+  }
+}

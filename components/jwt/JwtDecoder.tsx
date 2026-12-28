@@ -251,26 +251,26 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
 
         if (output.payload.iat) {
             const date = new Date((output.payload.iat as number) * 1000)
-            info.push({ label: "Issued At (iat)", value: date.toLocaleString() })
+            info.push({ label: t.issuedAtIat, value: date.toLocaleString() })
         }
         if (output.payload.exp) {
             const date = new Date((output.payload.exp as number) * 1000)
             const now = new Date()
             const expired = now > date
             info.push({
-                label: "Expires At (exp)",
+                label: t.expiresAtExp,
                 value: date.toLocaleString(),
                 color: expired ? "text-destructive" : "text-success"
             })
         }
         if (output.payload.sub) {
-            info.push({ label: "Subject (sub)", value: output.payload.sub as string })
+            info.push({ label: t.subjectSub, value: output.payload.sub as string })
         }
         if (output.payload.email) {
-            info.push({ label: "Email", value: output.payload.email as string })
+            info.push({ label: t.emailClaim, value: output.payload.email as string })
         }
         if (output.payload.name) {
-            info.push({ label: "Name", value: output.payload.name as string })
+            info.push({ label: t.nameClaim, value: output.payload.name as string })
         }
 
         return info
@@ -317,7 +317,7 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
             {/* Input */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">JWT Token</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.tokenLabel}</span>
                     <Button variant="outline" size="xs"
                         onClick={handlePaste}
                         
@@ -357,7 +357,7 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
                     {/* Header */}
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.headerLabel}</span>
                             <div className="flex gap-1">
                                 <Button variant="outline" size="xs"
                                     onClick={() => copyOutput("header")}
@@ -378,7 +378,7 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
                     {/* Payload */}
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.payloadLabel}</span>
                             <div className="flex gap-1">
                                 <Button variant="outline" size="xs"
                                     onClick={() => copyOutput("payload")}
@@ -399,7 +399,7 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
                     {/* Signature */}
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Signature</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.signatureLabel}</span>
                             <div className="flex gap-1">
                 <span className={`text-xs ${output.isValid ? 'text-success' : 'text-destructive'}`}>
                   {output.isValid ? t.valid : t.invalid}
@@ -440,15 +440,15 @@ export default function JwtDecoder({ t }: { t: Dictionary["components"]["jwt"] }
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Header</span>
+                        <span className="text-muted-foreground font-medium">{t.headerLabel}</span>
                         <br />{t.headerDesc}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Payload</span>
+                        <span className="text-muted-foreground font-medium">{t.payloadLabel}</span>
                         <br />{t.payloadDesc}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Signature</span>
+                        <span className="text-muted-foreground font-medium">{t.signatureLabel}</span>
                         <br />{t.signatureDesc}
                     </div>
                 </div>

@@ -174,5 +174,9 @@
       "title": "YAML Tools",
       "description": "Convert and check YAML online. Free and processed in your browser, without sign-up."
     }
-  }
+  },
+  "breadcrumb": "Breadcrumb",
+  "suggestions": "Suggestions",
+  "closeToast": "Close notification",
+  "notifications": "Notifications"
 }

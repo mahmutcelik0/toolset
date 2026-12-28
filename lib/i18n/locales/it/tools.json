@@ -1,0 +1,554 @@
+{
+  "json-formatter": {
+    "name": "Formattatore JSON",
+    "description": "Formatta, valida e abbellisci il JSON"
+  },
+  "json-minifier": {
+    "name": "Minificatore JSON",
+    "description": "Comprimi il JSON rimuovendo gli spazi"
+  },
+  "json-validator": {
+    "name": "Validatore JSON",
+    "description": "Controlla se la sintassi JSON è valida"
+  },
+  "json-escape": {
+    "name": "JSON Escape / Unescape",
+    "description": "Applica o rimuovi l'escape alle stringhe JSON"
+  },
+  "json-to-yaml": {
+    "name": "Da JSON a YAML",
+    "description": "Converti dati JSON in formato YAML"
+  },
+  "yaml-to-json": {
+    "name": "Da YAML a JSON",
+    "description": "Converti dati YAML in formato JSON"
+  },
+  "json-to-xml": {
+    "name": "Da JSON a XML",
+    "description": "Converti dati JSON in formato XML"
+  },
+  "xml-to-json": {
+    "name": "Da XML a JSON",
+    "description": "Converti dati XML in formato JSON"
+  },
+  "json-diff-viewer": {
+    "name": "Confronto JSON",
+    "description": "Confronta due oggetti JSON affiancati"
+  },
+  "json-schema-validator": {
+    "name": "Validatore JSON Schema",
+    "description": "Valida il JSON rispetto a uno JSON Schema"
+  },
+  "regex-tester": {
+    "name": "Regex Tester",
+    "description": "Testa le espressioni regolari in tempo reale"
+  },
+  "regex-cheat-sheet": {
+    "name": "Cheat sheet regex",
+    "description": "Guida rapida alla sintassi regex"
+  },
+  "regex-generator": {
+    "name": "Generatore di regex",
+    "description": "Genera espressioni regolari dal testo"
+  },
+  "regex-replace-tester": {
+    "name": "Test sostituzione regex",
+    "description": "Prova le sostituzioni con espressioni regolari"
+  },
+  "base64-encode": {
+    "name": "Codifica Base64",
+    "description": "Codifica il testo in formato Base64"
+  },
+  "base64-decode": {
+    "name": "Decodifica Base64",
+    "description": "Decodifica stringhe Base64 in testo semplice"
+  },
+  "url-encode": {
+    "name": "Codifica URL",
+    "description": "Codifica gli URL"
+  },
+  "url-decode": {
+    "name": "Decodifica URL",
+    "description": "Decodifica gli URL codificati"
+  },
+  "html-encode": {
+    "name": "Codifica HTML",
+    "description": "Codifica i caratteri speciali HTML"
+  },
+  "html-decode": {
+    "name": "Decodifica HTML",
+    "description": "Decodifica le entità HTML"
+  },
+  "unicode-encode": {
+    "name": "Codifica Unicode",
+    "description": "Codifica il testo in formato Unicode"
+  },
+  "unicode-decode": {
+    "name": "Decodifica Unicode",
+    "description": "Decodifica Unicode in testo"
+  },
+  "jwt-decoder": {
+    "name": "Decoder JWT",
+    "description": "Decodifica token JWT e leggi header e payload"
+  },
+  "jwt-encoder": {
+    "name": "Encoder JWT",
+    "description": "Genera token JWT da header e payload"
+  },
+  "jwt-expiry-checker": {
+    "name": "Controllo scadenza JWT",
+    "description": "Controlla scadenza e tempo residuo di un JWT"
+  },
+  "md5-generator": {
+    "name": "Generatore MD5",
+    "description": "Genera l'hash MD5 di un testo"
+  },
+  "sha1-generator": {
+    "name": "Generatore SHA-1",
+    "description": "Genera l'hash SHA-1 di un testo"
+  },
+  "sha256-generator": {
+    "name": "Generatore SHA-256",
+    "description": "Genera l'hash SHA-256 di un testo"
+  },
+  "sha512-generator": {
+    "name": "Generatore SHA-512",
+    "description": "Genera l'hash SHA-512 di un testo"
+  },
+  "bcrypt-generator": {
+    "name": "Generatore BCrypt",
+    "description": "Genera l'hash BCrypt di un testo"
+  },
+  "hmac-generator": {
+    "name": "Generatore HMAC",
+    "description": "Genera un hash HMAC con chiave segreta"
+  },
+  "uuid-generator": {
+    "name": "Generatore UUID",
+    "description": "Genera UUID v4 (identificatore univoco universale)"
+  },
+  "nano-id-generator": {
+    "name": "Generatore Nano ID",
+    "description": "Genera Nano ID sicuri e adatti agli URL"
+  },
+  "case-converter": {
+    "name": "Maiuscole e minuscole",
+    "description": "Converti il testo in diversi formati"
+  },
+  "remove-duplicate-lines": {
+    "name": "Rimuovi righe duplicate",
+    "description": "Elimina le righe duplicate dal testo"
+  },
+  "sort-lines": {
+    "name": "Ordina righe",
+    "description": "Ordina le righe in ordine alfabetico, per lunghezza, numerico o casuale"
+  },
+  "reverse-text": {
+    "name": "Inverti testo",
+    "description": "Inverti testo, parole, righe o caratteri"
+  },
+  "text-diff": {
+    "name": "Confronto testi",
+    "description": "Confronta due testi e trova le differenze"
+  },
+  "word-counter": {
+    "name": "Contatore di parole",
+    "description": "Conta parole, caratteri, frasi e paragrafi"
+  },
+  "character-counter": {
+    "name": "Contatore di caratteri",
+    "description": "Conta caratteri, lettere, cifre, spazi e simboli"
+  },
+  "unix-timestamp-converter": {
+    "name": "Convertitore timestamp Unix",
+    "description": "Converti timestamp Unix in date leggibili"
+  },
+  "timestamp-generator": {
+    "name": "Generatore di timestamp",
+    "description": "Genera timestamp in vari formati"
+  },
+  "timezone-converter": {
+    "name": "Convertitore fusi orari",
+    "description": "Converti l'ora tra fusi orari diversi"
+  },
+  "date-difference-calculator": {
+    "name": "Differenza tra date",
+    "description": "Calcola la differenza tra due date"
+  },
+  "cron-expression-parser": {
+    "name": "Parser espressioni cron",
+    "description": "Traduci le espressioni cron in linguaggio chiaro"
+  },
+  "cron-generator": {
+    "name": "Generatore cron",
+    "description": "Genera espressioni cron con un'interfaccia semplice"
+  },
+  "http-header-viewer": {
+    "name": "Visualizzatore header HTTP",
+    "description": "Visualizza gli header HTTP di qualsiasi URL"
+  },
+  "user-agent-parser": {
+    "name": "Parser User Agent",
+    "description": "Rileva browser, sistema e dispositivo dallo user agent"
+  },
+  "curl-generator": {
+    "name": "Generatore cURL",
+    "description": "Genera comandi cURL con un'interfaccia semplice"
+  },
+  "rest-request-builder": {
+    "name": "Client richieste REST",
+    "description": "Crea e testa richieste a API REST"
+  },
+  "http-status-code-lookup": {
+    "name": "Codici di stato HTTP",
+    "description": "Cerca i codici di stato HTTP e il loro significato"
+  },
+  "ip-address-lookup": {
+    "name": "Ricerca indirizzo IP",
+    "description": "Ottieni informazioni su un indirizzo IP"
+  },
+  "cidr-calculator": {
+    "name": "Calcolatore CIDR",
+    "description": "Calcola le informazioni di sottorete CIDR"
+  },
+  "subnet-calculator": {
+    "name": "Calcolatore subnet",
+    "description": "Calcola le informazioni di sottorete"
+  },
+  "dns-lookup": {
+    "name": "DNS Lookup",
+    "description": "Cerca i record DNS di qualsiasi dominio"
+  },
+  "port-number-reference": {
+    "name": "Elenco numeri di porta",
+    "description": "Riferimento per le porte TCP e UDP"
+  },
+  "sql-formatter": {
+    "name": "Formattatore SQL",
+    "description": "Formatta e abbellisci le query SQL"
+  },
+  "sql-minifier": {
+    "name": "Minificatore SQL",
+    "description": "Minifica l'SQL rimuovendo gli spazi"
+  },
+  "sql-beautifier": {
+    "name": "SQL Beautifier",
+    "description": "Abbellisci l'SQL con rientri corretti"
+  },
+  "html-formatter": {
+    "name": "Formattatore HTML",
+    "description": "Formatta e abbellisci il codice HTML"
+  },
+  "css-formatter": {
+    "name": "Formattatore CSS",
+    "description": "Formatta e abbellisci il codice CSS"
+  },
+  "js-formatter": {
+    "name": "Formattatore JS",
+    "description": "Formatta e abbellisci il codice JavaScript"
+  },
+  "css-minifier": {
+    "name": "Minificatore CSS",
+    "description": "Minifica il CSS rimuovendo gli spazi"
+  },
+  "js-minifier": {
+    "name": "Minificatore JS",
+    "description": "Minifica il codice JavaScript"
+  },
+  "html-minifier": {
+    "name": "Minificatore HTML",
+    "description": "Minifica l'HTML rimuovendo gli spazi"
+  },
+  "lorem-ipsum": {
+    "name": "Generatore Lorem Ipsum",
+    "description": "Genera testo segnaposto Lorem Ipsum"
+  },
+  "fake-data": {
+    "name": "Generatore dati fittizi",
+    "description": "Genera dati di prova realistici ma inventati"
+  },
+  "random-string": {
+    "name": "Generatore stringhe casuali",
+    "description": "Genera stringhe casuali di qualsiasi lunghezza"
+  },
+  "password-generator": {
+    "name": "Generatore di password",
+    "description": "Genera password forti e sicure"
+  },
+  "qr-generator": {
+    "name": "Generatore di codici QR",
+    "description": "Crea codici QR da link, testi, Wi-Fi e contatti"
+  },
+  "qr-reader": {
+    "name": "Lettore di codici QR",
+    "description": "Decodifica codici QR da immagini caricate"
+  },
+  "pdf-to-word": {
+    "name": "Da PDF a Word",
+    "description": "Converti PDF in file Word modificabili"
+  },
+  "pdf-merger": {
+    "name": "Unisci PDF",
+    "description": "Combina più file PDF in uno solo"
+  },
+  "pdf-splitter": {
+    "name": "Dividi PDF",
+    "description": "Dividi i file PDF in pagine separate"
+  },
+  "pdf-compressor": {
+    "name": "Comprimi PDF",
+    "description": "Riduci la dimensione dei file PDF"
+  },
+  "image-compressor": {
+    "name": "Comprimi immagini",
+    "description": "Riduci il peso delle immagini senza perdere qualità"
+  },
+  "webp-converter": {
+    "name": "Convertitore WebP",
+    "description": "Converti immagini da e verso il formato WebP"
+  },
+  "image-resizer": {
+    "name": "Ridimensiona immagini",
+    "description": "Ridimensiona immagini alle misure che vuoi"
+  },
+  "csv-to-json": {
+    "name": "Da CSV a JSON",
+    "description": "Converti dati CSV in formato JSON"
+  },
+  "json-to-csv": {
+    "name": "Da JSON a CSV",
+    "description": "Converti dati JSON in formato CSV"
+  },
+  "meta-tag-generator": {
+    "name": "Generatore di meta tag",
+    "description": "Genera meta tag HTML per la SEO"
+  },
+  "sitemap-generator": {
+    "name": "Generatore di sitemap",
+    "description": "Genera sitemap XML per il tuo sito"
+  },
+  "ai-text-summarizer": {
+    "name": "Riassunto testi con AI",
+    "description": "Riassumi testi lunghi con l'AI"
+  },
+  "ai-code-explainer": {
+    "name": "Spiegazione codice con AI",
+    "description": "Spiega frammenti di codice con l'AI"
+  },
+  "pdf-editor": {
+    "name": "Editor PDF",
+    "description": "Aggiungi testo, firme e immagini a un PDF"
+  },
+  "image-converter": {
+    "name": "Convertitore immagini",
+    "description": "Converti immagini tra JPG, PNG e WebP"
+  },
+  "image-to-pdf": {
+    "name": "Da immagine a PDF",
+    "description": "Trasforma JPG, PNG e altre immagini in un PDF"
+  },
+  "pdf-to-image": {
+    "name": "Da PDF a immagine",
+    "description": "Salva le pagine PDF come JPG o PNG"
+  },
+  "slugify": {
+    "name": "Generatore di slug",
+    "description": "Trasforma i titoli in slug URL puliti"
+  },
+  "text-to-binary": {
+    "name": "Da testo a binario",
+    "description": "Converti testo in binario e viceversa"
+  },
+  "nato-alphabet": {
+    "name": "Alfabeto NATO",
+    "description": "Compita un testo con l'alfabeto fonetico NATO"
+  },
+  "roman-numeral-converter": {
+    "name": "Convertitore numeri romani",
+    "description": "Converti numeri in numeri romani e viceversa"
+  },
+  "number-base-converter": {
+    "name": "Convertitore di basi numeriche",
+    "description": "Converti tra decimale, hex, ottale e binario"
+  },
+  "color-converter": {
+    "name": "Convertitore colori",
+    "description": "Converti colori HEX, RGB e HSL"
+  },
+  "url-parser": {
+    "name": "Parser URL",
+    "description": "Scomponi un URL nelle sue parti"
+  },
+  "chmod-calculator": {
+    "name": "Calcolatore chmod",
+    "description": "Converti permessi Unix tra numeri e lettere"
+  },
+  "basic-auth-generator": {
+    "name": "Generatore Basic Auth",
+    "description": "Crea un header HTTP Basic Authorization"
+  },
+  "text-encryption": {
+    "name": "Cifratura testo",
+    "description": "Cifra e decifra testo con una password"
+  },
+  "markdown-to-html": {
+    "name": "Da Markdown a HTML",
+    "description": "Converti Markdown in codice HTML"
+  },
+  "otp-generator": {
+    "name": "Generatore di codici OTP",
+    "description": "Genera codici TOTP di 6 cifre da un segreto"
+  },
+  "ulid-generator": {
+    "name": "Generatore ULID",
+    "description": "Genera identificatori univoci ordinabili"
+  },
+  "token-generator": {
+    "name": "Generatore di token",
+    "description": "Genera token segreti casuali"
+  },
+  "mac-address-generator": {
+    "name": "Generatore indirizzi MAC",
+    "description": "Genera indirizzi MAC casuali"
+  },
+  "random-port-generator": {
+    "name": "Generatore porte casuali",
+    "description": "Estrai numeri di porta casuali"
+  },
+  "rsa-key-generator": {
+    "name": "Generatore chiavi RSA",
+    "description": "Crea una coppia di chiavi RSA in formato PEM"
+  },
+  "file-hash-checker": {
+    "name": "Verifica hash file",
+    "description": "Ottieni i checksum MD5 e SHA di un file"
+  },
+  "zip-creator": {
+    "name": "Crea ZIP",
+    "description": "Raccogli più file in un unico ZIP"
+  },
+  "zip-extractor": {
+    "name": "Estrai ZIP",
+    "description": "Apri uno ZIP e scarica i suoi file"
+  },
+  "crop-image": {
+    "name": "Ritaglia immagine",
+    "description": "Ritaglia una parte di un'immagine"
+  },
+  "rotate-image": {
+    "name": "Ruota immagine",
+    "description": "Ruota e capovolgi le immagini"
+  },
+  "watermark-image": {
+    "name": "Filigrana su immagine",
+    "description": "Aggiungi una filigrana di testo a un'immagine"
+  },
+  "combine-images": {
+    "name": "Unisci immagini",
+    "description": "Affianca o impila più immagini"
+  },
+  "image-to-base64": {
+    "name": "Da immagine a Base64",
+    "description": "Ottieni il data URL di un'immagine"
+  },
+  "image-color-picker": {
+    "name": "Colori da immagine",
+    "description": "Leggi i colori di un'immagine"
+  },
+  "favicon-generator": {
+    "name": "Generatore di favicon",
+    "description": "Crea icone per siti web da un'immagine"
+  },
+  "compress-image-to-100kb": {
+    "name": "Comprimi immagine a 100 KB",
+    "description": "Riduci una foto sotto i 100 KB"
+  },
+  "compress-image-to-200kb": {
+    "name": "Comprimi immagine a 200 KB",
+    "description": "Riduci una foto sotto i 200 KB"
+  },
+  "compress-image-to-500kb": {
+    "name": "Comprimi immagine a 500 KB",
+    "description": "Riduci una foto sotto i 500 KB"
+  },
+  "png-to-jpg": {
+    "name": "Da PNG a JPG",
+    "description": "Converti immagini PNG in JPG"
+  },
+  "jpg-to-png": {
+    "name": "Da JPG a PNG",
+    "description": "Converti immagini JPG in PNG"
+  },
+  "webp-to-jpg": {
+    "name": "Da WebP a JPG",
+    "description": "Converti immagini WebP in JPG"
+  },
+  "webp-to-png": {
+    "name": "Da WebP a PNG",
+    "description": "Converti immagini WebP in PNG"
+  },
+  "rotate-pdf": {
+    "name": "Ruota PDF",
+    "description": "Gira le pagine PDF nel verso giusto"
+  },
+  "delete-pdf-pages": {
+    "name": "Elimina pagine PDF",
+    "description": "Rimuovi pagine da un PDF"
+  },
+  "pdf-page-numbers": {
+    "name": "Numera pagine PDF",
+    "description": "Aggiungi i numeri di pagina a un PDF"
+  },
+  "watermark-pdf": {
+    "name": "Filigrana PDF",
+    "description": "Stampa un testo sulle pagine PDF"
+  },
+  "pdf-to-text": {
+    "name": "Da PDF a testo",
+    "description": "Estrai il testo di un PDF"
+  },
+  "sign-pdf": {
+    "name": "Firma PDF",
+    "description": "Aggiungi la tua firma a un PDF"
+  },
+  "unit-converter": {
+    "name": "Convertitore di unità",
+    "description": "Converti lunghezza, peso, temperatura e altro"
+  },
+  "heic-to-jpg": {
+    "name": "Da HEIC a JPG",
+    "description": "Converti le foto HEIC dell'iPhone in JPG"
+  },
+  "excel-to-csv": {
+    "name": "Da Excel a CSV",
+    "description": "Trasforma un foglio XLSX in CSV"
+  },
+  "csv-to-excel": {
+    "name": "Da CSV a Excel",
+    "description": "Crea un file XLSX da un CSV"
+  },
+  "gif-maker": {
+    "name": "Crea GIF",
+    "description": "Crea una GIF animata da immagini"
+  },
+  "extract-pdf-images": {
+    "name": "Estrai immagini da PDF",
+    "description": "Salva le immagini contenute in un PDF"
+  },
+  "compare-pdf": {
+    "name": "Confronta PDF",
+    "description": "Trova le differenze di testo tra due PDF"
+  },
+  "protect-pdf": {
+    "name": "Proteggi PDF",
+    "description": "Aggiungi una password a un PDF"
+  },
+  "unlock-pdf": {
+    "name": "Sblocca PDF",
+    "description": "Rimuovi la password da un PDF"
+  },
+  "image-to-text": {
+    "name": "Da immagine a testo (OCR)",
+    "description": "Leggi il testo in immagini e PDF scansionati"
+  }
+}

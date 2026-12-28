@@ -470,7 +470,7 @@ export default function CidrCalculator({ t }: { t: Dictionary["components"]["net
                             onClick={() => copyResult(result.netmask)}
                             
                         >
-                            📋 Netmask
+                            📋 {t.netmaskLabel}
                         </Button>
                         <Button variant="outline" size="xs"
                             onClick={() => copyResult(result.firstHost)}
@@ -509,7 +509,7 @@ export default function CidrCalculator({ t }: { t: Dictionary["components"]["net
                         <br />{t.ipAddressPrefixLength}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">📊 Prefix</span>
+                        <span className="text-muted-foreground font-medium">📊 {t.prefixLabel}</span>
                         <br />{t.numberOfBitsThatIdentify}
                     </div>
                 </div>

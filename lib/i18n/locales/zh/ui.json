@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — 免费在线工具",
+  "siteDescription": "免费在线工具：PDF 编辑与合并、图片压缩、二维码生成、JSON 格式化，以及更多开发者和文本实用工具。无需注册。",
+  "homeTitle": "免费在线开发者、PDF 和图片工具",
+  "heroTitle": "免费在线工具",
+  "heroSubtitle": "处理开发、文本、PDF 和图片任务",
+  "popular": "热门：",
+  "press": "按",
+  "toSearch": "即可搜索 {count} 个工具",
+  "popularTools": "热门工具",
+  "recentlyAdded": "最近添加",
+  "newBadge": "新",
+  "whyTitle": "为什么选择 toolsetapp？",
+  "fastTitle": "快速",
+  "fastText": "所有工具即开即用",
+  "privateTitle": "隐私",
+  "privateText": "大多数工具完全在浏览器中运行",
+  "freeTitle": "免费",
+  "freeText": "无需付费，没有限制",
+  "signupTitle": "无需注册",
+  "signupText": "打开即可使用工具",
+  "toolsHeading": "工具",
+  "companyHeading": "公司",
+  "about": "关于我们",
+  "contact": "联系我们",
+  "privacy": "隐私政策",
+  "terms": "条款",
+  "footerCount": "{count} 个免费在线工具",
+  "searchTools": "搜索工具...",
+  "searchCount": "搜索 {count} 个工具...",
+  "search": "搜索",
+  "soon": "即将",
+  "comingSoon": "即将推出",
+  "noResults": "未找到与“{query}”相关的工具",
+  "navigate": "导航",
+  "open": "打开",
+  "close": "关闭",
+  "relatedTools": "相关工具",
+  "toolsCount": "{count} 个工具",
+  "toolsAvailable": "共 {count} 个可用工具",
+  "advertisement": "广告",
+  "language": "语言",
+  "categoryDescription": "{name}：{description}。全部免费在线使用，无需注册或安装软件，打开网页即可开始处理。",
+  "categories": {
+    "developer": {
+      "name": "开发者工具",
+      "description": "JSON、正则、API 等"
+    },
+    "pdf": {
+      "name": "PDF 工具",
+      "description": "转换、合并、拆分和压缩"
+    },
+    "image": {
+      "name": "图片工具",
+      "description": "压缩、调整尺寸和转换"
+    },
+    "convert": {
+      "name": "转换器",
+      "description": "文件与数据格式转换"
+    },
+    "seo": {
+      "name": "SEO 工具",
+      "description": "Meta 标签、站点地图与分析"
+    },
+    "security": {
+      "name": "安全工具",
+      "description": "哈希、加密和解码"
+    },
+    "text": {
+      "name": "文本工具",
+      "description": "转换、统计和处理文本"
+    },
+    "ai": {
+      "name": "AI 工具",
+      "description": "由 AI 驱动的实用工具"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "编码与解码",
+    "jwt": "JWT",
+    "hash": "哈希与加密",
+    "uuid": "UUID 与 ID",
+    "text": "文本实用工具",
+    "datetime": "日期与时间",
+    "api": "API 工具",
+    "network": "网络",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "开发效率",
+    "yaml": "YAML"
+  },
+  "myFavorites": "我的收藏",
+  "favoritesEmpty": "点按任意工具上的星标即可固定到这里。保存在此浏览器中。",
+  "addFavorite": "添加到收藏",
+  "removeFavorite": "从收藏中移除",
+  "specialTools": "特色工具",
+  "howTo": "使用方法",
+  "faq": "常见问题",
+  "smartDrop": {
+    "drop": "拖入或选择文件，看看可以对它做什么",
+    "paste": "…或粘贴文本、JSON、链接、令牌",
+    "textDetected": "适用于此文本的工具",
+    "files": "{count} 个文件",
+    "unknown": "暂时没有适用于此文件类型的工具。",
+    "clear": "清除",
+    "privacy": "不会上传任何内容。文件只留在你的浏览器中。"
+  },
+  "nextStep": "继续处理此文件",
+  "navNames": {
+    "developer": "开发者",
+    "pdf": "PDF",
+    "image": "图片",
+    "convert": "转换器",
+    "seo": "SEO",
+    "text": "文本"
+  },
+  "categoriesHeading": "分类",
+  "groupPages": {
+    "json": {
+      "title": "JSON 工具",
+      "description": "在线格式化、校验、比较和转换 JSON。所有工具都在浏览器中运行，免费且无需注册。"
+    },
+    "regex": {
+      "title": "正则表达式工具",
+      "description": "测试、构建正则表达式并执行替换，还可随时查阅语法速查表。免费使用，直接在浏览器中运行。"
+    },
+    "encoding": {
+      "title": "编码与解码工具",
+      "description": "在线编码和解码 Base64、URL、HTML、Unicode 和二进制文本。免费、保护隐私，无需注册。"
+    },
+    "jwt": {
+      "title": "JWT 工具",
+      "description": "在浏览器中解码、生成 JSON Web Token 并检查过期时间，令牌不会发送到任何地方。"
+    },
+    "hash": {
+      "title": "哈希与加密工具",
+      "description": "生成 MD5、SHA、bcrypt 和 HMAC 哈希，加密文本并创建密钥，全部在浏览器中完成。"
+    },
+    "uuid": {
+      "title": "UUID 和 ID 生成器",
+      "description": "为数据库和应用程序生成 UUID、Nano ID 和 ULID。免费、即时生成，无需注册。"
+    },
+    "text": {
+      "title": "开发者文本工具",
+      "description": "面向开发者的文本小工具：slug 生成、Markdown 转 HTML 和北约音标字母，浏览器中免费使用。"
+    },
+    "datetime": {
+      "title": "日期与时间工具",
+      "description": "在线转换 Unix 时间戳和时区，计算两个日期间的天数，并生成 cron 表达式。"
+    },
+    "api": {
+      "title": "API 工具",
+      "description": "构建 cURL 命令和 REST 请求，解析 URL，查询 HTTP 状态码。免费在线使用。"
+    },
+    "network": {
+      "title": "网络工具",
+      "description": "CIDR 和子网计算器、DNS 查询、端口参考和 MAC 地址生成器，全部免费在线使用。"
+    },
+    "sql": {
+      "title": "SQL 工具",
+      "description": "在浏览器中格式化、美化和压缩 SQL 查询语句。你的查询内容不会上传到任何地方。"
+    },
+    "web": {
+      "title": "HTML、CSS 和 JavaScript 工具",
+      "description": "在线格式化和压缩 HTML、CSS 与 JavaScript 代码。免费、快速，在浏览器中处理。"
+    },
+    "productivity": {
+      "title": "开发者效率工具",
+      "description": "开发者常用小工具：生成密码、二维码、测试数据和令牌，转换颜色值与罗马数字。免费在线使用。"
+    },
+    "yaml": {
+      "title": "YAML 工具",
+      "description": "在线将 YAML 与其他数据格式互相转换并检查语法。免费使用，在浏览器中处理，无需注册。"
+    }
+  },
+  "breadcrumb": "面包屑导航",
+  "suggestions": "搜索建议",
+  "closeToast": "关闭通知",
+  "notifications": "通知"
+}

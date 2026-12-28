@@ -1,0 +1,124 @@
+{
+  "updated": "Zuletzt aktualisiert: 27. Dezember 2026",
+  "email": "E-Mail",
+  "about": {
+    "title": "Über uns",
+    "description": "Was toolsetapp ist, wie die Tools funktionieren und warum Ihre Dateien auf Ihrem Gerät bleiben.",
+    "sections": [
+      {
+        "heading": "Was wir machen",
+        "body": [
+          "toolsetapp ist eine Sammlung kostenloser Online-Tools für PDFs, Bilder, Texte und Entwickler. Ein Konto ist nicht erforderlich."
+        ]
+      },
+      {
+        "heading": "So funktioniert es",
+        "body": [
+          "Die meisten Tools laufen vollständig in Ihrem Browser. Ihre Dateien und Texte werden auf Ihrem eigenen Gerät verarbeitet und nicht an uns hochgeladen."
+        ]
+      },
+      {
+        "heading": "Einige Ausnahmen",
+        "body": [
+          "Tools, die etwas im Internet nachschlagen, etwa die DNS-Abfrage, die HTTP-Header-Anzeige und der REST-Request-Builder, senden Ihre Eingaben an den Dienst oder die Adresse, die für die Antwort erforderlich sind."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Melden Sie ein defektes Tool, schlagen Sie ein neues vor oder stellen Sie Fragen zum Datenschutz. Kontaktieren Sie toolsetapp per E-Mail.",
+    "sections": [
+      {
+        "heading": "Schreiben Sie uns",
+        "body": [
+          "Melden Sie per E-Mail ein defektes Tool, schlagen Sie ein neues vor oder stellen Sie Fragen zum Datenschutz."
+        ]
+      },
+      {
+        "heading": "Wenn Sie ein Problem melden",
+        "body": [
+          "Teilen Sie uns mit, welches Tool Sie verwendet haben, Ihren Browser und Ihr Gerät und was passiert ist. Bitte senden Sie keine Dateien, die personenbezogene oder vertrauliche Informationen enthalten."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "description": "Was toolsetapp erfasst, was in Ihrem Browser bleibt und welche externen Dienste beteiligt sind.",
+    "sections": [
+      {
+        "heading": "Ihre Dateien und Texte",
+        "body": [
+          "Die Dateien, die Sie auswählen, und der Text, den Sie eingeben, werden in Ihrem Browser verarbeitet. Wir erhalten und speichern sie nicht."
+        ]
+      },
+      {
+        "heading": "Auf Ihrem Gerät gespeichert",
+        "body": [
+          "Ihre favorisierten Tools werden im lokalen Speicher Ihres Browsers gespeichert. Damit die Website offline funktioniert, hält sie außerdem die von Ihnen geöffneten Seiten und Programmdateien im Cache Ihres Browsers vor. Wenn Sie die Websitedaten löschen, wird beides entfernt."
+        ]
+      },
+      {
+        "heading": "Besuchsstatistiken",
+        "body": [
+          "Die Website wird bei Vercel gehostet und nutzt Vercel Web Analytics und Speed Insights, um Seitenaufrufe und Ladegeschwindigkeit zu messen. Diese verwenden keine Cookies. Wie jeder Hoster verarbeitet Vercel technische Daten wie Ihre IP-Adresse und Ihren Browsertyp, um die Website auszuliefern und abzusichern."
+        ]
+      },
+      {
+        "heading": "Tools, die andere Dienste kontaktieren",
+        "body": [
+          "Die DNS-Abfrage sendet den Domainnamen an Google Public DNS. Die HTTP-Header-Anzeige und der REST-Request-Builder senden Ihre Anfrage direkt von Ihrem Browser an die von Ihnen eingegebene Adresse. Für diese Dienste gelten deren eigene Datenschutzregeln."
+        ]
+      },
+      {
+        "heading": "Werbung",
+        "body": [
+          "Derzeit zeigen wir keine Werbung. Wir planen, Google AdSense zu verwenden. Wenn Anzeigen aktiv sind, können Google und seine Partner Cookies verwenden, um Anzeigen auszuspielen und zu messen, einschließlich Anzeigen, die auf Ihren früheren Besuchen dieser und anderer Websites beruhen. Sie können dies unter https://adssettings.google.com verwalten, und wir werden diese Seite aktualisieren und um Ihre Einwilligung bitten, wo das Gesetz dies verlangt."
+        ]
+      },
+      {
+        "heading": "Ihre Rechte",
+        "body": [
+          "Wenn Sie uns schreiben, verwenden wir Ihre E-Mail-Adresse nur, um zu antworten. Sie können uns auffordern, Ihnen Auskunft über die personenbezogenen Daten zu geben, die wir über Sie gespeichert haben, sie zu berichtigen oder zu löschen, gemäß Gesetzen wie der DSGVO und dem türkischen KVKK."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "description": "Die Bedingungen zur Nutzung der kostenlosen Online-Tools von toolsetapp: Ihre Verantwortung, Gewährleistung und Haftung.",
+    "sections": [
+      {
+        "heading": "Der Dienst",
+        "body": [
+          "Die Tools werden kostenlos angeboten und können jederzeit geändert oder entfernt werden."
+        ]
+      },
+      {
+        "heading": "Ihre Verantwortung",
+        "body": [
+          "Verwenden Sie die Tools nur mit Dateien und Daten, zu deren Verarbeitung Sie berechtigt sind, und nur für rechtmäßige Zwecke. Senden Sie Anfragen nur an Systeme, auf die Sie zugreifen dürfen."
+        ]
+      },
+      {
+        "heading": "Keine Gewährleistung",
+        "body": [
+          "Die Tools werden so bereitgestellt, wie sie sind. Die Ergebnisse können Fehler enthalten. Prüfen Sie sie daher, bevor Sie sich darauf verlassen, und bewahren Sie eine Kopie Ihrer Originaldateien auf."
+        ]
+      },
+      {
+        "heading": "Haftung",
+        "body": [
+          "Soweit gesetzlich zulässig, haftet toolsetapp nicht für Verluste oder Schäden, die aus der Nutzung der Tools entstehen."
+        ]
+      },
+      {
+        "heading": "Änderungen",
+        "body": [
+          "Diese Bedingungen können aktualisiert werden. Das Datum auf dieser Seite zeigt die neueste Version."
+        ]
+      }
+    ]
+  }
+}

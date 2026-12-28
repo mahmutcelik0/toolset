@@ -99,13 +99,13 @@ export default function CaseConverter({ t }: { t: Dictionary["components"]["text
 
     // Case option listesi
     const caseOptions: CaseOption[] = [
-        { id: "lowercase", label: "Lowercase", description: t.descLower, icon: "🔡", convert: caseConverters.lowercase },
-        { id: "uppercase", label: "Uppercase", description: t.descUpper, icon: "🔠", convert: caseConverters.uppercase },
-        { id: "capitalize", label: "Capitalize", description: t.descCapitalize, icon: "📝", convert: caseConverters.capitalize },
-        { id: "titlecase", label: "Title Case", description: t.descTitle, icon: "📰", convert: caseConverters.titlecase },
-        { id: "sentencecase", label: "Sentence Case", description: t.descSentence, icon: "📄", convert: caseConverters.sentencecase },
-        { id: "alternating", label: "Alternating", description: t.descAlternating, icon: "🔀", convert: caseConverters.alternating },
-        { id: "inverse", label: "Inverse", description: t.descInverse, icon: "🔄", convert: caseConverters.inverse },
+        { id: "lowercase", label: t.lblLower, description: t.descLower, icon: "🔡", convert: caseConverters.lowercase },
+        { id: "uppercase", label: t.lblUpper, description: t.descUpper, icon: "🔠", convert: caseConverters.uppercase },
+        { id: "capitalize", label: t.lblCapitalize, description: t.descCapitalize, icon: "📝", convert: caseConverters.capitalize },
+        { id: "titlecase", label: t.lblTitle, description: t.descTitle, icon: "📰", convert: caseConverters.titlecase },
+        { id: "sentencecase", label: t.lblSentence, description: t.descSentence, icon: "📄", convert: caseConverters.sentencecase },
+        { id: "alternating", label: t.lblAlternating, description: t.descAlternating, icon: "🔀", convert: caseConverters.alternating },
+        { id: "inverse", label: t.lblInverse, description: t.descInverse, icon: "🔄", convert: caseConverters.inverse },
         { id: "camelcase", label: "Camel Case", description: t.descCamel, icon: "🐫", convert: caseConverters.camelcase },
         { id: "pascalcase", label: "Pascal Case", description: t.descPascal, icon: "📐", convert: caseConverters.pascalcase },
         { id: "snakecase", label: "Snake Case", description: t.descSnake, icon: "🐍", convert: caseConverters.snakecase },

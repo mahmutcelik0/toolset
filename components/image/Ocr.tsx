@@ -77,9 +77,9 @@ export default function Ocr({ t }: { t: Dictionary["components"]["more"] }) {
       {file && <p className="truncate rounded-lg bg-card px-3 py-2 text-sm">{file.name}</p>}
       <div className={toolbar}>
         <NativeSelect aria-label={t.ocrLanguage} value={language} disabled={busy} onChange={(e) => setLanguage(e.target.value)}>
-          <NativeSelectOption value="eng">English</NativeSelectOption>
-          <NativeSelectOption value="tur">Türkçe</NativeSelectOption>
-          <NativeSelectOption value="tur+eng">Türkçe + English</NativeSelectOption>
+          <NativeSelectOption value="eng">{t.langEnglish}</NativeSelectOption>
+          <NativeSelectOption value="tur">{t.langTurkish}</NativeSelectOption>
+          <NativeSelectOption value="tur+eng">{t.langTurkish} + {t.langEnglish}</NativeSelectOption>
         </NativeSelect>
         <Button disabled={!file || busy} onClick={run}>{t.extractText}</Button>
         {output && <Button variant="outline" onClick={() => copyText(output, t)}>{t.copy}</Button>}

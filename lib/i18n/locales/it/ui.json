@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — Strumenti online gratis",
+  "siteDescription": "Strumenti online gratis: editor e unione PDF, compressione immagini, generatore di codici QR, formattatore JSON e altre utilità. Senza registrazione.",
+  "homeTitle": "Strumenti online gratis per PDF, immagini e dev",
+  "heroTitle": "Strumenti online gratis",
+  "heroSubtitle": "Per sviluppatori, testo, PDF e immagini",
+  "popular": "Popolari:",
+  "press": "Premi",
+  "toSearch": "per cercare tra {count} strumenti",
+  "popularTools": "Strumenti popolari",
+  "recentlyAdded": "Aggiunti di recente",
+  "newBadge": "Nuovo",
+  "whyTitle": "Perché toolsetapp?",
+  "fastTitle": "Veloce",
+  "fastText": "Tutti gli strumenti si avviano subito",
+  "privateTitle": "Privato",
+  "privateText": "La maggior parte funziona interamente nel tuo browser",
+  "freeTitle": "Gratis",
+  "freeText": "Nessun pagamento, nessun limite",
+  "signupTitle": "Senza registrazione",
+  "signupText": "Usa subito gli strumenti",
+  "toolsHeading": "Strumenti",
+  "companyHeading": "Azienda",
+  "about": "Chi siamo",
+  "contact": "Contatti",
+  "privacy": "Informativa sulla privacy",
+  "terms": "Termini",
+  "footerCount": "{count} strumenti online gratis",
+  "searchTools": "Cerca strumenti...",
+  "searchCount": "Cerca tra {count} strumenti...",
+  "search": "Cerca",
+  "soon": "Presto",
+  "comingSoon": "In arrivo",
+  "noResults": "Nessuno strumento trovato per “{query}”",
+  "navigate": "naviga",
+  "open": "apri",
+  "close": "chiudi",
+  "relatedTools": "Strumenti correlati",
+  "toolsCount": "{count} strumenti",
+  "toolsAvailable": "{count} strumenti disponibili",
+  "advertisement": "PUBBLICITÀ",
+  "language": "Lingua",
+  "categoryDescription": "{name}: {description}. Strumenti online gratis, senza registrazione.",
+  "categories": {
+    "developer": {
+      "name": "Strumenti per sviluppatori",
+      "description": "JSON, Regex, API e altro"
+    },
+    "pdf": {
+      "name": "Strumenti PDF",
+      "description": "Converti, unisci, dividi e comprimi"
+    },
+    "image": {
+      "name": "Strumenti immagine",
+      "description": "Comprimi, ridimensiona e converti"
+    },
+    "convert": {
+      "name": "Convertitori",
+      "description": "Conversione di file e formati dati"
+    },
+    "seo": {
+      "name": "Strumenti SEO",
+      "description": "Meta tag, sitemap e analisi"
+    },
+    "security": {
+      "name": "Strumenti di sicurezza",
+      "description": "Hash, cifratura e decodifica"
+    },
+    "text": {
+      "name": "Strumenti per il testo",
+      "description": "Converti, conta e trasforma testi"
+    },
+    "ai": {
+      "name": "Strumenti AI",
+      "description": "Utilità basate sull'AI"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Codifica e decodifica",
+    "jwt": "JWT",
+    "hash": "Hash e crittografia",
+    "uuid": "UUID e ID",
+    "text": "Utilità per il testo",
+    "datetime": "Data e ora",
+    "api": "Strumenti API",
+    "network": "Rete",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Produttività sviluppatori",
+    "yaml": "YAML"
+  },
+  "myFavorites": "I miei preferiti",
+  "favoritesEmpty": "Tocca la stella di uno strumento per fissarlo qui. Salvato in questo browser.",
+  "addFavorite": "Aggiungi ai preferiti",
+  "removeFavorite": "Rimuovi dai preferiti",
+  "specialTools": "Strumenti speciali",
+  "howTo": "Come si usa",
+  "faq": "Domande frequenti",
+  "smartDrop": {
+    "drop": "Trascina qui un file o sceglilo: ti mostriamo cosa puoi farci",
+    "paste": "…oppure incolla testo, JSON, un link, un token",
+    "textDetected": "Strumenti per questo testo",
+    "files": "{count} file",
+    "unknown": "Non c'è ancora uno strumento per questo tipo di file.",
+    "clear": "Cancella",
+    "privacy": "Niente viene caricato. I file restano nel tuo browser."
+  },
+  "nextStep": "Continua con questo file",
+  "navNames": {
+    "developer": "Sviluppo",
+    "pdf": "PDF",
+    "image": "Immagini",
+    "convert": "Convertitori",
+    "seo": "SEO",
+    "text": "Testo"
+  },
+  "categoriesHeading": "Categorie",
+  "groupPages": {
+    "json": {
+      "title": "Strumenti JSON",
+      "description": "Formatta, valida, confronta e converti JSON online. Tutto nel tuo browser, gratis e senza registrazione."
+    },
+    "regex": {
+      "title": "Strumenti Regex",
+      "description": "Testa, crea e sostituisci con le espressioni regolari, con il cheat sheet a portata di mano. Gratis nel browser."
+    },
+    "encoding": {
+      "title": "Codifica e decodifica online",
+      "description": "Codifica e decodifica Base64, URL, HTML, Unicode e testo binario online. Gratis, privato e senza registrazione."
+    },
+    "jwt": {
+      "title": "Strumenti JWT",
+      "description": "Decodifica, crea e controlla la scadenza dei JSON Web Token nel browser, senza inviarli da nessuna parte."
+    },
+    "hash": {
+      "title": "Strumenti hash e cifratura",
+      "description": "Genera hash MD5, SHA, bcrypt e HMAC, cifra testi e crea chiavi, tutto all'interno del tuo browser."
+    },
+    "uuid": {
+      "title": "Generatori di UUID e ID",
+      "description": "Crea UUID, Nano ID e ULID per database e applicazioni. Gratis, immediato e senza registrazione."
+    },
+    "text": {
+      "title": "Utilità di testo per sviluppatori",
+      "description": "Piccole utilità di testo per sviluppatori: slug, Markdown in HTML e alfabeto NATO, gratis nel browser."
+    },
+    "datetime": {
+      "title": "Strumenti per data e ora",
+      "description": "Converti timestamp Unix e fusi orari, conta i giorni tra due date e crea espressioni cron online."
+    },
+    "api": {
+      "title": "Strumenti API",
+      "description": "Crea comandi cURL e richieste REST, analizza URL e cerca i codici di stato HTTP. Online e gratis."
+    },
+    "network": {
+      "title": "Strumenti di rete",
+      "description": "Calcolatori CIDR e subnet, ricerca DNS, elenco delle porte e generatore di indirizzi MAC, gratis online."
+    },
+    "sql": {
+      "title": "Strumenti SQL",
+      "description": "Formatta, abbellisci e minifica query SQL nel browser. Le tue query non vengono caricate da nessuna parte."
+    },
+    "web": {
+      "title": "Strumenti HTML, CSS e JavaScript",
+      "description": "Formatta e minifica codice HTML, CSS e JavaScript online. Gratis, veloce ed elaborato nel browser."
+    },
+    "productivity": {
+      "title": "Produttività per sviluppatori",
+      "description": "Genera password, codici QR, dati di prova e token, converti colori e numeri romani. Gratis online."
+    },
+    "yaml": {
+      "title": "Strumenti YAML",
+      "description": "Converti e controlla YAML online. Gratis ed elaborato nel tuo browser, senza registrazione."
+    }
+  },
+  "breadcrumb": "Percorso di navigazione",
+  "suggestions": "Suggerimenti",
+  "closeToast": "Chiudi notifica",
+  "notifications": "Notifiche"
+}

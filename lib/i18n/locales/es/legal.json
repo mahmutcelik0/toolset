@@ -1,0 +1,124 @@
+{
+  "updated": "Última actualización: 27 de diciembre de 2026",
+  "email": "Correo electrónico",
+  "about": {
+    "title": "Acerca de",
+    "description": "Qué es toolsetapp, cómo funcionan sus herramientas y por qué tus archivos se quedan en tu dispositivo.",
+    "sections": [
+      {
+        "heading": "Qué hacemos",
+        "body": [
+          "toolsetapp es una colección de herramientas online gratuitas para PDF, imágenes, texto y desarrolladores. No se necesita cuenta."
+        ]
+      },
+      {
+        "heading": "Cómo funciona",
+        "body": [
+          "La mayoría de las herramientas funcionan por completo en tu navegador. Tus archivos y textos se procesan en tu propio dispositivo y no se nos envían."
+        ]
+      },
+      {
+        "heading": "Algunas excepciones",
+        "body": [
+          "Las herramientas que consultan algo en internet, como la consulta DNS, el visor de cabeceras HTTP y el creador de peticiones REST, envían lo que introduces al servicio o la dirección necesarios para responder."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "description": "Informa de una herramienta que falla, sugiere una nueva o pregunta sobre privacidad. Escribe al equipo de toolsetapp por correo.",
+    "sections": [
+      {
+        "heading": "Escríbenos",
+        "body": [
+          "Informa de una herramienta que falla, sugiere una nueva o pregunta sobre privacidad por correo electrónico."
+        ]
+      },
+      {
+        "heading": "Al informar de un problema",
+        "body": [
+          "Dinos qué herramienta usaste, tu navegador y dispositivo, y qué ocurrió. Por favor, no envíes archivos que contengan información personal o confidencial."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "description": "Qué recopila toolsetapp, qué se queda en tu navegador y qué servicios externos intervienen.",
+    "sections": [
+      {
+        "heading": "Tus archivos y textos",
+        "body": [
+          "Los archivos que eliges y el texto que escribes se procesan en tu navegador. No los recibimos ni los almacenamos."
+        ]
+      },
+      {
+        "heading": "Guardado en tu dispositivo",
+        "body": [
+          "Tus herramientas favoritas se guardan en el almacenamiento local de tu navegador. Para funcionar sin conexión, el sitio también conserva en la caché del navegador las páginas y los archivos de programa que has abierto. Al borrar los datos del sitio se eliminan ambos."
+        ]
+      },
+      {
+        "heading": "Estadísticas de visitas",
+        "body": [
+          "El sitio está alojado en Vercel y utiliza Vercel Web Analytics y Speed Insights para medir las visitas a las páginas y la velocidad de carga. Estos no usan cookies. Como cualquier proveedor de alojamiento, Vercel procesa datos técnicos como tu dirección IP y tipo de navegador para servir el sitio y mantenerlo seguro."
+        ]
+      },
+      {
+        "heading": "Herramientas que contactan con otros servicios",
+        "body": [
+          "La consulta DNS envía el nombre de dominio a Google Public DNS. El visor de cabeceras HTTP y el creador de peticiones REST envían tu petición directamente desde tu navegador a la dirección que introduces. Esos servicios aplican sus propias normas de privacidad."
+        ]
+      },
+      {
+        "heading": "Publicidad",
+        "body": [
+          "Por ahora no mostramos anuncios. Tenemos previsto usar Google AdSense. Cuando los anuncios estén activos, Google y sus socios podrán usar cookies para mostrar y medir anuncios, incluidos anuncios basados en tus visitas anteriores a este y otros sitios. Podrás gestionarlo en https://adssettings.google.com, y actualizaremos esta página y pediremos tu consentimiento cuando la ley lo exija."
+        ]
+      },
+      {
+        "heading": "Tus derechos",
+        "body": [
+          "Si nos escribes, usamos tu dirección de correo solo para responderte. Puedes pedirnos acceder, corregir o eliminar los datos personales que tengamos sobre ti, conforme a leyes como el RGPD y la KVKK de Turquía."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos de uso",
+    "description": "Las condiciones para usar las herramientas online gratis de toolsetapp: tu responsabilidad, garantía y límites.",
+    "sections": [
+      {
+        "heading": "El servicio",
+        "body": [
+          "Las herramientas se ofrecen de forma gratuita y pueden modificarse o retirarse en cualquier momento."
+        ]
+      },
+      {
+        "heading": "Tu responsabilidad",
+        "body": [
+          "Usa las herramientas solo con archivos y datos que tengas derecho a procesar, y solo con fines lícitos. Envía peticiones únicamente a sistemas a los que tengas permiso de acceso."
+        ]
+      },
+      {
+        "heading": "Sin garantía",
+        "body": [
+          "Las herramientas se ofrecen tal como están. Los resultados pueden contener errores, así que revísalos antes de confiar en ellos y conserva una copia de tus archivos originales."
+        ]
+      },
+      {
+        "heading": "Responsabilidad",
+        "body": [
+          "En la medida en que la ley lo permita, toolsetapp no se hace responsable de las pérdidas o daños derivados del uso de las herramientas."
+        ]
+      },
+      {
+        "heading": "Cambios",
+        "body": [
+          "Estos términos pueden actualizarse. La fecha de esta página indica la versión más reciente."
+        ]
+      }
+    ]
+  }
+}
