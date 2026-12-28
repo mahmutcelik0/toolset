@@ -5,6 +5,7 @@ export function toolsForFiles(files: { name: string; type: string }[]): string[]
   const all = (test: (file: { name: string; type: string }) => boolean) => files.every(test)
   if (all((f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name)))
     return files.length > 1 ? ["pdf-merger", ...(files.length === 2 ? ["compare-pdf"] : [])] : ["pdf-editor", "pdf-compressor", "pdf-splitter", "pdf-to-image", "pdf-to-word", "pdf-merger", "sign-pdf", "rotate-pdf", "delete-pdf-pages", "pdf-page-numbers", "watermark-pdf", "pdf-to-text", "protect-pdf", "unlock-pdf", "extract-pdf-images", "image-to-text"]
+  if (all((f) => /\.docx$/i.test(f.name))) return files.length > 1 ? ["zip-creator"] : ["word-to-pdf", "zip-creator"]
   if (all((f) => /\.(heic|heif)$/i.test(f.name))) return ["heic-to-jpg"]
   if (all((f) => /\.xlsx$/i.test(f.name))) return files.length > 1 ? ["zip-creator"] : ["excel-to-csv", "zip-creator"]
   if (all((f) => f.type.startsWith("image/")))

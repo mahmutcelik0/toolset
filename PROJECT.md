@@ -311,3 +311,13 @@ es, fr, de, it, nl, ru, zh (Basitleştirilmiş), zh-hk (Geleneksel, Hong Kong), 
 - Cloudflare'e statik taşımada dosya sayısı sınırı (ücretsiz planda 20.000) kontrol edilmeli
 
 **Sabit metin düzeltmesi:** Bazı bileşenlerde etiketler çeviri dosyasından değil koddan geliyordu (JWT, hash, ağ, API, zaman, regex, metin araçları, bildirim etiketleri; REST ve cURL'de Türkçe kalmış kelimeler). Hepsi 11 dilin sözlüğüne taşındı. `npm run i18n:check` koda gömülü metni **yakalamaz**; yeni araçta görünen her yazı `t.` üzerinden gelmeli. Bilerek İngilizce kalanlar: marka/protokol adları, HTTP durum adları, örnek veriler, tarayıcının kendi JSON hata mesajları.
+
+## 22. Word'den PDF'e (28 Aralık 2026)
+
+`/word-to-pdf`, ana sayfada "Özel Araçlar" altında. 11 dilde.
+
+- `.docx` dosyası `docx-preview` (ücretsiz, Apache-2.0) ile tarayıcıda gösterilir; "PDF olarak kaydet" tarayıcının yazdırma penceresini açar. Dosya sunucuya gitmez, PDF'teki yazılar seçilebilir kalır
+- Belge, betik çalıştırmayan ayrı bir çerçevede (`sandbox`) gösterilir
+- Sınırlar: eski `.doc` desteklenmez; cihazda olmayan yazı tipleri ve karmaşık düzenler (metin kutusu, yüzen görsel) Word'den farklı çıkabilir
+- `lib/docxLayout.ts`: kütüphanenin eksiklerini giderir (yatay/dikey bölüm sonu, her sayfada üst/alt bilgi, varsayılan kenar boşluğu). Sayfa numarası "1 / 2" biçiminde yazdırma kuralıyla eklenir; Chrome/Edge dışında görünmeyebilir
+- Gerçek yazdırma penceresi telefonda ve Safari'de denenmedi

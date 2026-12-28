@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "Resimden Metin (OCR)",
     "description": "Resim ve taranmış PDF'lerdeki yazıyı okuyun"
+  },
+  "word-to-pdf": {
+    "name": "Word'den PDF'e",
+    "description": "Word (.docx) belgelerini PDF'e çevirin"
   }
 }

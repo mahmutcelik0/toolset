@@ -1896,7 +1896,13 @@
     "resolution": "Auflösung",
     "toImages": "In Bilder umwandeln",
     "imagesReady": "✓ {count} Bilder bereit",
-    "downloadZip": "Alle herunterladen (ZIP)"
+    "downloadZip": "Alle herunterladen (ZIP)",
+    "dropWord": "Word-Datei (.docx) hier ablegen oder zum Auswählen klicken",
+    "savePdf": "Als PDF speichern",
+    "wordToPdfHint": "Nur .docx-Dateien werden unterstützt (nicht das alte .doc-Format).",
+    "wordPdfReady": "Fertig. Klicken Sie auf „Als PDF speichern“ und wählen Sie im Druckfenster „Als PDF speichern“ als Ziel.",
+    "previewTitle": "Dokumentvorschau",
+    "invalidWord": "{name} ist keine lesbare .docx-Datei"
   },
   "seo": {
     "clear": "Leeren",

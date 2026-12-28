@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "Da immagine a testo (OCR)",
     "description": "Leggi il testo in immagini e PDF scansionati"
+  },
+  "word-to-pdf": {
+    "name": "Da Word a PDF",
+    "description": "Converti documenti Word (.docx) in PDF"
   }
 }

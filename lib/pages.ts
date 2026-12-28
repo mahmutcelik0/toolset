@@ -100,6 +100,7 @@ export const pageToolIds = {
   "pdf-splitter": "pdf-splitter",
   "pdf-to-image": "pdf-to-image",
   "pdf-to-word": "pdf-to-word",
+  "word-to-pdf": "word-to-pdf",
   "port-number-reference": "port-number-reference",
   "qr-generator": "qr-generator",
   "qr-reader": "qr-reader",

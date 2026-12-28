@@ -2391,5 +2391,26 @@
         "a": "İlk 30 sayfa."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Bir .docx dosyası seçin.",
+      "Önizlemeyi kontrol edin.",
+      "“PDF olarak kaydet”e basın ve yazdırma penceresinde “PDF olarak kaydet”i seçin."
+    ],
+    "faq": [
+      {
+        "q": "Dosyam yükleniyor mu?",
+        "a": "Hayır. Belge tarayıcınızda okunur ve dönüştürülür."
+      },
+      {
+        "q": "Word'deki ile birebir aynı mı olur?",
+        "a": "Genellikle çok yakındır ama birebir değildir. Cihazınızda olmayan yazı tipleri, karmaşık düzenler, tekrar eden üst bilgi ve sayfa numaraları farklı çıkabilir. Göndermeden önce PDF'i kontrol edin."
+      },
+      {
+        "q": "Eski .doc dosyalarını çevirebilir miyim?",
+        "a": "Hayır. Dosyayı önce Word veya uyumlu bir programda .docx olarak kaydedin."
+      }
+    ]
   }
 }

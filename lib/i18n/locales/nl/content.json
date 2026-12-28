@@ -2391,5 +2391,26 @@
         "a": "De eerste 30 pagina's."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Kies een .docx-bestand.",
+      "Controleer het voorbeeld.",
+      "Klik op ‘Opslaan als PDF’ en kies PDF als bestemming in het afdrukvenster."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het document wordt in je browser gelezen en omgezet."
+      },
+      {
+        "q": "Ziet het er precies uit als in Word?",
+        "a": "Meestal vergelijkbaar, maar niet identiek. Ontbrekende lettertypen, ingewikkelde opmaak en herhaalde kopteksten of paginanummers kunnen afwijken. Controleer de PDF voor verzending."
+      },
+      {
+        "q": "Kan ik oude .doc-bestanden omzetten?",
+        "a": "Nee. Sla het bestand eerst op als .docx in Word of een compatibel programma."
+      }
+    ]
   }
 }

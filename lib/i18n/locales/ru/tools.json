@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "Текст с картинки (OCR)",
     "description": "Распознавание текста на картинках и в сканах PDF"
+  },
+  "word-to-pdf": {
+    "name": "Word в PDF",
+    "description": "Преобразуйте документы Word (.docx) в PDF"
   }
 }

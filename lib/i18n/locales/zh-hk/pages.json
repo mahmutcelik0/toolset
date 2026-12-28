@@ -802,5 +802,11 @@
     "intro": "讀取圖片及掃描 PDF 中的文字。免費使用，毋須註冊。",
     "title": "圖片轉文字：免費網上 OCR",
     "description": "在瀏覽器內用 OCR 從相片、螢幕截圖及掃描 PDF 擷取英文或土耳其文的文字。"
+  },
+  "word-to-pdf": {
+    "heading": "Word 轉 PDF",
+    "intro": "直接在瀏覽器中將 Word（.docx）檔案轉換為 PDF。檔案不會上載到任何伺服器。完全免費，毋須註冊。",
+    "title": "Word 轉 PDF 免費網上轉換",
+    "description": "直接在瀏覽器中將 Word（.docx）檔案轉換為 PDF。檔案不會上載到任何伺服器。完全免費，毋須註冊。"
   }
 }

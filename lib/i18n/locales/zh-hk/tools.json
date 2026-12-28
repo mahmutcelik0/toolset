@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "圖片轉文字（OCR）",
     "description": "讀取圖片及掃描 PDF 中的文字"
+  },
+  "word-to-pdf": {
+    "name": "Word 轉 PDF",
+    "description": "將 Word（.docx）文件轉換為 PDF"
   }
 }

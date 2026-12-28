@@ -1896,7 +1896,13 @@
     "resolution": "分辨率",
     "toImages": "转换为图片",
     "imagesReady": "✓ {count} 张图片已就绪",
-    "downloadZip": "全部下载（ZIP）"
+    "downloadZip": "全部下载（ZIP）",
+    "dropWord": "将 Word（.docx）文件拖到此处，或点击选择",
+    "savePdf": "另存为 PDF",
+    "wordToPdfHint": "仅支持 .docx 文件（不支持旧版 .doc 格式）。",
+    "wordPdfReady": "已就绪。点击“另存为 PDF”，然后在打印窗口中将目标打印机选为“另存为 PDF”。",
+    "previewTitle": "文档预览",
+    "invalidWord": "{name} 不是可读取的 .docx 文件"
   },
   "seo": {
     "clear": "清除",

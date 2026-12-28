@@ -802,5 +802,11 @@
     "intro": "Den Text in Bildern und gescannten PDFs auslesen. Kostenlos, ohne Registrierung.",
     "title": "Bild in Text: kostenlose Online-OCR",
     "description": "Englischen oder türkischen Text aus Fotos, Screenshots und gescannten PDFs per OCR im Browser auslesen."
+  },
+  "word-to-pdf": {
+    "heading": "Word zu PDF",
+    "intro": "Wandeln Sie eine Word-Datei (.docx) direkt im Browser in PDF um. Die Datei wird nicht hochgeladen. Kostenlos, ohne Anmeldung.",
+    "title": "Word in PDF umwandeln – kostenlos online",
+    "description": "Wandeln Sie eine Word-Datei (.docx) direkt im Browser in PDF um. Die Datei wird nicht hochgeladen. Kostenlos, ohne Anmeldung."
   }
 }

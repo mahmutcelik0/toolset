@@ -2391,5 +2391,26 @@
         "a": "Las primeras 30."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Elige un archivo .docx.",
+      "Revisa la vista previa.",
+      "Pulsa «Guardar como PDF» y elige «Guardar como PDF» en la ventana de impresión."
+    ],
+    "faq": [
+      {
+        "q": "¿Se sube mi archivo?",
+        "a": "No. El documento se lee y se convierte en tu navegador."
+      },
+      {
+        "q": "¿Se verá exactamente como en Word?",
+        "a": "Suele ser parecido, pero no idéntico. Las fuentes que falten, los diseños complejos y los encabezados o números de página repetidos pueden variar. Revisa el PDF antes de enviarlo."
+      },
+      {
+        "q": "¿Puedo convertir archivos .doc antiguos?",
+        "a": "No. Ábrelo en Word o en un editor compatible y guárdalo antes como .docx."
+      }
+    ]
   }
 }

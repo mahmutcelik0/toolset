@@ -802,5 +802,11 @@
     "intro": "Leggi il testo in immagini e PDF scansionati. Gratis, senza registrazione.",
     "title": "Da immagine a testo: OCR online gratis",
     "description": "Estrai testo in inglese o turco da foto, screenshot e PDF scansionati con l'OCR, nel tuo browser."
+  },
+  "word-to-pdf": {
+    "heading": "Da Word a PDF",
+    "intro": "Trasforma un file Word (.docx) in PDF direttamente nel browser. Il file non viene caricato. Gratis e senza registrazione.",
+    "title": "Convertire Word in PDF online gratis",
+    "description": "Trasforma un file Word (.docx) in PDF direttamente nel browser. Il file non viene caricato. Gratis e senza registrazione."
   }
 }

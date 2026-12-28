@@ -802,5 +802,11 @@
     "intro": "Resim ve taranmış PDF'lerdeki yazıyı okuyun. Ücretsiz, kayıt gerekmez.",
     "title": "Resimden Yazıya Çevirme (OCR)",
     "description": "Fotoğraf, ekran görüntüsü ve taranmış PDF'lerden Türkçe ya da İngilizce metni OCR ile çıkarın."
+  },
+  "word-to-pdf": {
+    "heading": "Word'den PDF'e",
+    "intro": "Word (.docx) dosyanızı tarayıcınızda PDF'e çevirin. Dosyanız hiçbir yere yüklenmez. Ücretsiz, kayıt gerektirmez.",
+    "title": "Word'den PDF'e Çevirme - Ücretsiz",
+    "description": "Word (.docx) dosyanızı tarayıcınızda PDF'e çevirin. Dosyanız hiçbir yere yüklenmez. Ücretsiz, kayıt gerektirmez."
   }
 }
