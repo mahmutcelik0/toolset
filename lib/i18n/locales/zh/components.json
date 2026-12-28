@@ -533,7 +533,8 @@
     "lookbehind": "肯定后行断言",
     "negLookbehind": "否定后行断言",
     "noFlags": "无",
-    "matchIndex": "位置"
+    "matchIndex": "位置",
+    "emailLabel": "电子邮件"
   },
   "text": {
     "added": "处新增",

@@ -533,7 +533,8 @@
     "lookbehind": "Assertion arrière positive",
     "negLookbehind": "Assertion arrière négative",
     "noFlags": "aucun",
-    "matchIndex": "position"
+    "matchIndex": "position",
+    "emailLabel": "E-mail"
   },
   "text": {
     "added": "ajoutés",
@@ -1559,7 +1560,7 @@
     "smtpWithAuthentication": "SMTP avec authentification",
     "socksProtocolProxy": "Proxy de protocole SOCKS",
     "sonarqubeServer": "Serveur SonarQube",
-    "startOfAuthority": "Start of authority",
+    "startOfAuthority": "Début d’autorité (SOA)",
     "subnet": "Sous-réseau",
     "subnetBits": "Bits de sous-réseau",
     "subnetCalculationComplete": "Calcul du sous-réseau terminé",
