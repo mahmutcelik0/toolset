@@ -459,7 +459,7 @@
     "lineEnd": "Einde van regel",
     "lineStart": "Begin van regel",
     "lowerRange": "Van a tot en met z",
-    "matchCountMeta": "{count} matches",
+    "matchCountMeta": "{count} overeenkomsten",
     "matchDetails": "Matchdetails",
     "matchWord": "matches",
     "matchesFound": "{count} matches gevonden",
@@ -533,7 +533,8 @@
     "lookbehind": "Positieve lookbehind",
     "negLookbehind": "Negatieve lookbehind",
     "noFlags": "geen",
-    "matchIndex": "positie"
+    "matchIndex": "positie",
+    "emailLabel": "E-mail"
   },
   "text": {
     "added": "toegevoegd",
@@ -1559,7 +1560,7 @@
     "smtpWithAuthentication": "SMTP met authenticatie",
     "socksProtocolProxy": "SOCKS-protocolproxy",
     "sonarqubeServer": "SonarQube-server",
-    "startOfAuthority": "Start of authority",
+    "startOfAuthority": "Begin van autoriteit (SOA)",
     "subnet": "Subnet",
     "subnetBits": "Subnetbits",
     "subnetCalculationComplete": "Subnetberekening voltooid",

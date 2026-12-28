@@ -71,7 +71,7 @@ export default function RegexGenerator({ t }: { t: Dictionary["components"]["reg
     const generators: GeneratorOption[] = [
         {
             id: "email",
-            label: "Email",
+            label: t.emailLabel,
             description: t.emailDesc,
             generate: () => {
                 return `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}`

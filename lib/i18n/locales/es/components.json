@@ -533,7 +533,8 @@
     "lookbehind": "Lookbehind positivo",
     "negLookbehind": "Lookbehind negativo",
     "noFlags": "ninguno",
-    "matchIndex": "posición"
+    "matchIndex": "posición",
+    "emailLabel": "Correo electrónico"
   },
   "text": {
     "added": "añadidos",

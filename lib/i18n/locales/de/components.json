@@ -533,7 +533,8 @@
     "lookbehind": "Positiver Lookbehind",
     "negLookbehind": "Negativer Lookbehind",
     "noFlags": "keine",
-    "matchIndex": "Position"
+    "matchIndex": "Position",
+    "emailLabel": "E-Mail"
   },
   "text": {
     "added": "hinzugefügt",

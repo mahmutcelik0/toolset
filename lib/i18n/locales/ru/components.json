@@ -222,7 +222,7 @@
     "copy": "Копировать",
     "copyResult": "Копировать результат",
     "decode": "Декодировать",
-    "email": "Email: {value}",
+    "email": "Эл. почта: {value}",
     "encode": "Кодировать",
     "enterJwt": "Введите токен JWT",
     "expDesc": "Время окончания действия токена (Unix timestamp)",
@@ -261,7 +261,7 @@
     "sample": "Пример",
     "signatureDesc": "Подпись для проверки",
     "status": "Статус",
-    "subject": "Subject: {value}",
+    "subject": "Субъект: {value}",
     "threeParts": "3 части",
     "tokenExpired": "Срок действия токена истёк",
     "tokenExpiringSoon": "Токен скоро истечёт",
@@ -533,7 +533,8 @@
     "lookbehind": "Позитивный просмотр назад",
     "negLookbehind": "Негативный просмотр назад",
     "noFlags": "нет",
-    "matchIndex": "позиция"
+    "matchIndex": "позиция",
+    "emailLabel": "Эл. почта"
   },
   "text": {
     "added": "добавлено",

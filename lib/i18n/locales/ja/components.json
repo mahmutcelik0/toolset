@@ -533,7 +533,8 @@
     "lookbehind": "肯定後読み",
     "negLookbehind": "否定後読み",
     "noFlags": "なし",
-    "matchIndex": "位置"
+    "matchIndex": "位置",
+    "emailLabel": "メール"
   },
   "text": {
     "added": "追加",

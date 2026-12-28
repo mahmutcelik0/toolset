@@ -533,7 +533,8 @@
     "lookbehind": "Pozitif geri bakış",
     "negLookbehind": "Negatif geri bakış",
     "noFlags": "yok",
-    "matchIndex": "konum"
+    "matchIndex": "konum",
+    "emailLabel": "E-posta"
   },
   "text": {
     "added": "eklendi",
