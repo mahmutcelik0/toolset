@@ -174,5 +174,9 @@
       "title": "YAML Araçları",
       "description": "YAML dönüştürme ve kontrol araçları. Ücretsiz, tarayıcınızda ve üyeliksiz çalışır."
     }
-  }
+  },
+  "breadcrumb": "Sayfa yolu",
+  "suggestions": "Öneriler",
+  "closeToast": "Bildirimi kapat",
+  "notifications": "Bildirimler"
 }

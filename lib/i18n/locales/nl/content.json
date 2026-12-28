@@ -1,0 +1,2395 @@
+{
+  "base64": {
+    "steps": [
+      "Kies “Coderen” of “Decoderen”.",
+      "Typ of plak je tekst.",
+      "Kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Is Base64 een vorm van versleuteling?",
+        "a": "Nee. Iedereen kan het decoderen, dus gebruik het niet om geheimen te beschermen."
+      },
+      {
+        "q": "Worden niet-Engelse tekens ondersteund?",
+        "a": "Ja. Tekst wordt als UTF-8 verwerkt."
+      },
+      {
+        "q": "Waarom is de uitvoer langer dan de invoer?",
+        "a": "Base64 stelt elke 3 bytes voor met 4 tekens, dus de uitvoer is ongeveer een derde groter."
+      }
+    ]
+  },
+  "bcrypt-generator": {
+    "steps": [
+      "Voer de tekst in die je wilt hashen.",
+      "Kies het aantal rondes.",
+      "Genereer de hash en kopieer die."
+    ],
+    "faq": [
+      {
+        "q": "Wat betekenen rondes?",
+        "a": "De kostenfactor. Elke extra ronde verdubbelt het werk, wat zowel jou als een aanvaller vertraagt."
+      },
+      {
+        "q": "Waarom is de hash elke keer anders?",
+        "a": "BCrypt voegt een willekeurige salt toe, dus dezelfde tekst geeft verschillende hashes die allemaal kloppen bij controle."
+      },
+      {
+        "q": "Is er een maximale lengte?",
+        "a": "BCrypt gebruikt alleen de eerste 72 bytes van de invoer."
+      }
+    ]
+  },
+  "case-converter": {
+    "steps": [
+      "Plak je tekst.",
+      "Kies een schrijfwijze, zoals Title Case, camelCase of snake_case.",
+      "Kopieer de omgezette tekst."
+    ],
+    "faq": [
+      {
+        "q": "Welke stijlen zijn voor code?",
+        "a": "camelCase, PascalCase, snake_case, kebab-case en CONSTANT_CASE zijn gangbare naamgevingsstijlen bij programmeren."
+      },
+      {
+        "q": "Blijven leestekens behouden?",
+        "a": "Bij de stijlen voor code gelden ze als woordscheiding en worden ze verwijderd. Hoofdletters en kleine letters behouden ze."
+      }
+    ]
+  },
+  "character-counter": {
+    "steps": [
+      "Typ of plak je tekst.",
+      "Lees het aantal tekens en de frequenties af.",
+      "Kopieer indien nodig de statistieken."
+    ],
+    "faq": [
+      {
+        "q": "Tellen spaties mee als tekens?",
+        "a": "Beide totalen worden getoond: met en zonder spaties."
+      },
+      {
+        "q": "Wordt mijn tekst opgeslagen?",
+        "a": "Nee. Het tellen gebeurt in je browser."
+      }
+    ]
+  },
+  "cidr-calculator": {
+    "steps": [
+      "Voer een IPv4-adres met prefix in, zoals 192.168.1.0/24.",
+      "Start de berekening.",
+      "Lees het netwerk, het broadcastadres en het hostbereik af."
+    ],
+    "faq": [
+      {
+        "q": "Wat betekent /24?",
+        "a": "De eerste 24 bits geven het netwerk aan, zodat 8 bits overblijven voor hosts, oftewel 256 adressen."
+      },
+      {
+        "q": "Waarom zien /31 en /32 er anders uit?",
+        "a": "Ze hebben geen apart netwerk- en broadcastadres: /31 wordt gebruikt voor point-to-pointverbindingen en /32 voor één host."
+      },
+      {
+        "q": "Wordt IPv6 ondersteund?",
+        "a": "Nee, alleen IPv4."
+      }
+    ]
+  },
+  "cron-expression-parser": {
+    "steps": [
+      "Voer een cron-expressie met vijf velden in.",
+      "Lees de uitleg.",
+      "Bekijk de eerstvolgende uitvoeringen."
+    ],
+    "faq": [
+      {
+        "q": "Wat zijn de vijf velden?",
+        "a": "Minuut, uur, dag van de maand, maand en dag van de week."
+      },
+      {
+        "q": "Wat als zowel dag van de maand als dag van de week is ingevuld?",
+        "a": "Zoals bij standaard cron wordt de taak uitgevoerd als een van beide klopt."
+      },
+      {
+        "q": "In welke tijdzone staan de uitvoertijden?",
+        "a": "In de lokale tijdzone van je browser. Je server kan een andere gebruiken."
+      }
+    ]
+  },
+  "cron-generator": {
+    "steps": [
+      "Begin met een voorinstelling of kies waarden voor elk veld.",
+      "Genereer de expressie.",
+      "Kopieer die naar je crontab of planner."
+    ],
+    "faq": [
+      {
+        "q": "Plant dit ook echt iets in?",
+        "a": "Nee. Het schrijft alleen de expressie; die voeg je zelf toe aan je eigen systeem."
+      },
+      {
+        "q": "Gebruiken alle planners hetzelfde formaat?",
+        "a": "Het klassieke formaat heeft vijf velden. Sommige tools voegen seconden of een jaar toe, dus controleer hun documentatie."
+      }
+    ]
+  },
+  "css-formatter": {
+    "steps": [
+      "Plak je CSS.",
+      "Kies de inspringing.",
+      "Formatteer en kopieer of download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Verandert formatteren hoe de pagina eruitziet?",
+        "a": "Nee. Alleen spaties en regeleinden veranderen."
+      },
+      {
+        "q": "Wordt mijn code geüpload?",
+        "a": "Nee. Het formatteren gebeurt in je browser."
+      }
+    ]
+  },
+  "css-minifier": {
+    "steps": [
+      "Plak je CSS.",
+      "Minificeer het, of gebruik Beautify om gecomprimeerde CSS weer leesbaar te maken.",
+      "Kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wat verwijdert minificeren?",
+        "a": "Commentaar en overbodige spaties en puntkomma's."
+      },
+      {
+        "q": "Waarom CSS minificeren?",
+        "a": "Kleinere bestanden downloaden sneller."
+      }
+    ]
+  },
+  "csv-to-json": {
+    "steps": [
+      "Plak CSV of kies een bestand.",
+      "Stel het scheidingsteken in en of getallen en booleans herkend moeten worden.",
+      "Converteer en kopieer of download de JSON."
+    ],
+    "faq": [
+      {
+        "q": "Wordt de eerste rij als kopregel gebruikt?",
+        "a": "Ja. Elke volgende rij wordt een object met die sleutels."
+      },
+      {
+        "q": "Waarom blijven sommige getallen tekst?",
+        "a": "Waarden met voorloopnullen of te veel cijfers blijven tekst, zodat er geen informatie verloren gaat."
+      },
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. De conversie gebeurt in je browser."
+      }
+    ]
+  },
+  "curl-generator": {
+    "steps": [
+      "Voer de URL in en kies de methode.",
+      "Voeg headers, een body en opties toe.",
+      "Genereer en kopieer het commando."
+    ],
+    "faq": [
+      {
+        "q": "Wordt het verzoek vanaf deze pagina verzonden?",
+        "a": "Nee. De tool bouwt alleen het commando; je voert het uit in je terminal."
+      },
+      {
+        "q": "Wat doet de optie insecure?",
+        "a": "Die voegt -k toe, waarmee certificaatcontroles worden overgeslagen. Gebruik dit alleen om te testen."
+      }
+    ]
+  },
+  "date-difference-calculator": {
+    "steps": [
+      "Kies een begindatum.",
+      "Kies een einddatum.",
+      "Lees het verschil af en kopieer het."
+    ],
+    "faq": [
+      {
+        "q": "Kan ik uren en minuten meenemen?",
+        "a": "Ja, zet de tijdoptie aan."
+      },
+      {
+        "q": "Wordt rekening gehouden met schrikkeljaren?",
+        "a": "Ja. De berekening gebruikt echte kalenderdatums."
+      }
+    ]
+  },
+  "dns-lookup": {
+    "steps": [
+      "Voer een domeinnaam in.",
+      "Kies een recordtype.",
+      "Start de query en lees de records."
+    ],
+    "faq": [
+      {
+        "q": "Wie beantwoordt de query?",
+        "a": "De lookup wordt vanuit je browser naar de openbare DNS-dienst van Google gestuurd, dus het domein dat je invoert wordt daarmee gedeeld."
+      },
+      {
+        "q": "Waarom kunnen de resultaten afwijken van die op mijn computer?",
+        "a": "DNS-antwoorden worden een tijdje in de cache bewaard, dus het kan even duren voor recente wijzigingen overal zichtbaar zijn."
+      }
+    ]
+  },
+  "fake-data": {
+    "steps": [
+      "Selecteer de velden die je nodig hebt.",
+      "Kies het aantal records en JSON of CSV.",
+      "Genereer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Zijn dit echte mensen?",
+        "a": "Nee. De waarden zijn willekeurig gecombineerde voorbeeldgegevens om te testen."
+      },
+      {
+        "q": "Is het veilig voor productiedata?",
+        "a": "Gebruik het voor tests en demo's, niet als echte klantgegevens."
+      }
+    ]
+  },
+  "hmac-generator": {
+    "steps": [
+      "Voer het bericht en de geheime sleutel in.",
+      "Kies het hashalgoritme.",
+      "Kopieer de HMAC."
+    ],
+    "faq": [
+      {
+        "q": "Waar wordt HMAC voor gebruikt?",
+        "a": "Om te controleren dat een bericht niet is gewijzigd en is gemaakt door iemand die de sleutel kent, bijvoorbeeld bij het verifiëren van webhooks."
+      },
+      {
+        "q": "Wordt mijn geheime sleutel ergens naartoe gestuurd?",
+        "a": "Nee. De berekening gebruikt de cryptografische functies van je browser."
+      }
+    ]
+  },
+  "html-decode": {
+    "steps": [
+      "Plak tekst met HTML-entiteiten.",
+      "Decodeer het.",
+      "Kopieer de leesbare tekst."
+    ],
+    "faq": [
+      {
+        "q": "Wat is een HTML-entiteit?",
+        "a": "Een code zoals &amp; of &lt; die staat voor een teken met een speciale betekenis in HTML."
+      },
+      {
+        "q": "Wordt de gedecodeerde HTML uitgevoerd?",
+        "a": "Nee. Die wordt alleen als tekst getoond."
+      }
+    ]
+  },
+  "html-encode": {
+    "steps": [
+      "Plak je tekst of HTML.",
+      "Codeer het.",
+      "Kopieer het resultaat naar je pagina."
+    ],
+    "faq": [
+      {
+        "q": "Wanneer moet ik HTML coderen?",
+        "a": "Als je wilt dat opmaakcode als tekst verschijnt en niet door de browser wordt geïnterpreteerd."
+      },
+      {
+        "q": "Beschermt dit tegen alle injectie-aanvallen?",
+        "a": "Nee. Veilige uitvoer hangt ook af van waar de waarde wordt geplaatst; gebruik de escapefuncties van je framework."
+      }
+    ]
+  },
+  "html-formatter": {
+    "steps": [
+      "Plak je HTML.",
+      "Kies de inspringing.",
+      "Formatteer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Repareert het ongeldige HTML?",
+        "a": "Nee. Het regelt inspringing en regeleinden, maar herstelt geen fouten."
+      },
+      {
+        "q": "Wordt mijn code geüpload?",
+        "a": "Nee. Het formatteren gebeurt in je browser."
+      }
+    ]
+  },
+  "html-minifier": {
+    "steps": [
+      "Plak je HTML.",
+      "Minificeer het.",
+      "Kopieer of download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wat wordt verwijderd?",
+        "a": "Commentaar en overbodige witruimte."
+      },
+      {
+        "q": "Is voorgeformatteerde inhoud veilig?",
+        "a": "Ja. De inhoud van de elementen pre, textarea, script en style blijft zoals hij is."
+      }
+    ]
+  },
+  "http-header-viewer": {
+    "steps": [
+      "Voer een URL in.",
+      "Haal de headers op.",
+      "Lees of kopieer ze."
+    ],
+    "faq": [
+      {
+        "q": "Waarom mislukt een verzoek bij sommige sites?",
+        "a": "Browsers blokkeren cross-origin-verzoeken tenzij de site ze toestaat (CORS). Gebruik daarvoor curl of de ontwikkelaarstools van je browser."
+      },
+      {
+        "q": "Waarom ontbreken sommige headers?",
+        "a": "Bij cross-origin-verzoeken toont de browser alleen de headers die de server toestaat."
+      }
+    ]
+  },
+  "http-status-code-lookup": {
+    "steps": [
+      "Zoek op nummer of naam.",
+      "Filter eventueel op klasse.",
+      "Open een code om te lezen wat die betekent."
+    ],
+    "faq": [
+      {
+        "q": "Wat betekenen de klassen?",
+        "a": "1xx is informatief, 2xx gelukt, 3xx doorverwijzing, 4xx een clientfout en 5xx een serverfout."
+      },
+      {
+        "q": "Wat is het verschil tussen 401 en 403?",
+        "a": "401 betekent dat authenticatie ontbreekt of ongeldig is; 403 betekent dat je geen toestemming hebt, ook al ben je geïdentificeerd."
+      },
+      {
+        "q": "Welke doorverwijzing is permanent?",
+        "a": "301 en 308 zijn permanent; 302 en 307 zijn tijdelijk."
+      }
+    ]
+  },
+  "image-compressor": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Kies WebP of JPEG en stel de kwaliteit in.",
+      "Klik op “Comprimeren”, vergelijk de groottes en download."
+    ],
+    "faq": [
+      {
+        "q": "Welk formaat moet ik kiezen?",
+        "a": "WebP is meestal kleiner en behoudt transparantie. JPEG werkt bijna overal, maar transparante delen worden wit."
+      },
+      {
+        "q": "Waarom is het resultaat groter dan het origineel?",
+        "a": "Sommige afbeeldingen zijn al goed gecomprimeerd. Probeer een lagere kwaliteit of houd het origineel."
+      },
+      {
+        "q": "Wat gebeurt er met de metadata van foto's?",
+        "a": "De afbeelding wordt opnieuw gecodeerd, dus cameragegevens en locatiedata zitten niet in het resultaat."
+      },
+      {
+        "q": "Wordt mijn afbeelding geüpload?",
+        "a": "Nee. Die wordt in je browser verwerkt."
+      }
+    ]
+  },
+  "image-resizer": {
+    "steps": [
+      "Kies een afbeelding.",
+      "Voer de nieuwe breedte of hoogte in. Houd de verhouding aan om uitrekken te voorkomen.",
+      "Klik op “Formaat wijzigen” en download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "In welk formaat is het resultaat?",
+        "a": "JPG-, PNG- en WebP-afbeeldingen behouden hun formaat. Andere formaten worden als PNG opgeslagen."
+      },
+      {
+        "q": "Kan ik een afbeelding groter maken?",
+        "a": "Ja, maar vergroten voegt geen details toe, dus het kan wazig ogen."
+      },
+      {
+        "q": "En bewegende GIF's?",
+        "a": "Er wordt maar één frame verwerkt."
+      }
+    ]
+  },
+  "js-formatter": {
+    "steps": [
+      "Plak je JavaScript.",
+      "Kies de inspringing.",
+      "Formatteer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Kan het geminificeerde code leesbaar maken?",
+        "a": "Het herstelt de inspringing, maar oorspronkelijke variabelenamen en commentaar kunnen niet worden teruggehaald."
+      },
+      {
+        "q": "Wordt mijn code uitgevoerd of geüpload?",
+        "a": "Nee. Die wordt alleen in je browser opnieuw opgemaakt."
+      }
+    ]
+  },
+  "js-minifier": {
+    "steps": [
+      "Plak je JavaScript.",
+      "Minificeer het.",
+      "Kopieer of download het resultaat en test het."
+    ],
+    "faq": [
+      {
+        "q": "Waarom krijg ik een foutmelding?",
+        "a": "De minifier heeft geldige JavaScript nodig. Controleer de syntaxis van je invoer."
+      },
+      {
+        "q": "Worden variabelen hernoemd?",
+        "a": "Lokale namen kunnen worden ingekort. Test de uitvoer altijd voordat je die publiceert."
+      }
+    ]
+  },
+  "json-diff-viewer": {
+    "steps": [
+      "Plak de twee JSON-documenten.",
+      "Vergelijk ze.",
+      "Bekijk de toegevoegde, verwijderde en gewijzigde waarden."
+    ],
+    "faq": [
+      {
+        "q": "Maakt de volgorde van sleutels uit?",
+        "a": "De vergelijking kijkt naar waarden per sleutel, dus een andere volgorde geldt niet als wijziging."
+      },
+      {
+        "q": "Hoe worden arrays vergeleken?",
+        "a": "Op positie, dus een ingevoegd item kan als meerdere wijzigingen verschijnen."
+      }
+    ]
+  },
+  "json-escape": {
+    "steps": [
+      "Kies escapen of unescapen.",
+      "Plak je tekst.",
+      "Kopieer of download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wanneer moet ik JSON escapen?",
+        "a": "Als je een JSON-document of tekst met aanhalingstekens en regeleinden in een JSON-string wilt zetten."
+      },
+      {
+        "q": "Wat doet unescapen?",
+        "a": "Het zet een geëscapete string terug om naar tekst en formatteert die als het JSON is."
+      }
+    ]
+  },
+  "json-formatter": {
+    "steps": [
+      "Plak je JSON in het invoervak.",
+      "Kies inspringing met 2 spaties, 4 spaties of tabs.",
+      "Kopieer het geformatteerde resultaat, of minificeer het of sorteer de sleutels."
+    ],
+    "faq": [
+      {
+        "q": "Waarom wordt mijn JSON als ongeldig gemeld?",
+        "a": "Veelvoorkomende oorzaken zijn afsluitende komma's, enkele aanhalingstekens, sleutels zonder aanhalingstekens en commentaar. JSON staat dat allemaal niet toe."
+      },
+      {
+        "q": "Worden mijn gegevens naar een server gestuurd?",
+        "a": "Nee. Het formatteren gebeurt in je browser."
+      },
+      {
+        "q": "Verandert het sorteren van sleutels de gegevens?",
+        "a": "Alleen de volgorde van de sleutels verandert. Waarden en de volgorde in arrays blijven gelijk."
+      }
+    ]
+  },
+  "json-minifier": {
+    "steps": [
+      "Plak je JSON.",
+      "Minificeer het.",
+      "Kopieer of download het compacte resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Verandert minificeren de gegevens?",
+        "a": "Nee. Alleen spaties en regeleinden buiten strings worden verwijderd."
+      },
+      {
+        "q": "Kan ik het weer formatteren?",
+        "a": "Ja, gebruik de knop Formatteren."
+      }
+    ]
+  },
+  "json-schema-validator": {
+    "steps": [
+      "Plak een JSON Schema.",
+      "Plak de JSON die je wilt controleren.",
+      "Valideer en lees de fouten."
+    ],
+    "faq": [
+      {
+        "q": "Wat is een JSON Schema?",
+        "a": "Een beschrijving van de structuur die JSON-gegevens moeten hebben: typen, verplichte velden en limieten."
+      },
+      {
+        "q": "Worden formaten zoals e-mail gecontroleerd?",
+        "a": "Ja, gangbare formaten worden gevalideerd."
+      },
+      {
+        "q": "Worden mijn gegevens geüpload?",
+        "a": "Nee. De validatie gebeurt in je browser."
+      }
+    ]
+  },
+  "json-to-csv": {
+    "steps": [
+      "Plak JSON of kies een bestand.",
+      "Kies een scheidingsteken.",
+      "Converteer en kopieer of download de CSV."
+    ],
+    "faq": [
+      {
+        "q": "Welke invoer wordt verwacht?",
+        "a": "Een array van objecten, of één object."
+      },
+      {
+        "q": "Wat gebeurt er met geneste objecten?",
+        "a": "Die worden kolommen zoals address.city. Arrays worden als JSON-tekst weggeschreven."
+      }
+    ]
+  },
+  "json-to-xml": {
+    "steps": [
+      "Plak je JSON.",
+      "Stel de naam van het hoofdelement en de uitvoerstijl in.",
+      "Converteer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Waarom is een hoofdelement nodig?",
+        "a": "Een XML-document heeft precies één element op het hoogste niveau."
+      },
+      {
+        "q": "Kan elke sleutel een XML-tag worden?",
+        "a": "XML-namen mogen geen spaties bevatten en niet met een cijfer beginnen, dus hernoem zulke sleutels eerst."
+      }
+    ]
+  },
+  "json-to-yaml": {
+    "steps": [
+      "Plak je JSON.",
+      "Kies de inspringing en regelbreedte.",
+      "Converteer en kopieer of download de YAML."
+    ],
+    "faq": [
+      {
+        "q": "Gaan er gegevens verloren?",
+        "a": "Nee. Elke JSON-waarde kan in YAML worden geschreven."
+      },
+      {
+        "q": "Blijft de volgorde van sleutels behouden?",
+        "a": "Ja."
+      }
+    ]
+  },
+  "json-validator": {
+    "steps": [
+      "Plak je JSON.",
+      "Valideer het.",
+      "Los het gemelde probleem op en formatteer of minificeer daarna als je wilt."
+    ],
+    "faq": [
+      {
+        "q": "Wat zijn veelvoorkomende JSON-fouten?",
+        "a": "Afsluitende komma's, enkele aanhalingstekens, sleutels zonder aanhalingstekens en commentaar."
+      },
+      {
+        "q": "Is dit hetzelfde als schemavalidatie?",
+        "a": "Nee. Dit controleert de syntaxis; gebruik de schemavalidator om de structuur te controleren."
+      }
+    ]
+  },
+  "jwt-decoder": {
+    "steps": [
+      "Plak een token.",
+      "Decodeer het.",
+      "Lees de header, payload en vervaldatum."
+    ],
+    "faq": [
+      {
+        "q": "Wordt de handtekening geverifieerd?",
+        "a": "Nee. De tool leest het token alleen, dus beschouw de inhoud niet als betrouwbaar."
+      },
+      {
+        "q": "Kan iedereen een JWT lezen?",
+        "a": "Ja. De payload is gecodeerd, niet versleuteld."
+      },
+      {
+        "q": "Wordt mijn token ergens naartoe gestuurd?",
+        "a": "Nee. Het wordt in je browser gedecodeerd."
+      }
+    ]
+  },
+  "jwt-encoder": {
+    "steps": [
+      "Bewerk de header en payload.",
+      "Voer een geheim in en kies HS256, HS384 of HS512.",
+      "Maak het token en kopieer het."
+    ],
+    "faq": [
+      {
+        "q": "Welke algoritmen worden ondersteund?",
+        "a": "De HMAC-familie: HS256, HS384 en HS512."
+      },
+      {
+        "q": "Moet ik echte geheimen gebruiken?",
+        "a": "Het ondertekenen gebeurt in je browser, maar in online tools kun je het beste testsleutels gebruiken."
+      }
+    ]
+  },
+  "jwt-expiry-checker": {
+    "steps": [
+      "Plak een token.",
+      "Controleer het.",
+      "Zie of het nog geldig is en hoeveel tijd er over is."
+    ],
+    "faq": [
+      {
+        "q": "Welke claim wordt gebruikt?",
+        "a": "De claim exp, een Unix-tijd in seconden."
+      },
+      {
+        "q": "Betekent een geldige vervaldatum dat het token geldig is?",
+        "a": "Nee. De handtekening en andere claims worden niet geverifieerd."
+      }
+    ]
+  },
+  "lorem-ipsum": {
+    "steps": [
+      "Kies alinea's, zinnen of woorden.",
+      "Stel het aantal in.",
+      "Genereer en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Wat is Lorem ipsum?",
+        "a": "Opvultekst op basis van door elkaar gehaald Latijn, gebruikt om lay-outs te bekijken."
+      },
+      {
+        "q": "Kan ik met de klassieke zin beginnen?",
+        "a": "Ja, zet de beginoptie aan."
+      }
+    ]
+  },
+  "md5-generator": {
+    "steps": [
+      "Voer je tekst in.",
+      "Genereer de hash.",
+      "Kopieer die."
+    ],
+    "faq": [
+      {
+        "q": "Is MD5 veilig?",
+        "a": "Nee. Botsingen zijn praktisch haalbaar, dus gebruik het alleen voor checksums of oudere systemen."
+      },
+      {
+        "q": "Kan een MD5-hash worden teruggedraaid?",
+        "a": "Niet direct, maar veelvoorkomende waarden kun je opzoeken, dus sla wachtwoorden nooit zo op."
+      }
+    ]
+  },
+  "meta-tag-generator": {
+    "steps": [
+      "Vul de titel, beschrijving en adressen in.",
+      "Controleer de aanbevolen lengtes.",
+      "Kopieer de tags naar de head van je pagina."
+    ],
+    "faq": [
+      {
+        "q": "Hoe lang moeten de titel en beschrijving zijn?",
+        "a": "Ongeveer 60 en 160 tekens; langere tekst kan in zoekresultaten worden afgekapt."
+      },
+      {
+        "q": "Wat zijn Open Graph-tags?",
+        "a": "Ze bepalen de titel, beschrijving en afbeelding die verschijnen als een link wordt gedeeld."
+      }
+    ]
+  },
+  "nano-id-generator": {
+    "steps": [
+      "Kies het aantal, de lengte en het alfabet.",
+      "Genereer.",
+      "Kopieer of download de ID's."
+    ],
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen Nano ID en UUID?",
+        "a": "Het is korter en URL-vriendelijk, en je kunt de lengte en het alfabet instellen."
+      },
+      {
+        "q": "Kan ik een eigen alfabet gebruiken?",
+        "a": "Ja. Een kleiner alfabet vraagt een langere ID voor dezelfde uniciteit."
+      }
+    ]
+  },
+  "password-generator": {
+    "steps": [
+      "Stel de lengte in en kies de soorten tekens.",
+      "Klik op “Genereren”.",
+      "Kopieer het wachtwoord naar je wachtwoordmanager."
+    ],
+    "faq": [
+      {
+        "q": "Wordt het gegenereerde wachtwoord opgeslagen of ergens naartoe gestuurd?",
+        "a": "Nee. Het wordt in je browser gemaakt en niet bewaard."
+      },
+      {
+        "q": "Hoe lang moet een wachtwoord zijn?",
+        "a": "Langer is sterker. 16 tekens of meer is een goede keuze voor de meeste accounts."
+      },
+      {
+        "q": "Wat doet “gelijkende tekens uitsluiten”?",
+        "a": "Het laat tekens weg die makkelijk te verwarren zijn, zoals l, 1, O en 0."
+      }
+    ]
+  },
+  "pdf-compressor": {
+    "steps": [
+      "Kies een PDF-bestand.",
+      "Kies een methode en een beeldkwaliteit.",
+      "Klik op “Comprimeren”, controleer de nieuwe grootte en download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen de twee methoden?",
+        "a": "“Tekst selecteerbaar houden” comprimeert alleen de JPEG-afbeeldingen in het bestand opnieuw. “Pagina's omzetten naar afbeeldingen” kan meer verkleinen, maar dan kun je geen tekst meer selecteren of doorzoeken en gaan links verloren."
+      },
+      {
+        "q": "Waarom is mijn bestand niet kleiner geworden?",
+        "a": "Bij PDF's die vooral uit tekst bestaan of al gecomprimeerd zijn valt weinig te winnen. Dan wordt er geen bestand aangeboden om te downloaden."
+      },
+      {
+        "q": "Wordt mijn document geüpload?",
+        "a": "Nee. Het comprimeren gebeurt in je browser."
+      }
+    ]
+  },
+  "pdf-editor": {
+    "steps": [
+      "Open een PDF-bestand.",
+      "Voeg tekst, een handtekening of een afbeelding toe en sleep die op zijn plek. Gebruik + en − om het formaat aan te passen.",
+      "Draai of verwijder indien nodig pagina's en download de nieuwe PDF."
+    ],
+    "faq": [
+      {
+        "q": "Kan ik de bestaande tekst van een PDF wijzigen?",
+        "a": "Nee. Deze editor voegt nieuwe inhoud toe bovenop de pagina's; wat er al staat wordt niet herschreven."
+      },
+      {
+        "q": "Hoe voeg ik mijn handtekening toe?",
+        "a": "Open “Handtekening” en teken die, of upload er een foto van. De papierachtergrond kan automatisch worden verwijderd."
+      },
+      {
+        "q": "Is dit een wettelijk gecertificeerde elektronische handtekening?",
+        "a": "Nee. Het plaatst een afbeelding van je handtekening op de pagina. Het is geen digitale handtekening op basis van een certificaat."
+      },
+      {
+        "q": "Kan de toegevoegde tekst later worden geselecteerd?",
+        "a": "Nee. Toegevoegde tekst wordt als afbeelding opgeslagen, zodat elke taal en elk teken eruitziet zoals je het ziet."
+      }
+    ]
+  },
+  "pdf-merger": {
+    "steps": [
+      "Kies twee of meer PDF-bestanden, of sleep ze in het vak.",
+      "Zet de paginavoorbeelden in volgorde door ze te slepen of met de pijlknoppen. Gebruik × om een pagina weg te laten.",
+      "Klik op “Samenvoegen en downloaden” om het gecombineerde bestand op te slaan."
+    ],
+    "faq": [
+      {
+        "q": "Worden mijn bestanden naar een server geüpload?",
+        "a": "Nee. De PDF's worden in je browser gelezen en samengevoegd, dus ze blijven op je apparaat."
+      },
+      {
+        "q": "Kan ik pagina's uit verschillende bestanden mengen?",
+        "a": "Ja. Pagina's kunnen in elke volgorde staan, ongeacht uit welk bestand ze komen."
+      },
+      {
+        "q": "Is er iets dat niet wordt overgenomen?",
+        "a": "Bladwijzers worden niet naar het nieuwe bestand gekopieerd. Met een wachtwoord beveiligde PDF's kunnen niet worden toegevoegd."
+      },
+      {
+        "q": "Is er een maximale grootte?",
+        "a": "Er is geen vaste limiet, maar bij zeer grote bestanden hangt het af van het geheugen van je apparaat."
+      }
+    ]
+  },
+  "pdf-splitter": {
+    "steps": [
+      "Kies een PDF-bestand.",
+      "Typ de pagina's die je wilt, bijvoorbeeld 1-3, 5 of 8- voor pagina 8 tot het einde.",
+      "Klik op “Uithalen en downloaden” om een nieuwe PDF met alleen die pagina's te krijgen."
+    ],
+    "faq": [
+      {
+        "q": "Kan ik de volgorde wijzigen bij het uithalen?",
+        "a": "Ja. Pagina's verschijnen in de volgorde waarin je ze typt, dus 3, 1 zet pagina 3 vooraan."
+      },
+      {
+        "q": "Wordt mijn originele bestand gewijzigd?",
+        "a": "Nee. Er wordt een nieuw bestand gemaakt en het origineel blijft zoals het is."
+      },
+      {
+        "q": "Kan ik een met wachtwoord beveiligde PDF splitsen?",
+        "a": "Nee. Verwijder eerst het wachtwoord met de toepassing waarmee het bestand is gemaakt."
+      }
+    ]
+  },
+  "pdf-to-word": {
+    "steps": [
+      "Kies een PDF-bestand.",
+      "Klik op “Naar Word converteren”.",
+      "Download het .docx-bestand en bewerk het in Word of een compatibele editor."
+    ],
+    "faq": [
+      {
+        "q": "Ziet de opmaak er hetzelfde uit?",
+        "a": "Nee. Alleen de tekst wordt overgezet, gegroepeerd in alinea's. Kolommen, tabellen, afbeeldingen en lettertypen blijven niet behouden."
+      },
+      {
+        "q": "Waarom wordt er geen tekst gevonden?",
+        "a": "Gescande documenten zijn afbeeldingen van pagina's. Om die te lezen is OCR nodig, en dat doet deze tool niet."
+      },
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. De conversie gebeurt in je browser."
+      }
+    ]
+  },
+  "port-number-reference": {
+    "steps": [
+      "Zoek op poortnummer of dienst.",
+      "Filter op bereik of protocol.",
+      "Lees de beschrijving."
+    ],
+    "faq": [
+      {
+        "q": "Wat zijn well-known poorten?",
+        "a": "Poorten 0 tot en met 1023, toegewezen aan veelgebruikte diensten zoals HTTP en SSH."
+      },
+      {
+        "q": "Worden mijn poorten hiermee gescand?",
+        "a": "Nee. Het is alleen een naslaglijst."
+      }
+    ]
+  },
+  "qr-generator": {
+    "steps": [
+      "Kies wat de code moet bevatten: link, tekst, wifi, e-mail, telefoon, sms of contactkaart.",
+      "Vul de velden in en klik op “Genereren”.",
+      "Download de code als PNG, SVG of PDF."
+    ],
+    "faq": [
+      {
+        "q": "Verlopen deze QR-codes?",
+        "a": "Nee. De inhoud zit in de code zelf, dus er is geen doorverwijsdienst die kan uitvallen."
+      },
+      {
+        "q": "Wat betekent foutcorrectie?",
+        "a": "Hogere niveaus houden een code leesbaar als een deel beschadigd of bedekt is, maar maken het patroon dichter."
+      },
+      {
+        "q": "Is het veilig om een wifi-QR-code te delen?",
+        "a": "Iedereen die hem scant kan het netwerkwachtwoord lezen, dus deel hem alleen met mensen die je op je netwerk wilt."
+      },
+      {
+        "q": "Welk formaat is het beste om te printen?",
+        "a": "SVG en PDF zijn vectorformaten en blijven scherp op elk formaat."
+      }
+    ]
+  },
+  "qr-reader": {
+    "steps": [
+      "Kies een afbeelding, sleep die erin of plak een screenshot.",
+      "De code wordt automatisch gelezen.",
+      "Kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Kan ik met mijn camera scannen?",
+        "a": "Nee. Deze tool leest afbeeldingsbestanden; met de camera van je telefoon kun je gedrukte codes scannen."
+      },
+      {
+        "q": "Wordt de afbeelding geüpload?",
+        "a": "Nee. Die wordt in je browser gelezen."
+      },
+      {
+        "q": "Is het veilig om de link te openen?",
+        "a": "Controleer eerst het adres; een QR-code kan overal naartoe verwijzen."
+      }
+    ]
+  },
+  "random-string": {
+    "steps": [
+      "Stel de lengte in en hoeveel strings je nodig hebt.",
+      "Kies soorten tekens of voer je eigen tekens in.",
+      "Genereer en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Zijn de strings willekeurig genoeg voor tokens?",
+        "a": "Ze gebruiken de cryptografische willekeurgenerator van je browser."
+      },
+      {
+        "q": "Kan ik alleen bepaalde tekens gebruiken?",
+        "a": "Ja, typ ze in het veld voor eigen tekens."
+      }
+    ]
+  },
+  "regex-cheat-sheet": {
+    "steps": [
+      "Zoek op een symbool of begrip.",
+      "Filter op categorie.",
+      "Gebruik de voorbeelden in je eigen patronen."
+    ],
+    "faq": [
+      {
+        "q": "Welke regexvariant wordt beschreven?",
+        "a": "Reguliere expressies van JavaScript."
+      },
+      {
+        "q": "Waar kan ik een patroon uitproberen?",
+        "a": "Gebruik de Regex-tester op deze site."
+      }
+    ]
+  },
+  "regex-generator": {
+    "steps": [
+      "Kies een veelgebruikt type patroon.",
+      "Pas de opties en vlaggen aan.",
+      "Genereer, test het op je tekst en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Kan één patroon e-mailadressen of URL's volledig valideren?",
+        "a": "Geen patroon dekt elk geldig geval. Zie dit als praktische uitgangspunten en test ze."
+      },
+      {
+        "q": "Welke syntaxis wordt gemaakt?",
+        "a": "Reguliere expressies van JavaScript."
+      }
+    ]
+  },
+  "regex-replace-tester": {
+    "steps": [
+      "Voer het patroon en de vlaggen in.",
+      "Voer de vervanging en je tekst in.",
+      "Vervang en kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Hoe hergebruik ik gevangen groepen?",
+        "a": "Schrijf $1, $2 enzovoort in de vervanging."
+      },
+      {
+        "q": "Waarom wordt alleen de eerste match vervangen?",
+        "a": "Zet de globale vlag aan."
+      }
+    ]
+  },
+  "regex-tester": {
+    "steps": [
+      "Voer een patroon in.",
+      "Zet de vlaggen die je nodig hebt aan of uit.",
+      "Typ of plak de testtekst om de matches gemarkeerd te zien."
+    ],
+    "faq": [
+      {
+        "q": "Welke regexvariant wordt gebruikt?",
+        "a": "Reguliere expressies van JavaScript, zoals je browser ze uitvoert. Sommige syntaxis uit andere talen werkt anders."
+      },
+      {
+        "q": "Wat betekenen de vlaggen?",
+        "a": "g vindt alle matches, i negeert hoofdletters, m laat ^ en $ per regel werken en s laat de punt ook regeleinden matchen."
+      },
+      {
+        "q": "Wordt mijn tekst ergens naartoe gestuurd?",
+        "a": "Nee. Het matchen gebeurt in je browser."
+      }
+    ]
+  },
+  "remove-duplicate-lines": {
+    "steps": [
+      "Plak je lijst.",
+      "Kies de opties voor hoofdletters, trimmen en sorteren.",
+      "Verwijder duplicaten en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Welk exemplaar blijft behouden?",
+        "a": "Het eerste voorkomen."
+      },
+      {
+        "q": "Waarom worden vergelijkbare regels niet verwijderd?",
+        "a": "Verschillen in hoofdletters of spaties tellen mee, tenzij je de vergelijkingsopties aanzet."
+      }
+    ]
+  },
+  "rest-request-builder": {
+    "steps": [
+      "Kies de methode en voer de URL in.",
+      "Voeg parameters, headers en een body toe.",
+      "Verzend en lees de response."
+    ],
+    "faq": [
+      {
+        "q": "Waarom mislukt mijn verzoek met een netwerkfout?",
+        "a": "De API moet browserverzoeken toestaan (CORS). Gebruik anders curl of een desktopclient."
+      },
+      {
+        "q": "Vanwaar wordt het verzoek verzonden?",
+        "a": "Rechtstreeks vanuit je browser naar het adres dat je invoert."
+      }
+    ]
+  },
+  "reverse-text": {
+    "steps": [
+      "Plak je tekst.",
+      "Kies wat je wilt omkeren.",
+      "Kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wat zijn de opties?",
+        "a": "Je kunt de hele tekst omkeren, of per woord, regel of teken werken."
+      },
+      {
+        "q": "Blijven emoji heel?",
+        "a": "Ja. Samengestelde tekens blijven bij elkaar."
+      }
+    ]
+  },
+  "sha1-generator": {
+    "steps": [
+      "Voer je tekst in.",
+      "Genereer de hash.",
+      "Kopieer die."
+    ],
+    "faq": [
+      {
+        "q": "Is SHA-1 nog veilig?",
+        "a": "Niet voor beveiliging. Gebruik SHA-256 of sterker; SHA-1 komt nog voor in oudere systemen, zoals oude checksums."
+      },
+      {
+        "q": "Wordt mijn tekst geüpload?",
+        "a": "Nee. Het hashen gebeurt in je browser."
+      }
+    ]
+  },
+  "sha256-generator": {
+    "steps": [
+      "Voer je tekst in.",
+      "Genereer de hash.",
+      "Kopieer die."
+    ],
+    "faq": [
+      {
+        "q": "Waar wordt SHA-256 voor gebruikt?",
+        "a": "Bestandsintegriteit, digitale handtekeningen en veel beveiligingsprotocollen."
+      },
+      {
+        "q": "Moet ik er wachtwoorden mee hashen?",
+        "a": "Niet op zichzelf. Gebruik een trage wachtwoordhash zoals BCrypt."
+      },
+      {
+        "q": "Kan een hash worden ontsleuteld?",
+        "a": "Nee. Hashen werkt maar in één richting."
+      }
+    ]
+  },
+  "sha512-generator": {
+    "steps": [
+      "Voer je tekst in.",
+      "Genereer de hash.",
+      "Kopieer die."
+    ],
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen SHA-512 en SHA-256?",
+        "a": "Het geeft een digest van 512 bits, twee keer zo lang, en kan sneller zijn op 64-bits processors."
+      },
+      {
+        "q": "Geeft dezelfde invoer altijd dezelfde hash?",
+        "a": "Ja. Elke wijziging, al is het één teken, geeft een totaal ander resultaat."
+      }
+    ]
+  },
+  "sitemap-generator": {
+    "steps": [
+      "Plak je URL's, één per regel.",
+      "Voeg desgewenst de datum toe.",
+      "Genereer en kopieer of download sitemap.xml."
+    ],
+    "faq": [
+      {
+        "q": "Crawlt het mijn website?",
+        "a": "Nee. Het bouwt het bestand uit de adressen die je opgeeft."
+      },
+      {
+        "q": "Wat gebeurt er met ongeldige of herhaalde regels?",
+        "a": "Duplicaten worden samengevoegd en ongeldige adressen worden apart vermeld."
+      },
+      {
+        "q": "Waar zet ik het bestand neer?",
+        "a": "Meestal in de hoofdmap van je site; dien het daarna in bij Google Search Console."
+      }
+    ]
+  },
+  "sort-lines": {
+    "steps": [
+      "Plak je regels.",
+      "Kies volgorde op alfabet, lengte, getal of willekeurig.",
+      "Sorteer en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Kan ik ook duplicaten verwijderen?",
+        "a": "Ja, gebruik de optie voor duplicaten."
+      },
+      {
+        "q": "Wat is er anders aan numeriek sorteren?",
+        "a": "Het vergelijkt getallen op waarde, dus 2 komt vóór 10."
+      }
+    ]
+  },
+  "sql-formatter": {
+    "steps": [
+      "Plak je query.",
+      "Kies het dialect, de schrijfwijze van trefwoorden en de inspringing.",
+      "Formatteer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn query uitgevoerd?",
+        "a": "Nee. Alleen de tekst wordt opnieuw opgemaakt."
+      },
+      {
+        "q": "Waarom een dialect kiezen?",
+        "a": "Elke database heeft een eigen syntaxis, en met het juiste dialect is het resultaat beter."
+      }
+    ]
+  },
+  "sql-minifier": {
+    "steps": [
+      "Plak je SQL.",
+      "Minificeer het.",
+      "Kopieer of download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wat wordt verwijderd?",
+        "a": "Commentaar en overbodige witruimte."
+      },
+      {
+        "q": "Worden strings gewijzigd?",
+        "a": "Nee. Tekst tussen aanhalingstekens blijft zoals die is."
+      }
+    ]
+  },
+  "subnet-calculator": {
+    "steps": [
+      "Voer een IPv4-adres in.",
+      "Kies de modus prefix, netmask of hosts en voer de waarde in.",
+      "Bereken en lees de subnetgegevens."
+    ],
+    "faq": [
+      {
+        "q": "Wat is een netmask?",
+        "a": "Een waarde zoals 255.255.255.0 die het netwerkdeel van een adres scheidt van het hostdeel."
+      },
+      {
+        "q": "Hoeveel hosts passen in een /24?",
+        "a": "254 bruikbare adressen."
+      }
+    ]
+  },
+  "text-diff": {
+    "steps": [
+      "Plak de twee teksten.",
+      "Vergelijk per regel, woord of teken.",
+      "Bekijk de verschillen en kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Welke modus moet ik gebruiken?",
+        "a": "Regels voor code en lijsten, woorden voor lopende tekst, tekens voor kleine aanpassingen."
+      },
+      {
+        "q": "Is er een maximale grootte?",
+        "a": "Zeer grote teksten met veel verschillen kunnen niet worden vergeleken."
+      }
+    ]
+  },
+  "timestamp-generator": {
+    "steps": [
+      "Kies een tijdzone.",
+      "Genereer, of gebruik de livemodus.",
+      "Kopieer het formaat dat je nodig hebt."
+    ],
+    "faq": [
+      {
+        "q": "Welke formaten zijn beschikbaar?",
+        "a": "Unix-seconden, milliseconden, ISO 8601, UTC, lokale tijd, RFC 3339 en RFC 2822."
+      },
+      {
+        "q": "Houden de verschillen rekening met zomertijd?",
+        "a": "Nee. De lijst gebruikt vaste UTC-verschillen."
+      }
+    ]
+  },
+  "timezone-converter": {
+    "steps": [
+      "Kies een datum en tijd, of laat leeg voor nu.",
+      "Kies de bron- en doeltijdzone.",
+      "Lees het resultaat en kopieer het."
+    ],
+    "faq": [
+      {
+        "q": "Wordt rekening gehouden met zomertijd?",
+        "a": "Ja, volgens de gekozen datum."
+      },
+      {
+        "q": "Waarom veranderen de verschillen met de datum?",
+        "a": "Veel regio's verzetten de klok in de loop van het jaar."
+      }
+    ]
+  },
+  "unicode-decode": {
+    "steps": [
+      "Plak geëscapete tekst zoals \\u0041.",
+      "Decodeer het.",
+      "Kopieer de leesbare tekst."
+    ],
+    "faq": [
+      {
+        "q": "Welke notaties worden herkend?",
+        "a": "\\uXXXX, U+XXXX en numerieke HTML-verwijzingen."
+      },
+      {
+        "q": "Worden emoji ondersteund?",
+        "a": "Ja."
+      }
+    ]
+  },
+  "unicode-encode": {
+    "steps": [
+      "Plak je tekst.",
+      "Kies een notatie en codeer.",
+      "Kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wanneer is dit handig?",
+        "a": "Als een systeem alleen gewone ASCII accepteert, of om de codepunten achter tekens te zien."
+      },
+      {
+        "q": "Welke notatie moet ik kiezen?",
+        "a": "\\uXXXX voor JavaScript en JSON, U+XXXX voor documentatie, numerieke verwijzingen voor HTML."
+      }
+    ]
+  },
+  "unix-timestamp-converter": {
+    "steps": [
+      "Kies de richting.",
+      "Voer een timestamp of datum in.",
+      "Kopieer de omgerekende waarde."
+    ],
+    "faq": [
+      {
+        "q": "Wat is een Unix-timestamp?",
+        "a": "Het aantal seconden sinds 1 januari 1970 UTC."
+      },
+      {
+        "q": "Kan ik milliseconden invoeren?",
+        "a": "De converter verwacht seconden. Deel een waarde in milliseconden eerst door 1000."
+      }
+    ]
+  },
+  "url-decode": {
+    "steps": [
+      "Plak een gecodeerde URL of tekst.",
+      "Kies onderdeel of volledige URL.",
+      "Decodeer en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Wat betekent %20?",
+        "a": "Het is een gecodeerde spatie."
+      },
+      {
+        "q": "Waarom krijg ik een foutmelding?",
+        "a": "Een % die niet door twee hexadecimale cijfers wordt gevolgd, is geen geldige codering."
+      }
+    ]
+  },
+  "url-encode": {
+    "steps": [
+      "Plak een URL of tekst.",
+      "Kies onderdeel of volledige URL.",
+      "Codeer en kopieer."
+    ],
+    "faq": [
+      {
+        "q": "Welke modus moet ik gebruiken?",
+        "a": "Onderdeel voor één waarde, zoals een queryparameter; volledige URL om tekens als : / ? en & te behouden."
+      },
+      {
+        "q": "Waarom URL's coderen?",
+        "a": "Spaties en veel symbolen zijn niet zomaar toegestaan in adressen."
+      }
+    ]
+  },
+  "user-agent-parser": {
+    "steps": [
+      "Plak een user-agent-string of gebruik je huidige browser.",
+      "Ontleed die.",
+      "Lees de browser, het systeem en het apparaat af."
+    ],
+    "faq": [
+      {
+        "q": "Is het resultaat altijd juist?",
+        "a": "Niet per se. Browsers kunnen vereenvoudigde of aangepaste user-agent-strings versturen."
+      },
+      {
+        "q": "Wordt mijn user-agent opgeslagen?",
+        "a": "Nee. Die wordt in je browser gelezen."
+      }
+    ]
+  },
+  "uuid-generator": {
+    "steps": [
+      "Kies hoeveel UUID's je nodig hebt en de lettergrootte.",
+      "Klik op de knop om te genereren.",
+      "Kopieer één waarde of de hele lijst."
+    ],
+    "faq": [
+      {
+        "q": "Welke UUID-versie wordt gemaakt?",
+        "a": "Versie 4, die willekeurig is."
+      },
+      {
+        "q": "Kunnen twee UUID's hetzelfde zijn?",
+        "a": "Theoretisch wel, maar zo onwaarschijnlijk dat je het in de praktijk kunt negeren."
+      },
+      {
+        "q": "Worden ze veilig gegenereerd?",
+        "a": "Ja. Ze komen uit de cryptografische willekeurgenerator van de browser."
+      }
+    ]
+  },
+  "webp-converter": {
+    "steps": [
+      "Kies een PNG-, JPG- of andere afbeelding.",
+      "Stel de kwaliteit in.",
+      "Klik op “Naar WebP converteren” en download het bestand."
+    ],
+    "faq": [
+      {
+        "q": "Waarom WebP gebruiken?",
+        "a": "Het is meestal kleiner dan JPG of PNG bij vergelijkbare kwaliteit, waardoor webpagina's sneller laden."
+      },
+      {
+        "q": "Blijft transparantie behouden?",
+        "a": "Ja, WebP ondersteunt transparante delen."
+      },
+      {
+        "q": "Waarom zegt mijn browser dat hij dit formaat niet kan opslaan?",
+        "a": "Sommige browsers kunnen geen WebP-bestanden maken. Probeer een recente versie van Chrome, Edge of Firefox."
+      }
+    ]
+  },
+  "word-counter": {
+    "steps": [
+      "Typ of plak je tekst.",
+      "Lees de aantallen die meteen worden bijgewerkt.",
+      "Kopieer de statistieken als je ze nodig hebt."
+    ],
+    "faq": [
+      {
+        "q": "Wat wordt geteld?",
+        "a": "Woorden, tekens met en zonder spaties, zinnen, alinea's en hoe vaak woorden voorkomen."
+      },
+      {
+        "q": "Werkt het met andere talen dan Engels?",
+        "a": "Ja. Woorden worden gesplitst met de taalbewuste segmentatie van de browser."
+      },
+      {
+        "q": "Wordt mijn tekst opgeslagen?",
+        "a": "Nee. Het blijft in je browser."
+      }
+    ]
+  },
+  "xml-to-json": {
+    "steps": [
+      "Plak je XML.",
+      "Kies de inspringing.",
+      "Converteer en kopieer of download."
+    ],
+    "faq": [
+      {
+        "q": "Wat gebeurt er met attributen?",
+        "a": "Die blijven behouden, met een voorvoegsel dat ze onderscheidt van onderliggende elementen."
+      },
+      {
+        "q": "Waarom wordt mijn XML geweigerd?",
+        "a": "Die moet welgevormd zijn: één hoofdelement en correct gesloten tags."
+      }
+    ]
+  },
+  "yaml-to-json": {
+    "steps": [
+      "Plak je YAML.",
+      "Kies de inspringing.",
+      "Converteer en kopieer of download de JSON."
+    ],
+    "faq": [
+      {
+        "q": "Blijft commentaar behouden?",
+        "a": "Nee. JSON kent geen commentaar."
+      },
+      {
+        "q": "Kan ik meerdere documenten tegelijk converteren?",
+        "a": "Nee. Converteer één YAML-document per keer."
+      }
+    ]
+  },
+  "image-converter": {
+    "steps": [
+      "Kies een of meer afbeeldingen, of sleep ze in het vak.",
+      "Kies JPG, PNG of WebP en, als die verschijnt, de kwaliteit.",
+      "Druk op Converteren en download de bestanden een voor een of allemaal als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Worden mijn afbeeldingen geüpload?",
+        "a": "Nee. De conversie gebeurt in je browser en de bestanden blijven op je apparaat."
+      },
+      {
+        "q": "Welke bestanden kan ik converteren?",
+        "a": "Elke afbeelding die je browser kan openen, zoals JPG, PNG, WebP, GIF, BMP of SVG. HEIC-foto's openen alleen in sommige browsers."
+      },
+      {
+        "q": "Wat gebeurt er met transparantie in JPG?",
+        "a": "JPG kent geen transparantie, dus transparante delen worden wit. Kies PNG of WebP om ze te behouden."
+      }
+    ]
+  },
+  "image-to-pdf": {
+    "steps": [
+      "Kies je afbeeldingen, of sleep ze in het vak.",
+      "Zet ze met de pijlen in volgorde en kies een paginaformaat.",
+      "Druk op PDF maken om het bestand te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Worden mijn foto's geüpload?",
+        "a": "Nee. De PDF wordt in je browser gemaakt."
+      },
+      {
+        "q": "Hoeveel pagina's krijgt de PDF?",
+        "a": "Eén pagina per afbeelding, in de volgorde van de lijst."
+      },
+      {
+        "q": "Kan de pagina even groot zijn als de afbeelding?",
+        "a": "Ja. Kies Zelfde formaat als afbeelding voor een pagina zonder marges."
+      }
+    ]
+  },
+  "pdf-to-image": {
+    "steps": [
+      "Kies een PDF, of sleep die in het vak.",
+      "Kies JPG of PNG en een resolutie.",
+      "Druk op Naar afbeeldingen converteren en download losse pagina's of alles als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn PDF geüpload?",
+        "a": "Nee. De pagina's worden in je browser getekend."
+      },
+      {
+        "q": "Welke resolutie moet ik gebruiken?",
+        "a": "144 DPI is goed voor schermen. Gebruik 216 DPI om te printen of bij kleine tekst."
+      },
+      {
+        "q": "Kan het een met wachtwoord beveiligde PDF openen?",
+        "a": "Nee. Verwijder eerst het wachtwoord."
+      }
+    ]
+  },
+  "slugify": {
+    "steps": [
+      "Plak één titel per regel.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wat gebeurt er met letters met accenten?",
+        "a": "Ze worden vereenvoudigd: é wordt e en ş wordt s. Letters uit andere alfabetten blijven behouden."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "text-to-binary": {
+    "steps": [
+      "Kies de richting en voer je tekst of bits in.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Welke codering wordt gebruikt?",
+        "a": "UTF-8, dus één teken kan meer dan één groep van 8 bits innemen."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "nato-alphabet": {
+    "steps": [
+      "Typ het woord of de code.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Waar wordt het voor gebruikt?",
+        "a": "Om namen of codes duidelijk te spellen via telefoon of radio."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "roman-numeral-converter": {
+    "steps": [
+      "Voer een getal of Romeins cijfer in.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Welk bereik wordt ondersteund?",
+        "a": "Van 1 (I) tot en met 3999 (MMMCMXCIX)."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "number-base-converter": {
+    "steps": [
+      "Voer een getal in; gebruik 0x, 0b of 0o voor hex, binair of octaal.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Zijn grote getallen exact?",
+        "a": "Ja. Gehele getallen van elke lengte worden zonder afronding omgezet."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "color-converter": {
+    "steps": [
+      "Voer een kleur in, zoals #3b82f6, rgb(59, 130, 246) of hsl(217, 91%, 60%).",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wordt transparantie ondersteund?",
+        "a": "Nee. Alleen dekkende kleuren worden omgezet."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "url-parser": {
+    "steps": [
+      "Plak het volledige adres, inclusief https://.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wordt de link geopend?",
+        "a": "Nee. De tekst wordt alleen opgesplitst; er wordt geen verzoek gedaan."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "chmod-calculator": {
+    "steps": [
+      "Voer drie cijfers in, zoals 755, of negen letters, zoals rwxr-xr-x.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wat betekent 755?",
+        "a": "De eigenaar kan lezen, schrijven en uitvoeren; groep en anderen kunnen lezen en uitvoeren."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "basic-auth-generator": {
+    "steps": [
+      "Voer de waarde in als user:password.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Is Basic Auth versleuteld?",
+        "a": "Nee. Het is alleen Base64, dus gebruik het via HTTPS."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "text-encryption": {
+    "steps": [
+      "Kies Versleutelen of Ontsleutelen en voer een wachtwoord in.",
+      "Plak je tekst links.",
+      "Kopieer het resultaat en deel het wachtwoord apart."
+    ],
+    "faq": [
+      {
+        "q": "Kan een verloren wachtwoord worden hersteld?",
+        "a": "Nee. Zonder het wachtwoord kan de tekst niet worden ontsleuteld."
+      },
+      {
+        "q": "Kunnen andere tools de uitvoer ontsleutelen?",
+        "a": "Het formaat is specifiek voor deze tool: salt, IV en cijfertekst, gecodeerd als Base64."
+      }
+    ]
+  },
+  "markdown-to-html": {
+    "steps": [
+      "Plak je Markdown links.",
+      "Het resultaat verschijnt rechts terwijl je typt.",
+      "Kopieer het resultaat of download het als bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wordt de HTML opgeschoond?",
+        "a": "Nee. Die wordt als code getoond; controleer niet-vertrouwde tekst voordat je die publiceert."
+      },
+      {
+        "q": "Worden mijn gegevens ergens naartoe gestuurd?",
+        "a": "Nee. Alles wordt in je browser berekend."
+      }
+    ]
+  },
+  "otp-generator": {
+    "steps": [
+      "Plak links het Base32-geheim.",
+      "De 6-cijferige code verschijnt rechts en wordt elke 30 seconden vernieuwd.",
+      "Kopieer de code voordat de tijd om is."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn geheim opgeslagen?",
+        "a": "Nee. Het blijft in deze pagina en wordt vergeten als je die sluit."
+      },
+      {
+        "q": "De code wordt geweigerd, waarom?",
+        "a": "Controleer of de klok van je apparaat goed staat."
+      }
+    ]
+  },
+  "ulid-generator": {
+    "steps": [
+      "Kies hoeveel ULID's je nodig hebt.",
+      "Druk op Genereren.",
+      "Kopieer de lijst of download die."
+    ],
+    "faq": [
+      {
+        "q": "Wat is het verschil tussen ULID en UUID?",
+        "a": "Een ULID begint met een timestamp, dus waarden sorteren op aanmaaktijd."
+      },
+      {
+        "q": "Zijn de waarden willekeurig?",
+        "a": "Ja. Ze gebruiken de cryptografische willekeurgenerator van je browser."
+      }
+    ]
+  },
+  "token-generator": {
+    "steps": [
+      "Kies hoeveel tokens je nodig hebt.",
+      "Druk op Genereren.",
+      "Kopieer de lijst of download die."
+    ],
+    "faq": [
+      {
+        "q": "Hoe lang is een token?",
+        "a": "64 hexadecimale tekens, oftewel 256 bits."
+      },
+      {
+        "q": "Zijn de waarden willekeurig?",
+        "a": "Ja. Ze gebruiken de cryptografische willekeurgenerator van je browser."
+      }
+    ]
+  },
+  "mac-address-generator": {
+    "steps": [
+      "Kies hoeveel adressen je nodig hebt.",
+      "Druk op Genereren.",
+      "Kopieer de lijst of download die."
+    ],
+    "faq": [
+      {
+        "q": "Kunnen deze botsen met echte apparaten?",
+        "a": "Ze zijn gemarkeerd als lokaal beheerd, dus ze gebruiken niet het bereik van een fabrikant."
+      },
+      {
+        "q": "Zijn de waarden willekeurig?",
+        "a": "Ja. Ze gebruiken de cryptografische willekeurgenerator van je browser."
+      }
+    ]
+  },
+  "random-port-generator": {
+    "steps": [
+      "Kies hoeveel poorten je nodig hebt.",
+      "Druk op Genereren.",
+      "Kopieer de lijst of download die."
+    ],
+    "faq": [
+      {
+        "q": "Is de poort gegarandeerd vrij?",
+        "a": "Nee. Controleer of niets op je computer die al gebruikt."
+      },
+      {
+        "q": "Zijn de waarden willekeurig?",
+        "a": "Ja. Ze gebruiken de cryptografische willekeurgenerator van je browser."
+      }
+    ]
+  },
+  "rsa-key-generator": {
+    "steps": [
+      "Kies de sleutelgrootte.",
+      "Druk op Genereren en wacht even.",
+      "Kopieer of download de sleutels en bewaar de privésleutel veilig."
+    ],
+    "faq": [
+      {
+        "q": "Wordt de privésleutel ergens naartoe gestuurd?",
+        "a": "Nee. Die wordt op je apparaat gemaakt en verlaat het nooit."
+      },
+      {
+        "q": "Welke formaten worden gebruikt?",
+        "a": "SPKI voor de publieke sleutel en PKCS#8 voor de privésleutel."
+      }
+    ]
+  },
+  "file-hash-checker": {
+    "steps": [
+      "Kies een bestand of sleep het in het vak.",
+      "Wacht tot de checksums verschijnen.",
+      "Vergelijk ze met de waarde die de bron publiceert."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Welke checksum moet ik gebruiken?",
+        "a": "Kies liever SHA-256 of SHA-512; MD5 en SHA-1 detecteren alleen onbedoelde beschadiging."
+      }
+    ]
+  },
+  "zip-creator": {
+    "steps": [
+      "Voeg je bestanden toe.",
+      "Verwijder wat je niet nodig hebt.",
+      "Druk op ZIP maken om het archief te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Worden de bestanden gecomprimeerd?",
+        "a": "Nee. Ze worden opgeslagen zoals ze zijn, wat snel is en geschikt voor foto's en video's."
+      }
+    ]
+  },
+  "zip-extractor": {
+    "steps": [
+      "Kies een ZIP-bestand of sleep het in het vak.",
+      "Bekijk de lijst met bestanden.",
+      "Download de bestanden die je nodig hebt."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Kan het met wachtwoord beveiligde ZIP's openen?",
+        "a": "Nee. Versleutelde archieven worden niet ondersteund."
+      }
+    ]
+  },
+  "crop-image": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Sleep over de afbeelding om het gebied te kiezen, of typ exacte waarden.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Gaat er kwaliteit verloren?",
+        "a": "PNG blijft verliesvrij; JPG en WebP worden opnieuw opgeslagen in hoge kwaliteit."
+      }
+    ]
+  },
+  "rotate-image": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Draai of spiegel hem met de knoppen.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Kan ik onder elke hoek draaien?",
+        "a": "Alleen in stappen van 90 graden."
+      }
+    ]
+  },
+  "watermark-image": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Typ je tekst en stel positie, grootte en dekking in.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Kan het watermerk later worden verwijderd?",
+        "a": "Het wordt onderdeel van de opgeslagen afbeelding. Bewaar je originele bestand."
+      }
+    ]
+  },
+  "combine-images": {
+    "steps": [
+      "Voeg twee of meer afbeeldingen toe.",
+      "Kies de richting en tussenruimte.",
+      "Download de gecombineerde PNG."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Wat als de formaten verschillen?",
+        "a": "Ze worden geschaald naar de kleinste breedte of hoogte, zodat ze uitlijnen."
+      }
+    ]
+  },
+  "image-to-base64": {
+    "steps": [
+      "Kies een afbeelding.",
+      "Wacht op de data-URL.",
+      "Druk op Kopiëren en plak die in je code."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Wanneer moet ik dit gebruiken?",
+        "a": "Voor kleine iconen. Grote afbeeldingen maken pagina's zwaarder."
+      }
+    ]
+  },
+  "image-color-picker": {
+    "steps": [
+      "Kies een afbeelding.",
+      "Klik op het gewenste punt.",
+      "Kopieer de HEX-, RGB- of HSL-waarde."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Waarom wijkt de kleur iets af?",
+        "a": "JPG-compressie kan aangrenzende pixels veranderen."
+      }
+    ]
+  },
+  "favicon-generator": {
+    "steps": [
+      "Kies een vierkant logo, zo mogelijk van minstens 512 pixels.",
+      "Druk op Favicon maken.",
+      "Pak uit en kopieer de bestanden naar je site."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Wat zit er in de ZIP?",
+        "a": "favicon.ico en PNG-iconen van 16, 32, 48, 180, 192 en 512 pixels."
+      }
+    ]
+  },
+  "compress-image-to-100kb": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Houd 100 KB aan of typ een andere limiet en druk op Comprimeren.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "In welk formaat is het resultaat?",
+        "a": "JPG. Transparante delen worden wit."
+      },
+      {
+        "q": "Waarom is de afbeelding kleiner geworden?",
+        "a": "Zeer grote foto's worden sterk verkleind; controleer of tekst nog leesbaar is."
+      }
+    ]
+  },
+  "compress-image-to-200kb": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Houd 200 KB aan of typ een andere limiet en druk op Comprimeren.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "In welk formaat is het resultaat?",
+        "a": "JPG. Transparante delen worden wit."
+      },
+      {
+        "q": "Blijft een pasfoto scherp bij 200 KB?",
+        "a": "Ja, meestal met weinig zichtbaar verlies bij een portretfoto."
+      }
+    ]
+  },
+  "compress-image-to-500kb": {
+    "steps": [
+      "Kies een afbeelding of sleep die in het vak.",
+      "Houd 500 KB aan of typ een andere limiet en druk op Comprimeren.",
+      "Download het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "In welk formaat is het resultaat?",
+        "a": "JPG. Transparante delen worden wit."
+      },
+      {
+        "q": "Is 500 KB goed voor gebruik op het web?",
+        "a": "Ja. De meeste foto's behouden bij deze grootte hun details."
+      }
+    ]
+  },
+  "png-to-jpg": {
+    "steps": [
+      "Voeg je PNG-bestanden toe.",
+      "Laat JPG geselecteerd en druk op Converteren.",
+      "Download de bestanden een voor een of als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Wordt het bestand kleiner?",
+        "a": "Bij foto's meestal wel; screenshots met scherpe tekst kunnen waziger ogen."
+      }
+    ]
+  },
+  "jpg-to-png": {
+    "steps": [
+      "Voeg je JPG-bestanden toe.",
+      "Laat PNG geselecteerd en druk op Converteren.",
+      "Download de bestanden een voor een of als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Verbetert PNG de kwaliteit?",
+        "a": "Nee. De huidige kwaliteit blijft zonder verder verlies behouden en het bestand is meestal groter."
+      }
+    ]
+  },
+  "webp-to-jpg": {
+    "steps": [
+      "Voeg je WebP-bestanden toe.",
+      "Laat JPG geselecteerd en druk op Converteren.",
+      "Download de bestanden een voor een of als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Waarom WebP naar JPG converteren?",
+        "a": "Sommige oudere programma's en uploadformulieren accepteren geen WebP."
+      }
+    ]
+  },
+  "webp-to-png": {
+    "steps": [
+      "Voeg je WebP-bestanden toe.",
+      "Laat PNG geselecteerd en druk op Converteren.",
+      "Download de bestanden een voor een of als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Blijft transparantie behouden?",
+        "a": "Ja. PNG behoudt transparante delen."
+      }
+    ]
+  },
+  "rotate-pdf": {
+    "steps": [
+      "Kies een PDF of sleep die in het vak.",
+      "Kies de hoek; laat het paginaveld leeg om alle pagina's te draaien.",
+      "Druk op Toepassen om het nieuwe bestand te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Hoe kies ik pagina's?",
+        "a": "Typ een bereik zoals 1-3, 5."
+      }
+    ]
+  },
+  "delete-pdf-pages": {
+    "steps": [
+      "Kies een PDF of sleep die in het vak.",
+      "Typ de te verwijderen pagina's, zoals 2, 4-6.",
+      "Druk op Toepassen om het nieuwe bestand te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Zijn verwijderde pagina's echt weg?",
+        "a": "De overige pagina's worden naar een nieuw bestand gekopieerd, dus verwijderde pagina's zitten er niet in."
+      }
+    ]
+  },
+  "pdf-page-numbers": {
+    "steps": [
+      "Kies een PDF of sleep die in het vak.",
+      "Kies waar de nummers komen.",
+      "Druk op Toepassen om het nieuwe bestand te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Hoe zien de nummers eruit?",
+        "a": "Huidige pagina en totaal, bijvoorbeeld 3 / 12."
+      }
+    ]
+  },
+  "watermark-pdf": {
+    "steps": [
+      "Kies een PDF of sleep die in het vak.",
+      "Typ de watermerktekst en stel de dekking in.",
+      "Druk op Toepassen om het nieuwe bestand te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Is het watermerk een beveiliging?",
+        "a": "Nee. Het ontmoedigt achteloos hergebruik, maar kan met PDF-editors worden verwijderd."
+      }
+    ]
+  },
+  "pdf-to-text": {
+    "steps": [
+      "Kies een PDF of sleep die in het vak.",
+      "Druk op Tekst eruit halen.",
+      "Lees de tekst of download het TXT-bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Leest het gescande PDF's?",
+        "a": "Nee. Gescande pagina's zijn afbeeldingen en hebben OCR nodig."
+      }
+    ]
+  },
+  "sign-pdf": {
+    "steps": [
+      "Kies een PDF.",
+      "Teken je handtekening of upload er een afbeelding van en plaats die op de pagina.",
+      "Sla de ondertekende PDF op."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Is dit een gecertificeerde elektronische handtekening?",
+        "a": "Nee. Het plaatst een afbeelding van je handtekening; het is geen gekwalificeerde elektronische handtekening."
+      }
+    ]
+  },
+  "unit-converter": {
+    "steps": [
+      "Kies wat je wilt omrekenen.",
+      "Voer de waarde in en kies beide eenheden.",
+      "Lees het resultaat hieronder."
+    ],
+    "faq": [
+      {
+        "q": "Is een KB 1000 of 1024 bytes?",
+        "a": "KB is 1000 bytes en KiB is 1024 bytes."
+      },
+      {
+        "q": "Welke gallon wordt gebruikt?",
+        "a": "De Amerikaanse en de Britse gallon staan allebei apart vermeld."
+      }
+    ]
+  },
+  "heic-to-jpg": {
+    "steps": [
+      "Voeg je HEIC- of HEIF-foto's toe.",
+      "Wacht terwijl ze worden geconverteerd.",
+      "Download ze een voor een of als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Waarom duurt de eerste foto langer?",
+        "a": "De decoder wordt geladen als je de tool voor het eerst gebruikt."
+      }
+    ]
+  },
+  "excel-to-csv": {
+    "steps": [
+      "Kies een XLSX-bestand.",
+      "Kies het blad en het scheidingsteken.",
+      "Download het CSV-bestand."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Worden oude XLS-bestanden ondersteund?",
+        "a": "Nee. Sla ze eerst op als XLSX."
+      }
+    ]
+  },
+  "csv-to-excel": {
+    "steps": [
+      "Plak CSV-tekst of kies een bestand.",
+      "Controleer de gegevens.",
+      "Druk op Excel-bestand maken."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Wat gebeurt er met voorloopnullen?",
+        "a": "Waarden zoals 007 blijven tekst."
+      }
+    ]
+  },
+  "gif-maker": {
+    "steps": [
+      "Voeg twee of meer afbeeldingen in volgorde toe.",
+      "Stel de vertraging en breedte in.",
+      "Druk op GIF maken en download hem."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Waarom worden de kleuren verminderd?",
+        "a": "Het GIF-formaat staat maximaal 256 kleuren per frame toe."
+      }
+    ]
+  },
+  "extract-pdf-images": {
+    "steps": [
+      "Kies een PDF.",
+      "Wacht tot de afbeeldingen verschijnen.",
+      "Download losse afbeeldingen of alles als ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Waarom ontbreken sommige graphics?",
+        "a": "Tekeningen van lijnen en vormen zijn geen afbeeldingen, dus die staan niet in de lijst."
+      }
+    ]
+  },
+  "compare-pdf": {
+    "steps": [
+      "Kies de oude en de nieuwe PDF.",
+      "Druk op Vergelijken.",
+      "Lees de toegevoegde en verwijderde regels."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Worden wijzigingen in opmaak gedetecteerd?",
+        "a": "Nee. Alleen de tekst wordt vergeleken."
+      }
+    ]
+  },
+  "protect-pdf": {
+    "steps": [
+      "Kies een PDF.",
+      "Typ een wachtwoord.",
+      "Druk op Beveiligen en bewaar het wachtwoord veilig."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Kunnen jullie een vergeten wachtwoord herstellen?",
+        "a": "Nee. We zien het nooit, dus bewaar het op een veilige plek."
+      }
+    ]
+  },
+  "unlock-pdf": {
+    "steps": [
+      "Kies de beveiligde PDF.",
+      "Voer het wachtwoord in.",
+      "Druk op Ontgrendelen om een kopie zonder wachtwoord te downloaden."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Kan het een onbekend wachtwoord kraken?",
+        "a": "Nee. Je moet het wachtwoord kennen."
+      }
+    ]
+  },
+  "image-to-text": {
+    "steps": [
+      "Kies een afbeelding of gescande PDF.",
+      "Selecteer de taal van de tekst.",
+      "Druk op Tekst eruit halen en kopieer het resultaat."
+    ],
+    "faq": [
+      {
+        "q": "Wordt mijn bestand geüpload?",
+        "a": "Nee. Het bestand wordt in je browser verwerkt en blijft op je apparaat."
+      },
+      {
+        "q": "Hoe nauwkeurig is het?",
+        "a": "Duidelijke, rechte gedrukte tekst gaat goed. Handschrift en wazige foto's mislukken vaak; controleer altijd het resultaat."
+      },
+      {
+        "q": "Hoeveel PDF-pagina's worden gelezen?",
+        "a": "De eerste 30 pagina's."
+      }
+    ]
+  }
+}

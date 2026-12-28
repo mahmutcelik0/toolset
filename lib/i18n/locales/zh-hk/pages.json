@@ -1,0 +1,806 @@
+{
+  "base64": {
+    "heading": "Base64 編碼 / 解碼器",
+    "intro": "將文字編碼為 Base64，或解碼還原。免費使用，毋須註冊。",
+    "title": "Base64 編碼及解碼",
+    "description": "將文字編碼為 Base64 字串，或把 Base64 解碼還原成原文。免費網上工具，毋須註冊即可使用。"
+  },
+  "bcrypt-generator": {
+    "heading": "BCrypt 產生器",
+    "intro": "由文字產生 BCrypt 雜湊值。免費使用，毋須註冊。",
+    "title": "BCrypt 產生器｜免費網上工具",
+    "description": "輸入文字即可產生 BCrypt 雜湊值，適合處理密碼雜湊。免費網上工具，毋須註冊即可使用。"
+  },
+  "case-converter": {
+    "heading": "英文大小寫轉換",
+    "intro": "將文字轉換成不同的大小寫格式。免費使用，毋須註冊。",
+    "title": "英文大小寫轉換｜免費網上工具",
+    "description": "將英文文字轉換成全大寫、全小寫等不同大小寫格式。免費網上工具，毋須註冊即可使用。"
+  },
+  "character-counter": {
+    "heading": "字元統計",
+    "intro": "點算字元、字母、數字、空格及特殊字元。免費使用，毋須註冊。",
+    "title": "字元統計工具｜網上字元計算",
+    "description": "點算文字中的字元、字母、數字、空格及特殊字元數目。免費網上工具，毋須註冊即可使用。"
+  },
+  "cidr-calculator": {
+    "heading": "CIDR 計算機",
+    "intro": "計算 CIDR 子網絡資料。免費使用，毋須註冊。",
+    "title": "CIDR 計算機｜免費網上工具",
+    "description": "輸入 CIDR 表示法，即時計算對應的子網絡範圍及相關資料。免費網上工具，毋須註冊。"
+  },
+  "cron-expression-parser": {
+    "heading": "Cron 表達式解析器",
+    "intro": "將 cron 表達式解析成易讀文字。免費使用，毋須註冊。",
+    "title": "Cron 表達式解析｜網上工具",
+    "description": "將難懂的 cron 表達式解析成易讀文字，清楚了解排程時間。免費網上工具，毋須註冊。"
+  },
+  "cron-generator": {
+    "heading": "Cron 產生器",
+    "intro": "以簡易介面產生 cron 表達式。免費使用，毋須註冊。",
+    "title": "Cron 產生器｜免費網上工具",
+    "description": "透過簡單易用的介面設定排程，產生所需的 cron 表達式。免費網上工具，毋須註冊。"
+  },
+  "css-formatter": {
+    "heading": "CSS 格式化工具",
+    "intro": "為 CSS 樣式表加上縮排並整理。免費使用，毋須註冊。",
+    "title": "CSS 格式化｜免費網上工具",
+    "description": "為 CSS 樣式表加上縮排並整理排版，令程式碼更易閱讀。免費網上工具，毋須註冊。"
+  },
+  "css-minifier": {
+    "heading": "CSS 壓縮及美化工具",
+    "intro": "移除空白字元以壓縮 CSS。免費使用，毋須註冊。",
+    "title": "CSS 壓縮及美化工具",
+    "description": "移除多餘空白字元以壓縮 CSS，亦可美化已壓縮的樣式表。免費網上工具，毋須註冊即可使用。"
+  },
+  "csv-to-json": {
+    "heading": "CSV 轉 JSON 轉換器",
+    "intro": "將 CSV 資料轉換成 JSON，支援偵測分隔符號及資料類型。免費使用，毋須註冊。",
+    "title": "CSV 轉 JSON｜免費網上轉換",
+    "description": "將 CSV 資料轉換成 JSON，可偵測分隔符號及資料類型。免費網上工具，毋須註冊。"
+  },
+  "curl-generator": {
+    "heading": "CURL 產生器",
+    "intro": "以簡易介面產生 CURL 指令。免費使用，毋須註冊。",
+    "title": "CURL 指令產生器｜網上工具",
+    "description": "透過簡易介面填寫請求內容，即可產生可直接使用的 CURL 指令。免費網上工具，毋須註冊。"
+  },
+  "date-difference-calculator": {
+    "heading": "日期相差計算機",
+    "intro": "計算兩個日期之間的差距。免費使用，毋須註冊。",
+    "title": "日期計算機｜計算相隔日數",
+    "description": "選擇兩個日期，即時計算兩者之間相隔多久。免費網上日期計算工具，毋須註冊即可使用。"
+  },
+  "dns-lookup": {
+    "heading": "DNS 查詢",
+    "intro": "查詢任何網域的 DNS 記錄。免費使用，毋須註冊。",
+    "title": "DNS 查詢｜網上 DNS 記錄查詢",
+    "description": "輸入網域名稱，即可查詢該網域的各項 DNS 記錄。免費網上工具，毋須註冊即可使用。"
+  },
+  "fake-data": {
+    "heading": "假資料產生器",
+    "intro": "以 JSON 或 CSV 格式產生虛構測試紀錄。免費使用，毋須註冊。",
+    "title": "假資料產生器｜測試資料製作",
+    "description": "以 JSON 或 CSV 格式產生虛構的測試紀錄，方便開發和測試。免費網上工具，毋須註冊。"
+  },
+  "hmac-generator": {
+    "heading": "HMAC 產生器",
+    "intro": "使用密鑰產生 HMAC 雜湊值。免費使用，毋須註冊。",
+    "title": "HMAC 產生器｜網上計算 HMAC",
+    "description": "輸入訊息和密鑰，即可產生對應的 HMAC 雜湊值。免費網上工具，毋須註冊即可使用。"
+  },
+  "html-decode": {
+    "heading": "HTML 解碼",
+    "intro": "解碼 HTML 實體。免費使用，毋須註冊。",
+    "title": "HTML 解碼｜還原 HTML 實體",
+    "description": "將 &amp; 及 &lt; 等 HTML 實體解碼還原成可讀文字。免費網上工具，毋須註冊即可使用。"
+  },
+  "html-encode": {
+    "heading": "HTML 編碼",
+    "intro": "為 HTML 特殊字元編碼。免費使用，毋須註冊。",
+    "title": "HTML 編碼｜轉換 HTML 實體",
+    "description": "將 HTML 特殊字元編碼為實體，避免內容被當作標記解讀。免費網上工具，毋須註冊。"
+  },
+  "html-formatter": {
+    "heading": "HTML 格式化工具",
+    "intro": "為凌亂的 HTML 加上縮排並整理。免費使用，毋須註冊。",
+    "title": "HTML 格式化｜免費網上工具",
+    "description": "為凌亂的 HTML 程式碼加上縮排並整理排版，方便閱讀。免費網上工具，毋須註冊。"
+  },
+  "html-minifier": {
+    "heading": "HTML 壓縮工具",
+    "intro": "縮小 HTML，同時不改變頁面顯示效果。免費使用，毋須註冊。",
+    "title": "HTML 壓縮｜免費網上工具",
+    "description": "縮減 HTML 檔案大小，同時不改變頁面的顯示效果。免費網上工具，毋須註冊即可使用。"
+  },
+  "http-header-viewer": {
+    "heading": "HTTP 標頭查看器",
+    "intro": "查看任何網址的 HTTP 標頭。免費使用，毋須註冊。",
+    "title": "HTTP 標頭查看器｜網上工具",
+    "description": "輸入網址即可查看伺服器回應的 HTTP 標頭，方便除錯。免費網上工具，毋須註冊。"
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTP 狀態碼查詢",
+    "intro": "查詢 HTTP 狀態碼及其含義。免費使用，毋須註冊。",
+    "title": "HTTP 狀態碼查詢｜代碼一覽",
+    "description": "查詢 200、404、500 等 HTTP 狀態碼及其代表的含義。免費網上工具，毋須註冊即可使用。"
+  },
+  "image-compressor": {
+    "heading": "圖片壓縮工具",
+    "intro": "在瀏覽器內縮減圖片檔案大小，毋須上載。免費使用，毋須註冊。",
+    "title": "圖片壓縮｜免費網上壓縮相片",
+    "description": "直接在瀏覽器內縮減圖片檔案大小，毋須把檔案上載。免費網上工具，毋須註冊即可使用。"
+  },
+  "image-resizer": {
+    "heading": "圖片尺寸調整",
+    "intro": "更改圖片闊度和高度，同時保持長寬比例。免費使用，毋須註冊。",
+    "title": "改圖片尺寸｜免費網上工具",
+    "description": "更改圖片的闊度和高度，同時保持長寬比例，避免圖片變形。免費網上工具，毋須註冊即可使用。"
+  },
+  "ip-address-lookup": {
+    "heading": "IP 位址查詢",
+    "intro": "查詢 IP 位址資料。免費使用，毋須註冊。",
+    "title": "IP 位址查詢｜免費網上工具",
+    "description": "輸入 IP 位址，即可查詢與該位址相關的各項資料。免費網上工具，毋須註冊即可使用。"
+  },
+  "js-formatter": {
+    "heading": "JavaScript 格式化工具",
+    "intro": "美化已壓縮或凌亂的 JavaScript。免費使用，毋須註冊。",
+    "title": "JavaScript 格式化｜網上工具",
+    "description": "將已壓縮或凌亂的 JavaScript 程式碼美化排版，方便閱讀。免費網上工具，毋須註冊。"
+  },
+  "js-minifier": {
+    "heading": "JavaScript 壓縮工具",
+    "intro": "使用 Terser 壓縮 JavaScript，以縮減檔案大小。免費使用，毋須註冊。",
+    "title": "JavaScript 壓縮｜網上工具",
+    "description": "使用 Terser 壓縮 JavaScript 程式碼，有效縮減檔案大小。免費網上工具，毋須註冊。"
+  },
+  "json-diff-viewer": {
+    "heading": "JSON 比較工具",
+    "intro": "並排比較兩個 JSON 物件。免費使用，毋須註冊。",
+    "title": "JSON 比較｜網上找出差異",
+    "description": "並排比較兩個 JSON 物件，輕鬆找出兩者之間的差異。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-escape": {
+    "heading": "JSON 跳脫 / 反跳脫",
+    "intro": "跳脫或還原 JSON 字串。免費使用，毋須註冊。",
+    "title": "JSON 跳脫及反跳脫工具",
+    "description": "將文字跳脫成 JSON 字串，或把已跳脫的字串還原。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-formatter": {
+    "heading": "JSON 格式化及驗證工具",
+    "intro": "格式化、驗證及美化 JSON。免費使用，毋須註冊。",
+    "title": "JSON 格式化及驗證工具",
+    "description": "在網上格式化、驗證及美化 JSON 資料，令結構清晰易讀。免費網上工具，毋須註冊。"
+  },
+  "json-minifier": {
+    "heading": "JSON 壓縮工具",
+    "intro": "移除空白字元以壓縮 JSON。免費使用，毋須註冊。",
+    "title": "JSON 壓縮｜免費網上工具",
+    "description": "移除多餘的空白字元和換行，壓縮 JSON 資料大小。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schema 驗證工具",
+    "intro": "按 JSON Schema 驗證 JSON。免費使用，毋須註冊。",
+    "title": "JSON Schema 驗證｜網上工具",
+    "description": "按指定的 JSON Schema 驗證 JSON 資料是否符合結構要求。免費網上工具，毋須註冊。"
+  },
+  "json-to-csv": {
+    "heading": "JSON 轉 CSV 轉換器",
+    "intro": "將 JSON 陣列轉換成 CSV，包括巢狀物件。免費使用，毋須註冊。",
+    "title": "JSON 轉 CSV｜免費網上轉換",
+    "description": "將 JSON 陣列轉換成 CSV 格式，亦支援巢狀物件。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-to-xml": {
+    "heading": "JSON 轉 XML 轉換器",
+    "intro": "將 JSON 資料轉換成 XML 格式。免費使用，毋須註冊。",
+    "title": "JSON 轉 XML｜免費網上轉換",
+    "description": "貼上 JSON 資料，即可轉換成結構對應的 XML 格式。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-to-yaml": {
+    "heading": "JSON 轉 YAML 轉換器",
+    "intro": "將 JSON 資料轉換成 YAML 格式。免費使用，毋須註冊。",
+    "title": "JSON 轉 YAML｜免費網上轉換",
+    "description": "貼上 JSON 資料，即可轉換成簡潔易讀的 YAML 格式。免費網上工具，毋須註冊即可使用。"
+  },
+  "json-validator": {
+    "heading": "JSON 驗證工具",
+    "intro": "檢查 JSON 語法是否正確。免費使用，毋須註冊。",
+    "title": "JSON 驗證｜網上檢查語法",
+    "description": "檢查 JSON 語法是否正確，快速找出格式上的問題。免費網上工具，毋須註冊即可使用。"
+  },
+  "jwt-decoder": {
+    "heading": "JWT 解碼器",
+    "intro": "解碼 JWT 權杖並查看標頭和內容。免費使用，毋須註冊。",
+    "title": "JWT 解碼器｜網上解析權杖",
+    "description": "解碼 JWT 權杖，查看當中的標頭（header）和內容（payload）。免費網上工具，毋須註冊。"
+  },
+  "jwt-encoder": {
+    "heading": "JWT 編碼器",
+    "intro": "用標頭和內容產生 JWT 權杖。免費使用，毋須註冊。",
+    "title": "JWT 編碼器｜網上產生權杖",
+    "description": "填寫標頭（header）和內容（payload），即可產生 JWT 權杖。免費網上工具，毋須註冊。"
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWT 到期檢查工具",
+    "intro": "檢查 JWT 權杖到期時間及剩餘時間。免費使用，毋須註冊。",
+    "title": "JWT 到期檢查｜網上工具",
+    "description": "檢查 JWT 權杖的到期時間，以及距離失效還剩多久。免費網上工具，毋須註冊即可使用。"
+  },
+  "lorem-ipsum": {
+    "heading": "Lorem Ipsum 產生器",
+    "intro": "建立佔位段落、句子或字詞。免費使用，毋須註冊。",
+    "title": "Lorem Ipsum 產生器｜假文",
+    "description": "建立排版和設計用的佔位段落、句子或字詞，方便預覽版面。免費網上工具，毋須註冊即可使用。"
+  },
+  "md5-generator": {
+    "heading": "MD5 產生器",
+    "intro": "由文字產生 MD5 雜湊值。免費使用，毋須註冊。",
+    "title": "MD5 產生器｜網上計算 MD5",
+    "description": "輸入文字即可產生對應的 MD5 雜湊值，方便核對資料。免費網上工具，毋須註冊即可使用。"
+  },
+  "meta-tag-generator": {
+    "heading": "Meta 標籤產生器",
+    "intro": "產生 SEO、Open Graph 及 Twitter Card meta 標籤。免費使用，毋須註冊。",
+    "title": "Meta 標籤產生器｜SEO 工具",
+    "description": "產生 SEO、Open Graph 及 Twitter Card 所需的 meta 標籤。免費網上工具，毋須註冊。"
+  },
+  "nano-id-generator": {
+    "heading": "Nano ID 產生器",
+    "intro": "產生安全、適用於網址的 Nano ID。免費使用，毋須註冊。",
+    "title": "Nano ID 產生器｜網上工具",
+    "description": "產生安全、簡短而且適用於網址的 Nano ID 識別碼。免費網上工具，毋須註冊即可使用。"
+  },
+  "password-generator": {
+    "heading": "密碼產生器",
+    "intro": "在瀏覽器內建立高強度隨機密碼。免費使用，毋須註冊。",
+    "title": "密碼產生器｜隨機強密碼",
+    "description": "直接在瀏覽器內建立高強度的隨機密碼，保護你的帳戶。免費網上工具，毋須註冊即可使用。"
+  },
+  "pdf-compressor": {
+    "heading": "壓縮 PDF",
+    "intro": "在瀏覽器內縮減 PDF 檔案大小，毋須上載。免費使用，毋須註冊。",
+    "title": "壓縮 PDF｜免費網上縮細檔案",
+    "description": "直接在瀏覽器內縮減 PDF 檔案大小，毋須上載檔案。免費使用，毋須註冊任何帳戶。"
+  },
+  "pdf-editor": {
+    "heading": "PDF 編輯器",
+    "intro": "在 PDF 加入文字、簽名或圖片，旋轉及刪除頁面。檔案只留在你的瀏覽器內。免費使用，毋須註冊。",
+    "title": "PDF 編輯器｜免費網上改 PDF",
+    "description": "在 PDF 加入文字、簽名或圖片，旋轉及刪除頁面，檔案只留在你的瀏覽器內，不會上載。"
+  },
+  "pdf-merger": {
+    "heading": "合併 PDF",
+    "intro": "將多個 PDF 檔案合併為一個，毋須上載。免費使用，毋須註冊。",
+    "title": "合併 PDF｜免費網上工具",
+    "description": "將多個 PDF 檔案合併成一個，檔案毋須上載到伺服器。免費網上工具，毋須註冊即可使用。"
+  },
+  "pdf-splitter": {
+    "heading": "分割 PDF",
+    "intro": "從 PDF 抽出所需頁面，另存成新檔案。免費使用，毋須註冊。",
+    "title": "分割 PDF｜免費網上抽取頁面",
+    "description": "從 PDF 文件抽出你需要的頁面，另存成一個新檔案。免費網上工具，毋須註冊即可使用。"
+  },
+  "pdf-to-word": {
+    "heading": "PDF 轉 Word（文字）",
+    "intro": "將 PDF 的文字擷取到可編輯的 Word 檔案。版面和圖片不會保留。免費使用，毋須註冊。",
+    "title": "PDF 轉 Word（文字）｜免費",
+    "description": "將 PDF 的文字擷取到可編輯的 Word 檔案，版面和圖片不會保留。免費使用，毋須註冊。"
+  },
+  "port-number-reference": {
+    "heading": "連接埠號碼參考",
+    "intro": "TCP 及 UDP 連接埠號碼參考。免費使用，毋須註冊。",
+    "title": "連接埠號碼一覽｜TCP、UDP",
+    "description": "查閱常見的 TCP 及 UDP 連接埠號碼及其用途參考。免費網上工具，毋須註冊即可使用。"
+  },
+  "qr-generator": {
+    "heading": "QR Code 產生器",
+    "intro": "用連結、文字、Wi-Fi、電郵、電話、SMS 或聯絡資料製作 QR Code，並下載為 PNG、SVG 或 PDF。免費使用，毋須註冊。",
+    "title": "QR Code 產生器｜製作二維碼",
+    "description": "用連結、文字、Wi-Fi、電郵、電話、SMS 或聯絡資料製作 QR Code，可下載 PNG、SVG 或 PDF。"
+  },
+  "qr-reader": {
+    "heading": "QR Code 掃描器",
+    "intro": "從圖片檔案或螢幕截圖讀取 QR Code。免費使用，毋須註冊。",
+    "title": "QR Code 掃描器｜讀取二維碼",
+    "description": "從圖片檔案或螢幕截圖讀取 QR Code 二維碼內容。免費網上工具，毋須註冊即可使用。"
+  },
+  "random-string": {
+    "heading": "隨機字串產生器",
+    "intro": "建立密碼學安全的隨機字串。免費使用，毋須註冊。",
+    "title": "隨機字串產生器｜網上工具",
+    "description": "建立符合密碼學安全標準的隨機字串，長度和字元類型可自訂。免費網上工具，毋須註冊即可使用。"
+  },
+  "regex-cheat-sheet": {
+    "heading": "Regex 速查表",
+    "intro": "正則表達式語法快速參考。免費使用，毋須註冊。",
+    "title": "Regex 速查表｜正則表達式語法",
+    "description": "快速查閱常用的正則表達式語法、符號及寫法示例。免費網上參考工具，毋須註冊即可使用。"
+  },
+  "regex-generator": {
+    "heading": "Regex 產生器",
+    "intro": "根據文字產生正則表達式。免費使用，毋須註冊。",
+    "title": "Regex 產生器｜正則表達式",
+    "description": "根據你提供的文字，產生相應的正則表達式作為起點。免費網上工具，毋須註冊即可使用。"
+  },
+  "regex-replace-tester": {
+    "heading": "Regex 取代測試工具",
+    "intro": "測試正則表達式的取代結果。免費使用，毋須註冊。",
+    "title": "Regex 取代測試｜網上工具",
+    "description": "輸入正則表達式和取代內容，即時測試文字取代結果。免費網上工具，毋須註冊即可使用。"
+  },
+  "regex-tester": {
+    "heading": "Regex 測試工具",
+    "intro": "即時配對測試正則表達式。免費使用，毋須註冊。",
+    "title": "Regex 正則表達式測試工具",
+    "description": "即時顯示配對結果，輕鬆測試和除錯你的正則表達式。免費網上工具，毋須註冊即可使用。"
+  },
+  "remove-duplicate-lines": {
+    "heading": "移除重複行",
+    "intro": "移除文字中的重複行。免費使用，毋須註冊。",
+    "title": "移除重複行｜網上去重工具",
+    "description": "移除文字或清單中的重複行，只保留不重複的文字內容。免費網上工具，毋須註冊即可使用。"
+  },
+  "rest-request-builder": {
+    "heading": "REST 請求建立工具",
+    "intro": "建立及測試 REST API 請求。免費使用，毋須註冊。",
+    "title": "REST API 請求測試工具",
+    "description": "建立 REST API 請求並即時測試伺服器回應。免費網上工具，毋須註冊即可使用。"
+  },
+  "reverse-text": {
+    "heading": "文字反轉",
+    "intro": "反轉文字、詞語、行或字元。免費使用，毋須註冊。",
+    "title": "文字反轉｜網上倒轉文字工具",
+    "description": "將整段文字、詞語、行或字元的次序反轉，結果可直接複製。免費網上工具，毋須註冊即可使用。"
+  },
+  "sha1-generator": {
+    "heading": "SHA-1 產生器",
+    "intro": "由文字產生 SHA-1 雜湊值。免費使用，毋須註冊。",
+    "title": "SHA-1 產生器｜網上雜湊工具",
+    "description": "輸入文字即可產生對應的 SHA-1 雜湊值，方便核對資料。免費網上工具，毋須註冊即可使用。"
+  },
+  "sha256-generator": {
+    "heading": "SHA-256 產生器",
+    "intro": "由文字產生 SHA-256 雜湊值。免費使用，毋須註冊。",
+    "title": "SHA-256 產生器｜網上雜湊",
+    "description": "輸入文字即可產生對應的 SHA-256 雜湊值，方便核對資料。免費網上工具，毋須註冊。"
+  },
+  "sha512-generator": {
+    "heading": "SHA-512 產生器",
+    "intro": "由文字產生 SHA-512 雜湊值。免費使用，毋須註冊。",
+    "title": "SHA-512 產生器｜網上雜湊",
+    "description": "輸入文字即可產生對應的 SHA-512 雜湊值，方便核對資料。免費網上工具，毋須註冊。"
+  },
+  "sitemap-generator": {
+    "heading": "Sitemap 產生器",
+    "intro": "將網址清單轉成有效的 sitemap.xml 檔案。免費使用，毋須註冊。",
+    "title": "Sitemap 產生器｜網站地圖",
+    "description": "將網址清單轉成有效的 sitemap.xml 網站地圖檔案。免費網上工具，毋須註冊即可使用。"
+  },
+  "sort-lines": {
+    "heading": "文字行排序",
+    "intro": "按字母、長度、數值或隨機排列文字行。免費使用，毋須註冊。",
+    "title": "文字排序｜網上排列文字行",
+    "description": "按字母、長度、數值或隨機次序排列文字行，方便整理清單。免費網上工具，毋須註冊即可使用。"
+  },
+  "sql-formatter": {
+    "heading": "SQL 格式化及美化工具",
+    "intro": "為 PostgreSQL、MySQL、SQL Server 等的 SQL 查詢排版及縮排。免費使用，毋須註冊。",
+    "title": "SQL 格式化及美化工具",
+    "description": "為 PostgreSQL、MySQL、SQL Server 等的 SQL 查詢排版及縮排。免費網上工具，毋須註冊。"
+  },
+  "sql-minifier": {
+    "heading": "SQL 壓縮工具",
+    "intro": "移除 SQL 查詢中的註解和多餘空白。免費使用，毋須註冊。",
+    "title": "SQL 壓縮｜免費網上工具",
+    "description": "移除 SQL 查詢語句中的註解和多餘空白，縮短內容長度。免費網上工具，毋須註冊。"
+  },
+  "subnet-calculator": {
+    "heading": "子網絡計算機",
+    "intro": "計算子網絡資料。免費使用，毋須註冊。",
+    "title": "子網絡計算機｜Subnet 計算",
+    "description": "輸入 IP 位址和子網絡設定，即可計算子網絡相關資料。免費網上工具，毋須註冊即可使用。"
+  },
+  "text-diff": {
+    "heading": "文字比較",
+    "intro": "比較兩段文字並查看差異。免費使用，毋須註冊。",
+    "title": "文字比較｜網上找出兩文差異",
+    "description": "比較兩段文字內容，清楚查看當中增刪和修改的差異。免費網上工具，毋須註冊即可使用。"
+  },
+  "timestamp-generator": {
+    "heading": "時間戳記產生器",
+    "intro": "產生各種格式的時間戳記。免費使用，毋須註冊。",
+    "title": "時間戳記產生器｜網上工具",
+    "description": "以多種常用格式產生時間戳記，方便開發及除錯時使用。免費網上工具，毋須註冊即可使用。"
+  },
+  "timezone-converter": {
+    "heading": "時區轉換",
+    "intro": "在不同時區之間換算時間。免費使用，毋須註冊。",
+    "title": "時區轉換｜網上時差換算",
+    "description": "在不同時區之間換算時間，安排跨地區網上會議更方便。免費網上工具，毋須註冊即可使用。"
+  },
+  "unicode-decode": {
+    "heading": "Unicode 解碼",
+    "intro": "將 Unicode 解碼為文字。免費使用，毋須註冊。",
+    "title": "Unicode 解碼｜網上工具",
+    "description": "將 Unicode 跳脫序列還原成可讀文字。免費網上工具，毋須註冊即可使用，方便快捷。"
+  },
+  "unicode-encode": {
+    "heading": "Unicode 編碼",
+    "intro": "將文字編碼為 Unicode 格式。免費使用，毋須註冊。",
+    "title": "Unicode 編碼｜網上工具",
+    "description": "將一般文字編碼為 Unicode 格式，方便寫入程式碼。免費網上工具，毋須註冊即可使用。"
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unix 時間戳記轉換器",
+    "intro": "將 Unix 時間戳記轉換成易讀日期。免費使用，毋須註冊。",
+    "title": "Unix 時間戳記轉換日期",
+    "description": "將 Unix 時間戳記轉換成清晰易讀的日期和時間。免費網上工具，毋須註冊即可使用。"
+  },
+  "url-decode": {
+    "heading": "URL 解碼器",
+    "intro": "解碼已編碼的網址。免費使用，毋須註冊。",
+    "title": "URL 解碼｜網上解碼網址",
+    "description": "將百分號編碼的網址和查詢字串解碼成清晰可讀文字。免費網上工具，毋須註冊即可使用。"
+  },
+  "url-encode": {
+    "heading": "URL 編碼",
+    "intro": "為網址編碼。免費使用，毋須註冊。",
+    "title": "URL 編碼｜網上網址編碼",
+    "description": "以百分號編碼處理網址和查詢字串，方便和安全分享。免費網上工具，毋須註冊即可使用。"
+  },
+  "user-agent-parser": {
+    "heading": "User Agent 解析器",
+    "intro": "解析 User Agent 字串以識別瀏覽器、系統和裝置。免費使用，毋須註冊。",
+    "title": "User Agent 解析器｜網上工具",
+    "description": "解析 User Agent 字串，識別瀏覽器、作業系統和裝置。免費網上工具，毋須註冊。"
+  },
+  "uuid-generator": {
+    "heading": "UUID 產生器",
+    "intro": "產生 UUID v4（通用唯一識別碼）。免費使用，毋須註冊。",
+    "title": "UUID 產生器｜網上產生 v4",
+    "description": "產生 UUID v4（通用唯一識別碼），可用作資料庫主鍵等。免費網上工具，毋須註冊。"
+  },
+  "webp-converter": {
+    "heading": "WebP 轉換器",
+    "intro": "在瀏覽器內將 PNG、JPG 及其他圖片轉換成 WebP。免費使用，毋須註冊。",
+    "title": "WebP 轉換器｜圖片轉 WebP",
+    "description": "在瀏覽器內將 PNG、JPG 及其他圖片轉換成 WebP 格式。免費網上工具，毋須註冊。"
+  },
+  "word-counter": {
+    "heading": "字數統計",
+    "intro": "統計字詞、字元、句子及段落數目。免費使用，毋須註冊。",
+    "title": "字數統計｜網上文章字數計算",
+    "description": "即時統計你文章中的字詞、字元、句子及段落的數目。免費網上工具，毋須註冊即可使用。"
+  },
+  "xml-to-json": {
+    "heading": "XML 轉 JSON 轉換器",
+    "intro": "將 XML 資料轉換成 JSON 格式。免費使用，毋須註冊。",
+    "title": "XML 轉 JSON｜免費網上轉換",
+    "description": "貼上 XML 資料，即可轉換成結構對應的 JSON 格式。免費網上工具，毋須註冊即可使用。"
+  },
+  "yaml-to-json": {
+    "heading": "YAML 轉 JSON 轉換器",
+    "intro": "將 YAML 資料轉換成 JSON 格式。免費使用，毋須註冊。",
+    "title": "YAML 轉 JSON｜免費網上轉換",
+    "description": "貼上 YAML 資料，即可轉換成結構對應的 JSON 格式。免費網上工具，毋須註冊即可使用。"
+  },
+  "image-converter": {
+    "heading": "圖片格式轉換",
+    "intro": "在瀏覽器內將一張或多張圖片轉換成 JPG、PNG 或 WebP。免費使用，毋須註冊。",
+    "title": "圖片轉換：JPG、PNG、WebP",
+    "description": "在瀏覽器內於 JPG、PNG 和 WebP 之間轉換圖片，可一次處理多張，不會上載任何檔案。"
+  },
+  "image-to-pdf": {
+    "heading": "圖片轉 PDF",
+    "intro": "將相片或掃描檔合併成一個 PDF，毋須上載。免費使用，毋須註冊。",
+    "title": "JPG 轉 PDF：圖片合併成 PDF",
+    "description": "將 JPG、PNG 和 WebP 圖片製成一個 PDF，毋須上載檔案。免費使用，毋須註冊任何帳戶。"
+  },
+  "pdf-to-image": {
+    "heading": "PDF 轉圖片",
+    "intro": "在瀏覽器內將 PDF 每一頁儲存為 JPG 或 PNG 圖片。免費使用，毋須註冊。",
+    "title": "PDF 轉 JPG 及 PNG 工具",
+    "description": "在瀏覽器內將 PDF 每一頁儲存為 JPG 或 PNG 圖片，檔案毋須上載。免費使用。"
+  },
+  "slugify": {
+    "heading": "Slug 產生器",
+    "intro": "將標題轉換成簡潔的網址 Slug。免費使用，毋須註冊。",
+    "title": "Slug 產生器：網址友善文字",
+    "description": "將標題轉換成簡潔、適合網址使用的 Slug，重音符號及土耳其字母會會自動簡化處理。"
+  },
+  "text-to-binary": {
+    "heading": "文字轉二進制",
+    "intro": "文字與二進制互相轉換。免費使用，毋須註冊。",
+    "title": "文字轉二進制轉換器",
+    "description": "將文字轉換成二進制代碼，或由二進制還原文字。支援 UTF-8，包括表情符號和重音字母。"
+  },
+  "nato-alphabet": {
+    "heading": "北約音標字母",
+    "intro": "用北約音標字母拼讀文字。免費使用，毋須註冊。",
+    "title": "北約音標字母轉換器",
+    "description": "用北約音標字母拼讀姓名、代碼和字詞：Alfa、Bravo、Charlie 等等，通話時更清楚。"
+  },
+  "roman-numeral-converter": {
+    "heading": "羅馬數字轉換器",
+    "intro": "數字與羅馬數字互相轉換。免費使用，毋須註冊。",
+    "title": "羅馬數字轉換器",
+    "description": "將數字轉換成羅馬數字，或將羅馬數字轉回數字，支援 1 至 3999 範圍內的數值。"
+  },
+  "number-base-converter": {
+    "heading": "進制轉換器",
+    "intro": "轉換十進制、十六進制、八進制及二進制。免費使用，毋須註冊。",
+    "title": "二進制、十六進制、十進制轉換",
+    "description": "在十進制、十六進制、八進制和二進制之間轉換數字，亦支援非常大的數值而結果不會失準。"
+  },
+  "color-converter": {
+    "heading": "顏色代碼轉換器",
+    "intro": "轉換 HEX、RGB 及 HSL 顏色。免費使用，毋須註冊。",
+    "title": "HEX、RGB、HSL 顏色轉換",
+    "description": "在 HEX、RGB 和 HSL 格式之間轉換顏色，貼上任何一種即可取得另外兩種代碼。"
+  },
+  "url-parser": {
+    "heading": "URL 解析器",
+    "intro": "將網址拆分成各個部分。免費使用，毋須註冊。",
+    "title": "URL 解析器：拆解任何連結",
+    "description": "將網址拆分為通訊協定、主機、連接埠、路徑、查詢參數及雜湊部分，讓你逐一清楚查看。"
+  },
+  "chmod-calculator": {
+    "heading": "Chmod 計算機",
+    "intro": "轉換 Unix 權限的數字與字母表示法。免費使用，毋須註冊。",
+    "title": "Chmod 權限計算機",
+    "description": "在八進制（755）和符號（rwxr-xr-x）表示法之間轉換 Unix 檔案權限，清楚易明。"
+  },
+  "basic-auth-generator": {
+    "heading": "Basic Auth 產生器",
+    "intro": "建立 HTTP Basic Authorization 標頭。免費使用，毋須註冊。",
+    "title": "HTTP Basic Auth 標頭產生器",
+    "description": "在瀏覽器內用使用者名稱和密碼建立 HTTP Basic Authorization 標頭，簡單快捷。"
+  },
+  "text-encryption": {
+    "heading": "文字加密",
+    "intro": "用密碼加密和解密文字。免費使用，毋須註冊。",
+    "title": "用密碼加密文字（AES）",
+    "description": "使用 AES-256-GCM 以密碼加密和解密文字，整個過程完全在你的瀏覽器內執行。"
+  },
+  "markdown-to-html": {
+    "heading": "Markdown 轉 HTML",
+    "intro": "將 Markdown 轉換成 HTML 程式碼。免費使用，毋須註冊。",
+    "title": "Markdown 轉 HTML 轉換器",
+    "description": "邊輸入邊將 Markdown 轉換成簡潔的 HTML 程式碼，然後複製或下載轉換結果。"
+  },
+  "otp-generator": {
+    "heading": "OTP 驗證碼產生器",
+    "intro": "用密鑰產生 6 位數 TOTP 驗證碼。免費使用，毋須註冊。",
+    "title": "網上 TOTP 驗證碼產生器",
+    "description": "用 Base32 密鑰產生基於時間的一次性密碼（TOTP），運作方式與驗證器應用程式相同。"
+  },
+  "ulid-generator": {
+    "heading": "ULID 產生器",
+    "intro": "產生可排序的唯一識別碼。免費使用，毋須註冊。",
+    "title": "網上 ULID 產生器",
+    "description": "產生 ULID：可按建立時間排序的 26 個字元唯一識別碼。免費使用，保障私隱。"
+  },
+  "token-generator": {
+    "heading": "權杖產生器",
+    "intro": "產生隨機秘密權杖。免費使用，毋須註冊。",
+    "title": "隨機權杖產生器（Hex）",
+    "description": "在瀏覽器內產生 256 位元的十六進制隨機權杖，可用作 API 金鑰和其他密鑰。"
+  },
+  "mac-address-generator": {
+    "heading": "MAC 位址產生器",
+    "intro": "產生隨機 MAC 位址。免費使用，毋須註冊。",
+    "title": "隨機 MAC 位址產生器",
+    "description": "產生隨機的本地管理單播 MAC 位址，適用於測試及虛擬機器的網絡設定等多種用途。"
+  },
+  "random-port-generator": {
+    "heading": "隨機連接埠產生器",
+    "intro": "隨機抽選連接埠號碼。免費使用，毋須註冊。",
+    "title": "隨機連接埠號碼產生器",
+    "description": "取得 1024 至 65535 之間的隨機連接埠號碼，供本機服務及開發測試之用。"
+  },
+  "rsa-key-generator": {
+    "heading": "RSA 金鑰產生器",
+    "intro": "建立 PEM 格式的 RSA 金鑰對。免費使用，毋須註冊。",
+    "title": "RSA 金鑰對產生器（PEM）",
+    "description": "建立 PEM 格式的 2048 或 4096 位元 RSA 金鑰對，金鑰在你的瀏覽器內產生。"
+  },
+  "file-hash-checker": {
+    "heading": "檔案雜湊檢查",
+    "intro": "取得檔案的 MD5 及 SHA 校驗和。免費使用，毋須註冊。",
+    "title": "檔案校驗和：MD5、SHA-256",
+    "description": "計算任何檔案的 MD5、SHA-1、SHA-256 及 SHA-512 校驗和，檔案毋須上載。"
+  },
+  "zip-creator": {
+    "heading": "製作 ZIP",
+    "intro": "將多個檔案放入一個 ZIP。免費使用，毋須註冊。",
+    "title": "網上製作 ZIP 壓縮檔",
+    "description": "在瀏覽器內將多個檔案打包成一個 ZIP 壓縮檔，毋須上載任何檔案，方便傳送和儲存。"
+  },
+  "zip-extractor": {
+    "heading": "解壓 ZIP",
+    "intro": "開啟 ZIP 並下載當中的檔案。免費使用，毋須註冊。",
+    "title": "網上開啟 ZIP 檔案",
+    "description": "在瀏覽器內開啟 ZIP 壓縮檔並下載當中的檔案，毋須上載壓縮檔，亦毋須安裝任何軟件。"
+  },
+  "crop-image": {
+    "heading": "裁剪圖片",
+    "intro": "裁出圖片的一部分。免費使用，毋須註冊。",
+    "title": "裁剪圖片｜免費網上工具",
+    "description": "拖曳選取範圍或輸入精確像素數值來裁剪相片，不會上載任何檔案，方便快捷，用得安心。"
+  },
+  "rotate-image": {
+    "heading": "旋轉圖片",
+    "intro": "旋轉及翻轉圖片。免費使用，毋須註冊。",
+    "title": "網上旋轉及翻轉圖片",
+    "description": "在瀏覽器內將圖片旋轉 90 度，或作水平及垂直鏡像翻轉，輕鬆修正或掃描圖片的方向。"
+  },
+  "watermark-image": {
+    "heading": "圖片加浮水印",
+    "intro": "在圖片加入文字浮水印。免費使用，毋須註冊。",
+    "title": "網上為相片加浮水印",
+    "description": "在相片蓋上你的名字或聲明，可放在角落、中央，或平鋪覆蓋整張圖片，毋須安裝任何軟件。"
+  },
+  "combine-images": {
+    "heading": "拼接圖片",
+    "intro": "將圖片左右或上下拼合。免費使用，毋須註冊。",
+    "title": "合併多張圖片成一張",
+    "description": "將多張相片以直向或橫向方式拼接成一張圖片，圖片之間的間距可按需要自由選擇和設定。"
+  },
+  "image-to-base64": {
+    "heading": "圖片轉 Base64",
+    "intro": "取得圖片的 data URL。免費使用，毋須註冊。",
+    "title": "圖片轉 Base64 轉換器",
+    "description": "將圖片轉換成 Base64 data URL，方便嵌入 HTML 或 CSS，毋須上載檔案。"
+  },
+  "image-color-picker": {
+    "heading": "圖片取色器",
+    "intro": "讀取圖片中的顏色。免費使用，毋須註冊。",
+    "title": "圖片取色｜從圖片讀取顏色",
+    "description": "點按圖片任何位置，即可取得該顏色的 HEX、RGB 及 HSL 代碼，不會上載任何檔案。"
+  },
+  "favicon-generator": {
+    "heading": "Favicon 產生器",
+    "intro": "用圖片製作網站圖示。免費使用，毋須註冊。",
+    "title": "用圖片製作 Favicon",
+    "description": "將圖片製成供網站和手機使用的 favicon.ico 及 PNG 圖示，並打包成 ZIP 下載。"
+  },
+  "compress-image-to-100kb": {
+    "heading": "圖片壓縮至 100 KB",
+    "intro": "將相片縮至 100 KB 以下。免費使用，毋須註冊。",
+    "title": "網上壓縮圖片至 100 KB",
+    "description": "將 JPG 或 PNG 縮至 100 KB 以下，適合有嚴格大小限制的申請表格，在瀏覽器內執行。"
+  },
+  "compress-image-to-200kb": {
+    "heading": "圖片壓縮至 200 KB",
+    "intro": "將相片縮至 200 KB 以下。免費使用，毋須註冊。",
+    "title": "網上壓縮圖片至 200 KB",
+    "description": "將 JPG 或 PNG 縮至 200 KB 以下，方便用於求職及考試報名申請，在瀏覽器內執行。"
+  },
+  "compress-image-to-500kb": {
+    "heading": "圖片壓縮至 500 KB",
+    "intro": "將相片縮至 500 KB 以下。免費使用，毋須註冊。",
+    "title": "網上壓縮圖片至 500 KB",
+    "description": "將 JPG 或 PNG 縮至 500 KB 以下，方便用作電郵附件和網頁圖片，在瀏覽器內執行。"
+  },
+  "png-to-jpg": {
+    "heading": "PNG 轉 JPG",
+    "intro": "將 PNG 圖片轉換成 JPG。免費使用，毋須註冊。",
+    "title": "網上 PNG 轉 JPG 轉換器",
+    "description": "在瀏覽器內將一張或多張 PNG 圖片轉換成 JPG，並可打包成 ZIP 一併下載。"
+  },
+  "jpg-to-png": {
+    "heading": "JPG 轉 PNG",
+    "intro": "將 JPG 圖片轉換成 PNG。免費使用，毋須註冊。",
+    "title": "網上 JPG 轉 PNG 轉換器",
+    "description": "在瀏覽器內將一張或多張 JPG 圖片轉換成 PNG，並可打包成 ZIP 一併下載。"
+  },
+  "webp-to-jpg": {
+    "heading": "WebP 轉 JPG",
+    "intro": "將 WebP 圖片轉換成 JPG。免費使用，毋須註冊。",
+    "title": "網上 WebP 轉 JPG 轉換器",
+    "description": "在瀏覽器內將一張或多張 WebP 圖片轉換成 JPG，並可打包成 ZIP 一併下載。"
+  },
+  "webp-to-png": {
+    "heading": "WebP 轉 PNG",
+    "intro": "將 WebP 圖片轉換成 PNG。免費使用，毋須註冊。",
+    "title": "網上 WebP 轉 PNG 轉換器",
+    "description": "在瀏覽器內將一張或多張 WebP 圖片轉換成 PNG，並可打包成 ZIP 一併下載。"
+  },
+  "rotate-pdf": {
+    "heading": "旋轉 PDF",
+    "intro": "將 PDF 頁面轉至正確方向。免費使用，毋須註冊。",
+    "title": "網上旋轉 PDF 頁面",
+    "description": "旋轉 PDF 的全部或指定頁面並儲存，毋須上載檔案。適合修正掃描方向錯誤的文件。"
+  },
+  "delete-pdf-pages": {
+    "heading": "刪除 PDF 頁面",
+    "intro": "移除 PDF 中的頁面。免費使用，毋須註冊。",
+    "title": "網上刪除 PDF 頁面",
+    "description": "移除 PDF 中不需要的頁面，下載整理好的新檔案。檔案只會留在你的裝置上，不會上載。"
+  },
+  "pdf-page-numbers": {
+    "heading": "PDF 加頁碼",
+    "intro": "為 PDF 頁面編號。免費使用，毋須註冊。",
+    "title": "為 PDF 加頁碼｜網上工具",
+    "description": "在瀏覽器內為 PDF 每一頁的底部加上「1 / 10」這類頁碼，方便列印和查閱文件。"
+  },
+  "watermark-pdf": {
+    "heading": "PDF 加浮水印",
+    "intro": "在 PDF 頁面蓋上文字。免費使用，毋須註冊。",
+    "title": "網上為 PDF 加浮水印",
+    "description": "在 PDF 的每一頁加上斜向文字浮水印，毋須上載檔案，適合標示草稿或或機密的文件。"
+  },
+  "pdf-to-text": {
+    "heading": "PDF 轉文字",
+    "intro": "擷取 PDF 中的文字。免費使用，毋須註冊。",
+    "title": "PDF 轉文字轉換器",
+    "description": "擷取 PDF 中的文字，可直接在螢幕上閱讀，亦可下載成 TXT 純文字檔案，方便再次使用。"
+  },
+  "sign-pdf": {
+    "heading": "PDF 簽名",
+    "intro": "在 PDF 加上你的簽名。免費使用，毋須註冊。",
+    "title": "網上 PDF 簽名｜免費工具",
+    "description": "手繪或上載你的簽名，然後放置到 PDF 文件上。你的文件只會留在瀏覽器內，不會上載。"
+  },
+  "unit-converter": {
+    "heading": "單位換算",
+    "intro": "換算長度、重量、溫度及更多。免費使用，毋須註冊。",
+    "title": "單位換算器｜免費網上工具",
+    "description": "邊輸入邊換算長度、重量、溫度、面積、體積、速度、資料容量及時間單位，結果即時顯示。"
+  },
+  "heic-to-jpg": {
+    "heading": "HEIC 轉 JPG",
+    "intro": "將 iPhone 的 HEIC 相片轉換成 JPG。免費使用，毋須註冊。",
+    "title": "網上 HEIC 轉 JPG 轉換器",
+    "description": "將 iPhone 的 HEIC 相片轉成到處都能開啟的 JPG 檔案，可一次處理多張，毋須上載。"
+  },
+  "excel-to-csv": {
+    "heading": "Excel 轉 CSV",
+    "intro": "將 XLSX 工作表轉成 CSV。免費使用，毋須註冊。",
+    "title": "Excel（XLSX）轉 CSV 工具",
+    "description": "在瀏覽器內將 Excel XLSX 檔案中的工作表轉換成 CSV，活頁簿不會上載。"
+  },
+  "csv-to-excel": {
+    "heading": "CSV 轉 Excel",
+    "intro": "用 CSV 建立 XLSX 檔案。免費使用，毋須註冊。",
+    "title": "CSV 轉 Excel（XLSX）工具",
+    "description": "在瀏覽器內將 CSV 文字或檔案轉成 Excel XLSX 活頁簿，並保留開頭的零。"
+  },
+  "gif-maker": {
+    "heading": "GIF 製作工具",
+    "intro": "用圖片製作 GIF 動畫。免費使用，毋須註冊。",
+    "title": "用圖片製作 GIF 動畫",
+    "description": "用你的圖片製作 GIF 動畫，可設定播放速度和尺寸，全部在瀏覽器內完成，毋須上載。"
+  },
+  "extract-pdf-images": {
+    "heading": "擷取 PDF 圖片",
+    "intro": "儲存 PDF 內的圖片。免費使用，毋須註冊。",
+    "title": "網上擷取 PDF 內的圖片",
+    "description": "抽出 PDF 文件內的圖片並儲存為 PNG 檔案，毋須上載文件，方便重用當中素材。"
+  },
+  "compare-pdf": {
+    "heading": "比較 PDF",
+    "intro": "找出兩份 PDF 的文字差異。免費使用，毋須註冊。",
+    "title": "網上比較兩個 PDF 檔案",
+    "description": "比較兩個 PDF 檔案的文字內容，查看新增和刪除的行，毋須上載檔案，方便核對文件版本。"
+  },
+  "protect-pdf": {
+    "heading": "PDF 加密保護",
+    "intro": "為 PDF 加上密碼。免費使用，毋須註冊。",
+    "title": "網上為 PDF 設定密碼",
+    "description": "直接在瀏覽器內用 AES-256 以密碼加密 PDF 文件，不會上載任何檔案，保障私隱。"
+  },
+  "unlock-pdf": {
+    "heading": "解除 PDF 密碼",
+    "intro": "移除 PDF 的密碼。免費使用，毋須註冊。",
+    "title": "PDF 解鎖：移除密碼",
+    "description": "為你本身能夠開啟的 PDF 移除密碼，整個過程在瀏覽器內完成，毋須上載任何檔案。"
+  },
+  "image-to-text": {
+    "heading": "圖片轉文字（OCR）",
+    "intro": "讀取圖片及掃描 PDF 中的文字。免費使用，毋須註冊。",
+    "title": "圖片轉文字：免費網上 OCR",
+    "description": "在瀏覽器內用 OCR 從相片、螢幕截圖及掃描 PDF 擷取英文或土耳其文的文字。"
+  }
+}

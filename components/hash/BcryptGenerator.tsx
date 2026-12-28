@@ -186,7 +186,7 @@ export default function BcryptGenerator({ t }: { t: Dictionary["components"]["ha
 
             {/* Salt Rounds */}
             <div className="flex flex-wrap items-center gap-3 p-3 bg-card border border-border rounded-lg">
-                <span className="text-xs text-muted-foreground">Salt Rounds:</span>
+                <span className="text-xs text-muted-foreground">{t.saltRounds}</span>
                 <div className="flex flex-wrap gap-1">
                     {saltRoundOptions.map((round) => (
                         <Button variant={saltRounds === round ? "secondary" : "outline"} size="xs"
@@ -233,7 +233,7 @@ export default function BcryptGenerator({ t }: { t: Dictionary["components"]["ha
                 {/* Output */}
                 <Card className="gap-0 py-0 flex flex-col">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">BCrypt Hash</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{format(t.hashOf, { name: "BCrypt" })}</span>
                         <div className="flex gap-1">
                             <Button variant="outline" size="xs"
                                 onClick={copyOutput}
@@ -267,7 +267,7 @@ export default function BcryptGenerator({ t }: { t: Dictionary["components"]["ha
                             <br />Blowfish cipher
                         </div>
                         <div className="text-muted-foreground">
-                            <span className="text-muted-foreground font-medium">Salt</span>
+                            <span className="text-muted-foreground font-medium">{t.salt}</span>
                             <br />{t.saltAuto}
                         </div>
                         <div className="text-muted-foreground">

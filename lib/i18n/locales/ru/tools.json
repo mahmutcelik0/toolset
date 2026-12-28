@@ -1,0 +1,554 @@
+{
+  "json-formatter": {
+    "name": "Форматирование JSON",
+    "description": "Форматирование и проверка JSON"
+  },
+  "json-minifier": {
+    "name": "Сжатие JSON",
+    "description": "Сжатие JSON удалением пробелов"
+  },
+  "json-validator": {
+    "name": "Валидатор JSON",
+    "description": "Проверка синтаксиса JSON"
+  },
+  "json-escape": {
+    "name": "Экранирование JSON",
+    "description": "Экранирование и разэкранирование строк JSON"
+  },
+  "json-to-yaml": {
+    "name": "JSON в YAML",
+    "description": "Преобразование данных JSON в формат YAML"
+  },
+  "yaml-to-json": {
+    "name": "YAML в JSON",
+    "description": "Преобразование данных YAML в формат JSON"
+  },
+  "json-to-xml": {
+    "name": "JSON в XML",
+    "description": "Преобразование данных JSON в формат XML"
+  },
+  "xml-to-json": {
+    "name": "XML в JSON",
+    "description": "Преобразование данных XML в формат JSON"
+  },
+  "json-diff-viewer": {
+    "name": "Сравнение JSON",
+    "description": "Сравнение двух объектов JSON бок о бок"
+  },
+  "json-schema-validator": {
+    "name": "Проверка по JSON Schema",
+    "description": "Проверка JSON на соответствие JSON Schema"
+  },
+  "regex-tester": {
+    "name": "Тестер regex",
+    "description": "Проверка регулярных выражений на лету"
+  },
+  "regex-cheat-sheet": {
+    "name": "Шпаргалка по regex",
+    "description": "Краткий справочник по синтаксису regex"
+  },
+  "regex-generator": {
+    "name": "Генератор regex",
+    "description": "Создание регулярных выражений из текста"
+  },
+  "regex-replace-tester": {
+    "name": "Замена по regex",
+    "description": "Проверка замены по регулярным выражениям"
+  },
+  "base64-encode": {
+    "name": "Кодирование в Base64",
+    "description": "Кодирование текста в формат Base64"
+  },
+  "base64-decode": {
+    "name": "Декодирование Base64",
+    "description": "Декодирование строк Base64 в обычный текст"
+  },
+  "url-encode": {
+    "name": "Кодирование URL",
+    "description": "Кодирование URL-адресов"
+  },
+  "url-decode": {
+    "name": "Декодирование URL",
+    "description": "Декодирование закодированных URL"
+  },
+  "html-encode": {
+    "name": "Кодирование HTML",
+    "description": "Кодирование специальных символов HTML"
+  },
+  "html-decode": {
+    "name": "Декодирование HTML",
+    "description": "Декодирование HTML-сущностей"
+  },
+  "unicode-encode": {
+    "name": "Кодирование в Unicode",
+    "description": "Кодирование текста в формат Unicode"
+  },
+  "unicode-decode": {
+    "name": "Декодирование Unicode",
+    "description": "Декодирование Unicode в текст"
+  },
+  "jwt-decoder": {
+    "name": "Декодер JWT",
+    "description": "Декодирование JWT, просмотр header и payload"
+  },
+  "jwt-encoder": {
+    "name": "Кодировщик JWT",
+    "description": "Создание токенов JWT из header и payload"
+  },
+  "jwt-expiry-checker": {
+    "name": "Срок действия JWT",
+    "description": "Проверка срока действия токена JWT"
+  },
+  "md5-generator": {
+    "name": "Генератор MD5",
+    "description": "Создание хеша MD5 из текста"
+  },
+  "sha1-generator": {
+    "name": "Генератор SHA-1",
+    "description": "Создание хеша SHA-1 из текста"
+  },
+  "sha256-generator": {
+    "name": "Генератор SHA-256",
+    "description": "Создание хеша SHA-256 из текста"
+  },
+  "sha512-generator": {
+    "name": "Генератор SHA-512",
+    "description": "Создание хеша SHA-512 из текста"
+  },
+  "bcrypt-generator": {
+    "name": "Генератор BCrypt",
+    "description": "Создание хеша BCrypt из текста"
+  },
+  "hmac-generator": {
+    "name": "Генератор HMAC",
+    "description": "Создание хеша HMAC с секретным ключом"
+  },
+  "uuid-generator": {
+    "name": "Генератор UUID",
+    "description": "Создание UUID v4 (универсальный уникальный идентификатор)"
+  },
+  "nano-id-generator": {
+    "name": "Генератор Nano ID",
+    "description": "Создание безопасных Nano ID, пригодных для URL"
+  },
+  "case-converter": {
+    "name": "Изменение регистра",
+    "description": "Преобразование текста в разные регистры"
+  },
+  "remove-duplicate-lines": {
+    "name": "Удаление дубликатов строк",
+    "description": "Удаление повторяющихся строк из текста"
+  },
+  "sort-lines": {
+    "name": "Сортировка строк",
+    "description": "Сортировка строк по алфавиту, длине, числам или случайно"
+  },
+  "reverse-text": {
+    "name": "Переворот текста",
+    "description": "Переворот текста, слов, строк или символов"
+  },
+  "text-diff": {
+    "name": "Сравнение текстов",
+    "description": "Сравнение двух текстов и поиск различий"
+  },
+  "word-counter": {
+    "name": "Счётчик слов",
+    "description": "Подсчёт слов, символов, предложений и абзацев"
+  },
+  "character-counter": {
+    "name": "Счётчик символов",
+    "description": "Подсчёт символов, букв, цифр, пробелов и спецсимволов"
+  },
+  "unix-timestamp-converter": {
+    "name": "Конвертер Unix time",
+    "description": "Преобразование Unix timestamp в понятные даты"
+  },
+  "timestamp-generator": {
+    "name": "Генератор timestamp",
+    "description": "Создание временных меток в разных форматах"
+  },
+  "timezone-converter": {
+    "name": "Конвертер часовых поясов",
+    "description": "Перевод времени между часовыми поясами"
+  },
+  "date-difference-calculator": {
+    "name": "Разница между датами",
+    "description": "Расчёт разницы между двумя датами"
+  },
+  "cron-expression-parser": {
+    "name": "Разбор cron-выражений",
+    "description": "Расшифровка cron-выражений в понятный вид"
+  },
+  "cron-generator": {
+    "name": "Генератор cron",
+    "description": "Создание cron-выражений в удобном интерфейсе"
+  },
+  "http-header-viewer": {
+    "name": "Просмотр HTTP-заголовков",
+    "description": "Просмотр HTTP-заголовков любого URL"
+  },
+  "user-agent-parser": {
+    "name": "Разбор User Agent",
+    "description": "Определение браузера, ОС и устройства по User Agent"
+  },
+  "curl-generator": {
+    "name": "Генератор CURL",
+    "description": "Создание команд CURL в удобном интерфейсе"
+  },
+  "rest-request-builder": {
+    "name": "Конструктор REST-запросов",
+    "description": "Составление и проверка запросов к REST API"
+  },
+  "http-status-code-lookup": {
+    "name": "Коды состояния HTTP",
+    "description": "Поиск кодов состояния HTTP и их значений"
+  },
+  "ip-address-lookup": {
+    "name": "Информация об IP-адресе",
+    "description": "Получение сведений об IP-адресе"
+  },
+  "cidr-calculator": {
+    "name": "CIDR-калькулятор",
+    "description": "Расчёт параметров подсети CIDR"
+  },
+  "subnet-calculator": {
+    "name": "Калькулятор подсетей",
+    "description": "Расчёт параметров подсети"
+  },
+  "dns-lookup": {
+    "name": "Проверка DNS",
+    "description": "Поиск DNS-записей любого домена"
+  },
+  "port-number-reference": {
+    "name": "Справочник портов",
+    "description": "Справочник номеров портов TCP и UDP"
+  },
+  "sql-formatter": {
+    "name": "Форматирование SQL",
+    "description": "Форматирование и оформление SQL-запросов"
+  },
+  "sql-minifier": {
+    "name": "Сжатие SQL",
+    "description": "Сжатие SQL удалением пробелов"
+  },
+  "sql-beautifier": {
+    "name": "Оформление SQL",
+    "description": "Оформление SQL с правильными отступами"
+  },
+  "html-formatter": {
+    "name": "Форматирование HTML",
+    "description": "Форматирование и оформление HTML-кода"
+  },
+  "css-formatter": {
+    "name": "Форматирование CSS",
+    "description": "Форматирование и оформление CSS-кода"
+  },
+  "js-formatter": {
+    "name": "Форматирование JS",
+    "description": "Форматирование и оформление кода JavaScript"
+  },
+  "css-minifier": {
+    "name": "Сжатие CSS",
+    "description": "Сжатие CSS удалением пробелов"
+  },
+  "js-minifier": {
+    "name": "Сжатие JS",
+    "description": "Минификация кода JavaScript"
+  },
+  "html-minifier": {
+    "name": "Сжатие HTML",
+    "description": "Сжатие HTML удалением пробелов"
+  },
+  "lorem-ipsum": {
+    "name": "Генератор Lorem Ipsum",
+    "description": "Создание текста-заполнителя Lorem Ipsum"
+  },
+  "fake-data": {
+    "name": "Генератор тестовых данных",
+    "description": "Создание правдоподобных вымышленных данных для тестов"
+  },
+  "random-string": {
+    "name": "Генератор случайных строк",
+    "description": "Создание случайных строк любой длины"
+  },
+  "password-generator": {
+    "name": "Генератор паролей",
+    "description": "Создание надёжных паролей"
+  },
+  "qr-generator": {
+    "name": "Генератор QR-кодов",
+    "description": "QR-коды из ссылок, текста, Wi-Fi и контактов"
+  },
+  "qr-reader": {
+    "name": "Сканер QR-кодов",
+    "description": "Распознавание QR-кодов с загруженных изображений"
+  },
+  "pdf-to-word": {
+    "name": "PDF в Word",
+    "description": "Преобразование PDF в редактируемые файлы Word"
+  },
+  "pdf-merger": {
+    "name": "Объединить PDF",
+    "description": "Объединение нескольких PDF-файлов в один"
+  },
+  "pdf-splitter": {
+    "name": "Разделить PDF",
+    "description": "Разделение PDF-файла на отдельные страницы"
+  },
+  "pdf-compressor": {
+    "name": "Сжатие PDF",
+    "description": "Уменьшение размера PDF-файла"
+  },
+  "image-compressor": {
+    "name": "Сжатие изображений",
+    "description": "Уменьшение размера изображения без потери качества"
+  },
+  "webp-converter": {
+    "name": "Конвертер WebP",
+    "description": "Преобразование изображений в WebP и обратно"
+  },
+  "image-resizer": {
+    "name": "Изменение размера фото",
+    "description": "Изменение размера изображений до нужных значений"
+  },
+  "csv-to-json": {
+    "name": "CSV в JSON",
+    "description": "Преобразование данных CSV в формат JSON"
+  },
+  "json-to-csv": {
+    "name": "JSON в CSV",
+    "description": "Преобразование данных JSON в формат CSV"
+  },
+  "meta-tag-generator": {
+    "name": "Генератор метатегов",
+    "description": "Создание HTML-метатегов для SEO"
+  },
+  "sitemap-generator": {
+    "name": "Генератор Sitemap",
+    "description": "Создание XML-карты сайта"
+  },
+  "ai-text-summarizer": {
+    "name": "ИИ-пересказ текста",
+    "description": "Краткое изложение длинного текста с помощью ИИ"
+  },
+  "ai-code-explainer": {
+    "name": "ИИ-объяснение кода",
+    "description": "Объяснение фрагментов кода с помощью ИИ"
+  },
+  "pdf-editor": {
+    "name": "Редактор PDF",
+    "description": "Добавление текста, подписей и картинок в PDF"
+  },
+  "image-converter": {
+    "name": "Конвертер изображений",
+    "description": "Преобразование изображений между JPG, PNG и WebP"
+  },
+  "image-to-pdf": {
+    "name": "Изображения в PDF",
+    "description": "Объединение JPG, PNG и других картинок в один PDF"
+  },
+  "pdf-to-image": {
+    "name": "PDF в картинки",
+    "description": "Сохранение страниц PDF в JPG или PNG"
+  },
+  "slugify": {
+    "name": "Генератор slug",
+    "description": "Преобразование заголовков в аккуратные URL-slug"
+  },
+  "text-to-binary": {
+    "name": "Текст в двоичный код",
+    "description": "Перевод текста в двоичный код и обратно"
+  },
+  "nato-alphabet": {
+    "name": "Алфавит NATO",
+    "description": "Диктовка текста по фонетическому алфавиту NATO"
+  },
+  "roman-numeral-converter": {
+    "name": "Римские цифры",
+    "description": "Перевод чисел в римские цифры и обратно"
+  },
+  "number-base-converter": {
+    "name": "Системы счисления",
+    "description": "Перевод между десятичной, hex, восьмеричной и двоичной"
+  },
+  "color-converter": {
+    "name": "Конвертер цветов",
+    "description": "Преобразование цветов HEX, RGB и HSL"
+  },
+  "url-parser": {
+    "name": "Разбор URL",
+    "description": "Разбиение URL на составные части"
+  },
+  "chmod-calculator": {
+    "name": "Калькулятор chmod",
+    "description": "Перевод прав Unix между числами и буквами"
+  },
+  "basic-auth-generator": {
+    "name": "Генератор Basic Auth",
+    "description": "Создание заголовка HTTP Basic Authorization"
+  },
+  "text-encryption": {
+    "name": "Шифрование текста",
+    "description": "Шифрование и расшифровка текста паролем"
+  },
+  "markdown-to-html": {
+    "name": "Markdown в HTML",
+    "description": "Преобразование Markdown в HTML-код"
+  },
+  "otp-generator": {
+    "name": "Генератор OTP-кодов",
+    "description": "Создание 6-значных кодов TOTP из секретного ключа"
+  },
+  "ulid-generator": {
+    "name": "Генератор ULID",
+    "description": "Создание сортируемых уникальных идентификаторов"
+  },
+  "token-generator": {
+    "name": "Генератор токенов",
+    "description": "Создание случайных секретных токенов"
+  },
+  "mac-address-generator": {
+    "name": "Генератор MAC-адресов",
+    "description": "Создание случайных MAC-адресов"
+  },
+  "random-port-generator": {
+    "name": "Случайный номер порта",
+    "description": "Выбор случайных номеров портов"
+  },
+  "rsa-key-generator": {
+    "name": "Генератор ключей RSA",
+    "description": "Создание пары ключей RSA в формате PEM"
+  },
+  "file-hash-checker": {
+    "name": "Хеш-сумма файла",
+    "description": "Получение контрольных сумм MD5 и SHA для файла"
+  },
+  "zip-creator": {
+    "name": "Создать ZIP",
+    "description": "Упаковка нескольких файлов в один ZIP"
+  },
+  "zip-extractor": {
+    "name": "Распаковать ZIP",
+    "description": "Открытие ZIP и скачивание файлов из него"
+  },
+  "crop-image": {
+    "name": "Обрезать фото",
+    "description": "Вырезание части изображения"
+  },
+  "rotate-image": {
+    "name": "Повернуть фото",
+    "description": "Поворот и отражение изображений"
+  },
+  "watermark-image": {
+    "name": "Водяной знак на фото",
+    "description": "Добавление текстового водяного знака на картинку"
+  },
+  "combine-images": {
+    "name": "Склеить фото",
+    "description": "Соединение картинок рядом или друг под другом"
+  },
+  "image-to-base64": {
+    "name": "Изображение в Base64",
+    "description": "Получение data URL картинки"
+  },
+  "image-color-picker": {
+    "name": "Пипетка по фото",
+    "description": "Определение цветов на изображении"
+  },
+  "favicon-generator": {
+    "name": "Генератор favicon",
+    "description": "Создание значков сайта из картинки"
+  },
+  "compress-image-to-100kb": {
+    "name": "Сжать фото до 100 КБ",
+    "description": "Уменьшение фото до размера менее 100 КБ"
+  },
+  "compress-image-to-200kb": {
+    "name": "Сжать фото до 200 КБ",
+    "description": "Уменьшение фото до размера менее 200 КБ"
+  },
+  "compress-image-to-500kb": {
+    "name": "Сжать фото до 500 КБ",
+    "description": "Уменьшение фото до размера менее 500 КБ"
+  },
+  "png-to-jpg": {
+    "name": "PNG в JPG",
+    "description": "Преобразование изображений PNG в JPG"
+  },
+  "jpg-to-png": {
+    "name": "JPG в PNG",
+    "description": "Преобразование изображений JPG в PNG"
+  },
+  "webp-to-jpg": {
+    "name": "WebP в JPG",
+    "description": "Преобразование изображений WebP в JPG"
+  },
+  "webp-to-png": {
+    "name": "WebP в PNG",
+    "description": "Преобразование изображений WebP в PNG"
+  },
+  "rotate-pdf": {
+    "name": "Повернуть PDF",
+    "description": "Поворот страниц PDF в нужное положение"
+  },
+  "delete-pdf-pages": {
+    "name": "Удалить страницы PDF",
+    "description": "Удаление страниц из PDF"
+  },
+  "pdf-page-numbers": {
+    "name": "Нумерация страниц PDF",
+    "description": "Добавление номеров страниц в PDF"
+  },
+  "watermark-pdf": {
+    "name": "Водяной знак в PDF",
+    "description": "Нанесение текста на страницы PDF"
+  },
+  "pdf-to-text": {
+    "name": "PDF в текст",
+    "description": "Извлечение текста из PDF"
+  },
+  "sign-pdf": {
+    "name": "Подписать PDF",
+    "description": "Добавление вашей подписи в PDF"
+  },
+  "unit-converter": {
+    "name": "Конвертер величин",
+    "description": "Перевод длины, веса, температуры и не только"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC в JPG",
+    "description": "Преобразование фото HEIC с iPhone в JPG"
+  },
+  "excel-to-csv": {
+    "name": "Excel в CSV",
+    "description": "Преобразование листа XLSX в CSV"
+  },
+  "csv-to-excel": {
+    "name": "CSV в Excel",
+    "description": "Создание файла XLSX из CSV"
+  },
+  "gif-maker": {
+    "name": "Создать GIF",
+    "description": "Создание анимированного GIF из картинок"
+  },
+  "extract-pdf-images": {
+    "name": "Извлечь картинки из PDF",
+    "description": "Сохранение изображений из PDF"
+  },
+  "compare-pdf": {
+    "name": "Сравнить PDF",
+    "description": "Поиск различий в тексте двух PDF"
+  },
+  "protect-pdf": {
+    "name": "Пароль на PDF",
+    "description": "Установка пароля на PDF"
+  },
+  "unlock-pdf": {
+    "name": "Снять пароль с PDF",
+    "description": "Удаление пароля из PDF"
+  },
+  "image-to-text": {
+    "name": "Текст с картинки (OCR)",
+    "description": "Распознавание текста на картинках и в сканах PDF"
+  }
+}

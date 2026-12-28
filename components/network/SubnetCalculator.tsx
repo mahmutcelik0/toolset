@@ -388,7 +388,7 @@ export default function SubnetCalculator({ t }: { t: Dictionary["components"]["n
                     >
                         <NativeSelectOption value="cidr">CIDR</NativeSelectOption>
                         <NativeSelectOption value="netmask">{t.netmask}</NativeSelectOption>
-                        <NativeSelectOption value="hosts">Host</NativeSelectOption>
+                        <NativeSelectOption value="hosts">{t.hostLabel}</NativeSelectOption>
                     </NativeSelect>
                 </Card>
 
@@ -567,7 +567,7 @@ export default function SubnetCalculator({ t }: { t: Dictionary["components"]["n
                                         <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.firstHost2}</th>
                                         <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.lastHost2}</th>
                                         <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.broadcast}</th>
-                                        <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">Host</th>
+                                        <th className="px-3 py-2 text-left text-muted-foreground/80 font-medium">{t.hostLabel}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -599,7 +599,7 @@ export default function SubnetCalculator({ t }: { t: Dictionary["components"]["n
                             onClick={() => copyResult(result.netmask)}
                             
                         >
-                            📋 Netmask
+                            📋 {t.netmaskLabel}
                         </Button>
                         <Button variant="outline" size="xs"
                             onClick={() => copyResult(result.firstHost)}
@@ -630,7 +630,7 @@ export default function SubnetCalculator({ t }: { t: Dictionary["components"]["n
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">📋 Subnet</span>
+                        <span className="text-muted-foreground font-medium">📋 {t.subnetLabel}</span>
                         <br />{t.subnetCalculations}
                     </div>
                     <div className="text-muted-foreground">

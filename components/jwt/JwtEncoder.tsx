@@ -295,7 +295,7 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <Card className="gap-0 py-0 flex flex-col">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.headerLabel}</span>
                         <span className="text-xs text-muted-foreground/80">alg, typ</span>
                     </CardHeader>
                     <Textarea
@@ -309,8 +309,8 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
 
                 <Card className="gap-0 py-0 flex flex-col">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
-                        <span className="text-xs text-muted-foreground/80">claims</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.payloadLabel}</span>
+                        <span className="text-xs text-muted-foreground/80">{t.claimsLabel}</span>
                     </CardHeader>
                     <Textarea
                         value={payload}
@@ -325,8 +325,8 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
             {/* Secret */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Secret Key</span>
-                    <span className="text-xs text-muted-foreground/80">HMAC secret</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.secretKeyLabel}</span>
+                    <span className="text-xs text-muted-foreground/80">{t.hmacSecretLabel}</span>
                 </CardHeader>
                 <Input
                     type="text"
@@ -360,7 +360,7 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <Card className="gap-0 py-0">
                             <div className="px-3 py-2 bg-muted border-b border-border">
-                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Header</span>
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.headerLabel}</span>
                             </div>
                             <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[0]}
@@ -368,7 +368,7 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
                         </Card>
                         <Card className="gap-0 py-0">
                             <div className="px-3 py-2 bg-muted border-b border-border">
-                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Payload</span>
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.payloadLabel}</span>
                             </div>
                             <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[1]}
@@ -376,7 +376,7 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
                         </Card>
                         <Card className="gap-0 py-0">
                             <div className="px-3 py-2 bg-muted border-b border-border">
-                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Signature</span>
+                                <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.signatureLabel}</span>
                             </div>
                             <div className="p-3 font-mono text-xs text-muted-foreground break-all max-h-16 overflow-auto">
                                 {result.token.split('.')[2]}
@@ -412,15 +412,15 @@ export default function JwtEncoder({ t }: { t: Dictionary["components"]["jwt"] }
                 </div>
                 <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Header</span>
+                        <span className="text-muted-foreground font-medium">{t.headerLabel}</span>
                         <br />{t.headerDesc}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Payload</span>
+                        <span className="text-muted-foreground font-medium">{t.payloadLabel}</span>
                         <br />{t.payloadDesc}
                     </div>
                     <div className="text-muted-foreground">
-                        <span className="text-muted-foreground font-medium">Signature</span>
+                        <span className="text-muted-foreground font-medium">{t.signatureLabel}</span>
                         <br />{t.signatureDesc}
                     </div>
                 </div>

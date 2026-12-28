@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — Kostenlose Online-Tools",
+  "siteDescription": "Kostenlose Online-Tools: PDFs bearbeiten und zusammenfügen, Bilder komprimieren, QR-Codes erstellen, JSON formatieren und mehr. Ohne Anmeldung.",
+  "homeTitle": "Kostenlose Online-Tools für PDF, Bild und Code",
+  "heroTitle": "Kostenlose Online-Tools",
+  "heroSubtitle": "Für Entwicklung, Text, PDF und Bilder",
+  "popular": "Beliebt:",
+  "press": "Drücken Sie",
+  "toSearch": "um {count} Tools zu durchsuchen",
+  "popularTools": "Beliebte Tools",
+  "recentlyAdded": "Neu hinzugefügt",
+  "newBadge": "Neu",
+  "whyTitle": "Warum toolsetapp?",
+  "fastTitle": "Schnell",
+  "fastText": "Alle Tools starten sofort",
+  "privateTitle": "Privat",
+  "privateText": "Die meisten Tools laufen komplett in Ihrem Browser",
+  "freeTitle": "Kostenlos",
+  "freeText": "Keine Zahlung, keine Limits",
+  "signupTitle": "Ohne Registrierung",
+  "signupText": "Tools sofort nutzen",
+  "toolsHeading": "Tools",
+  "companyHeading": "Unternehmen",
+  "about": "Über uns",
+  "contact": "Kontakt",
+  "privacy": "Datenschutzerklärung",
+  "terms": "Nutzungsbedingungen",
+  "footerCount": "{count} kostenlose Online-Tools",
+  "searchTools": "Tools suchen...",
+  "searchCount": "{count} Tools durchsuchen...",
+  "search": "Suchen",
+  "soon": "Bald",
+  "comingSoon": "Demnächst",
+  "noResults": "Keine Tools für „{query}“ gefunden",
+  "navigate": "navigieren",
+  "open": "öffnen",
+  "close": "schließen",
+  "relatedTools": "Ähnliche Tools",
+  "toolsCount": "{count} Tools",
+  "toolsAvailable": "{count} Tools verfügbar",
+  "advertisement": "ANZEIGE",
+  "language": "Sprache",
+  "categoryDescription": "{name}: {description}. Kostenlose Online-Tools, keine Registrierung erforderlich.",
+  "categories": {
+    "developer": {
+      "name": "Entwickler-Tools",
+      "description": "JSON, Regex, API und mehr"
+    },
+    "pdf": {
+      "name": "PDF-Tools",
+      "description": "Konvertieren, zusammenfügen, teilen und komprimieren"
+    },
+    "image": {
+      "name": "Bild-Tools",
+      "description": "Komprimieren, skalieren und konvertieren"
+    },
+    "convert": {
+      "name": "Konverter",
+      "description": "Datei- und Datenformate umwandeln"
+    },
+    "seo": {
+      "name": "SEO-Tools",
+      "description": "Meta-Tags, Sitemap und Analyse"
+    },
+    "security": {
+      "name": "Sicherheits-Tools",
+      "description": "Hashen, verschlüsseln und dekodieren"
+    },
+    "text": {
+      "name": "Text-Tools",
+      "description": "Text umwandeln, zählen und bearbeiten"
+    },
+    "ai": {
+      "name": "KI-Tools",
+      "description": "KI-gestützte Helfer"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Kodieren & Dekodieren",
+    "jwt": "JWT",
+    "hash": "Hash & Krypto",
+    "uuid": "UUID & IDs",
+    "text": "Text-Helfer",
+    "datetime": "Datum & Uhrzeit",
+    "api": "API-Tools",
+    "network": "Netzwerk",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Entwickler-Produktivität",
+    "yaml": "YAML"
+  },
+  "myFavorites": "Meine Favoriten",
+  "favoritesEmpty": "Tippen Sie bei einem Tool auf den Stern, um es hier anzuheften. Wird in diesem Browser gespeichert.",
+  "addFavorite": "Zu Favoriten hinzufügen",
+  "removeFavorite": "Aus Favoriten entfernen",
+  "specialTools": "Spezial-Tools",
+  "howTo": "So geht’s",
+  "faq": "Häufig gestellte Fragen",
+  "smartDrop": {
+    "drop": "Datei hier ablegen oder auswählen – wir zeigen, was Sie damit tun können",
+    "paste": "…oder Text, JSON, Link oder Token einfügen",
+    "textDetected": "Tools für diesen Text",
+    "files": "{count} Dateien",
+    "unknown": "Für diesen Dateityp gibt es noch kein Tool.",
+    "clear": "Leeren",
+    "privacy": "Nichts wird hochgeladen. Dateien bleiben in Ihrem Browser."
+  },
+  "nextStep": "Mit dieser Datei weitermachen",
+  "navNames": {
+    "developer": "Entwickler",
+    "pdf": "PDF",
+    "image": "Bild",
+    "convert": "Konverter",
+    "seo": "SEO",
+    "text": "Text"
+  },
+  "categoriesHeading": "Kategorien",
+  "groupPages": {
+    "json": {
+      "title": "JSON-Tools",
+      "description": "JSON online formatieren, validieren, vergleichen und konvertieren. Alle Tools laufen im Browser, kostenlos und ohne Anmeldung."
+    },
+    "regex": {
+      "title": "Regex-Tools",
+      "description": "Reguläre Ausdrücke testen, erstellen und ersetzen, mit Spickzettel zur Hand. Kostenlos und direkt in Ihrem Browser."
+    },
+    "encoding": {
+      "title": "Tools zum Kodieren und Dekodieren",
+      "description": "Base64, URL, HTML, Unicode und Binärtext online kodieren und dekodieren. Kostenlos, privat und ohne Anmeldung."
+    },
+    "jwt": {
+      "title": "JWT-Tools",
+      "description": "JSON Web Tokens im Browser dekodieren, erstellen und auf Ablauf prüfen, ohne sie irgendwohin zu senden."
+    },
+    "hash": {
+      "title": "Hash- und Verschlüsselungs-Tools",
+      "description": "MD5-, SHA-, bcrypt- und HMAC-Hashes erzeugen, Text verschlüsseln und Schlüssel erstellen, alles in Ihrem Browser."
+    },
+    "uuid": {
+      "title": "UUID- und ID-Generatoren",
+      "description": "UUIDs, Nano IDs und ULIDs für Datenbanken und Anwendungen erstellen. Kostenlos, sofort und ohne Anmeldung."
+    },
+    "text": {
+      "title": "Text-Tools für Entwickler",
+      "description": "Kleine Text-Helfer für Entwickler: Slugs, Markdown zu HTML und das NATO-Alphabet, kostenlos in Ihrem Browser."
+    },
+    "datetime": {
+      "title": "Datums- und Zeit-Tools",
+      "description": "Unix-Timestamps und Zeitzonen umrechnen, Tage zwischen zwei Daten zählen und Cron-Ausdrücke online erstellen."
+    },
+    "api": {
+      "title": "API-Tools",
+      "description": "cURL-Befehle und REST-Anfragen erstellen, URLs zerlegen und HTTP-Statuscodes nachschlagen. Kostenlos online."
+    },
+    "network": {
+      "title": "Netzwerk-Tools",
+      "description": "CIDR- und Subnetzrechner, DNS-Abfrage, Port-Referenz und MAC-Adressen-Generator, kostenlos online."
+    },
+    "sql": {
+      "title": "SQL-Tools",
+      "description": "SQL-Abfragen im Browser formatieren, verschönern und minimieren. Ihre Abfragen werden nirgendwohin hochgeladen."
+    },
+    "web": {
+      "title": "HTML-, CSS- und JavaScript-Tools",
+      "description": "HTML-, CSS- und JavaScript-Code online formatieren und minimieren. Kostenlos, schnell und in Ihrem Browser verarbeitet."
+    },
+    "productivity": {
+      "title": "Produktivitäts-Tools für Entwickler",
+      "description": "Passwörter, QR-Codes, Testdaten und Tokens erzeugen, Farben und römische Zahlen umrechnen. Kostenlos online."
+    },
+    "yaml": {
+      "title": "YAML-Tools",
+      "description": "YAML online konvertieren und prüfen. Kostenlos und direkt in Ihrem Browser verarbeitet, ganz ohne Anmeldung."
+    }
+  },
+  "breadcrumb": "Brotkrumennavigation",
+  "suggestions": "Vorschläge",
+  "closeToast": "Benachrichtigung schließen",
+  "notifications": "Benachrichtigungen"
+}

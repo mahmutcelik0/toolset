@@ -1,5 +1,6 @@
 "use client"
 
+import { format } from "@/lib/i18n/format"
 import type { Dictionary } from "@/lib/i18n/dictionary"
 import { useState, useCallback, useRef, useEffect } from "react"
 import { toast } from "@/components/ui/toast"
@@ -180,13 +181,13 @@ export default function RestRequestBuilder({ t }: { t: Dictionary["components"][
             setStatus({
                 type: "ok",
                 msg: `${statusColor} ${response.status} ${response.statusText}`,
-                meta: `${time}ms · ${size} bytes`
+                meta: `${time}ms · ${format(t.bytesValue, { n: size })}`
             })
         } catch (error) {
             const err = error as Error
             setStatus({
                 type: "error",
-                msg: `Hata: ${err.message}`
+                msg: `${t.errorPrefix}: ${err.message}`
             })
             setResponse(null)
         } finally {
@@ -432,7 +433,7 @@ export default function RestRequestBuilder({ t }: { t: Dictionary["components"][
             {/* Headers */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Headers</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.headersLabel}</span>
                     <Button variant="outline" size="xs"
                         onClick={addHeader}
                         
@@ -473,7 +474,7 @@ export default function RestRequestBuilder({ t }: { t: Dictionary["components"][
             {(method === "POST" || method === "PUT" || method === "PATCH") && (
                 <Card className="gap-0 py-0">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Body</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.bodyLabel}</span>
                         <div className="flex gap-2">
                             <NativeSelect
                                 value={bodyType}
@@ -481,8 +482,8 @@ export default function RestRequestBuilder({ t }: { t: Dictionary["components"][
                                 
                             >
                                 <NativeSelectOption value="json">JSON</NativeSelectOption>
-                                <NativeSelectOption value="text">Text</NativeSelectOption>
-                                <NativeSelectOption value="form">Form</NativeSelectOption>
+                                <NativeSelectOption value="text">{t.textOption}</NativeSelectOption>
+                                <NativeSelectOption value="form">{t.formOption}</NativeSelectOption>
                             </NativeSelect>
                             {bodyType === "json" && (
                                 <Button variant="outline"
@@ -517,7 +518,7 @@ export default function RestRequestBuilder({ t }: { t: Dictionary["components"][
                 {t.time}{" "}<span className="text-foreground">{response.time}ms</span>
               </span>
                             <span className="text-muted-foreground">
-                {t.size}{" "}<span className="text-foreground">{response.size} bytes</span>
+                {t.size}{" "}<span className="text-foreground">{format(t.bytesValue, { n: response.size })}</span>
               </span>
                         </div>
                     </CardHeader>

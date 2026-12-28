@@ -1,0 +1,2395 @@
+{
+  "base64": {
+    "steps": [
+      "Scegli “Codifica” o “Decodifica”.",
+      "Scrivi o incolla il testo.",
+      "Copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Base64 è una forma di cifratura?",
+        "a": "No. Chiunque può decodificarlo, quindi non usarlo per proteggere segreti."
+      },
+      {
+        "q": "I caratteri non inglesi sono supportati?",
+        "a": "Sì. Il testo viene gestito come UTF-8."
+      },
+      {
+        "q": "Perché l'output è più lungo dell'input?",
+        "a": "Base64 rappresenta ogni 3 byte con 4 caratteri, quindi cresce di circa un terzo."
+      }
+    ]
+  },
+  "bcrypt-generator": {
+    "steps": [
+      "Inserisci il testo di cui calcolare l'hash.",
+      "Scegli il numero di round.",
+      "Genera l'hash e copialo."
+    ],
+    "faq": [
+      {
+        "q": "Cosa significano i round?",
+        "a": "Sono il fattore di costo. Ogni round in più raddoppia il lavoro, rallentando sia te sia un attaccante."
+      },
+      {
+        "q": "Perché l'hash è diverso ogni volta?",
+        "a": "BCrypt aggiunge un salt casuale, quindi lo stesso testo produce hash diversi che risultano tutti validi."
+      },
+      {
+        "q": "C'è un limite di lunghezza?",
+        "a": "BCrypt usa solo i primi 72 byte dell'input."
+      }
+    ]
+  },
+  "case-converter": {
+    "steps": [
+      "Incolla il testo.",
+      "Scegli uno stile, ad esempio Title Case, camelCase o snake_case.",
+      "Copia il testo convertito."
+    ],
+    "faq": [
+      {
+        "q": "Quali stili servono per il codice?",
+        "a": "camelCase, PascalCase, snake_case, kebab-case e CONSTANT_CASE sono convenzioni di denominazione comuni in programmazione."
+      },
+      {
+        "q": "La punteggiatura viene mantenuta?",
+        "a": "Negli stili per il codice è trattata come separatore di parole e rimossa. Maiuscole e minuscole la mantengono."
+      }
+    ]
+  },
+  "character-counter": {
+    "steps": [
+      "Scrivi o incolla il testo.",
+      "Leggi il numero e la frequenza dei caratteri.",
+      "Se serve, copia le statistiche."
+    ],
+    "faq": [
+      {
+        "q": "Gli spazi contano come caratteri?",
+        "a": "Vengono mostrati entrambi i totali: con e senza spazi."
+      },
+      {
+        "q": "Il mio testo viene salvato?",
+        "a": "No. Viene contato nel tuo browser."
+      }
+    ]
+  },
+  "cidr-calculator": {
+    "steps": [
+      "Inserisci un indirizzo IPv4 con prefisso, ad esempio 192.168.1.0/24.",
+      "Avvia il calcolo.",
+      "Leggi rete, broadcast e intervallo di host."
+    ],
+    "faq": [
+      {
+        "q": "Cosa significa /24?",
+        "a": "I primi 24 bit identificano la rete e restano 8 bit per gli host, cioè 256 indirizzi."
+      },
+      {
+        "q": "Perché /31 e /32 sono diversi?",
+        "a": "Non hanno indirizzi di rete e broadcast separati: /31 si usa per collegamenti punto-punto e /32 per un singolo host."
+      },
+      {
+        "q": "IPv6 è supportato?",
+        "a": "No, solo IPv4."
+      }
+    ]
+  },
+  "cron-expression-parser": {
+    "steps": [
+      "Inserisci un'espressione cron a cinque campi.",
+      "Leggi la spiegazione.",
+      "Controlla le prossime esecuzioni."
+    ],
+    "faq": [
+      {
+        "q": "Quali sono i cinque campi?",
+        "a": "Minuto, ora, giorno del mese, mese e giorno della settimana."
+      },
+      {
+        "q": "E se imposto sia il giorno del mese sia quello della settimana?",
+        "a": "Come nel cron standard, il job viene eseguito quando corrisponde uno dei due."
+      },
+      {
+        "q": "In quale fuso orario sono le esecuzioni?",
+        "a": "Nel fuso orario locale del browser. Il tuo server potrebbe usarne uno diverso."
+      }
+    ]
+  },
+  "cron-generator": {
+    "steps": [
+      "Parti da un modello o scegli i valori di ogni campo.",
+      "Genera l'espressione.",
+      "Copiala nel crontab o nello scheduler."
+    ],
+    "faq": [
+      {
+        "q": "Questo strumento pianifica qualcosa?",
+        "a": "No. Scrive solo l'espressione; devi aggiungerla al tuo sistema."
+      },
+      {
+        "q": "Tutti gli scheduler usano lo stesso formato?",
+        "a": "Il formato classico ha cinque campi. Alcuni strumenti aggiungono i secondi o l'anno: controlla la loro documentazione."
+      }
+    ]
+  },
+  "css-formatter": {
+    "steps": [
+      "Incolla il CSS.",
+      "Scegli il rientro.",
+      "Formatta, poi copia o scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "La formattazione cambia l'aspetto della pagina?",
+        "a": "No. Cambia solo spazi e interruzioni di riga."
+      },
+      {
+        "q": "Il mio codice viene caricato?",
+        "a": "No. Viene formattato nel tuo browser."
+      }
+    ]
+  },
+  "css-minifier": {
+    "steps": [
+      "Incolla il CSS.",
+      "Minificalo, oppure usa Beautify per rendere di nuovo leggibile il CSS compresso.",
+      "Copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Cosa rimuove la minificazione?",
+        "a": "Commenti, spazi e punti e virgola superflui."
+      },
+      {
+        "q": "Perché minificare il CSS?",
+        "a": "I file più piccoli si scaricano più in fretta."
+      }
+    ]
+  },
+  "csv-to-json": {
+    "steps": [
+      "Incolla il CSV o scegli un file.",
+      "Imposta il delimitatore e se rilevare numeri e booleani.",
+      "Converti, poi copia o scarica il JSON."
+    ],
+    "faq": [
+      {
+        "q": "La prima riga viene usata come intestazione?",
+        "a": "Sì. Ogni riga successiva diventa un oggetto con quelle chiavi."
+      },
+      {
+        "q": "Perché alcuni numeri restano testo?",
+        "a": "I valori con zeri iniziali o troppe cifre restano testo per non perdere informazioni."
+      },
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Viene convertito nel tuo browser."
+      }
+    ]
+  },
+  "curl-generator": {
+    "steps": [
+      "Inserisci l'URL e scegli il metodo.",
+      "Aggiungi header, corpo e opzioni.",
+      "Genera e copia il comando."
+    ],
+    "faq": [
+      {
+        "q": "La richiesta viene inviata da questa pagina?",
+        "a": "No. Lo strumento costruisce solo il comando; lo esegui nel tuo terminale."
+      },
+      {
+        "q": "Cosa fa l'opzione insecure?",
+        "a": "Aggiunge -k, che salta i controlli del certificato. Usala solo per i test."
+      }
+    ]
+  },
+  "date-difference-calculator": {
+    "steps": [
+      "Scegli la data di inizio.",
+      "Scegli la data di fine.",
+      "Leggi la differenza e copiala."
+    ],
+    "faq": [
+      {
+        "q": "Posso includere ore e minuti?",
+        "a": "Sì, attiva l'opzione dell'orario."
+      },
+      {
+        "q": "Gli anni bisestili sono gestiti?",
+        "a": "Sì. Il calcolo usa date reali del calendario."
+      }
+    ]
+  },
+  "dns-lookup": {
+    "steps": [
+      "Inserisci un nome di dominio.",
+      "Scegli il tipo di record.",
+      "Esegui la query e leggi i record."
+    ],
+    "faq": [
+      {
+        "q": "Chi risponde alla query?",
+        "a": "La ricerca viene inviata dal tuo browser al servizio DNS pubblico di Google, quindi il dominio inserito viene condiviso con esso."
+      },
+      {
+        "q": "Perché i risultati possono differire dal mio computer?",
+        "a": "Le risposte DNS restano in cache per un po', quindi le modifiche recenti possono impiegare tempo a comparire ovunque."
+      }
+    ]
+  },
+  "fake-data": {
+    "steps": [
+      "Seleziona i campi che ti servono.",
+      "Scegli il numero di record e JSON o CSV.",
+      "Genera, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Sono persone reali?",
+        "a": "No. Sono dati di esempio combinati a caso per i test."
+      },
+      {
+        "q": "Si possono usare in produzione?",
+        "a": "Usali per test e demo, non come dati di clienti reali."
+      }
+    ]
+  },
+  "hmac-generator": {
+    "steps": [
+      "Inserisci il messaggio e la chiave segreta.",
+      "Scegli l'algoritmo di hash.",
+      "Copia l'HMAC."
+    ],
+    "faq": [
+      {
+        "q": "A cosa serve HMAC?",
+        "a": "A verificare che un messaggio non sia stato modificato e che l'abbia creato chi conosce la chiave, ad esempio nella verifica dei webhook."
+      },
+      {
+        "q": "La mia chiave segreta viene inviata da qualche parte?",
+        "a": "No. Il calcolo usa le funzioni crittografiche del browser."
+      }
+    ]
+  },
+  "html-decode": {
+    "steps": [
+      "Incolla un testo che contiene entità HTML.",
+      "Decodificalo.",
+      "Copia il testo leggibile."
+    ],
+    "faq": [
+      {
+        "q": "Cos'è un'entità HTML?",
+        "a": "Un codice come &amp; o &lt; che rappresenta un carattere con un significato speciale in HTML."
+      },
+      {
+        "q": "L'HTML decodificato viene eseguito?",
+        "a": "No. Viene mostrato solo come testo."
+      }
+    ]
+  },
+  "html-encode": {
+    "steps": [
+      "Incolla il testo o l'HTML.",
+      "Codificalo.",
+      "Copia il risultato nella tua pagina."
+    ],
+    "faq": [
+      {
+        "q": "Quando conviene codificare l'HTML?",
+        "a": "Quando vuoi che il markup appaia come testo invece di essere interpretato dal browser."
+      },
+      {
+        "q": "Protegge da tutti gli attacchi injection?",
+        "a": "No. La sicurezza dell'output dipende anche da dove viene inserito il valore; usa l'escaping del tuo framework."
+      }
+    ]
+  },
+  "html-formatter": {
+    "steps": [
+      "Incolla l'HTML.",
+      "Scegli il rientro.",
+      "Formatta, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Corregge l'HTML non valido?",
+        "a": "No. Sistema rientri e interruzioni di riga, ma non ripara gli errori."
+      },
+      {
+        "q": "Il mio codice viene caricato?",
+        "a": "No. La formattazione avviene nel tuo browser."
+      }
+    ]
+  },
+  "html-minifier": {
+    "steps": [
+      "Incolla l'HTML.",
+      "Minificalo.",
+      "Copia o scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Cosa viene rimosso?",
+        "a": "Commenti e spazi superflui."
+      },
+      {
+        "q": "Il contenuto preformattato è al sicuro?",
+        "a": "Sì. Il contenuto degli elementi pre, textarea, script e style resta invariato."
+      }
+    ]
+  },
+  "http-header-viewer": {
+    "steps": [
+      "Inserisci un URL.",
+      "Recupera gli header.",
+      "Leggili o copiali."
+    ],
+    "faq": [
+      {
+        "q": "Perché la richiesta fallisce per alcuni siti?",
+        "a": "I browser bloccano le richieste cross-origin se il sito non le consente (CORS). In quei casi usa curl o gli strumenti per sviluppatori del browser."
+      },
+      {
+        "q": "Perché mancano alcuni header?",
+        "a": "Nelle richieste cross-origin il browser espone solo gli header consentiti dal server."
+      }
+    ]
+  },
+  "http-status-code-lookup": {
+    "steps": [
+      "Cerca per numero o nome.",
+      "Se vuoi, filtra per classe.",
+      "Apri un codice per leggerne il significato."
+    ],
+    "faq": [
+      {
+        "q": "Cosa significano le classi?",
+        "a": "1xx è informativo, 2xx successo, 3xx reindirizzamento, 4xx errore del client e 5xx errore del server."
+      },
+      {
+        "q": "Che differenza c'è tra 401 e 403?",
+        "a": "401 indica che l'autenticazione manca o non è valida; 403 che non hai il permesso, anche se identificato."
+      },
+      {
+        "q": "Quale reindirizzamento è permanente?",
+        "a": "301 e 308 sono permanenti; 302 e 307 sono temporanei."
+      }
+    ]
+  },
+  "image-compressor": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Scegli WebP o JPEG e imposta la qualità.",
+      "Fai clic su “Comprimi”, confronta le dimensioni e scarica."
+    ],
+    "faq": [
+      {
+        "q": "Quale formato scegliere?",
+        "a": "WebP di solito è più leggero e mantiene la trasparenza. JPEG funziona quasi ovunque, ma le aree trasparenti diventano bianche."
+      },
+      {
+        "q": "Perché il risultato è più grande dell'originale?",
+        "a": "Alcune immagini sono già ben compresse. Prova una qualità più bassa o tieni l'originale."
+      },
+      {
+        "q": "Che fine fanno i metadati della foto?",
+        "a": "L'immagine viene ricodificata, quindi i dati della fotocamera e la posizione non sono inclusi nel risultato."
+      },
+      {
+        "q": "La mia immagine viene caricata?",
+        "a": "No. Viene elaborata nel tuo browser."
+      }
+    ]
+  },
+  "image-resizer": {
+    "steps": [
+      "Scegli un'immagine.",
+      "Inserisci la nuova larghezza o altezza. Lascia attive le proporzioni per evitare deformazioni.",
+      "Fai clic su “Ridimensiona” e scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "In che formato è il risultato?",
+        "a": "Le immagini JPG, PNG e WebP mantengono il formato. Gli altri formati vengono salvati come PNG."
+      },
+      {
+        "q": "Posso ingrandire un'immagine?",
+        "a": "Sì, ma l'ingrandimento non aggiunge dettagli, quindi può risultare sfocata."
+      },
+      {
+        "q": "E le GIF animate?",
+        "a": "Viene elaborato un solo fotogramma."
+      }
+    ]
+  },
+  "js-formatter": {
+    "steps": [
+      "Incolla il JavaScript.",
+      "Scegli il rientro.",
+      "Formatta, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Può rendere leggibile il codice minificato?",
+        "a": "Ripristina i rientri, ma i nomi originali delle variabili e i commenti non si possono recuperare."
+      },
+      {
+        "q": "Il mio codice viene eseguito o caricato?",
+        "a": "No. Viene solo riformattato nel tuo browser."
+      }
+    ]
+  },
+  "js-minifier": {
+    "steps": [
+      "Incolla il JavaScript.",
+      "Minificalo.",
+      "Copia o scarica il risultato e testalo."
+    ],
+    "faq": [
+      {
+        "q": "Perché ricevo un errore?",
+        "a": "Il minificatore richiede JavaScript valido. Controlla la sintassi dell'input."
+      },
+      {
+        "q": "Rinomina le variabili?",
+        "a": "I nomi locali possono essere abbreviati. Testa sempre l'output prima di pubblicarlo."
+      }
+    ]
+  },
+  "json-diff-viewer": {
+    "steps": [
+      "Incolla i due documenti JSON.",
+      "Confrontali.",
+      "Controlla i valori aggiunti, rimossi e modificati."
+    ],
+    "faq": [
+      {
+        "q": "L'ordine delle chiavi conta?",
+        "a": "Il confronto guarda i valori per chiave, quindi un ordine diverso non è una modifica."
+      },
+      {
+        "q": "Come vengono confrontati gli array?",
+        "a": "Per posizione, quindi l'inserimento di un elemento può mostrare diverse modifiche."
+      }
+    ]
+  },
+  "json-escape": {
+    "steps": [
+      "Scegli escape o unescape.",
+      "Incolla il testo.",
+      "Copia o scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Quando serve l'escape del JSON?",
+        "a": "Quando inserisci in una stringa JSON un documento JSON o un testo con virgolette e interruzioni di riga."
+      },
+      {
+        "q": "Cosa fa unescape?",
+        "a": "Riporta una stringa con escape a testo e, se è JSON, lo formatta."
+      }
+    ]
+  },
+  "json-formatter": {
+    "steps": [
+      "Incolla il JSON nel campo di input.",
+      "Scegli il rientro: 2 spazi, 4 spazi o tabulazione.",
+      "Copia il risultato formattato, oppure minificalo o ordina le chiavi."
+    ],
+    "faq": [
+      {
+        "q": "Perché il mio JSON risulta non valido?",
+        "a": "Le cause più comuni sono virgole finali, apici singoli, chiavi senza virgolette e commenti. JSON non ammette nulla di tutto ciò."
+      },
+      {
+        "q": "I miei dati vengono inviati a un server?",
+        "a": "No. La formattazione avviene nel tuo browser."
+      },
+      {
+        "q": "Ordinare le chiavi modifica i dati?",
+        "a": "Cambia solo l'ordine delle chiavi degli oggetti. Valori e ordine degli array restano uguali."
+      }
+    ]
+  },
+  "json-minifier": {
+    "steps": [
+      "Incolla il JSON.",
+      "Minificalo.",
+      "Copia o scarica il risultato compatto."
+    ],
+    "faq": [
+      {
+        "q": "La minificazione modifica i dati?",
+        "a": "No. Vengono rimossi solo spazi e interruzioni di riga fuori dalle stringhe."
+      },
+      {
+        "q": "Posso formattarlo di nuovo?",
+        "a": "Sì, usa il pulsante di formattazione."
+      }
+    ]
+  },
+  "json-schema-validator": {
+    "steps": [
+      "Incolla uno JSON Schema.",
+      "Incolla il JSON da controllare.",
+      "Valida e leggi gli errori."
+    ],
+    "faq": [
+      {
+        "q": "Cos'è uno JSON Schema?",
+        "a": "Una descrizione della struttura che i dati JSON devono avere: tipi, campi obbligatori e limiti."
+      },
+      {
+        "q": "Vengono controllati formati come l'email?",
+        "a": "Sì, i formati comuni vengono validati."
+      },
+      {
+        "q": "I miei dati vengono caricati?",
+        "a": "No. La validazione avviene nel tuo browser."
+      }
+    ]
+  },
+  "json-to-csv": {
+    "steps": [
+      "Incolla il JSON o scegli un file.",
+      "Scegli un delimitatore.",
+      "Converti, poi copia o scarica il CSV."
+    ],
+    "faq": [
+      {
+        "q": "Che input serve?",
+        "a": "Un array di oggetti o un singolo oggetto."
+      },
+      {
+        "q": "Che succede agli oggetti annidati?",
+        "a": "Diventano colonne come address.city. Gli array vengono scritti come testo JSON."
+      }
+    ]
+  },
+  "json-to-xml": {
+    "steps": [
+      "Incolla il JSON.",
+      "Imposta il nome dell'elemento radice e lo stile di output.",
+      "Converti, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Perché serve un elemento radice?",
+        "a": "Un documento XML ha esattamente un elemento di primo livello."
+      },
+      {
+        "q": "Qualsiasi chiave può diventare un tag XML?",
+        "a": "I nomi XML non possono contenere spazi o iniziare con una cifra: rinomina prima queste chiavi."
+      }
+    ]
+  },
+  "json-to-yaml": {
+    "steps": [
+      "Incolla il JSON.",
+      "Scegli il rientro e la larghezza delle righe.",
+      "Converti, poi copia o scarica lo YAML."
+    ],
+    "faq": [
+      {
+        "q": "Si perdono dati?",
+        "a": "No. Ogni valore JSON può essere scritto in YAML."
+      },
+      {
+        "q": "L'ordine delle chiavi viene mantenuto?",
+        "a": "Sì."
+      }
+    ]
+  },
+  "json-validator": {
+    "steps": [
+      "Incolla il JSON.",
+      "Validalo.",
+      "Correggi il problema segnalato, poi formatta o minifica se vuoi."
+    ],
+    "faq": [
+      {
+        "q": "Quali sono gli errori JSON più comuni?",
+        "a": "Virgole finali, apici singoli, chiavi senza virgolette e commenti."
+      },
+      {
+        "q": "È come la validazione con schema?",
+        "a": "No. Qui si controlla la sintassi; per la struttura usa il validatore di schema."
+      }
+    ]
+  },
+  "jwt-decoder": {
+    "steps": [
+      "Incolla un token.",
+      "Decodificalo.",
+      "Leggi header, payload e scadenza."
+    ],
+    "faq": [
+      {
+        "q": "La firma viene verificata?",
+        "a": "No. Lo strumento legge solo il token, quindi non considerare affidabile il contenuto."
+      },
+      {
+        "q": "Chiunque può leggere un JWT?",
+        "a": "Sì. Il payload è codificato, non cifrato."
+      },
+      {
+        "q": "Il mio token viene inviato da qualche parte?",
+        "a": "No. Viene decodificato nel tuo browser."
+      }
+    ]
+  },
+  "jwt-encoder": {
+    "steps": [
+      "Modifica header e payload.",
+      "Inserisci un segreto e scegli HS256, HS384 o HS512.",
+      "Crea e copia il token."
+    ],
+    "faq": [
+      {
+        "q": "Quali algoritmi sono supportati?",
+        "a": "La famiglia HMAC: HS256, HS384 e HS512."
+      },
+      {
+        "q": "Posso usare segreti veri?",
+        "a": "La firma avviene nel browser, ma negli strumenti online è buona norma usare chiavi di test."
+      }
+    ]
+  },
+  "jwt-expiry-checker": {
+    "steps": [
+      "Incolla un token.",
+      "Controllalo.",
+      "Guarda se è ancora valido e quanto tempo resta."
+    ],
+    "faq": [
+      {
+        "q": "Quale claim viene usato?",
+        "a": "Il claim exp, un tempo Unix in secondi."
+      },
+      {
+        "q": "Una scadenza valida significa che il token è valido?",
+        "a": "No. La firma e gli altri claim non vengono verificati."
+      }
+    ]
+  },
+  "lorem-ipsum": {
+    "steps": [
+      "Scegli paragrafi, frasi o parole.",
+      "Imposta la quantità.",
+      "Genera e copia."
+    ],
+    "faq": [
+      {
+        "q": "Cos'è il Lorem ipsum?",
+        "a": "Testo segnaposto basato su latino rimescolato, usato per vedere l'anteprima dei layout."
+      },
+      {
+        "q": "Posso iniziare con la frase classica?",
+        "a": "Sì, attiva l'opzione di inizio."
+      }
+    ]
+  },
+  "md5-generator": {
+    "steps": [
+      "Inserisci il testo.",
+      "Genera l'hash.",
+      "Copialo."
+    ],
+    "faq": [
+      {
+        "q": "MD5 è sicuro?",
+        "a": "No. Creare collisioni è fattibile: usalo solo per checksum o sistemi legacy."
+      },
+      {
+        "q": "Si può invertire un hash MD5?",
+        "a": "Non direttamente, ma i valori comuni si possono cercare: non salvare mai le password così."
+      }
+    ]
+  },
+  "meta-tag-generator": {
+    "steps": [
+      "Compila titolo, descrizione e indirizzi.",
+      "Controlla le lunghezze consigliate.",
+      "Copia i tag nell'head della tua pagina."
+    ],
+    "faq": [
+      {
+        "q": "Quanto devono essere lunghi titolo e descrizione?",
+        "a": "Circa 60 e 160 caratteri; i testi più lunghi potrebbero essere tagliati nei risultati di ricerca."
+      },
+      {
+        "q": "Cosa sono i tag Open Graph?",
+        "a": "Controllano titolo, descrizione e immagine mostrati quando un link viene condiviso."
+      }
+    ]
+  },
+  "nano-id-generator": {
+    "steps": [
+      "Scegli quantità, lunghezza e alfabeto.",
+      "Genera.",
+      "Copia o scarica gli ID."
+    ],
+    "faq": [
+      {
+        "q": "In cosa Nano ID è diverso da UUID?",
+        "a": "È più corto e adatto agli URL, e puoi impostarne lunghezza e alfabeto."
+      },
+      {
+        "q": "Posso usare un alfabeto personalizzato?",
+        "a": "Sì. Un alfabeto più piccolo richiede un ID più lungo per la stessa unicità."
+      }
+    ]
+  },
+  "password-generator": {
+    "steps": [
+      "Imposta la lunghezza e scegli i tipi di carattere.",
+      "Fai clic su “Genera”.",
+      "Copia la password nel tuo gestore di password."
+    ],
+    "faq": [
+      {
+        "q": "La password generata viene salvata o inviata da qualche parte?",
+        "a": "No. Viene creata nel browser e non viene salvata."
+      },
+      {
+        "q": "Quanto deve essere lunga una password?",
+        "a": "Più è lunga, più è robusta. 16 caratteri o più sono una buona scelta per la maggior parte degli account."
+      },
+      {
+        "q": "Cosa fa “escludi caratteri simili”?",
+        "a": "Tralascia i caratteri facili da confondere, come l, 1, O e 0."
+      }
+    ]
+  },
+  "pdf-compressor": {
+    "steps": [
+      "Scegli un file PDF.",
+      "Scegli un metodo e la qualità delle immagini.",
+      "Fai clic su “Comprimi”, controlla la nuova dimensione e scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Che differenza c'è tra i due metodi?",
+        "a": "“Mantieni il testo selezionabile” ricomprime solo le immagini JPEG nel file. “Converti le pagine in immagini” può ridurre di più, ma il testo non sarà più selezionabile o ricercabile e i link andranno persi."
+      },
+      {
+        "q": "Perché il file non si è ridotto?",
+        "a": "I PDF composti soprattutto da testo, o già compressi, hanno poco margine. In quel caso non viene offerto alcun file da scaricare."
+      },
+      {
+        "q": "Il mio documento viene caricato?",
+        "a": "No. La compressione avviene nel tuo browser."
+      }
+    ]
+  },
+  "pdf-editor": {
+    "steps": [
+      "Apri un file PDF.",
+      "Aggiungi testo, una firma o un'immagine, poi trascinali al loro posto. Usa + e − per ridimensionarli.",
+      "Se serve, ruota o elimina pagine, poi scarica il nuovo PDF."
+    ],
+    "faq": [
+      {
+        "q": "Posso modificare il testo esistente di un PDF?",
+        "a": "No. Questo editor aggiunge nuovi contenuti sopra le pagine; non riscrive ciò che c'è già."
+      },
+      {
+        "q": "Come aggiungo la mia firma?",
+        "a": "Apri “Firma” e disegnala, oppure carica una sua foto. Lo sfondo della carta può essere rimosso automaticamente."
+      },
+      {
+        "q": "È una firma elettronica con valore legale certificato?",
+        "a": "No. Inserisce nella pagina un'immagine della firma. Non è una firma digitale basata su certificato."
+      },
+      {
+        "q": "Il testo aggiunto si potrà selezionare in seguito?",
+        "a": "No. Il testo aggiunto è salvato come immagine, così ogni lingua e carattere appare come lo vedi."
+      }
+    ]
+  },
+  "pdf-merger": {
+    "steps": [
+      "Scegli due o più file PDF o trascinali nel riquadro.",
+      "Ordina le anteprime delle pagine trascinandole o con le frecce. Usa × per escludere una pagina.",
+      "Fai clic su “Unisci e scarica” per salvare il file unito."
+    ],
+    "faq": [
+      {
+        "q": "I miei file vengono caricati su un server?",
+        "a": "No. I PDF vengono letti e uniti nel browser, quindi restano sul tuo dispositivo."
+      },
+      {
+        "q": "Posso mescolare pagine di file diversi?",
+        "a": "Sì. Le pagine possono essere messe in qualsiasi ordine, da qualunque file provengano."
+      },
+      {
+        "q": "C'è qualcosa che non viene trasferito?",
+        "a": "I segnalibri non vengono copiati nel nuovo file. I PDF protetti da password non si possono aggiungere."
+      },
+      {
+        "q": "C'è un limite di dimensione?",
+        "a": "Non c'è un limite fisso, ma per i file molto grandi dipende dalla memoria del dispositivo."
+      }
+    ]
+  },
+  "pdf-splitter": {
+    "steps": [
+      "Scegli un file PDF.",
+      "Scrivi le pagine che vuoi, ad esempio 1-3, 5, oppure 8- per andare da pagina 8 alla fine.",
+      "Fai clic su “Estrai e scarica” per ottenere un nuovo PDF con solo quelle pagine."
+    ],
+    "faq": [
+      {
+        "q": "Posso cambiare l'ordine durante l'estrazione?",
+        "a": "Sì. Le pagine compaiono nell'ordine in cui le scrivi, quindi 3, 1 mette per prima la pagina 3."
+      },
+      {
+        "q": "Il mio file originale viene modificato?",
+        "a": "No. Viene creato un nuovo file e l'originale resta com'è."
+      },
+      {
+        "q": "Posso dividere un PDF protetto da password?",
+        "a": "No. Rimuovi prima la password con l'applicazione che ha creato il file."
+      }
+    ]
+  },
+  "pdf-to-word": {
+    "steps": [
+      "Scegli un file PDF.",
+      "Fai clic su “Converti in Word”.",
+      "Scarica il file .docx e modificalo in Word o in un editor compatibile."
+    ],
+    "faq": [
+      {
+        "q": "L'impaginazione resterà uguale?",
+        "a": "No. Viene trasferito solo il testo, raggruppato in paragrafi. Colonne, tabelle, immagini e font non vengono mantenuti."
+      },
+      {
+        "q": "Perché non viene trovato alcun testo?",
+        "a": "I documenti scansionati sono immagini delle pagine. Per leggerli serve l'OCR, che questo strumento non esegue."
+      },
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. La conversione avviene nel tuo browser."
+      }
+    ]
+  },
+  "port-number-reference": {
+    "steps": [
+      "Cerca per numero di porta o servizio.",
+      "Filtra per intervallo o protocollo.",
+      "Leggi la descrizione."
+    ],
+    "faq": [
+      {
+        "q": "Cosa sono le porte note?",
+        "a": "Le porte da 0 a 1023, assegnate a servizi comuni come HTTP e SSH."
+      },
+      {
+        "q": "Questo strumento scansiona le mie porte?",
+        "a": "No. È solo un elenco di riferimento."
+      }
+    ]
+  },
+  "qr-generator": {
+    "steps": [
+      "Scegli cosa deve contenere il codice: link, testo, Wi-Fi, email, telefono, SMS o biglietto da visita.",
+      "Compila i campi e fai clic su “Genera”.",
+      "Scarica il codice in PNG, SVG o PDF."
+    ],
+    "faq": [
+      {
+        "q": "Questi codici QR scadono?",
+        "a": "No. Il contenuto è memorizzato nel codice stesso, quindi non c'è un servizio di reindirizzamento che possa smettere di funzionare."
+      },
+      {
+        "q": "Cosa significa correzione errori?",
+        "a": "I livelli più alti mantengono leggibile il codice anche se in parte danneggiato o coperto, ma rendono il disegno più fitto."
+      },
+      {
+        "q": "È sicuro condividere un codice QR Wi-Fi?",
+        "a": "Chiunque lo scansioni può leggere la password della rete: condividilo solo con chi vuoi nella tua rete."
+      },
+      {
+        "q": "Quale formato è migliore per la stampa?",
+        "a": "SVG e PDF sono formati vettoriali e restano nitidi a qualsiasi dimensione."
+      }
+    ]
+  },
+  "qr-reader": {
+    "steps": [
+      "Scegli un'immagine, trascinala o incolla uno screenshot.",
+      "Il codice viene letto automaticamente.",
+      "Copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Posso scansionare con la fotocamera?",
+        "a": "No. Questo strumento legge file immagine; per i codici stampati puoi usare la fotocamera del telefono."
+      },
+      {
+        "q": "L'immagine viene caricata?",
+        "a": "No. Viene letta nel tuo browser."
+      },
+      {
+        "q": "È sicuro aprire il link?",
+        "a": "Controlla prima l'indirizzo; un codice QR può puntare ovunque."
+      }
+    ]
+  },
+  "random-string": {
+    "steps": [
+      "Imposta la lunghezza e quante stringhe ti servono.",
+      "Scegli i tipi di carattere o inserisci i tuoi.",
+      "Genera e copia."
+    ],
+    "faq": [
+      {
+        "q": "Le stringhe sono abbastanza casuali per i token?",
+        "a": "Usano il generatore casuale crittografico del browser."
+      },
+      {
+        "q": "Posso usare solo certi caratteri?",
+        "a": "Sì, scrivili nel campo personalizzato."
+      }
+    ]
+  },
+  "regex-cheat-sheet": {
+    "steps": [
+      "Cerca un simbolo o un concetto.",
+      "Filtra per categoria.",
+      "Usa gli esempi nei tuoi pattern."
+    ],
+    "faq": [
+      {
+        "q": "Quale variante di regex descrive?",
+        "a": "Le espressioni regolari di JavaScript."
+      },
+      {
+        "q": "Dove posso provare un pattern?",
+        "a": "Usa il Regex Tester di questo sito."
+      }
+    ]
+  },
+  "regex-generator": {
+    "steps": [
+      "Scegli un tipo di pattern comune.",
+      "Regola opzioni e flag.",
+      "Genera, prova sul tuo testo e copia."
+    ],
+    "faq": [
+      {
+        "q": "Un pattern può validare del tutto email o URL?",
+        "a": "Nessun pattern copre ogni caso valido. Considerali punti di partenza pratici e testali."
+      },
+      {
+        "q": "Quale sintassi viene prodotta?",
+        "a": "Le espressioni regolari di JavaScript."
+      }
+    ]
+  },
+  "regex-replace-tester": {
+    "steps": [
+      "Inserisci il pattern e i flag.",
+      "Inserisci la sostituzione e il testo.",
+      "Sostituisci e copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Come riuso i gruppi catturati?",
+        "a": "Scrivi $1, $2 e così via nella sostituzione."
+      },
+      {
+        "q": "Perché viene sostituita solo la prima corrispondenza?",
+        "a": "Attiva il flag globale."
+      }
+    ]
+  },
+  "regex-tester": {
+    "steps": [
+      "Inserisci un pattern.",
+      "Attiva o disattiva i flag che ti servono.",
+      "Scrivi o incolla il testo di prova per vedere le corrispondenze evidenziate."
+    ],
+    "faq": [
+      {
+        "q": "Quale variante di regex viene usata?",
+        "a": "Le espressioni regolari di JavaScript, eseguite dal tuo browser. Alcune sintassi di altri linguaggi si comportano diversamente."
+      },
+      {
+        "q": "Cosa significano i flag?",
+        "a": "g trova tutte le corrispondenze, i ignora maiuscole e minuscole, m fa agire ^ e $ riga per riga e s fa includere al punto gli a capo."
+      },
+      {
+        "q": "Il mio testo viene inviato da qualche parte?",
+        "a": "No. La ricerca avviene nel tuo browser."
+      }
+    ]
+  },
+  "remove-duplicate-lines": {
+    "steps": [
+      "Incolla il tuo elenco.",
+      "Scegli le opzioni per maiuscole, spazi e ordinamento.",
+      "Rimuovi i duplicati e copia."
+    ],
+    "faq": [
+      {
+        "q": "Quale copia viene mantenuta?",
+        "a": "La prima occorrenza."
+      },
+      {
+        "q": "Perché righe simili non vengono rimosse?",
+        "a": "Le differenze di maiuscole o spazi contano, a meno che non attivi le opzioni di corrispondenza."
+      }
+    ]
+  },
+  "rest-request-builder": {
+    "steps": [
+      "Scegli il metodo e inserisci l'URL.",
+      "Aggiungi parametri, header e corpo.",
+      "Invia e leggi la risposta."
+    ],
+    "faq": [
+      {
+        "q": "Perché la richiesta fallisce con un errore di rete?",
+        "a": "L'API deve consentire le richieste dal browser (CORS). Altrimenti usa curl o un client desktop."
+      },
+      {
+        "q": "Da dove viene inviata la richiesta?",
+        "a": "Direttamente dal tuo browser all'indirizzo che inserisci."
+      }
+    ]
+  },
+  "reverse-text": {
+    "steps": [
+      "Incolla il testo.",
+      "Scegli cosa invertire.",
+      "Copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Quali opzioni ci sono?",
+        "a": "Puoi invertire tutto il testo oppure lavorare per parole, righe o caratteri."
+      },
+      {
+        "q": "Le emoji restano intatte?",
+        "a": "Sì. I caratteri composti restano uniti."
+      }
+    ]
+  },
+  "sha1-generator": {
+    "steps": [
+      "Inserisci il testo.",
+      "Genera l'hash.",
+      "Copialo."
+    ],
+    "faq": [
+      {
+        "q": "SHA-1 è ancora sicuro?",
+        "a": "Non per la sicurezza. Usa SHA-256 o superiore; SHA-1 rimane in sistemi legacy, come vecchi checksum."
+      },
+      {
+        "q": "Il mio testo viene caricato?",
+        "a": "No. L'hash viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "sha256-generator": {
+    "steps": [
+      "Inserisci il testo.",
+      "Genera l'hash.",
+      "Copialo."
+    ],
+    "faq": [
+      {
+        "q": "A cosa serve SHA-256?",
+        "a": "Integrità dei file, firme digitali e molti protocolli di sicurezza."
+      },
+      {
+        "q": "Posso usarlo per l'hash delle password?",
+        "a": "Non da solo. Usa un hash lento per password come BCrypt."
+      },
+      {
+        "q": "Si può decifrare un hash?",
+        "a": "No. L'hashing è unidirezionale."
+      }
+    ]
+  },
+  "sha512-generator": {
+    "steps": [
+      "Inserisci il testo.",
+      "Genera l'hash.",
+      "Copialo."
+    ],
+    "faq": [
+      {
+        "q": "In cosa SHA-512 differisce da SHA-256?",
+        "a": "Produce un digest di 512 bit, lungo il doppio, e può essere più veloce sui processori a 64 bit."
+      },
+      {
+        "q": "Lo stesso input dà sempre lo stesso hash?",
+        "a": "Sì. Qualsiasi modifica, anche di un carattere, dà un risultato completamente diverso."
+      }
+    ]
+  },
+  "sitemap-generator": {
+    "steps": [
+      "Incolla gli URL, uno per riga.",
+      "Se vuoi, aggiungi la data.",
+      "Genera, poi copia o scarica sitemap.xml."
+    ],
+    "faq": [
+      {
+        "q": "Scansiona il mio sito?",
+        "a": "No. Crea il file dagli indirizzi che fornisci."
+      },
+      {
+        "q": "Che succede alle righe non valide o ripetute?",
+        "a": "I duplicati vengono uniti e gli indirizzi non validi elencati a parte."
+      },
+      {
+        "q": "Dove metto il file?",
+        "a": "Di solito nella radice del sito; poi invialo in Google Search Console."
+      }
+    ]
+  },
+  "sort-lines": {
+    "steps": [
+      "Incolla le righe.",
+      "Scegli ordine alfabetico, per lunghezza, numerico o casuale.",
+      "Ordina e copia."
+    ],
+    "faq": [
+      {
+        "q": "Posso anche rimuovere i duplicati?",
+        "a": "Sì, usa l'opzione dei duplicati."
+      },
+      {
+        "q": "In cosa è diverso l'ordinamento numerico?",
+        "a": "Confronta i numeri per valore, quindi 2 viene prima di 10."
+      }
+    ]
+  },
+  "sql-formatter": {
+    "steps": [
+      "Incolla la query.",
+      "Scegli dialetto, maiuscole delle parole chiave e rientro.",
+      "Formatta, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Esegue la mia query?",
+        "a": "No. Riformatta solo il testo."
+      },
+      {
+        "q": "Perché scegliere un dialetto?",
+        "a": "Ogni database ha la propria sintassi e quella giusta dà risultati migliori."
+      }
+    ]
+  },
+  "sql-minifier": {
+    "steps": [
+      "Incolla l'SQL.",
+      "Minificalo.",
+      "Copia o scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Cosa viene rimosso?",
+        "a": "Commenti e spazi superflui."
+      },
+      {
+        "q": "Le stringhe vengono modificate?",
+        "a": "No. Il testo tra virgolette resta com'è."
+      }
+    ]
+  },
+  "subnet-calculator": {
+    "steps": [
+      "Inserisci un indirizzo IPv4.",
+      "Scegli la modalità prefisso, netmask o host e inserisci il valore.",
+      "Calcola e leggi i dettagli della sottorete."
+    ],
+    "faq": [
+      {
+        "q": "Cos'è una netmask?",
+        "a": "Un valore come 255.255.255.0 che separa la parte di rete di un indirizzo dalla parte host."
+      },
+      {
+        "q": "Quanti host ci stanno in una /24?",
+        "a": "254 indirizzi utilizzabili."
+      }
+    ]
+  },
+  "text-diff": {
+    "steps": [
+      "Incolla i due testi.",
+      "Confronta per righe, parole o caratteri.",
+      "Controlla le differenze e copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Quale modalità usare?",
+        "a": "Righe per codice ed elenchi, parole per testi discorsivi, caratteri per piccole modifiche."
+      },
+      {
+        "q": "C'è un limite di dimensione?",
+        "a": "I testi molto grandi con molte differenze non si possono confrontare."
+      }
+    ]
+  },
+  "timestamp-generator": {
+    "steps": [
+      "Scegli un fuso orario.",
+      "Genera o usa la modalità in tempo reale.",
+      "Copia il formato che ti serve."
+    ],
+    "faq": [
+      {
+        "q": "Quali formati sono disponibili?",
+        "a": "Secondi Unix, millisecondi, ISO 8601, UTC, ora locale, RFC 3339 e RFC 2822."
+      },
+      {
+        "q": "Gli scostamenti seguono l'ora legale?",
+        "a": "No. L'elenco usa scostamenti UTC fissi."
+      }
+    ]
+  },
+  "timezone-converter": {
+    "steps": [
+      "Scegli data e ora, o lascia vuoto per usare quella attuale.",
+      "Scegli i fusi di origine e di destinazione.",
+      "Leggi e copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "L'ora legale è gestita?",
+        "a": "Sì, in base alla data scelta."
+      },
+      {
+        "q": "Perché gli scostamenti cambiano con la data?",
+        "a": "Molte regioni spostano l'orologio durante l'anno."
+      }
+    ]
+  },
+  "unicode-decode": {
+    "steps": [
+      "Incolla un testo con escape, come \\u0041.",
+      "Decodificalo.",
+      "Copia il testo leggibile."
+    ],
+    "faq": [
+      {
+        "q": "Quali notazioni sono riconosciute?",
+        "a": "\\uXXXX, U+XXXX e riferimenti numerici HTML."
+      },
+      {
+        "q": "Le emoji sono supportate?",
+        "a": "Sì."
+      }
+    ]
+  },
+  "unicode-encode": {
+    "steps": [
+      "Incolla il testo.",
+      "Scegli una notazione e codifica.",
+      "Copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Quando è utile?",
+        "a": "Quando un sistema accetta solo ASCII semplice, o per vedere i code point dei caratteri."
+      },
+      {
+        "q": "Quale notazione scegliere?",
+        "a": "\\uXXXX per JavaScript e JSON, U+XXXX per la documentazione, riferimenti numerici per HTML."
+      }
+    ]
+  },
+  "unix-timestamp-converter": {
+    "steps": [
+      "Scegli la direzione.",
+      "Inserisci un timestamp o una data.",
+      "Copia il valore convertito."
+    ],
+    "faq": [
+      {
+        "q": "Cos'è un timestamp Unix?",
+        "a": "Il numero di secondi trascorsi dal 1º gennaio 1970 UTC."
+      },
+      {
+        "q": "Posso inserire i millisecondi?",
+        "a": "Il convertitore si aspetta i secondi. Dividi prima per 1000 un valore in millisecondi."
+      }
+    ]
+  },
+  "url-decode": {
+    "steps": [
+      "Incolla un URL o un testo codificato.",
+      "Scegli componente o URL completo.",
+      "Decodifica e copia."
+    ],
+    "faq": [
+      {
+        "q": "Cosa significa %20?",
+        "a": "È uno spazio codificato."
+      },
+      {
+        "q": "Perché ricevo un errore?",
+        "a": "Un % non seguito da due cifre esadecimali non è una codifica valida."
+      }
+    ]
+  },
+  "url-encode": {
+    "steps": [
+      "Incolla un URL o un testo.",
+      "Scegli componente o URL completo.",
+      "Codifica e copia."
+    ],
+    "faq": [
+      {
+        "q": "Quale modalità usare?",
+        "a": "Componente per un singolo valore, come un parametro di query; URL completo per mantenere caratteri come : / ? e &."
+      },
+      {
+        "q": "Perché codificare gli URL?",
+        "a": "Gli spazi e molti simboli non sono ammessi così come sono negli indirizzi."
+      }
+    ]
+  },
+  "user-agent-parser": {
+    "steps": [
+      "Incolla una stringa user agent o usa il browser attuale.",
+      "Analizzala.",
+      "Leggi browser, sistema e dispositivo."
+    ],
+    "faq": [
+      {
+        "q": "Il risultato è sempre preciso?",
+        "a": "Non necessariamente. I browser possono inviare stringhe user agent semplificate o alterate."
+      },
+      {
+        "q": "Il mio user agent viene salvato?",
+        "a": "No. Viene letta nel tuo browser."
+      }
+    ]
+  },
+  "uuid-generator": {
+    "steps": [
+      "Scegli quanti UUID ti servono e maiuscole o minuscole.",
+      "Fai clic sul pulsante di generazione.",
+      "Copia un singolo valore o l'intero elenco."
+    ],
+    "faq": [
+      {
+        "q": "Quale versione di UUID viene generata?",
+        "a": "La versione 4, che è casuale."
+      },
+      {
+        "q": "Due UUID possono essere uguali?",
+        "a": "In teoria sì, ma è così improbabile che in pratica si può ignorare."
+      },
+      {
+        "q": "Vengono generati in modo sicuro?",
+        "a": "Sì. Provengono dal generatore casuale crittografico del browser."
+      }
+    ]
+  },
+  "webp-converter": {
+    "steps": [
+      "Scegli un'immagine PNG, JPG o di altro tipo.",
+      "Imposta la qualità.",
+      "Fai clic su “Converti in WebP” e scarica il file."
+    ],
+    "faq": [
+      {
+        "q": "Perché usare WebP?",
+        "a": "Di solito è più leggero di JPG o PNG a qualità simile, così le pagine web si caricano più in fretta."
+      },
+      {
+        "q": "La trasparenza viene mantenuta?",
+        "a": "Sì, WebP supporta le aree trasparenti."
+      },
+      {
+        "q": "Perché il browser dice di non poter salvare in questo formato?",
+        "a": "Alcuni browser non possono creare file WebP. Prova una versione aggiornata di Chrome, Edge o Firefox."
+      }
+    ]
+  },
+  "word-counter": {
+    "steps": [
+      "Scrivi o incolla il testo.",
+      "Leggi i conteggi mentre si aggiornano.",
+      "Copia le statistiche se ti servono."
+    ],
+    "faq": [
+      {
+        "q": "Cosa viene contato?",
+        "a": "Parole, caratteri con e senza spazi, frasi, paragrafi e frequenza delle parole."
+      },
+      {
+        "q": "Funziona con lingue diverse dall'inglese?",
+        "a": "Sì. Le parole vengono separate con il segmentatore del browser, che riconosce la lingua."
+      },
+      {
+        "q": "Il mio testo viene salvato?",
+        "a": "No. Resta nel tuo browser."
+      }
+    ]
+  },
+  "xml-to-json": {
+    "steps": [
+      "Incolla l'XML.",
+      "Scegli il rientro.",
+      "Converti, poi copia o scarica."
+    ],
+    "faq": [
+      {
+        "q": "Che succede agli attributi?",
+        "a": "Vengono mantenuti, con un prefisso che li distingue dagli elementi figli."
+      },
+      {
+        "q": "Perché il mio XML viene rifiutato?",
+        "a": "Deve essere ben formato: un solo elemento radice e tag chiusi correttamente."
+      }
+    ]
+  },
+  "yaml-to-json": {
+    "steps": [
+      "Incolla lo YAML.",
+      "Scegli il rientro.",
+      "Converti, poi copia o scarica il JSON."
+    ],
+    "faq": [
+      {
+        "q": "I commenti vengono mantenuti?",
+        "a": "No. JSON non ha commenti."
+      },
+      {
+        "q": "Posso convertire più documenti insieme?",
+        "a": "No. Converti un documento YAML alla volta."
+      }
+    ]
+  },
+  "image-converter": {
+    "steps": [
+      "Scegli una o più immagini, o trascinale nel riquadro.",
+      "Scegli JPG, PNG o WebP e, se compare, la qualità.",
+      "Premi Converti, poi scarica i file uno alla volta o tutti in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Le mie immagini vengono caricate?",
+        "a": "No. La conversione avviene nel browser e i file restano sul tuo dispositivo."
+      },
+      {
+        "q": "Quali file posso convertire?",
+        "a": "Qualsiasi immagine che il browser può aprire, come JPG, PNG, WebP, GIF, BMP o SVG. Le foto HEIC si aprono solo in alcuni browser."
+      },
+      {
+        "q": "Che succede alla trasparenza in JPG?",
+        "a": "JPG non ha trasparenza, quindi le aree trasparenti diventano bianche. Scegli PNG o WebP per mantenerle."
+      }
+    ]
+  },
+  "image-to-pdf": {
+    "steps": [
+      "Scegli le immagini o trascinale nel riquadro.",
+      "Ordinale con le frecce e scegli il formato pagina.",
+      "Premi Crea PDF per scaricare il file."
+    ],
+    "faq": [
+      {
+        "q": "Le mie foto vengono caricate?",
+        "a": "No. Il PDF viene creato nel tuo browser."
+      },
+      {
+        "q": "Quante pagine avrà il PDF?",
+        "a": "Una pagina per immagine, nell'ordine mostrato nell'elenco."
+      },
+      {
+        "q": "La pagina può avere la stessa dimensione dell'immagine?",
+        "a": "Sì. Scegli Uguale all'immagine per ottenere una pagina senza margini."
+      }
+    ]
+  },
+  "pdf-to-image": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Scegli JPG o PNG e una risoluzione.",
+      "Premi Converti in immagini, poi scarica le singole pagine o tutte in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio PDF viene caricato?",
+        "a": "No. Le pagine vengono disegnate nel tuo browser."
+      },
+      {
+        "q": "Quale risoluzione usare?",
+        "a": "144 DPI va bene per gli schermi. Usa 216 DPI per la stampa o il testo piccolo."
+      },
+      {
+        "q": "Può aprire un PDF protetto da password?",
+        "a": "No. Rimuovi prima la password."
+      }
+    ]
+  },
+  "slugify": {
+    "steps": [
+      "Incolla un titolo per riga.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "Che succede alle lettere accentate?",
+        "a": "Vengono semplificate: é diventa e e ş diventa s. Le lettere di altri alfabeti vengono mantenute."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "text-to-binary": {
+    "steps": [
+      "Scegli la direzione e inserisci il testo o i bit.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "Quale codifica viene usata?",
+        "a": "UTF-8, quindi un carattere può occupare più di un gruppo di 8 bit."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "nato-alphabet": {
+    "steps": [
+      "Scrivi la parola o il codice.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "A cosa serve?",
+        "a": "A compitare chiaramente nomi o codici al telefono o via radio."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "roman-numeral-converter": {
+    "steps": [
+      "Inserisci un numero o un numero romano.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "Quale intervallo è supportato?",
+        "a": "Da 1 (I) a 3999 (MMMCMXCIX)."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "number-base-converter": {
+    "steps": [
+      "Inserisci un numero; usa 0x, 0b o 0o per esadecimale, binario o ottale.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "I numeri grandi sono esatti?",
+        "a": "Sì. I numeri interi di qualsiasi lunghezza vengono convertiti senza arrotondamenti."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "color-converter": {
+    "steps": [
+      "Inserisci un colore, ad esempio #3b82f6, rgb(59, 130, 246) o hsl(217, 91%, 60%).",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "La trasparenza è supportata?",
+        "a": "No. Vengono convertiti solo i colori opachi."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "url-parser": {
+    "steps": [
+      "Incolla l'indirizzo completo, incluso https://.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "Il link viene aperto?",
+        "a": "No. Il testo viene solo scomposto; non viene effettuata alcuna richiesta."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "chmod-calculator": {
+    "steps": [
+      "Inserisci tre cifre come 755 o nove lettere come rwxr-xr-x.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "Cosa significa 755?",
+        "a": "Il proprietario può leggere, scrivere ed eseguire; il gruppo e gli altri possono leggere ed eseguire."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "basic-auth-generator": {
+    "steps": [
+      "Inserisci il valore come utente:password.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "La Basic auth è cifrata?",
+        "a": "No. È solo Base64, quindi usala su HTTPS."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "text-encryption": {
+    "steps": [
+      "Scegli Cifra o Decifra e inserisci una password.",
+      "Incolla il testo a sinistra.",
+      "Copia il risultato e condividi la password separatamente."
+    ],
+    "faq": [
+      {
+        "q": "Si può recuperare una password persa?",
+        "a": "No. Senza la password il testo non può essere decifrato."
+      },
+      {
+        "q": "Altri strumenti possono decifrare l'output?",
+        "a": "Il formato è specifico di questo strumento: salt, IV e testo cifrato codificati in Base64."
+      }
+    ]
+  },
+  "markdown-to-html": {
+    "steps": [
+      "Incolla il Markdown a sinistra.",
+      "Il risultato appare a destra mentre scrivi.",
+      "Copia il risultato o scaricalo come file."
+    ],
+    "faq": [
+      {
+        "q": "L'HTML viene sanificato?",
+        "a": "No. Viene mostrato come codice; controllalo prima di pubblicare testo non affidabile."
+      },
+      {
+        "q": "I miei dati vengono inviati da qualche parte?",
+        "a": "No. Tutto viene calcolato nel tuo browser."
+      }
+    ]
+  },
+  "otp-generator": {
+    "steps": [
+      "Incolla il segreto Base32 a sinistra.",
+      "Il codice di 6 cifre appare a destra e si rinnova ogni 30 secondi.",
+      "Copia il codice prima che scada il tempo."
+    ],
+    "faq": [
+      {
+        "q": "Il mio segreto viene salvato?",
+        "a": "No. Resta in questa pagina e viene dimenticato quando la chiudi."
+      },
+      {
+        "q": "Il codice viene rifiutato, perché?",
+        "a": "Controlla che l'orologio del dispositivo sia corretto."
+      }
+    ]
+  },
+  "ulid-generator": {
+    "steps": [
+      "Scegli quanti ULID ti servono.",
+      "Premi Genera.",
+      "Copia l'elenco o scaricalo."
+    ],
+    "faq": [
+      {
+        "q": "In cosa ULID è diverso da UUID?",
+        "a": "Un ULID inizia con un timestamp, quindi i valori si ordinano per momento di creazione."
+      },
+      {
+        "q": "I valori sono casuali?",
+        "a": "Sì. Usano il generatore casuale crittografico del browser."
+      }
+    ]
+  },
+  "token-generator": {
+    "steps": [
+      "Scegli quanti token ti servono.",
+      "Premi Genera.",
+      "Copia l'elenco o scaricalo."
+    ],
+    "faq": [
+      {
+        "q": "Quanto è lungo un token?",
+        "a": "64 caratteri esadecimali, cioè 256 bit."
+      },
+      {
+        "q": "I valori sono casuali?",
+        "a": "Sì. Usano il generatore casuale crittografico del browser."
+      }
+    ]
+  },
+  "mac-address-generator": {
+    "steps": [
+      "Scegli quanti indirizzi ti servono.",
+      "Premi Genera.",
+      "Copia l'elenco o scaricalo."
+    ],
+    "faq": [
+      {
+        "q": "Possono entrare in conflitto con dispositivi reali?",
+        "a": "Sono contrassegnati come amministrati localmente, quindi non usano l'intervallo di un produttore."
+      },
+      {
+        "q": "I valori sono casuali?",
+        "a": "Sì. Usano il generatore casuale crittografico del browser."
+      }
+    ]
+  },
+  "random-port-generator": {
+    "steps": [
+      "Scegli quante porte ti servono.",
+      "Premi Genera.",
+      "Copia l'elenco o scaricalo."
+    ],
+    "faq": [
+      {
+        "q": "È garantito che la porta sia libera?",
+        "a": "No. Controlla che nulla sul tuo computer la stia già usando."
+      },
+      {
+        "q": "I valori sono casuali?",
+        "a": "Sì. Usano il generatore casuale crittografico del browser."
+      }
+    ]
+  },
+  "rsa-key-generator": {
+    "steps": [
+      "Scegli la dimensione della chiave.",
+      "Premi Genera e attendi un momento.",
+      "Copia o scarica le chiavi e conserva al sicuro quella privata."
+    ],
+    "faq": [
+      {
+        "q": "La chiave privata viene inviata da qualche parte?",
+        "a": "No. Viene creata sul tuo dispositivo e non lo lascia mai."
+      },
+      {
+        "q": "Quali formati vengono usati?",
+        "a": "SPKI per la chiave pubblica e PKCS#8 per la chiave privata."
+      }
+    ]
+  },
+  "file-hash-checker": {
+    "steps": [
+      "Scegli un file o trascinalo nel riquadro.",
+      "Attendi la comparsa dei checksum.",
+      "Confrontali con il valore pubblicato dalla fonte."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Quale checksum usare?",
+        "a": "Preferisci SHA-256 o SHA-512; MD5 e SHA-1 rilevano solo danni accidentali."
+      }
+    ]
+  },
+  "zip-creator": {
+    "steps": [
+      "Aggiungi i file.",
+      "Rimuovi quelli che non ti servono.",
+      "Premi Crea ZIP per scaricare l'archivio."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "I file vengono compressi?",
+        "a": "No. Vengono archiviati così come sono: è veloce e adatto a foto e video."
+      }
+    ]
+  },
+  "zip-extractor": {
+    "steps": [
+      "Scegli un file ZIP o trascinalo nel riquadro.",
+      "Scorri l'elenco dei file.",
+      "Scarica quelli che ti servono."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Apre gli ZIP protetti da password?",
+        "a": "No. Gli archivi cifrati non sono supportati."
+      }
+    ]
+  },
+  "crop-image": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Trascina sull'immagine per selezionare l'area, o digita valori esatti.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Si perde qualità?",
+        "a": "PNG resta senza perdite; JPG e WebP vengono salvati di nuovo ad alta qualità."
+      }
+    ]
+  },
+  "rotate-image": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Ruotala o capovolgila con i pulsanti.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Posso ruotare di un angolo qualsiasi?",
+        "a": "Solo a passi di 90 gradi."
+      }
+    ]
+  },
+  "watermark-image": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Scrivi il testo e imposta posizione, dimensione e opacità.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "La filigrana si può rimuovere in seguito?",
+        "a": "Diventa parte dell'immagine salvata. Conserva il file originale."
+      }
+    ]
+  },
+  "combine-images": {
+    "steps": [
+      "Aggiungi due o più immagini.",
+      "Scegli la direzione e lo spazio.",
+      "Scarica il PNG unito."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "E se le dimensioni sono diverse?",
+        "a": "Vengono ridimensionate alla larghezza o altezza minore, così risultano allineate."
+      }
+    ]
+  },
+  "image-to-base64": {
+    "steps": [
+      "Scegli un'immagine.",
+      "Attendi il data URL.",
+      "Premi Copia e incollalo nel tuo codice."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Quando usarlo?",
+        "a": "Per icone piccole. Le immagini grandi appesantiscono le pagine."
+      }
+    ]
+  },
+  "image-color-picker": {
+    "steps": [
+      "Scegli un'immagine.",
+      "Fai clic sul punto che vuoi.",
+      "Copia il valore HEX, RGB o HSL."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Perché il colore è leggermente diverso?",
+        "a": "La compressione JPG può modificare i pixel vicini."
+      }
+    ]
+  },
+  "favicon-generator": {
+    "steps": [
+      "Scegli un logo quadrato, possibilmente di almeno 512 pixel.",
+      "Premi Crea favicon.",
+      "Estrai lo ZIP e copia i file sul tuo sito."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Cosa c'è nello ZIP?",
+        "a": "favicon.ico e icone PNG da 16, 32, 48, 180, 192 e 512 pixel."
+      }
+    ]
+  },
+  "compress-image-to-100kb": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Lascia 100 KB o scrivi un altro limite, poi premi Comprimi.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "In che formato è il risultato?",
+        "a": "JPG. Le aree trasparenti diventano bianche."
+      },
+      {
+        "q": "Perché l'immagine è diventata più piccola?",
+        "a": "Le foto molto grandi vengono ridotte parecchio; controlla che il testo sia ancora leggibile."
+      }
+    ]
+  },
+  "compress-image-to-200kb": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Lascia 200 KB o scrivi un altro limite, poi premi Comprimi.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "In che formato è il risultato?",
+        "a": "JPG. Le aree trasparenti diventano bianche."
+      },
+      {
+        "q": "Una fototessera resta nitida a 200 KB?",
+        "a": "Sì, di solito un ritratto perde poco in modo visibile."
+      }
+    ]
+  },
+  "compress-image-to-500kb": {
+    "steps": [
+      "Scegli un'immagine o trascinala nel riquadro.",
+      "Lascia 500 KB o scrivi un altro limite, poi premi Comprimi.",
+      "Scarica il risultato."
+    ],
+    "faq": [
+      {
+        "q": "In che formato è il risultato?",
+        "a": "JPG. Le aree trasparenti diventano bianche."
+      },
+      {
+        "q": "500 KB vanno bene per il web?",
+        "a": "Sì. La maggior parte delle foto mantiene i dettagli a questa dimensione."
+      }
+    ]
+  },
+  "png-to-jpg": {
+    "steps": [
+      "Aggiungi i file PNG.",
+      "Lascia selezionato JPG e premi Converti.",
+      "Scarica i file uno alla volta o in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Il file diventerà più piccolo?",
+        "a": "Di solito sì per le foto; gli screenshot con testo nitido possono risultare meno definiti."
+      }
+    ]
+  },
+  "jpg-to-png": {
+    "steps": [
+      "Aggiungi i file JPG.",
+      "Lascia selezionato PNG e premi Converti.",
+      "Scarica i file uno alla volta o in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "PNG migliora la qualità?",
+        "a": "No. Mantiene la qualità attuale senza ulteriori perdite e di solito il file è più grande."
+      }
+    ]
+  },
+  "webp-to-jpg": {
+    "steps": [
+      "Aggiungi i file WebP.",
+      "Lascia selezionato JPG e premi Converti.",
+      "Scarica i file uno alla volta o in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Perché convertire WebP in JPG?",
+        "a": "Alcuni programmi meno recenti e moduli di caricamento non accettano WebP."
+      }
+    ]
+  },
+  "webp-to-png": {
+    "steps": [
+      "Aggiungi i file WebP.",
+      "Lascia selezionato PNG e premi Converti.",
+      "Scarica i file uno alla volta o in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "La trasparenza viene mantenuta?",
+        "a": "Sì. PNG mantiene le aree trasparenti."
+      }
+    ]
+  },
+  "rotate-pdf": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Scegli l'angolo; lascia vuoto il campo pagine per ruotarle tutte.",
+      "Premi Applica per scaricare il nuovo file."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Come scelgo le pagine?",
+        "a": "Scrivi un intervallo come 1-3, 5."
+      }
+    ]
+  },
+  "delete-pdf-pages": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Scrivi le pagine da rimuovere, ad esempio 2, 4-6.",
+      "Premi Applica per scaricare il nuovo file."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Le pagine rimosse sono davvero eliminate?",
+        "a": "Le pagine rimanenti vengono copiate in un nuovo file, quindi quelle rimosse non sono incluse."
+      }
+    ]
+  },
+  "pdf-page-numbers": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Scegli dove mettere i numeri.",
+      "Premi Applica per scaricare il nuovo file."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "In che formato sono i numeri?",
+        "a": "Pagina corrente e totale, ad esempio 3 / 12."
+      }
+    ]
+  },
+  "watermark-pdf": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Scrivi il testo della filigrana e imposta l'opacità.",
+      "Premi Applica per scaricare il nuovo file."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "La filigrana è una funzione di sicurezza?",
+        "a": "No. Scoraggia il riuso occasionale, ma si può rimuovere con un editor PDF."
+      }
+    ]
+  },
+  "pdf-to-text": {
+    "steps": [
+      "Scegli un PDF o trascinalo nel riquadro.",
+      "Premi Estrai testo.",
+      "Leggilo o scarica il file TXT."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Legge i PDF scansionati?",
+        "a": "No. Le pagine scansionate sono immagini e richiedono l'OCR."
+      }
+    ]
+  },
+  "sign-pdf": {
+    "steps": [
+      "Scegli un PDF.",
+      "Disegna la firma o carica una sua immagine e posizionala sulla pagina.",
+      "Salva il PDF firmato."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "È una firma elettronica certificata?",
+        "a": "No. Inserisce un'immagine della firma; non è una firma elettronica qualificata."
+      }
+    ]
+  },
+  "unit-converter": {
+    "steps": [
+      "Scegli cosa convertire.",
+      "Inserisci il valore e scegli le due unità.",
+      "Leggi il risultato qui sotto."
+    ],
+    "faq": [
+      {
+        "q": "1 KB sono 1000 o 1024 byte?",
+        "a": "1 KB sono 1000 byte e 1 KiB sono 1024 byte."
+      },
+      {
+        "q": "Quale gallone viene usato?",
+        "a": "Il gallone statunitense e quello britannico sono elencati separatamente."
+      }
+    ]
+  },
+  "heic-to-jpg": {
+    "steps": [
+      "Aggiungi le foto HEIC o HEIF.",
+      "Attendi la conversione.",
+      "Scaricale una alla volta o in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Perché la prima foto impiega più tempo?",
+        "a": "Il decodificatore viene caricato al primo utilizzo dello strumento."
+      }
+    ]
+  },
+  "excel-to-csv": {
+    "steps": [
+      "Scegli un file XLSX.",
+      "Scegli il foglio e il separatore.",
+      "Scarica il file CSV."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "I vecchi file XLS sono supportati?",
+        "a": "No. Salvali prima come XLSX."
+      }
+    ]
+  },
+  "csv-to-excel": {
+    "steps": [
+      "Incolla un testo CSV o scegli un file.",
+      "Controlla i dati.",
+      "Premi Crea file Excel."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Che succede agli zeri iniziali?",
+        "a": "Valori come 007 restano testo."
+      }
+    ]
+  },
+  "gif-maker": {
+    "steps": [
+      "Aggiungi due o più immagini in ordine.",
+      "Imposta il ritardo e la larghezza.",
+      "Premi Crea GIF e scaricala."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Perché i colori sono ridotti?",
+        "a": "Il formato GIF consente al massimo 256 colori per fotogramma."
+      }
+    ]
+  },
+  "extract-pdf-images": {
+    "steps": [
+      "Scegli un PDF.",
+      "Attendi che compaiano le immagini.",
+      "Scarica le singole immagini o tutte in uno ZIP."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Perché manca qualche grafica?",
+        "a": "I disegni fatti di linee e forme non sono immagini, quindi non vengono elencati."
+      }
+    ]
+  },
+  "compare-pdf": {
+    "steps": [
+      "Scegli il PDF vecchio e quello nuovo.",
+      "Premi Confronta.",
+      "Leggi le righe aggiunte e rimosse."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Vengono rilevate le modifiche di impaginazione?",
+        "a": "No. Viene confrontato solo il testo."
+      }
+    ]
+  },
+  "protect-pdf": {
+    "steps": [
+      "Scegli un PDF.",
+      "Scrivi una password.",
+      "Premi Aggiungi password e conserva la password al sicuro."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Si può recuperare una password dimenticata?",
+        "a": "No. Non la vediamo mai, quindi conservala in un luogo sicuro."
+      }
+    ]
+  },
+  "unlock-pdf": {
+    "steps": [
+      "Scegli il PDF protetto.",
+      "Inserisci la sua password.",
+      "Premi Rimuovi password per scaricare una copia senza password."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Può violare una password sconosciuta?",
+        "a": "No. Devi conoscere la password."
+      }
+    ]
+  },
+  "image-to-text": {
+    "steps": [
+      "Scegli un'immagine o un PDF scansionato.",
+      "Seleziona la lingua del testo.",
+      "Premi Estrai testo e copia il risultato."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il file viene elaborato nel browser e resta sul tuo dispositivo."
+      },
+      {
+        "q": "Quanto è preciso?",
+        "a": "Il testo stampato nitido e dritto funziona bene. La scrittura a mano e le foto sfocate spesso falliscono; controlla sempre il risultato."
+      },
+      {
+        "q": "Quante pagine di un PDF vengono lette?",
+        "a": "Le prime 30 pagine."
+      }
+    ]
+  }
+}

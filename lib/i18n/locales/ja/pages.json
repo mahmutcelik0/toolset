@@ -1,0 +1,806 @@
+{
+  "base64": {
+    "heading": "Base64エンコード / デコード",
+    "intro": "テキストをBase64にエンコード、またはデコードします。無料、登録不要です。",
+    "title": "Base64エンコード・デコード",
+    "description": "テキストをBase64に変換、またはBase64を元の文字列に戻せる無料オンラインツールです。登録不要です。"
+  },
+  "bcrypt-generator": {
+    "heading": "BCryptハッシュ生成",
+    "intro": "テキストからBCryptハッシュを生成します。無料、登録不要です。",
+    "title": "BCryptハッシュ生成ツール",
+    "description": "入力したテキストやパスワードからBCryptハッシュを生成する無料オンラインツールです。登録不要。"
+  },
+  "case-converter": {
+    "heading": "大文字・小文字変換ツール",
+    "intro": "テキストをさまざまな表記形式に変換します。無料、登録不要です。",
+    "title": "大文字・小文字変換ツール",
+    "description": "英文テキストを大文字、小文字などさまざまな表記形式に一括変換できる無料ツールです。登録不要。"
+  },
+  "character-counter": {
+    "heading": "文字数カウントツール",
+    "intro": "文字、英字、数字、空白、記号の数を数えます。無料、登録不要です。",
+    "title": "文字数カウント(無料)",
+    "description": "文字数、英字、数字、空白、記号の数を内訳つきで数えられる無料のオンラインツールです。登録不要。"
+  },
+  "cidr-calculator": {
+    "heading": "CIDR計算機",
+    "intro": "CIDR表記のサブネット情報を計算します。無料、登録不要です。",
+    "title": "CIDR計算ツール",
+    "description": "CIDR表記からサブネットの情報を計算できる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "cron-expression-parser": {
+    "heading": "cron式の解析",
+    "intro": "cron式を読みやすい形式に解析します。無料、登録不要です。",
+    "title": "cron式パーサー・解読ツール",
+    "description": "cron式がいつ実行されるのかを読みやすい形式に解析する無料オンラインツールです。登録不要です。"
+  },
+  "cron-generator": {
+    "heading": "cron式の作成",
+    "intro": "簡単な操作でcron式を作成します。無料、登録不要です。",
+    "title": "cron式ジェネレーター",
+    "description": "分かりやすい画面で設定を選ぶだけでcron式を作成できる無料オンラインツールです。登録不要。"
+  },
+  "css-formatter": {
+    "heading": "CSSフォーマッター",
+    "intro": "CSSスタイルシートのインデントを整えます。無料、登録不要です。",
+    "title": "CSS整形ツール(無料)",
+    "description": "読みにくいCSSスタイルシートにインデントを付けて見やすく整える無料オンラインツールです。登録不要。"
+  },
+  "css-minifier": {
+    "heading": "CSSの圧縮と整形",
+    "intro": "空白を削除してCSSを圧縮します。無料、登録不要です。",
+    "title": "CSS圧縮・整形ツール",
+    "description": "空白を取り除いてCSSのサイズを小さくする無料オンラインツールです。登録せずにすぐ使えます。"
+  },
+  "csv-to-json": {
+    "heading": "CSVからJSONへの変換",
+    "intro": "区切り文字と型を自動判別してCSVをJSONに変換します。無料、登録不要です。",
+    "title": "CSV→JSON変換ツール",
+    "description": "区切り文字とデータ型を判別しながらCSVデータをJSONに変換する無料オンラインツールです。登録不要。"
+  },
+  "curl-generator": {
+    "heading": "CURLコマンドの生成",
+    "intro": "簡単な操作でCURLコマンドを作成します。無料、登録不要です。",
+    "title": "CURLコマンド生成ツール",
+    "description": "URLやヘッダーを入力するだけでCURLコマンドを作成できる無料オンラインツールです。登録不要。"
+  },
+  "date-difference-calculator": {
+    "heading": "2つの日付の日数計算",
+    "intro": "2つの日付の差を計算します。無料、登録不要です。",
+    "title": "日数計算(日付の差を計算)",
+    "description": "開始日と終了日を指定して、2つの日付の間の期間を計算できる無料オンラインツールです。登録不要。"
+  },
+  "dns-lookup": {
+    "heading": "DNSレコード検索",
+    "intro": "任意のドメインのDNSレコードを調べます。無料、登録不要です。",
+    "title": "DNSルックアップ",
+    "description": "任意のドメインのDNSレコードをブラウザから調べられる無料のオンラインツールです。登録不要です。"
+  },
+  "fake-data": {
+    "heading": "テスト用ダミーデータ生成",
+    "intro": "架空のテストレコードをJSONまたはCSVで生成します。無料、登録不要です。",
+    "title": "ダミーデータ生成ツール",
+    "description": "開発やテストに使える架空のレコードをJSONやCSV形式で生成する無料オンラインツールです。登録不要。"
+  },
+  "hmac-generator": {
+    "heading": "HMACハッシュ生成",
+    "intro": "秘密鍵を使ってHMACハッシュを生成します。無料、登録不要です。",
+    "title": "HMAC生成ツール",
+    "description": "メッセージと秘密鍵からHMACハッシュを計算できる無料のオンラインツールです。登録は不要です。"
+  },
+  "html-decode": {
+    "heading": "HTMLデコードツール",
+    "intro": "HTMLエンティティをデコードします。無料、登録不要です。",
+    "title": "HTMLデコード(文字実体参照の復元)",
+    "description": "&amp; や &lt; などのHTMLエンティティを読める文字に戻す無料オンラインツールです。登録不要。"
+  },
+  "html-encode": {
+    "heading": "HTMLエンコードツール",
+    "intro": "HTMLの特殊文字をエンコードします。無料、登録不要です。",
+    "title": "HTMLエンコード(特殊文字の変換)",
+    "description": "タグや記号などHTMLの特殊文字をエンティティに変換する無料オンラインツールです。登録不要です。"
+  },
+  "html-formatter": {
+    "heading": "HTMLフォーマッター",
+    "intro": "乱れたHTMLのインデントを整えます。無料、登録不要です。",
+    "title": "HTML整形ツール(無料)",
+    "description": "崩れたHTMLコードにインデントを付けて読みやすく整える無料のオンラインツールです。登録不要。"
+  },
+  "html-minifier": {
+    "heading": "HTMLの圧縮",
+    "intro": "ページの表示を変えずにHTMLを小さくします。無料、登録不要です。",
+    "title": "HTML圧縮ツール",
+    "description": "ページの表示結果を変えることなくHTMLのサイズを小さくする無料オンラインツールです。登録不要。"
+  },
+  "http-header-viewer": {
+    "heading": "HTTPヘッダーの確認",
+    "intro": "任意のURLのHTTPヘッダーを表示します。無料、登録不要です。",
+    "title": "HTTPヘッダー確認ツール",
+    "description": "URLを入力するだけで、そのページが返すHTTPヘッダーを確認できる無料ツールです。登録不要。"
+  },
+  "http-status-code-lookup": {
+    "heading": "HTTPステータスコード一覧・検索",
+    "intro": "HTTPステータスコードとその意味を調べます。無料、登録不要です。",
+    "title": "HTTPステータスコード一覧",
+    "description": "404や500などHTTPステータスコードの意味をすぐに検索できる無料オンラインツールです。登録不要。"
+  },
+  "image-compressor": {
+    "heading": "画像圧縮ツール",
+    "intro": "アップロードせず、ブラウザで画像サイズを削減します。無料、登録不要です。",
+    "title": "画像圧縮(無料)",
+    "description": "画像をアップロードせずに、ブラウザ内でファイルサイズを小さくできる無料ツールです。登録不要。"
+  },
+  "image-resizer": {
+    "heading": "画像リサイズツール",
+    "intro": "縦横比を保ったまま画像の幅と高さを変更します。無料、登録不要です。",
+    "title": "画像リサイズ(サイズ変更)",
+    "description": "縦横比を保ちながら画像の幅と高さを変更できる無料のオンラインツールです。登録は不要です。"
+  },
+  "ip-address-lookup": {
+    "heading": "IPアドレス情報の検索",
+    "intro": "IPアドレスの情報を調べます。無料、登録不要です。",
+    "title": "IPアドレス検索ツール",
+    "description": "IPアドレスを入力して、そのアドレスに関する情報を調べられる無料オンラインツールです。登録不要。"
+  },
+  "js-formatter": {
+    "heading": "JavaScriptフォーマッター",
+    "intro": "圧縮されたり乱れたりしたJavaScriptを整形します。無料、登録不要です。",
+    "title": "JavaScript整形ツール",
+    "description": "圧縮されたコードや乱れたJavaScriptを読みやすく整形する無料オンラインツールです。登録不要。"
+  },
+  "js-minifier": {
+    "heading": "JavaScriptの圧縮",
+    "intro": "TerserでJavaScriptを圧縮し、ファイルサイズを減らします。無料、登録不要です。",
+    "title": "JavaScript圧縮ツール",
+    "description": "Terserを使ってJavaScriptを圧縮し、ファイルサイズを削減する無料ツールです。登録不要。"
+  },
+  "json-diff-viewer": {
+    "heading": "JSONの差分表示",
+    "intro": "2つのJSONオブジェクトを並べて比較します。無料、登録不要です。",
+    "title": "JSON比較ツール(差分表示)",
+    "description": "2つのJSONを左右に並べて、違いを確認できる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "json-escape": {
+    "heading": "JSONのエスケープと解除",
+    "intro": "JSON文字列をエスケープ、または解除します。無料、登録不要です。",
+    "title": "JSONエスケープ・解除ツール",
+    "description": "JSON文字列の引用符や改行をエスケープしたり元に戻したりできる無料ツールです。登録不要。"
+  },
+  "json-formatter": {
+    "heading": "JSONフォーマッター・バリデーター",
+    "intro": "JSONの整形、検証、見やすい表示ができます。無料、登録不要です。",
+    "title": "JSON整形・検証ツール",
+    "description": "JSONを読みやすく整形し、構文エラーもチェックできる無料のオンラインツールです。登録不要。"
+  },
+  "json-minifier": {
+    "heading": "JSONの圧縮",
+    "intro": "空白を削除してJSONを圧縮します。無料、登録不要です。",
+    "title": "JSON圧縮ツール",
+    "description": "余分な空白や改行を取り除いてJSONを小さくする無料のオンラインツールです。登録は不要です。"
+  },
+  "json-schema-validator": {
+    "heading": "JSON Schemaによる検証",
+    "intro": "JSON Schemaに沿ってJSONを検証します。無料、登録不要です。",
+    "title": "JSON Schemaバリデーター",
+    "description": "JSONデータが指定したJSON Schemaを満たすかを検証する無料オンラインツールです。登録不要。"
+  },
+  "json-to-csv": {
+    "heading": "JSONからCSVへの変換",
+    "intro": "ネストしたオブジェクトを含むJSON配列をCSVに変換します。無料、登録不要です。",
+    "title": "JSON→CSV変換ツール",
+    "description": "JSON配列をCSVに変換できる無料オンラインツールです。ネストしたオブジェクトにも対応。登録不要。"
+  },
+  "json-to-xml": {
+    "heading": "JSONからXMLへの変換",
+    "intro": "JSONデータをXML形式に変換します。無料、登録不要です。",
+    "title": "JSON→XML変換ツール",
+    "description": "JSONデータを貼り付けるだけでXML形式に変換できる無料のオンラインツールです。登録不要です。"
+  },
+  "json-to-yaml": {
+    "heading": "JSONからYAMLへの変換",
+    "intro": "JSONデータをYAML形式に変換します。無料、登録不要です。",
+    "title": "JSON→YAML変換ツール",
+    "description": "JSONデータを貼り付けるだけでYAML形式に変換できる無料のオンラインツールです。登録不要です。"
+  },
+  "json-validator": {
+    "heading": "JSONバリデーター",
+    "intro": "JSONの構文が正しいか確認します。無料、登録不要です。",
+    "title": "JSON検証ツール(構文チェック)",
+    "description": "JSONの構文が正しいかどうかをすぐにチェックできる無料のオンラインツールです。登録は不要です。"
+  },
+  "jwt-decoder": {
+    "heading": "JWTのデコード",
+    "intro": "JWTをデコードしてヘッダーとペイロードを表示します。無料、登録不要です。",
+    "title": "JWTデコーダー",
+    "description": "JWTをデコードして、ヘッダーとペイロードの中身を確認できる無料のオンラインツールです。登録不要。"
+  },
+  "jwt-encoder": {
+    "heading": "JWTのエンコード",
+    "intro": "ヘッダーとペイロードからJWTを生成します。無料、登録不要です。",
+    "title": "JWTエンコーダー・生成ツール",
+    "description": "ヘッダーとペイロードを入力してJWTトークンを生成できる無料オンラインツールです。登録不要です。"
+  },
+  "jwt-expiry-checker": {
+    "heading": "JWTの有効期限チェック",
+    "intro": "JWTの有効期限と残り時間を確認します。無料、登録不要です。",
+    "title": "JWT有効期限チェッカー",
+    "description": "JWTトークンがいつ失効するか、残り時間はどれくらいかを確認できる無料ツールです。登録不要。"
+  },
+  "lorem-ipsum": {
+    "heading": "Lorem Ipsumジェネレーター",
+    "intro": "ダミーの段落、文、単語を作成します。無料、登録不要です。",
+    "title": "Lorem Ipsum生成ツール",
+    "description": "デザインの仮置きに使えるダミーの段落、文、単語を作成する無料オンラインツールです。登録不要。"
+  },
+  "md5-generator": {
+    "heading": "MD5ハッシュ生成",
+    "intro": "テキストからMD5ハッシュを生成します。無料、登録不要です。",
+    "title": "MD5ハッシュ生成ツール",
+    "description": "テキストを入力するとMD5ハッシュ値を生成できる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "meta-tag-generator": {
+    "heading": "メタタグジェネレーター",
+    "intro": "SEO、Open Graph、Twitter Cardのメタタグを生成します。無料、登録不要です。",
+    "title": "メタタグ生成ツール(SEO・OGP)",
+    "description": "SEO向けやOpen Graph、Twitter Cardのメタタグを作成できる無料ツールです。登録不要。"
+  },
+  "nano-id-generator": {
+    "heading": "Nano IDジェネレーター",
+    "intro": "安全でURLに使いやすいNano IDを生成します。無料、登録不要です。",
+    "title": "Nano ID生成ツール",
+    "description": "URLにそのまま使える安全なNano IDを生成する無料のオンラインツールです。登録は不要です。"
+  },
+  "password-generator": {
+    "heading": "パスワードジェネレーター",
+    "intro": "ブラウザで強力なランダムパスワードを作成します。無料、登録不要です。",
+    "title": "パスワード生成ツール(無料)",
+    "description": "推測されにくい強力なランダムパスワードをブラウザ内で作成できる無料ツールです。登録不要。"
+  },
+  "pdf-compressor": {
+    "heading": "PDFの圧縮",
+    "intro": "アップロードせず、ブラウザでPDFのサイズを削減します。無料、登録不要です。",
+    "title": "PDF圧縮(無料オンライン)",
+    "description": "PDFをアップロードせずに、ブラウザ内でファイルサイズを小さくできます。無料で登録不要です。"
+  },
+  "pdf-editor": {
+    "heading": "PDFエディター",
+    "intro": "PDFに文字、署名、画像を追加し、ページの回転や削除ができます。ファイルはブラウザ内に留まります。無料、登録不要です。",
+    "title": "PDF編集(無料オンライン)",
+    "description": "PDFに文字や署名、画像を追加し、ページの回転や削除もできます。ファイルはブラウザ内に留まります。"
+  },
+  "pdf-merger": {
+    "heading": "PDFの結合",
+    "intro": "複数のPDFをアップロードせずに1つにまとめます。無料、登録不要です。",
+    "title": "PDF結合(無料オンライン)",
+    "description": "複数のPDFファイルを、アップロードすることなく1つに結合できる無料ツールです。登録不要。"
+  },
+  "pdf-splitter": {
+    "heading": "PDFの分割",
+    "intro": "PDFから必要なページを抜き出して新しいファイルにします。無料、登録不要です。",
+    "title": "PDF分割(無料オンライン)",
+    "description": "PDFから必要なページだけを抜き出して、新しいファイルとして保存できる無料ツールです。登録不要。"
+  },
+  "pdf-to-word": {
+    "heading": "PDFからWord(テキスト)",
+    "intro": "PDFの文章を編集可能なWordファイルに抽出します。レイアウトと画像は保持されません。無料、登録不要です。",
+    "title": "PDF→Word変換(テキスト)",
+    "description": "PDFの文章を編集できるWordファイルに抽出します。レイアウトと画像は保持されません。無料、登録不要。"
+  },
+  "port-number-reference": {
+    "heading": "ポート番号リファレンス",
+    "intro": "TCPとUDPのポート番号を確認できます。無料、登録不要です。",
+    "title": "ポート番号一覧(TCP/UDP)",
+    "description": "TCPとUDPの主なポート番号と用途を調べられる無料のオンライン早見表です。登録は不要です。"
+  },
+  "qr-generator": {
+    "heading": "QRコードジェネレーター",
+    "intro": "リンク、テキスト、Wi-Fi、メール、電話、SMS、連絡先からQRコードを作成し、PNG・SVG・PDFで保存できます。無料、登録不要です。",
+    "title": "QRコード作成(無料)",
+    "description": "リンク、テキスト、Wi-Fi、メール、電話、SMS、連絡先のQRコードを作成し、PNG・SVG・PDFで保存できます。"
+  },
+  "qr-reader": {
+    "heading": "QRコードリーダー",
+    "intro": "画像ファイルやスクリーンショットのQRコードを読み取ります。無料、登録不要です。",
+    "title": "QRコード読み取り(画像から)",
+    "description": "画像ファイルやスクリーンショットに写ったQRコードを読み取る無料オンラインツールです。登録不要。"
+  },
+  "random-string": {
+    "heading": "ランダム文字列ジェネレーター",
+    "intro": "暗号学的に安全なランダム文字列を作成します。無料、登録不要です。",
+    "title": "ランダム文字列生成ツール",
+    "description": "暗号学的に安全な乱数を使ってランダムな文字列を作成する無料オンラインツールです。登録不要。"
+  },
+  "regex-cheat-sheet": {
+    "heading": "正規表現の早見表",
+    "intro": "正規表現の構文をすぐに確認できます。無料、登録不要です。",
+    "title": "正規表現チートシート",
+    "description": "正規表現でよく使う記号や構文をすぐに確認できる無料のオンライン早見表です。登録は不要です。"
+  },
+  "regex-generator": {
+    "heading": "正規表現の生成",
+    "intro": "テキストから正規表現を生成します。無料、登録不要です。",
+    "title": "正規表現ジェネレーター",
+    "description": "サンプルのテキストをもとに正規表現を生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "regex-replace-tester": {
+    "heading": "正規表現の置換テスト",
+    "intro": "正規表現による置換をテストします。無料、登録不要です。",
+    "title": "正規表現置換テスター",
+    "description": "正規表現を使った置換の結果を事前に確認できる無料のオンラインツールです。登録は不要です。"
+  },
+  "regex-tester": {
+    "heading": "正規表現テスト",
+    "intro": "マッチ結果をリアルタイムに確認しながら正規表現をテストします。無料、登録不要です。",
+    "title": "正規表現テスター",
+    "description": "正規表現を入力すると、マッチする箇所をリアルタイムに確認できる無料ツールです。登録不要。"
+  },
+  "remove-duplicate-lines": {
+    "heading": "重複行を削除",
+    "intro": "テキストから重複した行を取り除きます。無料、登録不要です。",
+    "title": "重複行削除ツール",
+    "description": "テキストやリストから重複している行をまとめて削除できる無料のオンラインツールです。登録不要。"
+  },
+  "rest-request-builder": {
+    "heading": "RESTリクエストの作成",
+    "intro": "REST APIのリクエストを作成してテストします。無料、登録不要です。",
+    "title": "REST APIテストツール",
+    "description": "REST APIへのリクエストを組み立てて、ブラウザから試せる無料のオンラインツールです。登録不要。"
+  },
+  "reverse-text": {
+    "heading": "テキストの反転",
+    "intro": "テキスト、単語、行、文字の順序を反転します。無料、登録不要です。",
+    "title": "テキスト反転ツール(逆さ文字)",
+    "description": "文章全体、単語、行、文字の順番を逆にできる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "sha1-generator": {
+    "heading": "SHA-1ハッシュ生成",
+    "intro": "テキストからSHA-1ハッシュを生成します。無料、登録不要です。",
+    "title": "SHA-1生成ツール",
+    "description": "テキストを入力するとSHA-1ハッシュ値を生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "sha256-generator": {
+    "heading": "SHA-256ハッシュ生成",
+    "intro": "テキストからSHA-256ハッシュを生成します。無料、登録不要です。",
+    "title": "SHA-256生成ツール",
+    "description": "テキストを入力するとSHA-256ハッシュ値を生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "sha512-generator": {
+    "heading": "SHA-512ハッシュ生成",
+    "intro": "テキストからSHA-512ハッシュを生成します。無料、登録不要です。",
+    "title": "SHA-512生成ツール",
+    "description": "テキストを入力するとSHA-512ハッシュ値を生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "sitemap-generator": {
+    "heading": "サイトマップジェネレーター",
+    "intro": "URLのリストから正しいsitemap.xmlを作成します。無料、登録不要です。",
+    "title": "サイトマップ生成(sitemap.xml)",
+    "description": "URLの一覧から有効なsitemap.xmlファイルを作成できる無料のオンラインツールです。登録不要。"
+  },
+  "sort-lines": {
+    "heading": "行の並べ替えツール",
+    "intro": "行をアルファベット順、長さ順、数値順、ランダムに並べ替えます。無料、登録不要です。",
+    "title": "行の並べ替え(ソート)",
+    "description": "テキストの行をアルファベット順、長さ順、数値順、ランダムに並べ替える無料ツールです。登録不要。"
+  },
+  "sql-formatter": {
+    "heading": "SQLフォーマッター",
+    "intro": "PostgreSQL、MySQL、SQL ServerなどのSQLクエリを整形します。無料、登録不要です。",
+    "title": "SQL整形ツール(フォーマッター)",
+    "description": "PostgreSQL、MySQL、SQL ServerなどのSQLにインデントを付けて整形します。無料、登録不要。"
+  },
+  "sql-minifier": {
+    "heading": "SQLの圧縮",
+    "intro": "SQLクエリからコメントと余分な空白を削除します。無料、登録不要です。",
+    "title": "SQL圧縮ツール",
+    "description": "SQLクエリのコメントや余分な空白を取り除いて短くする無料のオンラインツールです。登録不要。"
+  },
+  "subnet-calculator": {
+    "heading": "サブネット計算機",
+    "intro": "サブネットの情報を計算します。無料、登録不要です。",
+    "title": "サブネット計算ツール",
+    "description": "IPアドレスからサブネットの各種情報を計算できる無料のオンラインツールです。登録は不要です。"
+  },
+  "text-diff": {
+    "heading": "テキストの差分チェック",
+    "intro": "2つのテキストを比較して違いを確認します。無料、登録不要です。",
+    "title": "テキスト比較ツール(差分チェック)",
+    "description": "2つの文章を比較して、違っている箇所を確認できる無料のオンラインツールです。登録は不要です。"
+  },
+  "timestamp-generator": {
+    "heading": "タイムスタンプの生成",
+    "intro": "さまざまな形式のタイムスタンプを生成します。無料、登録不要です。",
+    "title": "タイムスタンプ生成ツール",
+    "description": "さまざまな形式のタイムスタンプをまとめて生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "timezone-converter": {
+    "heading": "タイムゾーンの変換",
+    "intro": "異なるタイムゾーン間で時刻を変換します。無料、登録不要です。",
+    "title": "タイムゾーン変換(時差計算)",
+    "description": "世界各地のタイムゾーンの間で時刻を変換できる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "unicode-decode": {
+    "heading": "Unicodeのデコード",
+    "intro": "Unicodeをテキストにデコードします。無料、登録不要です。",
+    "title": "Unicodeデコード変換",
+    "description": "Unicodeエスケープシーケンスを読めるテキストに戻す無料のオンラインツールです。登録不要です。"
+  },
+  "unicode-encode": {
+    "heading": "Unicodeのエンコード",
+    "intro": "テキストをUnicode形式にエンコードします。無料、登録不要です。",
+    "title": "Unicodeエンコード変換",
+    "description": "テキストをUnicodeのコード表記に変換できる無料のオンラインツールです。登録は必要ありません。"
+  },
+  "unix-timestamp-converter": {
+    "heading": "Unixタイムスタンプ変換",
+    "intro": "Unixタイムスタンプを読める日時に変換します。無料、登録不要です。",
+    "title": "Unix時間変換ツール",
+    "description": "Unixタイムスタンプを人が読める日付と時刻に変換する無料のオンラインツールです。登録不要。"
+  },
+  "url-decode": {
+    "heading": "URLデコーダー",
+    "intro": "エンコードされたURLをデコードします。無料、登録不要です。",
+    "title": "URLデコード変換",
+    "description": "パーセントエンコードされたURLやクエリ文字列を読めるテキストに戻す無料ツールです。登録不要。"
+  },
+  "url-encode": {
+    "heading": "URLエンコーダー",
+    "intro": "URLをエンコードします。無料、登録不要です。",
+    "title": "URLエンコード変換",
+    "description": "URLやクエリ文字列をパーセントエンコードして安全に共有できる形にする無料ツールです。登録不要。"
+  },
+  "user-agent-parser": {
+    "heading": "User-Agentの解析",
+    "intro": "User-Agent文字列からブラウザ、OS、端末を判別します。無料、登録不要です。",
+    "title": "User-Agent解析ツール",
+    "description": "User-Agent文字列を解析して、ブラウザ、OS、端末の種類を調べる無料ツールです。登録不要。"
+  },
+  "uuid-generator": {
+    "heading": "UUIDジェネレーター",
+    "intro": "UUID v4(汎用一意識別子)を生成します。無料、登録不要です。",
+    "title": "UUID生成ツール(v4)",
+    "description": "UUID v4(汎用一意識別子)をすぐに生成できる無料のオンラインツールです。登録は不要です。"
+  },
+  "webp-converter": {
+    "heading": "WebPコンバーター",
+    "intro": "PNGやJPGなどの画像をブラウザでWebPに変換します。無料、登録不要です。",
+    "title": "WebP変換ツール",
+    "description": "PNG、JPGなどの画像をブラウザ内でWebPに変換できる無料のオンラインツールです。登録不要。"
+  },
+  "word-counter": {
+    "heading": "単語数カウンター",
+    "intro": "単語、文字、文、段落の数を数えます。無料、登録不要です。",
+    "title": "単語数カウントツール",
+    "description": "単語数、文字数、文の数、段落数をまとめて数えられる無料のオンラインツールです。登録不要。"
+  },
+  "xml-to-json": {
+    "heading": "XMLからJSONへの変換",
+    "intro": "XMLデータをJSON形式に変換します。無料、登録不要です。",
+    "title": "XML→JSON変換ツール",
+    "description": "XMLデータを貼り付けるだけでJSON形式に変換できる無料のオンラインツールです。登録不要です。"
+  },
+  "yaml-to-json": {
+    "heading": "YAMLからJSONへの変換",
+    "intro": "YAMLデータをJSON形式に変換します。無料、登録不要です。",
+    "title": "YAML→JSON変換ツール",
+    "description": "YAMLデータを貼り付けるだけでJSON形式に変換できる無料のオンラインツールです。登録不要です。"
+  },
+  "image-converter": {
+    "heading": "画像の形式変換",
+    "intro": "1枚または複数の画像をブラウザでJPG、PNG、WebPに変換します。無料、登録不要です。",
+    "title": "画像変換:JPG・PNG・WebP",
+    "description": "JPG、PNG、WebPの画像をブラウザ内でまとめて相互変換できます。アップロードはされません。"
+  },
+  "image-to-pdf": {
+    "heading": "画像からPDF",
+    "intro": "写真やスキャン画像をアップロードせずに1つのPDFにまとめます。無料、登録不要です。",
+    "title": "JPGをPDFに変換",
+    "description": "JPG、PNG、WebPの画像をアップロードせずに1つのPDFにまとめられます。無料で登録不要です。"
+  },
+  "pdf-to-image": {
+    "heading": "PDFから画像",
+    "intro": "PDFの全ページをブラウザでJPGまたはPNG画像として保存します。無料、登録不要です。",
+    "title": "PDFをJPG・PNGに変換",
+    "description": "PDFの各ページを、ファイルをアップロードせずにブラウザでJPGやPNG画像として保存できます。無料です。"
+  },
+  "slugify": {
+    "heading": "スラッグジェネレーター",
+    "intro": "タイトルをきれいなURLスラッグに変換します。無料、登録不要です。",
+    "title": "スラッグ生成(URL用文字列)",
+    "description": "タイトルをURLに使いやすいスラッグに変換します。アクセント記号やトルコ語の文字は自動で置き換えます。"
+  },
+  "text-to-binary": {
+    "heading": "テキストと2進数の変換",
+    "intro": "テキストと2進数を相互に変換します。無料、登録不要です。",
+    "title": "テキスト⇔2進数変換ツール",
+    "description": "テキストを2進数に、2進数をテキストに変換します。絵文字やアクセント記号を含むUTF-8に対応。"
+  },
+  "nato-alphabet": {
+    "heading": "NATOアルファベット",
+    "intro": "NATOフォネティックコードでテキストを綴ります。無料、登録不要です。",
+    "title": "NATOフォネティックコード変換",
+    "description": "名前、記号、単語をAlfa、Bravo、CharlieなどのNATOフォネティックコードで綴ります。"
+  },
+  "roman-numeral-converter": {
+    "heading": "ローマ数字コンバーター",
+    "intro": "数字をローマ数字に、ローマ数字を数字に変換します。無料、登録不要です。",
+    "title": "ローマ数字変換ツール",
+    "description": "1から3999までの数字をローマ数字に、ローマ数字を数字に変換できるオンラインツールです。"
+  },
+  "number-base-converter": {
+    "heading": "進数コンバーター",
+    "intro": "10進数、16進数、8進数、2進数を相互に変換します。無料、登録不要です。",
+    "title": "進数変換(2・8・10・16進数)",
+    "description": "非常に大きな値を含め、10進数、16進数、8進数、2進数の数値を相互に変換できます。"
+  },
+  "color-converter": {
+    "heading": "カラーコンバーター",
+    "intro": "HEX、RGB、HSLの色を変換します。無料、登録不要です。",
+    "title": "HEX・RGB・HSLカラー変換",
+    "description": "色をHEX、RGB、HSLの形式間で変換します。3つのいずれかを貼り付けると、残りの形式が表示されます。"
+  },
+  "url-parser": {
+    "heading": "URLパーサー",
+    "intro": "URLを構成要素に分解します。無料、登録不要です。",
+    "title": "URL解析(パース)ツール",
+    "description": "URLをプロトコル、ホスト、ポート、パス、クエリパラメータ、ハッシュに分解して確認できます。"
+  },
+  "chmod-calculator": {
+    "heading": "chmod計算機",
+    "intro": "Unixのパーミッションを数字と文字の間で変換します。無料、登録不要です。",
+    "title": "chmod計算(権限の変換)",
+    "description": "Unixのファイル権限を、8進数表記(755)と記号表記(rwxr-xr-x)の間で変換します。"
+  },
+  "basic-auth-generator": {
+    "heading": "Basic認証ジェネレーター",
+    "intro": "HTTP BasicのAuthorizationヘッダーを組み立てます。無料、登録不要です。",
+    "title": "Basic認証ヘッダー生成",
+    "description": "ユーザー名とパスワードから、HTTP BasicのAuthorizationヘッダーをブラウザ内で作成します。"
+  },
+  "text-encryption": {
+    "heading": "テキストの暗号化",
+    "intro": "パスワードでテキストを暗号化・復号します。無料、登録不要です。",
+    "title": "テキスト暗号化(AES)",
+    "description": "AES-256-GCMを使い、パスワードでテキストを暗号化・復号します。すべてブラウザ内で動作します。"
+  },
+  "markdown-to-html": {
+    "heading": "MarkdownをHTMLに",
+    "intro": "MarkdownをHTMLコードに変換します。無料、登録不要です。",
+    "title": "Markdown→HTML変換",
+    "description": "入力しながらMarkdownをきれいなHTMLコードに変換し、結果をコピーまたはダウンロードできます。"
+  },
+  "otp-generator": {
+    "heading": "OTPコードジェネレーター",
+    "intro": "シークレットから6桁のTOTPコードを生成します。無料、登録不要です。",
+    "title": "TOTPコード生成ツール",
+    "description": "認証アプリと同じ方式で、Base32シークレットから時間ベースのワンタイムパスワード(TOTP)を生成します。"
+  },
+  "ulid-generator": {
+    "heading": "ULIDジェネレーター",
+    "intro": "並べ替え可能な一意の識別子を生成します。無料、登録不要です。",
+    "title": "ULID生成ツール",
+    "description": "作成時刻順に並ぶ26文字の一意な識別子ULIDを生成します。無料で、データは外部に送られません。"
+  },
+  "token-generator": {
+    "heading": "トークンジェネレーター",
+    "intro": "ランダムな秘密トークンを生成します。無料、登録不要です。",
+    "title": "ランダムトークン生成(16進数)",
+    "description": "APIキーやシークレットに使える256ビットのランダムトークンを、ブラウザ内で16進数で生成します。"
+  },
+  "mac-address-generator": {
+    "heading": "MACアドレスジェネレーター",
+    "intro": "ランダムなMACアドレスを生成します。無料、登録不要です。",
+    "title": "ランダムMACアドレス生成",
+    "description": "テストや仮想マシン向けに、ローカル管理のユニキャストMACアドレスをランダムに生成します。"
+  },
+  "random-port-generator": {
+    "heading": "ランダムポートジェネレーター",
+    "intro": "ランダムなポート番号を選びます。無料、登録不要です。",
+    "title": "ランダムポート番号生成",
+    "description": "ローカルサービスやテストに使える、1024から65535までのランダムなポート番号を取得できます。"
+  },
+  "rsa-key-generator": {
+    "heading": "RSA鍵ジェネレーター",
+    "intro": "PEM形式のRSA鍵ペアを作成します。無料、登録不要です。",
+    "title": "RSA鍵ペア生成(PEM)",
+    "description": "2048ビットまたは4096ビットのRSA鍵ペアをPEM形式で作成します。鍵はブラウザ内で生成されます。"
+  },
+  "file-hash-checker": {
+    "heading": "ファイルのハッシュ確認",
+    "intro": "ファイルのMD5とSHAのチェックサムを取得します。無料、登録不要です。",
+    "title": "チェックサム確認:MD5・SHA-256",
+    "description": "ファイルをアップロードせずに、MD5、SHA-1、SHA-256、SHA-512のチェックサムを計算します。"
+  },
+  "zip-creator": {
+    "heading": "ZIPの作成",
+    "intro": "複数のファイルを1つのZIPにまとめます。無料、登録不要です。",
+    "title": "ZIPファイル作成(オンライン)",
+    "description": "複数のファイルを、アップロードせずにブラウザ内で1つのZIPアーカイブにまとめることができます。"
+  },
+  "zip-extractor": {
+    "heading": "ZIPの解凍",
+    "intro": "ZIPを開いて中のファイルをダウンロードします。無料、登録不要です。",
+    "title": "ZIP解凍(オンライン)",
+    "description": "ZIPアーカイブをアップロードせずにブラウザで開き、中のファイルをダウンロードできます。"
+  },
+  "crop-image": {
+    "heading": "画像の切り抜き",
+    "intro": "画像の一部を切り抜きます。無料、登録不要です。",
+    "title": "画像トリミング(切り抜き)無料",
+    "description": "写真の上をドラッグするか、ピクセル値を正確に入力して切り抜きます。アップロードはされません。"
+  },
+  "rotate-image": {
+    "heading": "画像を回転",
+    "intro": "画像の回転と反転ができます。無料、登録不要です。",
+    "title": "画像の回転・反転",
+    "description": "画像を90度単位で回転したり、左右や上下に反転したりできます。処理はブラウザ内で行われます。"
+  },
+  "watermark-image": {
+    "heading": "画像の透かし入れ",
+    "intro": "画像に文字の透かしを追加します。無料、登録不要です。",
+    "title": "写真に透かし(文字)を入れる",
+    "description": "写真の隅や中央、または全体に敷き詰める形で、名前や注意書きなどの文字を入れられます。"
+  },
+  "combine-images": {
+    "heading": "画像をつなげる",
+    "intro": "画像を横並びまたは縦並びで結合します。無料、登録不要です。",
+    "title": "画像結合(複数の写真を1枚に)",
+    "description": "複数の写真を縦または横につなげて1枚の画像にします。画像の間に余白を入れることもできます。"
+  },
+  "image-to-base64": {
+    "heading": "画像をBase64に",
+    "intro": "画像のデータURLを取得します。無料、登録不要です。",
+    "title": "画像→Base64変換ツール",
+    "description": "画像をアップロードせずに、HTMLやCSSに埋め込めるBase64のデータURLに変換します。"
+  },
+  "image-color-picker": {
+    "heading": "画像から色を取得",
+    "intro": "画像内の色を読み取ります。無料、登録不要です。",
+    "title": "画像カラーピッカー(色抽出)",
+    "description": "画像の好きな場所をクリックすると、色をHEX、RGB、HSLで取得できます。アップロードはされません。"
+  },
+  "favicon-generator": {
+    "heading": "ファビコンジェネレーター",
+    "intro": "画像からWebサイトのアイコンを作成します。無料、登録不要です。",
+    "title": "ファビコン作成(画像から生成)",
+    "description": "画像からWebサイトやスマートフォン用のfavicon.icoとPNGアイコンを作成し、ZIPにまとめます。"
+  },
+  "compress-image-to-100kb": {
+    "heading": "画像を100 KBまで圧縮",
+    "intro": "写真を100 KB未満に縮小します。無料、登録不要です。",
+    "title": "画像を100KB以下に圧縮",
+    "description": "JPGやPNGを100 KB未満に縮小します。サイズ制限の厳しい申請フォームに便利で、ブラウザで動作します。"
+  },
+  "compress-image-to-200kb": {
+    "heading": "画像を200 KBまで圧縮",
+    "intro": "写真を200 KB未満に縮小します。無料、登録不要です。",
+    "title": "画像を200KB以下に圧縮",
+    "description": "JPGやPNGを200 KB未満に縮小します。就職や試験の出願に便利で、ブラウザ内で動作します。"
+  },
+  "compress-image-to-500kb": {
+    "heading": "画像を500 KBまで圧縮",
+    "intro": "写真を500 KB未満に縮小します。無料、登録不要です。",
+    "title": "画像を500KB以下に圧縮",
+    "description": "JPGやPNGを500 KB未満に縮小します。メール添付やWebページに便利で、ブラウザで動作します。"
+  },
+  "png-to-jpg": {
+    "heading": "PNGをJPGに",
+    "intro": "PNG画像をJPGに変換します。無料、登録不要です。",
+    "title": "PNG→JPG変換(オンライン)",
+    "description": "1枚または複数のPNG画像をブラウザでJPGに変換し、ZIPでまとめてダウンロードできます。"
+  },
+  "jpg-to-png": {
+    "heading": "JPGをPNGに",
+    "intro": "JPG画像をPNGに変換します。無料、登録不要です。",
+    "title": "JPG→PNG変換(オンライン)",
+    "description": "1枚または複数のJPG画像をブラウザでPNGに変換し、ZIPでまとめてダウンロードできます。"
+  },
+  "webp-to-jpg": {
+    "heading": "WebPをJPGに",
+    "intro": "WebP画像をJPGに変換します。無料、登録不要です。",
+    "title": "WebP→JPG変換(オンライン)",
+    "description": "1枚または複数のWebP画像をブラウザでJPGに変換し、ZIPでまとめてダウンロードできます。"
+  },
+  "webp-to-png": {
+    "heading": "WebPをPNGに",
+    "intro": "WebP画像をPNGに変換します。無料、登録不要です。",
+    "title": "WebP→PNG変換(オンライン)",
+    "description": "1枚または複数のWebP画像をブラウザでPNGに変換し、ZIPでまとめてダウンロードできます。"
+  },
+  "rotate-pdf": {
+    "heading": "PDFを回転",
+    "intro": "PDFのページを正しい向きにします。無料、登録不要です。",
+    "title": "PDF回転(オンライン)",
+    "description": "PDFのすべてのページ、または選んだページを回転して保存します。ファイルはアップロードされません。"
+  },
+  "delete-pdf-pages": {
+    "heading": "PDFのページを削除",
+    "intro": "PDFからページを取り除きます。無料、登録不要です。",
+    "title": "PDFのページ削除",
+    "description": "PDFの不要なページを削除して、整理したコピーをダウンロードできます。ファイルは端末に留まります。"
+  },
+  "pdf-page-numbers": {
+    "heading": "PDFへのページ番号追加",
+    "intro": "PDFのページに番号を付けます。無料、登録不要です。",
+    "title": "PDFにページ番号を入れる",
+    "description": "PDFの全ページの下部に「1 / 10」のようなページ番号を追加します。処理はブラウザ内で行われます。"
+  },
+  "watermark-pdf": {
+    "heading": "PDFの透かし入れ",
+    "intro": "PDFのページに文字を重ねます。無料、登録不要です。",
+    "title": "PDFに透かしを入れる",
+    "description": "PDFの全ページに斜めの文字の透かしを配置します。ファイルはアップロードされません。"
+  },
+  "pdf-to-text": {
+    "heading": "PDFをテキストに",
+    "intro": "PDFのテキストを抽出します。無料、登録不要です。",
+    "title": "PDFテキスト抽出ツール",
+    "description": "PDFからテキストを抽出し、画面で確認したりTXTファイルとしてダウンロードしたりできます。"
+  },
+  "sign-pdf": {
+    "heading": "PDFへの署名",
+    "intro": "PDFに署名を追加します。無料、登録不要です。",
+    "title": "PDFに署名(無料オンライン)",
+    "description": "署名を手書き入力またはアップロードして、PDF上に配置できます。文書はブラウザ内に留まります。"
+  },
+  "unit-converter": {
+    "heading": "単位コンバーター",
+    "intro": "長さ、重さ、温度などを変換します。無料、登録不要です。",
+    "title": "単位変換ツール(無料)",
+    "description": "長さ、重さ、温度、面積、体積、速度、データ量、時間の単位を、入力しながら変換できます。"
+  },
+  "heic-to-jpg": {
+    "heading": "HEICをJPGに",
+    "intro": "iPhoneのHEIC写真をJPGに変換します。無料、登録不要です。",
+    "title": "HEIC→JPG変換(オンライン)",
+    "description": "iPhoneのHEIC写真を、どこでも開けるJPGにまとめて変換します。アップロードはされません。"
+  },
+  "excel-to-csv": {
+    "heading": "ExcelをCSVに",
+    "intro": "XLSXのシートをCSVに変換します。無料、登録不要です。",
+    "title": "Excel(XLSX)→CSV変換",
+    "description": "ExcelのXLSXファイルのシートをブラウザ内でCSVに変換します。ブックはアップロードされません。"
+  },
+  "csv-to-excel": {
+    "heading": "CSVをExcelに",
+    "intro": "CSVからXLSXファイルを作成します。無料、登録不要です。",
+    "title": "CSV→Excel(XLSX)変換",
+    "description": "CSVのテキストやファイルを、先頭のゼロを保ったままブラウザ内でExcelのXLSXブックに変換します。"
+  },
+  "gif-maker": {
+    "heading": "GIFメーカー",
+    "intro": "画像からアニメーションGIFを作成します。無料、登録不要です。",
+    "title": "画像からGIFアニメを作成",
+    "description": "お手持ちの画像からアニメーションGIFを作成し、速度とサイズを設定できます。すべてブラウザ内で完結。"
+  },
+  "extract-pdf-images": {
+    "heading": "PDFの画像抽出",
+    "intro": "PDF内の画像を保存します。無料、登録不要です。",
+    "title": "PDFから画像を抽出",
+    "description": "PDF内の画像を取り出してPNGファイルとして保存します。文書はアップロードされません。"
+  },
+  "compare-pdf": {
+    "heading": "PDFの比較",
+    "intro": "2つのPDFのテキストの違いを調べます。無料、登録不要です。",
+    "title": "2つのPDFを比較(差分チェック)",
+    "description": "2つのPDFファイルのテキストを比較し、追加された行と削除された行を確認できます。アップロード不要です。"
+  },
+  "protect-pdf": {
+    "heading": "PDFの保護",
+    "intro": "PDFにパスワードを追加します。無料、登録不要です。",
+    "title": "PDFにパスワードを設定",
+    "description": "AES-256を使い、ブラウザ内でPDFをパスワードで暗号化します。何もアップロードされません。"
+  },
+  "unlock-pdf": {
+    "heading": "PDFのロック解除",
+    "intro": "PDFからパスワードを削除します。無料、登録不要です。",
+    "title": "PDFのパスワード解除",
+    "description": "ご自身で開けるPDFのパスワードを、アップロードせずにブラウザ内で解除します。無料です。"
+  },
+  "image-to-text": {
+    "heading": "画像の文字起こし(OCR)",
+    "intro": "画像やスキャンしたPDFの文字を読み取ります。無料、登録不要です。",
+    "title": "画像文字起こし:無料OCR",
+    "description": "写真、スクリーンショット、スキャンPDFから英語やトルコ語の文字をブラウザ内のOCRで抽出します。"
+  }
+}

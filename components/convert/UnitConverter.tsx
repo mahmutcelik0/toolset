@@ -23,7 +23,7 @@ export default function UnitConverter({ t }: { t: Dictionary["components"]["more
   }
   const select = (label: string, current: string, set: (v: string) => void) => (
     <NativeSelect aria-label={label} value={current} onChange={(e) => set(e.target.value)}>
-      {units.map((unit) => <NativeSelectOption key={unit} value={unit}>{unit}</NativeSelectOption>)}
+      {units.map((unit) => <NativeSelectOption key={unit} value={unit}>{(t.unitNames as Record<string, string>)[unit] ?? unit}</NativeSelectOption>)}
     </NativeSelect>
   )
 
@@ -40,7 +40,7 @@ export default function UnitConverter({ t }: { t: Dictionary["components"]["more
         <span aria-hidden>→</span>
         {select(t.to, to, setTo)}
       </div>
-      <p className="rounded-xl bg-card p-4 font-mono text-2xl break-all" data-testid="result">{result ? `${result} ${to}` : "—"}</p>
+      <p className="rounded-xl bg-card p-4 font-mono text-2xl break-all" data-testid="result">{result ? `${result} ${(t.unitNames as Record<string, string>)[to] ?? to}` : "—"}</p>
     </>
   )
 }

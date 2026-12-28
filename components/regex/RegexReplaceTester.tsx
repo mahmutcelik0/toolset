@@ -323,10 +323,10 @@ export default function RegexReplaceTester({ t }: { t: Dictionary["components"][
 
     // Flag butonları
     const flagButtons = [
-        { key: 'g', label: 'Global' },
-        { key: 'i', label: 'Case Insensitive' },
-        { key: 'm', label: 'Multiline' },
-        { key: 's', label: 'Dot All' },
+        { key: 'g', label: t.flagGlobal },
+        { key: 'i', label: t.flagIgnoreCase },
+        { key: 'm', label: t.flagMultiline },
+        { key: 's', label: t.flagDotAll },
     ]
 
     return (
@@ -371,7 +371,7 @@ export default function RegexReplaceTester({ t }: { t: Dictionary["components"][
                         {label} ({key})
                     </Button>
                 ))}
-                <span className="text-xs text-muted-foreground/80 ml-2 self-center">{t.flagsLabel}{" "}{flags || 'none'}</span>
+                <span className="text-xs text-muted-foreground/80 ml-2 self-center">{t.flagsLabel}{" "}{flags || t.noFlags}</span>
             </div>
 
             {/* Status */}
@@ -385,7 +385,7 @@ export default function RegexReplaceTester({ t }: { t: Dictionary["components"][
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <Card className="gap-0 py-0">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Regex Pattern</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.patternLabel}</span>
                         <span className="text-xs text-muted-foreground/80">/{pattern}/{flags}</span>
                     </CardHeader>
                     <Input
@@ -478,7 +478,7 @@ export default function RegexReplaceTester({ t }: { t: Dictionary["components"][
                                 <span className="text-warning break-all">{match.value}</span>
                                 <span className="text-muted-foreground/80 text-xs ml-2">→</span>
                                 <span className="text-success break-all">{match.replacement}</span>
-                                <span className="text-muted-foreground/80 text-xs ml-auto">index: {match.index}</span>
+                                <span className="text-muted-foreground/80 text-xs ml-auto">{t.matchIndex}: {match.index}</span>
                             </div>
                         ))}
                     </div>

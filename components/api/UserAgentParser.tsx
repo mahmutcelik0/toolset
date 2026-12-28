@@ -381,11 +381,11 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
     // Cihaz tipi badge
     const getDeviceBadge = (type: string) => {
         const badges: Record<string, { color: string; icon: string; label: string }> = {
-            desktop: { color: "bg-secondary/35 text-primary", icon: "🖥️", label: "Desktop" },
-            mobile: { color: "bg-success/20 text-success", icon: "📱", label: "Mobile" },
-            tablet: { color: "bg-purple-500/20 text-purple-400", icon: "📋", label: "Tablet" },
+            desktop: { color: "bg-secondary/35 text-primary", icon: "🖥️", label: t.deviceDesktop },
+            mobile: { color: "bg-success/20 text-success", icon: "📱", label: t.deviceMobile },
+            tablet: { color: "bg-purple-500/20 text-purple-400", icon: "📋", label: t.deviceTablet },
             bot: { color: "bg-gray-500/20 text-gray-400", icon: "🤖", label: "Bot" },
-            unknown: { color: "bg-warning/20 text-warning", icon: "❓", label: "Unknown" },
+            unknown: { color: "bg-warning/20 text-warning", icon: "❓", label: t.deviceUnknown },
         }
         return badges[type] || badges.unknown
     }
@@ -451,7 +451,7 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
             {/* Input */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">User Agent String</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.userAgentString}</span>
                     <span className="text-xs text-muted-foreground/80">Mozilla/5.0 ...</span>
                 </CardHeader>
                 <Textarea
@@ -490,7 +490,7 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
                             <div className="p-4 space-y-2">
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.name}</span>
-                                    <span className="text-foreground font-medium">{result.browser.name}</span>
+                                    <span className="text-foreground font-medium">{result.browser.name === "Unknown" ? t.deviceUnknown : result.browser.name}</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.version}</span>
@@ -517,7 +517,7 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
                             <div className="p-4 space-y-2">
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.name}</span>
-                                    <span className="text-foreground font-medium">{result.os.name}</span>
+                                    <span className="text-foreground font-medium">{result.os.name === "Unknown" ? t.deviceUnknown : result.os.name}</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.version}</span>
@@ -540,7 +540,7 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
                             <div className="p-4 space-y-2">
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.type}</span>
-                                    <span className="text-foreground font-medium">{result.device.type}</span>
+                                    <span className="text-foreground font-medium">{getDeviceBadge(result.device.type).label}</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span className="text-muted-foreground">{t.brand}</span>
@@ -569,7 +569,7 @@ Type: ${result.isBot ? 'Bot' : result.isMobile ? 'Mobile' : result.isTablet ? 'T
                     {/* Raw */}
                     <Card className="gap-0 py-0">
                         <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Raw User Agent</span>
+                            <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.rawUserAgent}</span>
                             <Button variant="outline" size="xs"
                                 onClick={() => {
                                     navigator.clipboard.writeText(result.raw).then(() => showToast(t.copied))

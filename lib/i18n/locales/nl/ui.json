@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — Gratis online tools",
+  "siteDescription": "Gratis online tools: PDF bewerken en samenvoegen, afbeeldingen comprimeren, QR-codes maken, JSON formatteren en meer. Zonder registratie.",
+  "homeTitle": "Gratis online tools voor PDF, beeld en code",
+  "heroTitle": "Gratis online tools",
+  "heroSubtitle": "Voor developers, tekst, PDF en afbeeldingen",
+  "popular": "Populair:",
+  "press": "Druk op",
+  "toSearch": "om in {count} tools te zoeken",
+  "popularTools": "Populaire tools",
+  "recentlyAdded": "Onlangs toegevoegd",
+  "newBadge": "Nieuw",
+  "whyTitle": "Waarom toolsetapp?",
+  "fastTitle": "Snel",
+  "fastText": "Alle tools werken direct",
+  "privateTitle": "Privé",
+  "privateText": "De meeste tools draaien volledig in je browser",
+  "freeTitle": "Gratis",
+  "freeText": "Niet betalen, geen limieten",
+  "signupTitle": "Geen registratie",
+  "signupText": "Gebruik de tools meteen",
+  "toolsHeading": "Tools",
+  "companyHeading": "Bedrijf",
+  "about": "Over ons",
+  "contact": "Contact",
+  "privacy": "Privacybeleid",
+  "terms": "Voorwaarden",
+  "footerCount": "{count} gratis online tools",
+  "searchTools": "Tools zoeken...",
+  "searchCount": "Zoek in {count} tools...",
+  "search": "Zoeken",
+  "soon": "Binnenkort",
+  "comingSoon": "Binnenkort beschikbaar",
+  "noResults": "Geen tools gevonden voor “{query}”",
+  "navigate": "navigeren",
+  "open": "openen",
+  "close": "sluiten",
+  "relatedTools": "Verwante tools",
+  "toolsCount": "{count} tools",
+  "toolsAvailable": "{count} tools beschikbaar",
+  "advertisement": "ADVERTENTIE",
+  "language": "Taal",
+  "categoryDescription": "{name}: {description}. Gratis online tools, zonder registratie.",
+  "categories": {
+    "developer": {
+      "name": "Developertools",
+      "description": "JSON, Regex, API en meer"
+    },
+    "pdf": {
+      "name": "PDF-tools",
+      "description": "Converteren, samenvoegen, splitsen, comprimeren"
+    },
+    "image": {
+      "name": "Afbeeldingstools",
+      "description": "Comprimeren, verkleinen en converteren"
+    },
+    "convert": {
+      "name": "Converters",
+      "description": "Bestands- en dataformaten omzetten"
+    },
+    "seo": {
+      "name": "SEO-tools",
+      "description": "Metatags, sitemap en analyse"
+    },
+    "security": {
+      "name": "Beveiligingstools",
+      "description": "Hashen, versleutelen en decoderen"
+    },
+    "text": {
+      "name": "Teksttools",
+      "description": "Tekst omzetten, tellen en bewerken"
+    },
+    "ai": {
+      "name": "AI-tools",
+      "description": "Hulpmiddelen met AI"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Coderen en decoderen",
+    "jwt": "JWT",
+    "hash": "Hash en crypto",
+    "uuid": "UUID en ID's",
+    "text": "Teksthulpjes",
+    "datetime": "Datum en tijd",
+    "api": "API-tools",
+    "network": "Netwerk",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Productiviteit voor developers",
+    "yaml": "YAML"
+  },
+  "myFavorites": "Mijn favorieten",
+  "favoritesEmpty": "Tik op de ster bij een tool om die hier vast te zetten. Opgeslagen in deze browser.",
+  "addFavorite": "Toevoegen aan favorieten",
+  "removeFavorite": "Verwijderen uit favorieten",
+  "specialTools": "Speciale tools",
+  "howTo": "Zo gebruik je het",
+  "faq": "Veelgestelde vragen",
+  "smartDrop": {
+    "drop": "Sleep een bestand hierheen of kies er een, dan zie je wat je ermee kunt",
+    "paste": "…of plak tekst, JSON, een link of een token",
+    "textDetected": "Tools voor deze tekst",
+    "files": "{count} bestanden",
+    "unknown": "Voor dit bestandstype is er nog geen tool.",
+    "clear": "Wissen",
+    "privacy": "Er wordt niets geüpload. Bestanden blijven in je browser."
+  },
+  "nextStep": "Verder met dit bestand",
+  "navNames": {
+    "developer": "Developer",
+    "pdf": "PDF",
+    "image": "Afbeelding",
+    "convert": "Converters",
+    "seo": "SEO",
+    "text": "Tekst"
+  },
+  "categoriesHeading": "Categorieën",
+  "groupPages": {
+    "json": {
+      "title": "JSON-tools",
+      "description": "JSON formatteren, valideren, vergelijken en converteren. Alle tools draaien in je browser, gratis en zonder registratie."
+    },
+    "regex": {
+      "title": "Regex-tools",
+      "description": "Test, bouw en vervang met reguliere expressies, met een spiekbriefje bij de hand. Gratis en in je browser."
+    },
+    "encoding": {
+      "title": "Tools voor coderen en decoderen",
+      "description": "Base64, URL, HTML, Unicode en binaire tekst online coderen en decoderen. Gratis, privé en zonder registratie."
+    },
+    "jwt": {
+      "title": "JWT-tools",
+      "description": "Decodeer en maak JSON Web Tokens en controleer de vervaldatum in je browser, zonder ze ergens heen te sturen."
+    },
+    "hash": {
+      "title": "Hash- en versleutelingstools",
+      "description": "Genereer MD5-, SHA-, bcrypt- en HMAC-hashes, versleutel tekst en maak sleutels, allemaal in je browser."
+    },
+    "uuid": {
+      "title": "UUID- en ID-generators",
+      "description": "Maak UUID's, Nano ID's en ULID's voor databases en applicaties. Gratis, direct en zonder registratie."
+    },
+    "text": {
+      "title": "Teksttools voor developers",
+      "description": "Kleine teksttools voor developers: slugs, Markdown naar HTML en het NAVO-alfabet, gratis in je browser."
+    },
+    "datetime": {
+      "title": "Tools voor datum en tijd",
+      "description": "Converteer Unix-timestamps en tijdzones, tel dagen tussen datums en maak cron-expressies, online."
+    },
+    "api": {
+      "title": "API-tools",
+      "description": "Bouw cURL-commando's en REST-verzoeken, ontleed URL's en zoek HTTP-statuscodes op. Gratis online."
+    },
+    "network": {
+      "title": "Netwerktools",
+      "description": "CIDR- en subnetcalculators, DNS-lookup, poortoverzicht en MAC-adresgenerator, gratis online."
+    },
+    "sql": {
+      "title": "SQL-tools",
+      "description": "Formatteer, verfraai en minificeer SQL-query's in je browser. Je query's worden nergens geüpload."
+    },
+    "web": {
+      "title": "Tools voor HTML, CSS en JavaScript",
+      "description": "Formatteer en minificeer HTML-, CSS- en JavaScript-code. Gratis, snel en verwerkt in je browser."
+    },
+    "productivity": {
+      "title": "Productiviteitstools voor developers",
+      "description": "Genereer wachtwoorden, QR-codes, testdata en tokens en converteer kleuren en Romeinse cijfers. Gratis online."
+    },
+    "yaml": {
+      "title": "YAML-tools",
+      "description": "Converteer en controleer YAML online. Gratis en verwerkt in je browser, zonder registratie."
+    }
+  },
+  "breadcrumb": "Kruimelpad",
+  "suggestions": "Suggesties",
+  "closeToast": "Melding sluiten",
+  "notifications": "Meldingen"
+}

@@ -64,10 +64,10 @@ const getCheatSheet = (t: Dictionary["components"]["regex"]): CheatSheetItem[] =
     {
         category: t.catLookaround,
         items: [
-            { pattern: "(?=...)", description: "Positive lookahead", example: t.exLookahead },
-            { pattern: "(?!...)", description: "Negative lookahead", example: t.exNegLookahead },
-            { pattern: "(?<=...)", description: "Positive lookbehind", example: t.exLookbehind },
-            { pattern: "(?<!...)", description: "Negative lookbehind", example: t.exNegLookbehind },
+            { pattern: "(?=...)", description: t.lookahead, example: t.exLookahead },
+            { pattern: "(?!...)", description: t.negLookahead, example: t.exNegLookahead },
+            { pattern: "(?<=...)", description: t.lookbehind, example: t.exLookbehind },
+            { pattern: "(?<!...)", description: t.negLookbehind, example: t.exNegLookbehind },
         ]
     },
     {

@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — Herramientas online gratis",
+  "siteDescription": "Herramientas online gratis: editor y unión de PDF, compresor de imágenes, generador de QR, formateador JSON y utilidades de texto. Sin registro.",
+  "homeTitle": "Herramientas online gratis: PDF, imagen y más",
+  "heroTitle": "Herramientas online gratis",
+  "heroSubtitle": "Para tareas de desarrollo, texto, PDF e imagen",
+  "popular": "Populares:",
+  "press": "Pulsa",
+  "toSearch": "para buscar en {count} herramientas",
+  "popularTools": "Herramientas populares",
+  "recentlyAdded": "Añadidas recientemente",
+  "newBadge": "Nuevo",
+  "whyTitle": "¿Por qué toolsetapp?",
+  "fastTitle": "Rápido",
+  "fastText": "Todas las herramientas funcionan al instante",
+  "privateTitle": "Privado",
+  "privateText": "La mayoría de las herramientas funcionan por completo en tu navegador",
+  "freeTitle": "Gratis",
+  "freeText": "Sin pagos ni límites",
+  "signupTitle": "Sin registro",
+  "signupText": "Usa las herramientas de inmediato",
+  "toolsHeading": "Herramientas",
+  "companyHeading": "Empresa",
+  "about": "Acerca de",
+  "contact": "Contacto",
+  "privacy": "Política de privacidad",
+  "terms": "Términos",
+  "footerCount": "{count} herramientas online gratis",
+  "searchTools": "Buscar herramientas...",
+  "searchCount": "Buscar en {count} herramientas...",
+  "search": "Buscar",
+  "soon": "Pronto",
+  "comingSoon": "Próximamente",
+  "noResults": "No hay herramientas para «{query}»",
+  "navigate": "navegar",
+  "open": "abrir",
+  "close": "cerrar",
+  "relatedTools": "Herramientas relacionadas",
+  "toolsCount": "{count} herramientas",
+  "toolsAvailable": "{count} herramientas disponibles",
+  "advertisement": "PUBLICIDAD",
+  "language": "Idioma",
+  "categoryDescription": "{name}: {description}. Herramientas online gratis, sin registro.",
+  "categories": {
+    "developer": {
+      "name": "Herramientas para desarrolladores",
+      "description": "JSON, regex, API y más"
+    },
+    "pdf": {
+      "name": "Herramientas PDF",
+      "description": "Convertir, unir, dividir y comprimir"
+    },
+    "image": {
+      "name": "Herramientas de imagen",
+      "description": "Comprimir, redimensionar y convertir"
+    },
+    "convert": {
+      "name": "Conversores",
+      "description": "Conversión de formatos de archivos y datos"
+    },
+    "seo": {
+      "name": "Herramientas SEO",
+      "description": "Metaetiquetas, sitemap y análisis"
+    },
+    "security": {
+      "name": "Herramientas de seguridad",
+      "description": "Hash, cifrado y decodificación"
+    },
+    "text": {
+      "name": "Herramientas de texto",
+      "description": "Convierte, cuenta y transforma texto"
+    },
+    "ai": {
+      "name": "Herramientas de IA",
+      "description": "Utilidades con inteligencia artificial"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "Codificar y decodificar",
+    "jwt": "JWT",
+    "hash": "Hash y criptografía",
+    "uuid": "UUID e ID",
+    "text": "Utilidades de texto",
+    "datetime": "Fecha y hora",
+    "api": "Herramientas API",
+    "network": "Red",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "Productividad para programar",
+    "yaml": "YAML"
+  },
+  "myFavorites": "Mis favoritos",
+  "favoritesEmpty": "Toca la estrella de una herramienta para fijarla aquí. Se guarda en este navegador.",
+  "addFavorite": "Añadir a favoritos",
+  "removeFavorite": "Quitar de favoritos",
+  "specialTools": "Herramientas especiales",
+  "howTo": "Cómo usarlo",
+  "faq": "Preguntas frecuentes",
+  "smartDrop": {
+    "drop": "Suelta un archivo aquí o elige uno y te mostramos qué puedes hacer",
+    "paste": "…o pega texto, JSON, un enlace o un token",
+    "textDetected": "Herramientas para este texto",
+    "files": "{count} archivos",
+    "unknown": "Aún no hay herramientas para este tipo de archivo.",
+    "clear": "Borrar",
+    "privacy": "No se sube nada. Los archivos se quedan en tu navegador."
+  },
+  "nextStep": "Continuar con este archivo",
+  "navNames": {
+    "developer": "Desarrollo",
+    "pdf": "PDF",
+    "image": "Imagen",
+    "convert": "Conversores",
+    "seo": "SEO",
+    "text": "Texto"
+  },
+  "categoriesHeading": "Categorías",
+  "groupPages": {
+    "json": {
+      "title": "Herramientas JSON",
+      "description": "Formatea, valida, compara y convierte JSON online. Todo funciona en tu navegador, gratis y sin registro."
+    },
+    "regex": {
+      "title": "Herramientas de expresiones regulares",
+      "description": "Prueba, genera y reemplaza con expresiones regulares, con una chuleta a mano. Gratis y en tu navegador."
+    },
+    "encoding": {
+      "title": "Codificadores y decodificadores",
+      "description": "Codifica y decodifica texto en Base64, URL, HTML, Unicode y binario online. Gratis, privado y sin registro."
+    },
+    "jwt": {
+      "title": "Herramientas JWT",
+      "description": "Decodifica, crea y comprueba la caducidad de JSON Web Tokens en tu navegador, sin enviarlos a ningún sitio."
+    },
+    "hash": {
+      "title": "Herramientas de hash y cifrado",
+      "description": "Genera hashes MD5, SHA, bcrypt y HMAC, cifra texto y crea claves, todo dentro de tu navegador."
+    },
+    "uuid": {
+      "title": "Generadores de UUID e ID",
+      "description": "Crea UUID, Nano ID y ULID para bases de datos y aplicaciones. Gratis, al instante y sin registro."
+    },
+    "text": {
+      "title": "Herramientas de texto para programadores",
+      "description": "Pequeñas utilidades de texto para programadores: slugs, Markdown a HTML y alfabeto OTAN, gratis en tu navegador."
+    },
+    "datetime": {
+      "title": "Herramientas de fecha y hora",
+      "description": "Convierte timestamps Unix y zonas horarias, cuenta días entre fechas y crea expresiones cron online."
+    },
+    "api": {
+      "title": "Herramientas para API",
+      "description": "Crea comandos cURL y peticiones REST, analiza URL y consulta códigos de estado HTTP. Gratis y online."
+    },
+    "network": {
+      "title": "Herramientas de red",
+      "description": "Calculadoras CIDR y de subredes, consulta DNS, referencia de puertos y generador de direcciones MAC, gratis."
+    },
+    "sql": {
+      "title": "Herramientas SQL",
+      "description": "Formatea, embellece y minifica consultas SQL en tu navegador. Tus consultas no se suben a ningún sitio."
+    },
+    "web": {
+      "title": "Herramientas HTML, CSS y JavaScript",
+      "description": "Formatea y minifica código HTML, CSS y JavaScript online. Gratis, rápido y procesado en tu navegador."
+    },
+    "productivity": {
+      "title": "Productividad para desarrolladores",
+      "description": "Genera contraseñas, códigos QR, datos de prueba y tokens, y convierte colores y números romanos. Gratis."
+    },
+    "yaml": {
+      "title": "Herramientas YAML",
+      "description": "Convierte y comprueba YAML online. Gratis y procesado en tu navegador, sin registro."
+    }
+  },
+  "breadcrumb": "Ruta de navegación",
+  "suggestions": "Sugerencias",
+  "closeToast": "Cerrar notificación",
+  "notifications": "Notificaciones"
+}

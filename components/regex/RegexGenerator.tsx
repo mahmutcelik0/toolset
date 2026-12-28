@@ -374,7 +374,7 @@ export default function RegexGenerator({ t }: { t: Dictionary["components"]["reg
                         onCheckedChange={(checked) => onOptionChange("global", checked)}
                         
                     />
-                    Global (g)
+                    {t.flagGlobal} (g)
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox
@@ -383,7 +383,7 @@ export default function RegexGenerator({ t }: { t: Dictionary["components"]["reg
                         onCheckedChange={(checked) => onOptionChange("caseSensitive", !checked)}
                         
                     />
-                    Case Insensitive (i)
+                    {t.flagIgnoreCase} (i)
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox
@@ -392,7 +392,7 @@ export default function RegexGenerator({ t }: { t: Dictionary["components"]["reg
                         onCheckedChange={(checked) => onOptionChange("multiline", checked)}
                         
                     />
-                    Multiline (m)
+                    {t.flagMultiline} (m)
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox
@@ -401,7 +401,7 @@ export default function RegexGenerator({ t }: { t: Dictionary["components"]["reg
                         onCheckedChange={(checked) => onOptionChange("dotAll", checked)}
                         
                     />
-                    DotAll (s)
+                    {t.flagDotAll} (s)
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox

@@ -10,8 +10,8 @@ type Tone = "lime" | "cobalt" | "red" | "amber" | "violet" | "teal"
 // Konum yüzdedir; side, kenardan uzaklığın hangi taraftan ölçüldüğünü söyler
 type Spot = { side: "left" | "right"; x: number; y: number; depth: number; tilt: number; delay: number }
 
-const place = ({ side, x, y, depth, tilt, delay }: Spot) =>
-  ({ [side]: `${x}%`, top: `${y}%`, "--depth": depth, "--tilt": `${tilt}deg`, "--delay": `${delay}s` }) as CSSProperties
+const place = ({ x, y, depth, tilt, delay }: Spot) =>
+  ({ "--x": `${x}%`, "--y": `${y}%`, "--depth": depth, "--tilt": `${tilt}deg`, "--delay": `${delay}s` }) as CSSProperties
 
 function Sheet({ ext, tone }: { ext: string; tone: Tone }) {
   return (
@@ -36,7 +36,7 @@ const flips: (Spot & { slug: string; from: [string, Tone]; to: [string, Tone] })
 function Item({ lang, slug, className, children, ...spot }: Spot & { lang: Locale; slug: string; className?: string; children: ReactNode }) {
   return (
     // Aynı araçlara menüden ulaşılır; bu süslemeler klavye ve ekran okuyucudan gizlidir
-    <Link href={localePath(lang, `/${slug}`)} tabIndex={-1} prefetch={false} className={`${styles.item} ${className ?? ""}`} style={place(spot)}>
+    <Link href={localePath(lang, `/${slug}`)} tabIndex={-1} prefetch={false} data-side={spot.side} className={`${styles.item} ${className ?? ""}`} style={place(spot)}>
       <span className={styles.float}>{children}</span>
     </Link>
   )

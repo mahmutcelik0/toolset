@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Languages } from "lucide-react"
+import Flag from "@/components/Flag"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { localeConfig, locales } from "@/lib/i18n/config"
@@ -15,7 +15,7 @@ export default function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" size="lg" aria-label={ui.language} />}>
-        <Languages data-icon="inline-start" />
+        <Flag code={localeConfig[lang].flag} />
         <span className="uppercase">{lang}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
@@ -23,9 +23,10 @@ export default function LanguageSwitcher() {
           {locales.map((l) => (
             <DropdownMenuItem
               key={l}
-              render={<Link href={pathname.replace(/^\/[^/]+/, `/${l}`)} hrefLang={l} lang={l} />}
+              render={<Link href={pathname.replace(/^\/[^/]+/, `/${l}`)} hrefLang={localeConfig[l].hreflang[0]} lang={localeConfig[l].hreflang[0]} />}
               className={l === lang ? "text-primary" : undefined}
             >
+              <Flag code={localeConfig[l].flag} />
               {localeConfig[l].name}
             </DropdownMenuItem>
           ))}

@@ -38,6 +38,7 @@ export default function ToolSearch({ variant, onSelect }: { variant: "hero" | "p
         />
       </div>
       <CommandList
+        label={ui.suggestions}
         onMouseDown={(e) => e.preventDefault()}
         className={cn(hero && "absolute inset-x-0 top-full z-20 mt-2 max-h-80 rounded-xl border bg-popover shadow-2xl", !open && "hidden")}
       >

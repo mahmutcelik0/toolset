@@ -64,10 +64,10 @@ export default function CSSTools({ t }: { t: Dictionary["components"]["other"] }
     <>
       <div className="flex flex-wrap gap-2 items-center">
         <Button variant="default" onClick={doMinify} >
-          Minify
+          {t.minifyCss}
         </Button>
         <Button variant="outline" onClick={doBeautify} >
-          Beautify
+          {t.beautifyCss}
         </Button>
         <div className="w-px h-5 bg-foreground/10" />
         <Button variant="outline" onClick={() => { setInput(""); setOutput("") }} >

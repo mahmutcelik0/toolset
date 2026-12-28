@@ -1,0 +1,182 @@
+{
+  "siteTitle": "toolsetapp — 免費網上工具",
+  "siteDescription": "免費網上工具：PDF 編輯及合併、圖片壓縮、QR Code 產生器、JSON 格式化，以及更多開發者與文字實用工具，毋須註冊即可使用。",
+  "homeTitle": "免費網上開發者、PDF 及圖片工具",
+  "heroTitle": "免費網上工具",
+  "heroSubtitle": "處理開發、文字、PDF 及圖片工作",
+  "popular": "熱門：",
+  "press": "按",
+  "toSearch": "即可搜尋 {count} 款工具",
+  "popularTools": "熱門工具",
+  "recentlyAdded": "最新加入",
+  "newBadge": "全新",
+  "whyTitle": "為何選用 toolsetapp？",
+  "fastTitle": "快速",
+  "fastText": "所有工具即時執行",
+  "privateTitle": "私隱",
+  "privateText": "大部分工具完全在瀏覽器內執行",
+  "freeTitle": "免費",
+  "freeText": "毋須付款，沒有限制",
+  "signupTitle": "免註冊",
+  "signupText": "即時開始使用工具",
+  "toolsHeading": "工具",
+  "companyHeading": "公司",
+  "about": "關於我們",
+  "contact": "聯絡我們",
+  "privacy": "私隱政策",
+  "terms": "使用條款",
+  "footerCount": "{count} 款免費網上工具",
+  "searchTools": "搜尋工具...",
+  "searchCount": "搜尋 {count} 款工具...",
+  "search": "搜尋",
+  "soon": "即將",
+  "comingSoon": "即將推出",
+  "noResults": "找不到符合「{query}」的工具",
+  "navigate": "瀏覽",
+  "open": "開啟",
+  "close": "關閉",
+  "relatedTools": "相關工具",
+  "toolsCount": "{count} 款工具",
+  "toolsAvailable": "共有 {count} 款工具",
+  "advertisement": "廣告",
+  "language": "語言",
+  "categoryDescription": "{name}：{description}。全部免費在網上使用，毋須註冊或安裝軟件，開啟網頁即可開始處理。",
+  "categories": {
+    "developer": {
+      "name": "開發者工具",
+      "description": "JSON、Regex、API 及更多"
+    },
+    "pdf": {
+      "name": "PDF 工具",
+      "description": "轉換、合併、分割及壓縮"
+    },
+    "image": {
+      "name": "圖片工具",
+      "description": "壓縮、調整尺寸及轉換"
+    },
+    "convert": {
+      "name": "轉換工具",
+      "description": "檔案及資料格式轉換"
+    },
+    "seo": {
+      "name": "SEO 工具",
+      "description": "Meta 標籤、Sitemap 及分析"
+    },
+    "security": {
+      "name": "安全工具",
+      "description": "雜湊、加密及解碼"
+    },
+    "text": {
+      "name": "文字工具",
+      "description": "轉換、點算及處理文字"
+    },
+    "ai": {
+      "name": "AI 工具",
+      "description": "由 AI 驅動的實用工具"
+    }
+  },
+  "groups": {
+    "json": "JSON",
+    "regex": "Regex",
+    "encoding": "編碼及解碼",
+    "jwt": "JWT",
+    "hash": "雜湊及加密",
+    "uuid": "UUID 及 ID",
+    "text": "文字實用工具",
+    "datetime": "日期及時間",
+    "api": "API 工具",
+    "network": "網絡",
+    "sql": "SQL",
+    "web": "HTML / CSS / JS",
+    "productivity": "開發效率",
+    "yaml": "YAML"
+  },
+  "myFavorites": "我的最愛",
+  "favoritesEmpty": "點按任何工具上的星號，即可釘選到這裏。資料儲存在此瀏覽器。",
+  "addFavorite": "加入我的最愛",
+  "removeFavorite": "從我的最愛移除",
+  "specialTools": "特色工具",
+  "howTo": "使用方法",
+  "faq": "常見問題",
+  "smartDrop": {
+    "drop": "拖放或選擇檔案，我們會顯示可以如何處理",
+    "paste": "…或貼上文字、JSON、連結、權杖",
+    "textDetected": "適用於此文字的工具",
+    "files": "{count} 個檔案",
+    "unknown": "暫時未有適用於此檔案類型的工具。",
+    "clear": "清除",
+    "privacy": "不會上載任何資料，檔案只留在你的瀏覽器。"
+  },
+  "nextStep": "用此檔案繼續",
+  "navNames": {
+    "developer": "開發",
+    "pdf": "PDF",
+    "image": "圖片",
+    "convert": "轉換",
+    "seo": "SEO",
+    "text": "文字"
+  },
+  "categoriesHeading": "類別",
+  "groupPages": {
+    "json": {
+      "title": "JSON 工具",
+      "description": "在網上格式化、驗證、比較及轉換 JSON。所有工具都在你的瀏覽器內執行，免費使用，毋須註冊。"
+    },
+    "regex": {
+      "title": "Regex 正則表達式工具",
+      "description": "使用正則表達式進行測試、建立及取代，並附有速查表可隨時參考。免費使用，在瀏覽器內執行。"
+    },
+    "encoding": {
+      "title": "編碼及解碼工具",
+      "description": "在網上為 Base64、URL、HTML、Unicode 及二進制文字編碼和解碼。免費、保障私隱，毋須註冊。"
+    },
+    "jwt": {
+      "title": "JWT 工具",
+      "description": "在瀏覽器內解碼、建立 JSON Web Token，並檢查到期時間，不會把權杖傳送到任何地方。"
+    },
+    "hash": {
+      "title": "雜湊及加密工具",
+      "description": "產生 MD5、SHA、bcrypt 及 HMAC 雜湊值、加密文字和建立金鑰，全部在你的瀏覽器內完成。"
+    },
+    "uuid": {
+      "title": "UUID 及 ID 產生器",
+      "description": "為資料庫和應用程式建立 UUID、Nano ID 及 ULID。免費、即時產生，毋須註冊即可使用。"
+    },
+    "text": {
+      "title": "開發者文字工具",
+      "description": "為開發者而設的文字小工具：Slug 產生、Markdown 轉 HTML 及北約音標字母，免費在瀏覽器使用。"
+    },
+    "datetime": {
+      "title": "日期及時間工具",
+      "description": "在網上轉換 Unix 時間戳記和時區、計算兩個日期相隔的日數，以及建立 cron 表達式。"
+    },
+    "api": {
+      "title": "API 工具",
+      "description": "建立 cURL 指令和 REST 請求、解析網址，以及查詢 HTTP 狀態碼。免費網上使用。"
+    },
+    "network": {
+      "title": "網絡工具",
+      "description": "免費網上使用 CIDR 及子網絡計算機、DNS 查詢、連接埠參考表和 MAC 位址產生器。"
+    },
+    "sql": {
+      "title": "SQL 工具",
+      "description": "在瀏覽器內格式化、美化及壓縮 SQL 查詢語句。你的查詢內容不會上載到任何地方。"
+    },
+    "web": {
+      "title": "HTML、CSS 及 JavaScript 工具",
+      "description": "在網上格式化及壓縮 HTML、CSS 和 JavaScript 程式碼。免費、快速，並在你的瀏覽器內處理。"
+    },
+    "productivity": {
+      "title": "開發者效率工具",
+      "description": "產生密碼、QR Code、測試資料和權杖，並可轉換顏色和羅馬數字。免費網上使用，方便快捷。"
+    },
+    "yaml": {
+      "title": "YAML 工具",
+      "description": "在網上轉換及檢查 YAML 資料格式。免費使用，在你的瀏覽器內處理，毋須註冊任何帳戶。"
+    }
+  },
+  "breadcrumb": "麵包屑導覽",
+  "suggestions": "搜尋建議",
+  "closeToast": "關閉通知",
+  "notifications": "通知"
+}

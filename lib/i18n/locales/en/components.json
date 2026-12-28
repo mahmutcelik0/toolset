@@ -20,7 +20,8 @@
     "paste": "Paste",
     "output": "Output",
     "copy": "Copy",
-    "download": "Download"
+    "download": "Download",
+    "tabOption": "Tab"
   },
   "json": {
     "keysCount": "{count} keys",
@@ -269,7 +270,19 @@
     "unknown": "Unknown",
     "valid": "Valid",
     "visual": "📊 Visual",
-    "whatIsJwt": "What is a JWT?"
+    "whatIsJwt": "What is a JWT?",
+    "tokenLabel": "JWT Token",
+    "headerLabel": "Header",
+    "payloadLabel": "Payload",
+    "signatureLabel": "Signature",
+    "secretKeyLabel": "Secret Key",
+    "issuedAtIat": "Issued at (iat)",
+    "expiresAtExp": "Expires at (exp)",
+    "subjectSub": "Subject (sub)",
+    "claimsLabel": "claims",
+    "hmacSecretLabel": "HMAC secret",
+    "emailClaim": "Email",
+    "nameClaim": "Name"
   },
   "hash": {
     "algorithm": "Algorithm:",
@@ -356,7 +369,13 @@
     "useJwt": "📦 JWT token verification",
     "useOauth": "🔒 OAuth signature creation",
     "warning": "Warning",
-    "whatIsHmac": "What is HMAC?"
+    "whatIsHmac": "What is HMAC?",
+    "secretKeyLabel": "Secret Key",
+    "saltRounds": "Salt rounds:",
+    "salt": "Salt",
+    "bitColumn": "Bit",
+    "bitValue": "{n}-bit",
+    "hashOf": "{name} hash"
   },
   "regex": {
     "allCategories": "📋 All categories",
@@ -502,7 +521,19 @@
     "writeOwn": "Write your own regex",
     "zeroMatches": "0 matches",
     "zeroOrMore": "0 or more",
-    "zeroOrOne": "0 or 1"
+    "zeroOrOne": "0 or 1",
+    "flagGlobal": "Global",
+    "flagIgnoreCase": "Case insensitive",
+    "flagMultiline": "Multiline",
+    "flagDotAll": "Dot all",
+    "patternLabel": "Regex pattern",
+    "patternPlaceholder": "regex pattern",
+    "lookahead": "Positive lookahead",
+    "negLookahead": "Negative lookahead",
+    "lookbehind": "Positive lookbehind",
+    "negLookbehind": "Negative lookbehind",
+    "noFlags": "none",
+    "matchIndex": "index"
   },
   "text": {
     "added": "added",
@@ -683,7 +714,14 @@
     "wordWord": "words",
     "wordsChars": "{words} words, {chars} characters",
     "wordsIcon": "📝 Words",
-    "wordsInfo": "Reverses each word on its own"
+    "wordsInfo": "Reverses each word on its own",
+    "lblLower": "Lowercase",
+    "lblUpper": "Uppercase",
+    "lblCapitalize": "Capitalize",
+    "lblTitle": "Title case",
+    "lblSentence": "Sentence case",
+    "lblAlternating": "Alternating",
+    "lblInverse": "Inverse"
   },
   "time": {
     "aCronExpressionNeeds5": "A cron expression needs 5 or 6 fields",
@@ -895,7 +933,46 @@
     "utcBasedNote": "Based on UTC, converted to local time",
     "itemsWord": "items",
     "hoursWord": "hours",
-    "offsetInfo": "Difference from UTC (in minutes or hours)"
+    "offsetInfo": "Difference from UTC (in minutes or hours)",
+    "millisecondsLabel": "Milliseconds",
+    "localLabel": "Local",
+    "utcLocalLabel": "UTC / Local",
+    "unixTimestampLabel": "Unix timestamp",
+    "timestampLabel": "Timestamp",
+    "formatLabel": "Format",
+    "cities": {
+      "london": "London",
+      "istanbul": "Istanbul",
+      "paris": "Paris",
+      "berlin": "Berlin",
+      "moscow": "Moscow",
+      "new_york": "New York",
+      "los_angeles": "Los Angeles",
+      "chicago": "Chicago",
+      "denver": "Denver",
+      "toronto": "Toronto",
+      "sao_paulo": "Sao Paulo",
+      "mexico_city": "Mexico City",
+      "dubai": "Dubai",
+      "tokyo": "Tokyo",
+      "shanghai": "Shanghai",
+      "hong_kong": "Hong Kong",
+      "singapore": "Singapore",
+      "seoul": "Seoul",
+      "kolkata": "Kolkata",
+      "bangkok": "Bangkok",
+      "jakarta": "Jakarta",
+      "sydney": "Sydney",
+      "melbourne": "Melbourne",
+      "perth": "Perth",
+      "auckland": "Auckland",
+      "honolulu": "Honolulu",
+      "cairo": "Cairo",
+      "johannesburg": "Johannesburg",
+      "anchorage": "Anchorage",
+      "fiji": "Fiji",
+      "guam": "Guam"
+    }
   },
   "api": {
     "aGatewayOrProxyTimed": "A gateway or proxy timed out.",
@@ -1230,7 +1307,28 @@
     "wrongUrl": "Wrong URL",
     "xmlReturnedWhenJsonWas": "XML returned when JSON was requested",
     "xssProtectionPolicy": "XSS protection policy",
-    "youDoNotHavePermission": "You do not have permission."
+    "youDoNotHavePermission": "You do not have permission.",
+    "headersLabel": "Headers",
+    "bodyLabel": "Body",
+    "textOption": "Text",
+    "formOption": "Form",
+    "statusLabel": "Status",
+    "timingLabel": "Timing",
+    "contentTypeLabel": "Content type",
+    "contentLengthLabel": "Content length",
+    "bytesValue": "{n} bytes",
+    "userAgentString": "User agent string",
+    "rawUserAgent": "Raw user agent",
+    "verboseOption": "Verbose (-v)",
+    "redirectsOption": "Follow redirects (-L)",
+    "insecureOption": "Insecure (-k)",
+    "terminalLabel": "Terminal",
+    "jsonBodyPlaceholder": "JSON body...",
+    "errorPrefix": "Error",
+    "deviceDesktop": "Desktop",
+    "deviceMobile": "Mobile",
+    "deviceTablet": "Tablet",
+    "deviceUnknown": "Unknown"
   },
   "network": {
     "aboutCidr": "About CIDR",
@@ -1507,7 +1605,16 @@
     "wellKnown": "Well-Known",
     "wildcard": "Wildcard",
     "windowsRemoteDesktop": "Windows remote desktop",
-    "xmppOverSslTls": "XMPP over SSL/TLS"
+    "xmppOverSslTls": "XMPP over SSL/TLS",
+    "hostLabel": "Host",
+    "portLabel": "Port",
+    "bothProtocols": "Both",
+    "wellKnownRange": "Well-known (0-1023)",
+    "registeredRange": "Registered (1024-49151)",
+    "dynamicRange": "Dynamic (49152-65535)",
+    "prefixLabel": "Prefix",
+    "subnetLabel": "Subnet",
+    "netmaskLabel": "Netmask"
   },
   "other": {
     "alphabet": "Alphabet:",
@@ -1579,7 +1686,10 @@
     "whatIsNanoId": "What is Nano ID?",
     "whatIsUuidV4": "What is UUID v4?",
     "nanoLength": "🔹 Nano ID: 21 characters (126-bit)",
-    "uuidLengthInfo": "🔹 UUID v4: 36 characters (128-bit)"
+    "uuidLengthInfo": "🔹 UUID v4: 36 characters (128-bit)",
+    "formatLabel": "Format",
+    "minifyCss": "Minify",
+    "beautifyCss": "Beautify"
   },
   "format": {
     "hint": "Paste your code and run the tool",
@@ -1972,6 +2082,16 @@
     "noText": "No text found. These look like scanned PDFs.",
     "changes": "{count} lines differ",
     "identical": "✓ The text is identical",
-    "compareFailed": "The files could not be compared. They may be protected, damaged or very large."
+    "compareFailed": "The files could not be compared. They may be protected, damaged or very large.",
+    "langEnglish": "English",
+    "langTurkish": "Turkish",
+    "unitNames": {
+      "acre": "acre",
+      "knot": "knot",
+      "tsp (US)": "tsp (US)",
+      "cup (US)": "cup (US)",
+      "gal (US)": "gal (US)",
+      "gal (UK)": "gal (UK)"
+    }
   }
 }

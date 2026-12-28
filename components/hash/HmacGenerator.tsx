@@ -235,7 +235,7 @@ export default function HmacGenerator({ t }: { t: Dictionary["components"]["hash
                     >
                         {algo}
                         <span className="text-[10px] ml-1 text-muted-foreground/80">
-              ({getAlgorithmInfo(algo).bit}-bit)
+              ({format(t.bitValue, { n: getAlgorithmInfo(algo).bit })})
             </span>
                     </Button>
                 ))}
@@ -283,7 +283,7 @@ export default function HmacGenerator({ t }: { t: Dictionary["components"]["hash
                     {t.uppercase}
                 </label>
                 <span className="text-xs text-muted-foreground/80 ml-2">
-          {algorithm}: {algoInfo.bit}-bit ({algoInfo.char}{" "}{t.charsClose}{" "}{algoInfo.security}
+          {algorithm}: {format(t.bitValue, { n: algoInfo.bit })} ({algoInfo.char}{" "}{t.charsClose}{" "}{algoInfo.security}
         </span>
             </div>
 
@@ -319,7 +319,7 @@ export default function HmacGenerator({ t }: { t: Dictionary["components"]["hash
                 {/* Input - Secret */}
                 <Card className="gap-0 py-0 flex flex-col">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Secret Key</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.secretKeyLabel}</span>
                         <Button variant="outline" size="xs"
                             onClick={handlePasteSecret}
                             
@@ -341,7 +341,7 @@ export default function HmacGenerator({ t }: { t: Dictionary["components"]["hash
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
           <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">
-            HMAC-{algorithm.replace('SHA-', '')} Hash
+            {format(t.hashOf, { name: `HMAC-${algorithm.replace('SHA-', '')}` })}
           </span>
                     <div className="flex gap-1">
                         <Button variant="outline" size="xs"

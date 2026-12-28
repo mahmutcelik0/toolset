@@ -233,7 +233,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                     }}
                     
                 >
-                    ⚡ Terminal
+                    ⚡ {t.terminalLabel}
                 </Button>
             </div>
 
@@ -286,7 +286,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
             {/* Headers */}
             <Card className="gap-0 py-0">
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Headers</span>
+                    <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.headersLabel}</span>
                     <div className="flex gap-2">
                         <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                             <Checkbox
@@ -346,7 +346,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
             {(method === "POST" || method === "PUT" || method === "PATCH") && (
                 <Card className="gap-0 py-0">
                     <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
-                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">Body</span>
+                        <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.bodyLabel}</span>
                         <div className="flex gap-2 items-center">
                             <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                                 <Checkbox
@@ -376,7 +376,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                     <Textarea
                         value={body}
                         onChange={(e) => setBody(e.target.value)}
-                        placeholder="JSON body..."
+                        placeholder={t.jsonBodyPlaceholder}
                         spellCheck={false}
                         className="w-full min-h-32 p-4 font-mono text-sm leading-relaxed resize-none field-sizing-fixed rounded-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
                     />
@@ -395,7 +395,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                         }}
                         
                     />
-                    Verbose (-v)
+                    {t.verboseOption}
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox
@@ -407,7 +407,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                         }}
                         
                     />
-                    Follow Redirects (-L)
+                    {t.redirectsOption}
                 </label>
                 <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
                     <Checkbox
@@ -419,7 +419,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                         }}
                         
                     />
-                    Insecure (-k)
+                    {t.insecureOption}
                 </label>
             </div>
 
@@ -428,7 +428,7 @@ export default function CurlGenerator({ t }: { t: Dictionary["components"]["api"
                 <CardHeader className="flex shrink-0 items-center justify-between border-b bg-muted px-3 py-2 [.border-b]:pb-2">
                     <span className="text-xs font-medium tracking-widest text-muted-foreground/80 uppercase">{t.curlCommand}</span>
                     <div className="flex gap-1">
-                        <span className="text-xs text-muted-foreground/80">{curlCommand.split(' ').length - 1} parametre</span>
+                        <span className="text-xs text-muted-foreground/80">{format(t.paramCount, { count: curlCommand.split(' ').length - 1 })}</span>
                         <Button variant="outline" size="xs"
                             onClick={copyCurl}
                             

@@ -60,6 +60,9 @@ const timezones: Timezone[] = [
 ]
 
 export default function TimezoneConverter({ t }: { t: Dictionary["components"]["time"] }) {
+    // Şehir adı seçili dilde; anahtar "America/New_York" -> "new_york"
+    const city = useCallback((tz: Timezone) => (t.cities as Record<string, string>)[tz.value.split("/")[1]?.toLowerCase()] ?? tz.label, [t])
+
     const [fromTimezone, setFromTimezone] = useState<string>("UTC")
     const [toTimezone, setToTimezone] = useState<string>("America/New_York")
     const [dateInput, setDateInput] = useState<string>("")
@@ -156,7 +159,7 @@ export default function TimezoneConverter({ t }: { t: Dictionary["components"]["
 
             setStatus({
                 type: "ok",
-                msg: `${fromTzInfo?.label || fromTz} → ${toTzInfo?.label || toTz}`,
+                msg: `${(fromTzInfo ? city(fromTzInfo) : fromTz)} → ${(toTzInfo ? city(toTzInfo) : toTz)}`,
                 meta: format(t.diffMeta, { value: `${diffHours > 0 ? '+' : ''}${diffHours}` })
             })
         } catch (e) {
@@ -167,7 +170,7 @@ export default function TimezoneConverter({ t }: { t: Dictionary["components"]["
                 msg: `${error.message}`
             })
         }
-    }, [getDateInTimezone, t])
+    }, [getDateInTimezone, t, city])
 
     // Input değişiklikleri
     const onDateChange = useCallback((val: string) => {
@@ -207,7 +210,7 @@ export default function TimezoneConverter({ t }: { t: Dictionary["components"]["
     const getTimezoneLabel = (value: string): string => {
         const tz = timezones.find(t => t.value === value)
         if (!tz) return value
-        return `${tz.label} (${tz.abbr})`
+        return `${city(tz)} (${tz.abbr})`
     }
 
     const getTimezoneOffsetLabel = (value: string): string => {
@@ -231,8 +234,8 @@ export default function TimezoneConverter({ t }: { t: Dictionary["components"]["
         const fromTzInfo = timezones.find(t => t.value === fromTimezone)
         const toTzInfo = timezones.find(t => t.value === toTimezone)
         const text = `
-${fromTzInfo?.label || fromTimezone} (${getTimezoneOffsetLabel(fromTimezone)}): ${result.fromDate.toLocaleString()}
-${toTzInfo?.label || toTimezone} (${getTimezoneOffsetLabel(toTimezone)}): ${result.toDate.toLocaleString()}
+${(fromTzInfo ? city(fromTzInfo) : fromTimezone)} (${getTimezoneOffsetLabel(fromTimezone)}): ${result.fromDate.toLocaleString()}
+${(toTzInfo ? city(toTzInfo) : toTimezone)} (${getTimezoneOffsetLabel(toTimezone)}): ${result.toDate.toLocaleString()}
 ${format(t.diffMeta, { value: `${result.diffHours > 0 ? '+' : ''}${result.diffHours}` })}
     `.trim()
         navigator.clipboard.writeText(text).then(() => showToast(t.copied))
@@ -322,7 +325,7 @@ ${format(t.diffMeta, { value: `${result.diffHours > 0 ? '+' : ''}${result.diffHo
                     >
                         {timezones.map((tz) => (
                             <NativeSelectOption key={tz.value} value={tz.value}>
-                                {tz.label} ({tz.abbr}) - {getTimezoneOffsetLabel(tz.value)}
+                                {city(tz)} ({tz.abbr}) - {getTimezoneOffsetLabel(tz.value)}
                             </NativeSelectOption>
                         ))}
                     </NativeSelect>
@@ -340,7 +343,7 @@ ${format(t.diffMeta, { value: `${result.diffHours > 0 ? '+' : ''}${result.diffHo
                     >
                         {timezones.map((tz) => (
                             <NativeSelectOption key={tz.value} value={tz.value}>
-                                {tz.label} ({tz.abbr}) - {getTimezoneOffsetLabel(tz.value)}
+                                {city(tz)} ({tz.abbr}) - {getTimezoneOffsetLabel(tz.value)}
                             </NativeSelectOption>
                         ))}
                     </NativeSelect>
