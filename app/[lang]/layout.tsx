@@ -9,7 +9,7 @@ import { localeConfig, locales } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/dictionary"
 import { I18nProvider } from "@/lib/i18n/I18nProvider"
 import { getLocale, type LangProps } from "@/lib/i18n/metadata"
-import { SITE_URL } from "@/lib/site"
+import { SITE_URL, ADSENSE_CLIENT } from "@/lib/site"
 import "../globals.css"
 
 const geistSans = Geist({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-geist-sans" })
@@ -44,6 +44,10 @@ export default async function RootLayout({ children, params }: LangProps & { chi
       dir={localeConfig[lang].dir}
       className={`dark ${geistSans.variable} ${geistMono.variable} ${display.variable}`}
     >
+      <head>
+        {/* AdSense site doğrulaması ve otomatik reklamlar */}
+        <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`} crossOrigin="anonymous" />
+      </head>
       <body
         suppressHydrationWarning
         className="flex min-h-screen flex-col antialiased"
