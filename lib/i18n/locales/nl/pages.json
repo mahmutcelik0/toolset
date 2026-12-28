@@ -802,5 +802,11 @@
     "intro": "Lees de tekst in afbeeldingen en gescande PDF's. Gratis, zonder registratie.",
     "title": "Afbeelding naar tekst: gratis OCR",
     "description": "Haal met OCR in je browser Engelse of Turkse tekst uit foto's, screenshots en gescande PDF's."
+  },
+  "word-to-pdf": {
+    "heading": "Word naar PDF",
+    "intro": "Zet een Word-bestand (.docx) in je browser om naar PDF. Je bestand wordt niet geüpload. Gratis, zonder registratie.",
+    "title": "Word naar PDF omzetten – gratis online",
+    "description": "Zet een Word-bestand (.docx) in je browser om naar PDF. Je bestand wordt niet geüpload. Gratis, zonder registratie."
   }
 }

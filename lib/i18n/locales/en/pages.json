@@ -802,5 +802,11 @@
     "intro": "Read the text in pictures and scanned PDFs. Free, no registration required.",
     "title": "Image to Text: Free OCR Online",
     "description": "Extract English or Turkish text from photos, screenshots and scanned PDFs with OCR in your browser."
+  },
+  "word-to-pdf": {
+    "heading": "Word to PDF",
+    "intro": "Turn a Word (.docx) file into a PDF right in your browser. Your file is not uploaded. Free, no registration required.",
+    "title": "Word to PDF Converter Online Free",
+    "description": "Turn a Word (.docx) file into a PDF right in your browser. Your file is not uploaded. Free, no registration required."
   }
 }

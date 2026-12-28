@@ -802,5 +802,11 @@
     "intro": "Lisez le texte d'images et de PDF scannés. Gratuit, sans inscription.",
     "title": "Image en texte : OCR gratuit en ligne",
     "description": "Extrayez du texte anglais ou turc de photos, captures d'écran et PDF scannés par OCR dans votre navigateur."
+  },
+  "word-to-pdf": {
+    "heading": "Word en PDF",
+    "intro": "Transformez un fichier Word (.docx) en PDF dans votre navigateur. Votre fichier n’est pas envoyé. Gratuit, sans inscription.",
+    "title": "Convertir Word en PDF en ligne gratuit",
+    "description": "Transformez un fichier Word (.docx) en PDF dans votre navigateur. Votre fichier n’est pas envoyé. Gratuit, sans inscription."
   }
 }

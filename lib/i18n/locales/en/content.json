@@ -2391,5 +2391,26 @@
         "a": "The first 30 pages."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Choose a .docx file.",
+      "Check the preview.",
+      "Press “Save as PDF” and pick “Save as PDF” in the print window."
+    ],
+    "faq": [
+      {
+        "q": "Is my file uploaded?",
+        "a": "No. The document is read and converted in your browser."
+      },
+      {
+        "q": "Will it look exactly like in Word?",
+        "a": "Usually close, but not identical. Fonts missing on your device, complex layouts, and repeating headers or page numbers may differ. Check the PDF before sending it."
+      },
+      {
+        "q": "Can I convert old .doc files?",
+        "a": "No. Open the file in Word or a compatible editor and save it as .docx first."
+      }
+    ]
   }
 }

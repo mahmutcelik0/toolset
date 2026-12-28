@@ -2391,5 +2391,26 @@
         "a": "Les 30 premières pages."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Choisissez un fichier .docx.",
+      "Vérifiez l’aperçu.",
+      "Cliquez sur « Enregistrer en PDF » et choisissez le PDF comme destination dans la fenêtre d’impression."
+    ],
+    "faq": [
+      {
+        "q": "Mon fichier est-il envoyé ?",
+        "a": "Non. Le document est lu et converti dans votre navigateur."
+      },
+      {
+        "q": "Le rendu sera-t-il identique à Word ?",
+        "a": "Souvent proche, mais pas identique. Les polices absentes, les mises en page complexes et les en-têtes ou numéros de page répétés peuvent différer. Vérifiez le PDF avant de l’envoyer."
+      },
+      {
+        "q": "Puis-je convertir d’anciens fichiers .doc ?",
+        "a": "Non. Ouvrez-le dans Word ou un éditeur compatible et enregistrez-le d’abord en .docx."
+      }
+    ]
   }
 }

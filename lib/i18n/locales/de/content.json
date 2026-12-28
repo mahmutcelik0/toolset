@@ -2391,5 +2391,26 @@
         "a": "Die ersten 30 Seiten."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Wählen Sie eine .docx-Datei.",
+      "Prüfen Sie die Vorschau.",
+      "Klicken Sie auf „Als PDF speichern“ und wählen Sie im Druckfenster PDF als Ziel."
+    ],
+    "faq": [
+      {
+        "q": "Wird meine Datei hochgeladen?",
+        "a": "Nein. Das Dokument wird in Ihrem Browser gelesen und umgewandelt."
+      },
+      {
+        "q": "Sieht es genau wie in Word aus?",
+        "a": "Meist ähnlich, aber nicht identisch. Fehlende Schriftarten, komplexe Layouts und wiederholte Kopfzeilen oder Seitenzahlen können abweichen. Prüfen Sie das PDF vor dem Versenden."
+      },
+      {
+        "q": "Kann ich alte .doc-Dateien umwandeln?",
+        "a": "Nein. Speichern Sie die Datei zuerst in Word oder einem kompatiblen Programm als .docx."
+      }
+    ]
   }
 }

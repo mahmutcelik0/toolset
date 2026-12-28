@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "画像文字起こし(OCR)",
     "description": "画像やスキャンPDFの文字を読み取る"
+  },
+  "word-to-pdf": {
+    "name": "WordをPDFに変換",
+    "description": "Word文書（.docx）をPDFに変換します"
   }
 }

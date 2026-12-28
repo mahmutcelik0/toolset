@@ -2391,5 +2391,26 @@
         "a": "Le prime 30 pagine."
       }
     ]
+  },
+  "word-to-pdf": {
+    "steps": [
+      "Scegli un file .docx.",
+      "Controlla l’anteprima.",
+      "Premi «Salva come PDF» e scegli il PDF come destinazione nella finestra di stampa."
+    ],
+    "faq": [
+      {
+        "q": "Il mio file viene caricato?",
+        "a": "No. Il documento viene letto e convertito nel browser."
+      },
+      {
+        "q": "Sarà identico a Word?",
+        "a": "Di solito simile, ma non identico. Font mancanti, impaginazioni complesse e intestazioni o numeri di pagina ripetuti possono differire. Controlla il PDF prima di inviarlo."
+      },
+      {
+        "q": "Posso convertire i vecchi file .doc?",
+        "a": "No. Aprilo in Word o in un editor compatibile e salvalo prima come .docx."
+      }
+    ]
   }
 }

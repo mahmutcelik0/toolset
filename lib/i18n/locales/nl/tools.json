@@ -550,5 +550,9 @@
   "image-to-text": {
     "name": "Afbeelding naar tekst (OCR)",
     "description": "Lees de tekst in afbeeldingen en gescande PDF's"
+  },
+  "word-to-pdf": {
+    "name": "Word naar PDF",
+    "description": "Zet Word-documenten (.docx) om naar PDF"
   }
 }

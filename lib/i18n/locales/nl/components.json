@@ -1896,7 +1896,13 @@
     "resolution": "Resolutie",
     "toImages": "Naar afbeeldingen converteren",
     "imagesReady": "✓ {count} afbeeldingen klaar",
-    "downloadZip": "Alles downloaden (ZIP)"
+    "downloadZip": "Alles downloaden (ZIP)",
+    "dropWord": "Sleep een Word-bestand (.docx) hierheen of klik om te kiezen",
+    "savePdf": "Opslaan als PDF",
+    "wordToPdfHint": "Alleen .docx-bestanden worden ondersteund (niet het oude .doc-formaat).",
+    "wordPdfReady": "Klaar. Klik op ‘Opslaan als PDF’ en kies in het afdrukvenster ‘Opslaan als PDF’ als bestemming.",
+    "previewTitle": "Documentvoorbeeld",
+    "invalidWord": "{name} is geen leesbaar .docx-bestand"
   },
   "seo": {
     "clear": "Wissen",

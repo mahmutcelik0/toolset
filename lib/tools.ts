@@ -189,6 +189,7 @@ export const tools: Tool[] = [
   tool("image-to-pdf", "pdf", null, "📄", ["pdf", "image", "jpg", "png", "convert", "resim", "fotoğraf"], { href: "/image-to-pdf", isNew: true, popular: true }),
   tool("pdf-to-image", "pdf", null, "📄", ["pdf", "image", "jpg", "png", "convert", "resim"], { href: "/pdf-to-image", isNew: true }),
   tool("pdf-to-word", "pdf", null, "📄", ["pdf", "word", "docx", "convert"], { href: "/pdf-to-word", isNew: true, popular: true }),
+  tool("word-to-pdf", "pdf", null, "📄", ["word", "pdf", "docx", "convert", "word to pdf"], { href: "/word-to-pdf", isNew: true, popular: true }),
   tool("pdf-editor", "pdf", null, "📄", ["pdf", "editor", "edit", "sign", "signature", "imza", "düzenle"], { href: "/pdf-editor", popular: true, isNew: true }),
   tool("pdf-merger", "pdf", null, "📄", ["pdf", "merge", "combine", "join"], { href: "/pdf-merger", isNew: true, popular: true }),
   tool("pdf-splitter", "pdf", null, "📄", ["pdf", "split", "extract", "pages"], { href: "/pdf-splitter", isNew: true }),
@@ -286,7 +287,7 @@ const latestIds = ["image-to-pdf", "crop-image", "sign-pdf", "compress-image-to-
 export const newTools = latestIds.map((id) => availableTools.find((t) => t.id === id)!)
 
 // Ana sayfada "Özel Araçlar" bölümünde öne çıkarılır
-export const specialTools = availableTools.filter((t) => t.id === "qr-generator" || t.id === "pdf-editor")
+export const specialTools = availableTools.filter((t) => t.id === "qr-generator" || t.id === "word-to-pdf" || t.id === "pdf-editor")
 
 export const heroPopularIds = ["json-formatter", "regex-tester", "word-counter", "uuid-generator"] as const
 

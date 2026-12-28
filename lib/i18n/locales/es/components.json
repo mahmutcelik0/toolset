@@ -1896,7 +1896,13 @@
     "resolution": "Resolución",
     "toImages": "Convertir a imágenes",
     "imagesReady": "✓ {count} imágenes listas",
-    "downloadZip": "Descargar todo (ZIP)"
+    "downloadZip": "Descargar todo (ZIP)",
+    "dropWord": "Suelta aquí un archivo Word (.docx) o haz clic para elegirlo",
+    "savePdf": "Guardar como PDF",
+    "wordToPdfHint": "Solo se admiten archivos .docx (no el antiguo formato .doc).",
+    "wordPdfReady": "Listo. Pulsa «Guardar como PDF» y elige «Guardar como PDF» como destino en la ventana de impresión.",
+    "previewTitle": "Vista previa del documento",
+    "invalidWord": "{name} no es un archivo .docx legible"
   },
   "seo": {
     "clear": "Borrar",
