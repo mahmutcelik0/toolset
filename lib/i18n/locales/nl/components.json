@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Alleen .docx-bestanden worden ondersteund (niet het oude .doc-formaat).",
     "wordPdfReady": "Klaar. Klik op ‘Opslaan als PDF’ en kies in het afdrukvenster ‘Opslaan als PDF’ als bestemming.",
     "previewTitle": "Documentvoorbeeld",
-    "invalidWord": "{name} is geen leesbaar .docx-bestand"
+    "invalidWord": "{name} is geen leesbaar .docx-bestand",
+    "removeFile": "Bestand verwijderen"
   },
   "seo": {
     "clear": "Wissen",

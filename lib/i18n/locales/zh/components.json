@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "仅支持 .docx 文件（不支持旧版 .doc 格式）。",
     "wordPdfReady": "已就绪。点击“另存为 PDF”，然后在打印窗口中将目标打印机选为“另存为 PDF”。",
     "previewTitle": "文档预览",
-    "invalidWord": "{name} 不是可读取的 .docx 文件"
+    "invalidWord": "{name} 不是可读取的 .docx 文件",
+    "removeFile": "移除文件"
   },
   "seo": {
     "clear": "清除",

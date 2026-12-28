@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Nur .docx-Dateien werden unterstützt (nicht das alte .doc-Format).",
     "wordPdfReady": "Fertig. Klicken Sie auf „Als PDF speichern“ und wählen Sie im Druckfenster „Als PDF speichern“ als Ziel.",
     "previewTitle": "Dokumentvorschau",
-    "invalidWord": "{name} ist keine lesbare .docx-Datei"
+    "invalidWord": "{name} ist keine lesbare .docx-Datei",
+    "removeFile": "Datei entfernen"
   },
   "seo": {
     "clear": "Leeren",

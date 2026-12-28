@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Yalnızca .docx dosyaları desteklenir (eski .doc biçimi değil).",
     "wordPdfReady": "Hazır. “PDF olarak kaydet”e basın, açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet”i seçin.",
     "previewTitle": "Belge önizlemesi",
-    "invalidWord": "{name} okunabilir bir .docx dosyası değil"
+    "invalidWord": "{name} okunabilir bir .docx dosyası değil",
+    "removeFile": "Dosyayı kaldır"
   },
   "seo": {
     "clear": "Temizle",
