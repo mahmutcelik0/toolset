@@ -1902,7 +1902,8 @@
     "wordToPdfHint": ".docxファイルのみ対応しています（旧形式の.docは非対応）。",
     "wordPdfReady": "準備できました。「PDFとして保存」を押し、印刷画面の送信先で「PDFに保存」を選んでください。",
     "previewTitle": "文書のプレビュー",
-    "invalidWord": "{name} は読み取り可能な .docx ファイルではありません"
+    "invalidWord": "{name} は読み取り可能な .docx ファイルではありません",
+    "removeFile": "ファイルを削除"
   },
   "seo": {
     "clear": "クリア",

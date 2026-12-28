@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Solo se admiten archivos .docx (no el antiguo formato .doc).",
     "wordPdfReady": "Listo. Pulsa «Guardar como PDF» y elige «Guardar como PDF» como destino en la ventana de impresión.",
     "previewTitle": "Vista previa del documento",
-    "invalidWord": "{name} no es un archivo .docx legible"
+    "invalidWord": "{name} no es un archivo .docx legible",
+    "removeFile": "Quitar archivo"
   },
   "seo": {
     "clear": "Borrar",

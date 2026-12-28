@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Sono supportati solo i file .docx (non il vecchio formato .doc).",
     "wordPdfReady": "Pronto. Premi «Salva come PDF», poi scegli «Salva come PDF» come destinazione nella finestra di stampa.",
     "previewTitle": "Anteprima del documento",
-    "invalidWord": "{name} non è un file .docx leggibile"
+    "invalidWord": "{name} non è un file .docx leggibile",
+    "removeFile": "Rimuovi file"
   },
   "seo": {
     "clear": "Cancella",

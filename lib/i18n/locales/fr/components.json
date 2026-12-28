@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Seuls les fichiers .docx sont pris en charge (pas l’ancien format .doc).",
     "wordPdfReady": "Prêt. Cliquez sur « Enregistrer en PDF », puis choisissez « Enregistrer au format PDF » comme destination dans la fenêtre d’impression.",
     "previewTitle": "Aperçu du document",
-    "invalidWord": "{name} n’est pas un fichier .docx lisible"
+    "invalidWord": "{name} n’est pas un fichier .docx lisible",
+    "removeFile": "Retirer le fichier"
   },
   "seo": {
     "clear": "Effacer",

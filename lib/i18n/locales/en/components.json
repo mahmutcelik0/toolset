@@ -1902,7 +1902,8 @@
     "wordToPdfHint": "Only .docx files are supported (not the old .doc format).",
     "wordPdfReady": "Ready. Press “Save as PDF”, then choose “Save as PDF” as the destination in the print window.",
     "previewTitle": "Document preview",
-    "invalidWord": "{name} is not a readable .docx file"
+    "invalidWord": "{name} is not a readable .docx file",
+    "removeFile": "Remove file"
   },
   "seo": {
     "clear": "Clear",
